@@ -12,7 +12,7 @@ website:
     center: "cartograpy : Package Python pour créer des cartes facilement"
     right: '<div id="google_translate_element" aria-label="Traduire la page"></div>'
   navbar:
-    background: primary
+    background: light
     logo: assets/logo-small.png
     search: true
     left:

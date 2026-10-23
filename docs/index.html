@@ -6,306 +6,434 @@
 <title>cartograpy : Cartographie Python, simplement</title>
 <meta name="description" content="Package Python pour charger, traiter et cartographier des données géographiques en quelques lignes de code.">
 <link rel="icon" href="assets/logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
-
+  /* Charte cartograpy (même palette que docs/site/style.scss) */
   :root {
-    --bg: #0a0e1a;
-    --bg-2: #0d1424;
-    --panel: #10182c;
-    --border: #1e2a45;
-    --text: #eef1f8;
-    --text-dim: #93a0bd;
-    /* Charte graphique cartograpy (docs/site/style.scss) */
-    --accent: #10B981;
-    --accent-2: #F4650C;
-    --accent-3: #FFC700;
-    --header-bg: rgba(10,14,26,0.72);
+    --paper: #F5F6FA;
+    --card: #FFFFFF;
+    --line: #DDE1EA;
+    --grid: rgba(27, 31, 75, .045);
+    --navy: #1B1F4B;
+    --text: #2A2E52;
+    --muted: #5A5F80;
+    --blue: #4562B2;
+    --green: #3A9A47;
+    --arrow: #B9C1D9;
+    --code-bg: #FFFFFF;
+    --header-bg: rgba(255, 255, 255, .88);
+    --shadow: 0 1px 2px rgba(27, 31, 75, .04);
+    --shadow-hover: 0 12px 28px rgba(27, 31, 75, .10);
   }
+  :root[data-theme="dark"] {
+    --paper: #12152E; --card: #1A1E3F; --line: rgba(255,255,255,.09);
+    --grid: rgba(255,255,255,.035); --navy: #F0F2FA; --text: #D5D9EE;
+    --muted: #A3A8C8; --blue: #8EA2E8; --green: #7CC788; --arrow: #3A4170;
+    --code-bg: #161A38; --header-bg: rgba(18,21,46,.88);
+    --shadow: none; --shadow-hover: 0 12px 28px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12152E; --card: #1A1E3F; --line: rgba(255,255,255,.09);
+      --grid: rgba(255,255,255,.035); --navy: #F0F2FA; --text: #D5D9EE;
+      --muted: #A3A8C8; --blue: #8EA2E8; --green: #7CC788; --arrow: #3A4170;
+      --code-bg: #161A38; --header-bg: rgba(18,21,46,.88);
+      --shadow: none; --shadow-hover: 0 12px 28px rgba(0,0,0,.35);
+    }
+  }
+
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; overflow-x: hidden; }
   body {
-    background: var(--bg);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 84px 84px;
     color: var(--text);
     font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
-  h1, .brand {
-    font-family: "Baloo 2", "Inter", sans-serif;
-  }
+  code, pre { font-family: "JetBrains Mono", SFMono-Regular, Consolas, monospace; }
 
-  .glow {
-    position: fixed;
-    top: -220px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 1100px;
-    height: 650px;
-    background: radial-gradient(ellipse at center, rgba(16,185,129,0.35) 0%, rgba(244,101,12,0.18) 40%, transparent 72%);
-    filter: blur(10px);
-    pointer-events: none;
-    z-index: 0;
-  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 32px; }
 
+  /* Libellé en capitales espacées, façon « 01 · ENTRER EN CONTEXTE » */
+  .eyebrow {
+    display: block;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 14px;
+  }
+  .g { color: var(--green); }
+  .b { color: var(--blue); }
+
+  /* ---------- En-tête ---------- */
   header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 32px;
+    position: sticky; top: 0; z-index: 20;
     background: var(--header-bg);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+    backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: var(--navy); }
   .brand img { width: 28px; height: 28px; border-radius: 6px; }
   nav.links { display: flex; align-items: center; gap: 28px; }
-  nav.links a { color: var(--text-dim); font-size: 0.92rem; transition: color 0.15s ease; }
-  nav.links a:hover { color: var(--accent-2); }
-  .btn-github {
-    display: flex; align-items: center; gap: 8px;
+  nav.links a { color: var(--text); font-size: .92rem; font-weight: 500; transition: color .15s ease; }
+  nav.links a:hover { color: var(--blue); }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 8px;
     padding: 8px 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.88rem;
-    color: var(--text);
-    background: var(--panel);
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  .btn-github:hover { border-color: #33456d; background: #131d34; }
-  .btn-github svg { width: 16px; height: 16px; }
-
-  main { position: relative; z-index: 1; }
-
-  .hero {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 96px 24px 24px;
-    text-align: center;
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 999px;
-    font-size: 0.82rem;
-    color: var(--text-dim);
-    background: rgba(16,185,129,0.06);
-    margin-bottom: 28px;
+    background: var(--card);
+    color: var(--navy);
+    font-size: .88rem; font-weight: 500;
+    transition: border-color .15s ease, color .15s ease;
   }
-  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 8px var(--accent-3); }
+  .pill-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .pill-btn svg { width: 16px; height: 16px; flex: none; }
 
+  /* ---------- Héros ---------- */
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; padding-block: 88px 72px; }
   h1 {
-    font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
     line-height: 1.08;
-    letter-spacing: -0.03em;
+    letter-spacing: -.03em;
     font-weight: 800;
-    margin: 0 0 24px;
+    color: var(--navy);
+    margin: 0 0 22px;
   }
-  h1 .accent {
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  .rule { width: 56px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--green) 50%, var(--blue) 50%); margin: 0 0 26px; }
+  .lead { font-size: 1.12rem; color: var(--muted); max-width: 560px; margin: 0 0 32px; }
+  .lead code { font-size: .9em; color: var(--blue); background: rgba(69,98,178,.08); padding: 1px 6px; border-radius: 5px; }
 
-  .subtitle {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: var(--text-dim);
-    max-width: 620px;
-    margin: 0 auto 36px;
-  }
-  .subtitle code {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-size: 0.92em;
-    color: #c9d4ee;
-  }
-
-  .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
   .btn {
-    padding: 13px 26px;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-size: .95rem; font-weight: 600;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
   }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #0c8c67);
-    color: white;
-    box-shadow: 0 8px 24px rgba(16,185,129,0.28);
-  }
-  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(16,185,129,0.4); }
-  .btn-secondary {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .btn-secondary:hover { border-color: #33456d; background: #131d34; transform: translateY(-1px); }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 22px rgba(69,98,178,.28); }
+  .btn-primary:hover { transform: translateY(-1px); background: #3A55A0; }
+  :root[data-theme="dark"] .btn-primary { color: #12152E; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { color: #12152E; } }
+  .btn-ghost { background: var(--card); border: 1px solid var(--line); color: var(--navy); }
+  .btn-ghost:hover { border-color: var(--blue); transform: translateY(-1px); }
 
-  .trust { font-size: 0.85rem; color: var(--text-dim); }
-  .trust strong { color: var(--text); }
+  .install {
+    display: inline-flex; align-items: center; gap: 14px;
+    max-width: 100%;
+    padding: 10px 10px 10px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    font-size: .92rem;
+  }
+  .install code { color: var(--navy); white-space: nowrap; overflow-x: auto; }
+  .install code::before { content: "$ "; color: var(--muted); }
+  .copy {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    border-radius: 8px; padding: 6px 12px; font: 500 .8rem "Inter", sans-serif; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .copy:hover { color: var(--blue); border-color: var(--blue); }
 
-  .showcase {
-    max-width: 1040px;
-    margin: 56px auto 0;
-    padding: 0 24px 100px;
+  /* Pipeline vertical, comme le schéma Entrée → Traitement → Stockage → Sortie */
+  .flow { list-style: none; margin: 0; padding: 0; justify-self: center; }
+  .flow li { display: flex; align-items: center; gap: 22px; position: relative; }
+  .flow li + li { margin-top: 38px; }
+  .flow li + li::before {
+    content: ""; position: absolute; left: 42px; top: -30px;
+    border-left: 10px solid transparent; border-right: 10px solid transparent;
+    border-top: 12px solid var(--arrow);
   }
-  .window {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--panel);
-    overflow: hidden;
-    box-shadow: 0 40px 100px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.02);
+  .flow li + li::after {
+    content: ""; position: absolute; left: 48px; top: -36px;
+    width: 8px; height: 10px; background: var(--arrow);
   }
-  .window-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    background: #0c1322;
+  .node {
+    width: 104px; height: 104px; flex: none;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(27,31,75,.12);
   }
-  .window-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .window-bar .dot:nth-child(1) { background: #ff5f57; }
-  .window-bar .dot:nth-child(2) { background: #febc2e; }
-  .window-bar .dot:nth-child(3) { background: #28c840; }
-  .window-bar .url {
-    margin: 0 auto;
-    font-size: 0.78rem;
-    color: var(--text-dim);
-    background: #10182c;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 3px 14px;
-  }
-  .window img { display: block; width: 100%; height: auto; background: #ffffff00; }
+  .node svg { width: 46px; height: 46px; }
+  .node.g { background: var(--green); }
+  .node.b { background: var(--blue); }
+  .flow strong { display: block; color: var(--navy); font-size: 1.15rem; font-weight: 700; }
+  .flow span { color: var(--muted); font-size: 1.02rem; }
+  .flow code { font-size: .85rem; color: var(--blue); }
 
-  .caption {
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.88rem;
-    margin-top: 18px;
-  }
-  .caption a { color: var(--accent); }
-  .caption a:hover { color: var(--accent-2); text-decoration: underline; }
+  /* ---------- Sections ---------- */
+  section.block { padding-block: 56px; }
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; color: var(--navy); margin: 0 0 28px; }
 
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 24px;
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.85rem;
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
   }
-  footer a:hover { color: var(--text); }
+  .name-card { padding: 36px 40px; }
+  .name-card .word { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 700; color: var(--navy); letter-spacing: -.02em; margin: 0 0 14px; }
+  .name-card p { margin: 0; font-size: 1.05rem; max-width: 640px; }
 
+  .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+  h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin: 0 0 18px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
+  .pills a, .pills li > span {
+    display: inline-block;
+    padding: 9px 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--navy);
+    font-size: .95rem;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .pills a:hover { border-color: var(--blue); color: var(--blue); }
+  .pills code { font-size: .9em; }
+
+  /* Galerie */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .shot { overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; display: flex; flex-direction: column; }
+  .shot:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; border-bottom: 1px solid var(--line); }
+  .shot div { padding: 16px 20px 20px; }
+  .shot small { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+  .shot strong { color: var(--navy); font-weight: 700; line-height: 1.35; }
+  .more { margin-top: 26px; }
+  .more a { color: var(--blue); font-weight: 600; }
+  .more a:hover { color: var(--green); }
+
+  /* Code */
+  .code { overflow: hidden; }
+  .code-bar { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+  .code-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .code-bar em { margin-left: auto; font-style: normal; font-family: "JetBrains Mono", monospace; }
+  .code pre { margin: 0; padding: 22px 24px; background: var(--code-bg); overflow-x: auto; font-size: .88rem; line-height: 1.75; color: var(--navy); }
+  .code .k { color: var(--blue); font-weight: 500; }
+  .code .s { color: var(--green); }
+  .code .c { color: var(--muted); font-style: italic; }
+
+  /* ---------- Pied de page ---------- */
+  footer { border-top: 1px solid var(--line); background: var(--header-bg); margin-top: 40px; }
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 26px; }
+  .mark { display: flex; align-items: center; gap: 14px; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .mark img { width: 24px; height: 24px; border-radius: 5px; }
+  footer nav { display: flex; gap: 22px; font-size: .88rem; flex-wrap: wrap; }
+  footer nav a { color: var(--muted); }
+  footer nav a:hover { color: var(--blue); }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 900px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .hero { gap: 48px; padding-block: 56px 40px; }
+    .flow { justify-self: start; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 640px) {
+    .wrap { padding-inline: 16px; }
     nav.links { display: none; }
-    header { padding: 14px 18px; }
-    .hero { padding: 64px 20px 12px; }
-  }
-
-  /* Light theme (host-driven) */
-  :root[data-theme="light"] {
-    --bg: #f6f8fc;
-    --bg-2: #ffffff;
-    --panel: #ffffff;
-    --border: #dde3ef;
-    --text: #10162a;
-    --text-dim: #5b6785;
-    --header-bg: rgba(255,255,255,0.72);
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f6f8fc;
-      --bg-2: #ffffff;
-      --panel: #ffffff;
-      --border: #dde3ef;
-      --text: #10162a;
-      --text-dim: #5b6785;
-      --header-bg: rgba(255,255,255,0.72);
-    }
+    .gallery { grid-template-columns: 1fr; }
+    .name-card { padding: 26px 22px; }
+    .node { width: 84px; height: 84px; }
+    .node svg { width: 38px; height: 38px; }
+    .flow li + li::before { left: 32px; }
+    .flow li + li::after { left: 38px; }
+    .install { width: 100%; }
   }
 </style>
 </head>
 <body>
 
-<div class="glow"></div>
-
 <header>
-  <a class="brand" href="index.html">
-    <img src="assets/logo-small.png" alt="cartograpy">
-    cartograpy
-  </a>
-  <nav class="links">
-    <a href="site/docs/index.html">Documentation</a>
-    <a href="site/docs/gallery/index.html">Galerie</a>
-    <a href="site/docs/getting-started/quickstart.html">Démarrage rapide</a>
-  </nav>
-  <a class="btn-github" href="https://github.com/mr-kam/cartograpy" target="_blank" rel="noopener">
-    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-    GitHub
-  </a>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-small.png" alt="">
+      cartograpy
+    </a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="site/docs/index.html">Documentation</a>
+      <a href="site/docs/getting-started/quickstart.html">Démarrage rapide</a>
+      <a href="site/docs/gallery/index.html">Galerie</a>
+      <a href="site/docs/reference/api-overview.html">Référence API</a>
+    </nav>
+    <a class="pill-btn" href="https://github.com/mr-kam/cartograpy" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </div>
 </header>
 
 <main>
-  <section class="hero">
-    <span class="badge"><span class="dot"></span>Package Python : open source, licence MIT</span>
-    <h1>Créer des cartes en Python,<br>sans se <span class="accent">battre</span> avec Matplotlib.</h1>
-    <p class="subtitle">
-      <code>cartograpy</code> réunit téléchargement de données géographiques, traitement
-      vecteur/raster et cartographie statique &amp; interactive dans une seule API pour créer
-      des cartes soignées en seulement quelques lignes de code.
-    </p>
-    <div class="window" style="max-width:520px;margin:0 auto 32px; background-color:#0d142400; border:none;box-shadow:none">
-      <img src="assets/create_python_maps.py.png" alt="Extrait de code : pip install cartograpy puis from cartograpy import data, processing, mapper">
+  <!-- ===== Héros ===== -->
+  <section class="wrap hero">
+    <div>
+      <span class="eyebrow">Package Python · Open source · Licence MIT</span>
+      <h1>Créer des cartes en Python, sans se battre avec Matplotlib.</h1>
+      <div class="rule"></div>
+      <p class="lead">
+        <code>cartograpy</code> réunit le téléchargement de données géographiques, le traitement
+        vecteur/raster et la cartographie statique &amp; interactive dans une seule API :
+        des cartes soignées en quelques lignes de code.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="site/docs/getting-started/quickstart.html">Démarrer</a>
+        <a class="btn btn-ghost" href="site/docs/index.html">Voir la documentation</a>
+      </div>
+      <div class="install">
+        <code id="pip">pip install cartograpy</code>
+        <button class="copy" type="button" data-copy="pip install cartograpy">Copier</button>
+      </div>
     </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="site/docs/index.html">Voir la documentation</a>
-      <a class="btn btn-secondary" href="https://github.com/mr-kam/cartograpy" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        Voir le dépôt
-      </a>
-    </div>
-     
-    <p class="trust"><strong>Data</strong> · <strong>Processing</strong> · <strong>Mapping statiques et interactifs</strong></p>
+
+    <ol class="flow" aria-label="Le pipeline cartograpy">
+      <li>
+        <div class="node g" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7 9 5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <div><strong>Données</strong><span>frontières, OSM, SRTM, STAC… · <code>data</code></span></div>
+      </li>
+      <li>
+        <div class="node b" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </div>
+        <div><strong>Traitement</strong><span>vecteur, raster, CRS · <code>processing</code></span></div>
+      </li>
+      <li>
+        <div class="node g" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
+        </div>
+        <div><strong>Cartographie</strong><span>cartes statiques et web · <code>mapper</code></span></div>
+      </li>
+      <li>
+        <div class="node b" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        </div>
+        <div><strong>Sortie</strong><span>PNG, SVG, PDF, HTML</span></div>
+      </li>
+    </ol>
   </section>
 
-  <!-- <section class="showcase">
-    <div class="window">
-      <div class="window-bar">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="url">cartograpy : m.save("carte.png")</span>
+  <!-- ===== 01 · Le nom ===== -->
+  <section class="wrap block">
+    <span class="eyebrow">01 · Entrer en contexte</span>
+    <h2>Cartographie + Python = cartograpy</h2>
+    <div class="split">
+      <div class="card name-card">
+        <p class="word"><span class="g">CARTO</span>graphie + <span class="b">PY</span>thon</p>
+        <p>Une boîte à outils pensée pour aller de la donnée brute à la carte finale, sans limite
+        géographique : n'importe quel pays, continent ou zone d'étude, partout dans le monde.</p>
       </div>
-      <img src="assets/co2-europe-example.png" alt="Exemple de carte réalisée avec cartograpy : émissions de CO2 par habitant en Europe">
+      <div>
+        <h3>Ses composantes</h3>
+        <ul class="pills">
+          <li><a href="site/docs/reference/data.html"><code>data</code></a></li>
+          <li><a href="site/docs/reference/vector-tools.html"><code>processing</code></a></li>
+          <li><a href="site/docs/reference/mapper.html"><code>mapper</code></a></li>
+          <li><a href="site/docs/reference/styling.html"><code>styling</code></a></li>
+          <li><a href="site/docs/reference/project.html"><code>project</code></a></li>
+          <li><a href="site/docs/reference/cli.html">CLI</a></li>
+        </ul>
+        <h3>Extras optionnels</h3>
+        <ul class="pills">
+          <li><span>osm</span></li>
+          <li><span>worldbank</span></li>
+          <li><span>gee</span></li>
+          <li><span>stac</span></li>
+          <li><span>webmap</span></li>
+          <li><span>all</span></li>
+        </ul>
+      </div>
     </div>
-    <p class="caption">
-      Choroplèthe, annotations, flèche du Nord, légende personnalisée : voir le code complet dans la
-      <a href="site/docs/gallery/index.html">galerie d'exemples</a>.
-    </p>
-  </section> -->
+  </section>
+
+  <!-- ===== 02 · Exemples ===== -->
+  <section class="wrap block">
+    <span class="eyebrow">02 · Exemples</span>
+    <h2>Des cartes prêtes à publier</h2>
+    <div class="gallery">
+      <a class="card shot" href="site/docs/gallery/etats-unis-mosaique.html">
+        <img src="site/docs/assets/etats-unis-mosaique-example.png" alt="Carte mosaïque des États-Unis" loading="lazy">
+        <div><small>Choroplèthe</small><strong>Carte mosaïque : États-Unis</strong></div>
+      </a>
+      <a class="card shot" href="site/docs/gallery/bivariate-civ.html">
+        <img src="site/docs/assets/bivariate-civ-example.png" alt="Choroplèthe bivariée de la Côte d'Ivoire" loading="lazy">
+        <div><small>Bivariée</small><strong>Densité × espérance de vie : Côte d'Ivoire</strong></div>
+      </a>
+      <a class="card shot" href="site/docs/gallery/hexbin-farm-density.html">
+        <img src="site/docs/assets/hexbin-farms-example.png" alt="Grille hexagonale de densité d'exploitations" loading="lazy">
+        <div><small>Hexbin</small><strong>Densité d'exploitations agricoles</strong></div>
+      </a>
+      <a class="card shot" href="site/docs/gallery/co2-europe-emissions.html">
+        <img src="site/docs/assets/co2-europe-example.png" alt="Émissions de CO2 par habitant en Europe" loading="lazy">
+        <div><small>Annotations</small><strong>Émissions de CO₂ en Europe</strong></div>
+      </a>
+      <a class="card shot" href="site/docs/gallery/relief-man-tonkpi.html">
+        <img src="site/docs/assets/relief-man-example.png" alt="Relief hypsométrique de la région de Man" loading="lazy">
+        <div><small>Raster</small><strong>Relief hypsométrique : région de Man</strong></div>
+      </a>
+      <a class="card shot" href="site/docs/gallery/cote-divoire-densite.html">
+        <img src="site/docs/assets/cote-divoire-densite-example.png" alt="Densité de population en Côte d'Ivoire" loading="lazy">
+        <div><small>Population</small><strong>Densité de population : Côte d'Ivoire</strong></div>
+      </a>
+    </div>
+    <p class="more"><a href="site/docs/gallery/index.html">Toute la galerie, code compris →</a></p>
+  </section>
+
+  <!-- ===== 03 · Démarrer ===== -->
+  <section class="wrap block">
+    <span class="eyebrow">03 · Démarrer</span>
+    <h2>Une carte en dix lignes</h2>
+    <div class="card code">
+      <div class="code-bar"><i></i><i></i><i></i><em>cote_divoire.py</em></div>
+<pre><code><span class="k">from</span> cartograpy.data <span class="k">import</span> Bound
+<span class="k">from</span> cartograpy.mapper <span class="k">import</span> Map
+
+civ = Bound().get_admin(<span class="s">"CIV"</span>, adm=<span class="s">0</span>)      <span class="c"># frontières nationales (GeoBoundaries)</span>
+
+m = Map(title=<span class="s">"Côte d'Ivoire"</span>)
+m.add_polygons(civ, facecolor=<span class="s">"lightyellow"</span>, edge_color=<span class="s">"black"</span>)
+m.add_north_arrow()
+m.add_scale_bar()
+m.save(<span class="s">"cote-divoire.png"</span>, dpi=<span class="s">300</span>)    <span class="c"># export prêt à imprimer</span></code></pre>
+    </div>
+    <p class="more"><a href="site/docs/getting-started/quickstart.html">Suivre le démarrage rapide →</a></p>
+  </section>
 </main>
 
 <footer>
-  <a href="https://github.com/mr-kam/cartograpy" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;·&nbsp;
-  <a href="site/docs/index.html">Documentation</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/mr-kam/cartograpy/issues" target="_blank" rel="noopener">Signaler un problème</a>
-  <br><br>
-  cartograpy : Mapping in Python, the way it was always meant to be.
+  <div class="wrap">
+    <div class="mark"><img src="assets/logo-small.png" alt="">cartograpy · Licence MIT</div>
+    <nav aria-label="Liens de pied de page">
+      <a href="site/docs/index.html">Documentation</a>
+      <a href="site/docs/gallery/index.html">Galerie</a>
+      <a href="https://github.com/mr-kam/cartograpy" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/mr-kam/cartograpy/issues" target="_blank" rel="noopener">Signaler un problème</a>
+    </nav>
+  </div>
 </footer>
 
+<script>
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var done = function () { btn.textContent = "Copié"; setTimeout(function () { btn.textContent = "Copier"; }, 1500); };
+      try { navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {}); } catch (e) {}
+    });
+  });
+</script>
 </body>
 </html>

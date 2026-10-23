@@ -51,7 +51,7 @@ notebooks/web-map-with-custom-legend.png
 notebooks/*/
 notebooks/*.png
 notebooks/*.jpg
-notebooks/*.jpeg
+notebooks/*.jpeg*4
 notebooks/*.gif
 notebooks/*.svg
 notebooks/*.csv

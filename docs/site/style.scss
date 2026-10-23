@@ -1,44 +1,268 @@
 /*-- scss:defaults --*/
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
-// Charte graphique cartograpy
-$brand-green:  #10B981;
-$brand-yellow: #FFC700;
-$brand-orange: #F4650C;
-$brand-black:  #171717;
+// Charte cartograpy (inspirée des supports Digital Farming School)
+$brand-navy:  #1B1F4B;
+$brand-blue:  #4562B2;
+$brand-green: #3A9A47;
+$brand-paper: #F5F6FA;
+$brand-line:  #DDE1EA;
 
-$primary:   $brand-green !default;
-$warning:   $brand-yellow !default;
-$danger:    $brand-orange !default;
-$link-color: $brand-green !default;
+$primary:   $brand-blue !default;
+$success:   $brand-green !default;
+$link-color: $brand-blue !default;
 
 $font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !default;
-$headings-font-family: "Baloo 2", $font-family-sans-serif !default;
+$font-family-monospace: "JetBrains Mono", SFMono-Regular, Consolas, monospace !default;
 $headings-font-weight: 700 !default;
+$border-radius: .5rem !default;
 
 /*-- scss:rules --*/
-.navbar-title,
-.sidebar-title {
-  font-family: "Baloo 2", sans-serif;
-  font-weight: 700;
+
+// ---------- Fond quadrillé, comme les slides ----------
+body.quarto-light {
+  background-color: $brand-paper;
+  background-image:
+    linear-gradient(to right, rgba($brand-navy, .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba($brand-navy, .045) 1px, transparent 1px);
+  background-size: 84px 84px;
+  color: #2A2E52;
+}
+body.quarto-dark {
+  background-color: #12152E;
+  background-image:
+    linear-gradient(to right, rgba(#fff, .035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(#fff, .035) 1px, transparent 1px);
+  background-size: 84px 84px;
 }
 
-a {
-  color: $brand-green;
+// ---------- Typographie ----------
+h1, h2, h3, h4, h5, h6, .title {
+  letter-spacing: -.015em;
 }
-a:hover {
-  color: $brand-orange;
+body.quarto-light {
+  h1, h2, h3, h4, h5, h6, .title { color: $brand-navy; }
+}
+h1.title { font-weight: 800; }
+
+// Petit trait vert → bleu sous le titre de page
+#title-block-header .title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: .6rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, $brand-green 50%, $brand-blue 50%);
 }
 
-.sidebar nav[role="doc-toc"] ul > li > a.active,
-.sidebar-item a.active,
-.sidebar-item-container .active {
-  color: $brand-green !important;
+h2 {
+  margin-top: 2.5rem;
+  padding-top: 0;
+  border-bottom: none;
+}
+// Titres-liens de l'accueil (« Charger et récupérer des données »…)
+h3 > a, h4 > a { font-weight: 600; }
+
+// Fil d'Ariane en capitales espacées au-dessus du titre,
+// façon « 01 · ENTRER EN CONTEXTE — RÉPONSE »
+.quarto-title-breadcrumbs .breadcrumb {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: .72rem;
+  font-weight: 600;
+  margin-bottom: .4rem;
+  a, .breadcrumb-item, .breadcrumb-item::before { color: $brand-blue; }
+}
+.quarto-title-breadcrumbs .breadcrumb-item + .breadcrumb-item::before { content: "·"; }
+
+// Description de page : chapeau lisible, sous le titre
+#title-block-header .description {
+  margin-top: .9rem;
+  font-size: 1.08rem;
+  color: #5A5F80;
+}
+body.quarto-dark #title-block-header .description { color: #A3A8C8; }
+
+// ---------- Liens ----------
+a { text-decoration: none; }
+a:hover { color: $brand-green; }
+body.quarto-dark a { color: #8EA2E8; }
+body.quarto-dark a:hover { color: #7CC788; }
+
+// ---------- Barre de navigation claire ----------
+body.quarto-light .navbar {
+  background-color: rgba(#fff, .92) !important;
+  backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 1px solid $brand-line;
+  .navbar-title, .nav-link, .navbar-brand { color: $brand-navy !important; }
+  .nav-link:hover { color: $brand-blue !important; }
+}
+body.quarto-dark .navbar {
+  background-color: rgba(#12152E, .92) !important;
+  backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 1px solid rgba(#fff, .08);
+  .navbar-title, .nav-link, .navbar-brand { color: #E6E8F5 !important; }
+  .nav-link:hover { color: #8EA2E8 !important; }
+}
+.navbar-title { font-weight: 800; letter-spacing: -.01em; }
+
+// ---------- Barre latérale ----------
+// Transparente, pour que le quadrillage reste continu
+// (grands écrans seulement : en dessous, Quarto la transforme en panneau superposé)
+@media (min-width: 992px) {
+  #quarto-sidebar,
+  #quarto-margin-sidebar {
+    background-color: transparent !important;
+  }
+}
+// Panneau mobile : fond plein, sinon le texte se superpose au contenu
+@media (max-width: 991.98px) {
+  #quarto-sidebar {
+    box-shadow: 0 12px 32px rgba($brand-navy, .18);
+    border-right: 1px solid $brand-line;
+  }
+  body.quarto-light #quarto-sidebar { background-color: #fff !important; }
+  body.quarto-dark #quarto-sidebar {
+    background-color: #1A1E3F !important;
+    border-right-color: rgba(#fff, .08);
+  }
+  // Barre « ☰ Référence API > … » au-dessus du contenu
+  body.quarto-dark .quarto-secondary-nav {
+    background-color: #12152E !important;
+    border-bottom: 1px solid rgba(#fff, .08);
+    .breadcrumb { background: none; }
+  }
+}
+body.quarto-dark .sidebar-item a,
+body.quarto-dark .sidebar-item .sidebar-item-text { color: #C9CDE6; }
+.sidebar-section > .sidebar-item-container .sidebar-item-text {
   font-weight: 600;
 }
+.sidebar-item a.active,
+.sidebar nav[role="doc-toc"] ul > li > a.active {
+  color: $brand-blue !important;
+  font-weight: 600;
+}
+body.quarto-dark .sidebar-item a.active,
+body.quarto-dark .sidebar nav[role="doc-toc"] ul > li > a.active { color: #8EA2E8 !important; }
+body.quarto-dark .sidebar-item a.active { background: rgba(#8EA2E8, .12); }
+.sidebar-item a.active {
+  background: rgba($brand-blue, .08);
+  border-radius: 999px;
+  padding: .1rem .6rem;
+  margin-left: -.6rem;
+}
 
-code {
-  color: $brand-orange;
+// ---------- Cartes : blocs de code, callouts, tableaux ----------
+body.quarto-light {
+  div.sourceCode, pre.sourceCode {
+    background-color: #fff;
+    border: 1px solid $brand-line;
+    border-radius: .5rem;
+  }
+  .callout {
+    background-color: #fff;
+    border: 1px solid $brand-line !important;
+    border-left-width: 4px !important;
+    border-radius: .5rem;
+    box-shadow: 0 1px 2px rgba($brand-navy, .04);
+  }
+  .callout .callout-header { background-color: transparent !important; }
+  .callout-note    { border-left-color: $brand-blue  !important; }
+  .callout-tip     { border-left-color: $brand-green !important; }
+  table {
+    background-color: #fff;
+    border: 1px solid $brand-line;
+    border-radius: .5rem;
+    overflow: hidden;
+  }
+  thead { background-color: rgba($brand-blue, .06); }
+  th { color: $brand-navy; font-weight: 600; }
+}
+
+body.quarto-dark {
+  div.sourceCode, pre.sourceCode {
+    background-color: #1A1E3F;
+    border: 1px solid rgba(#fff, .08);
+    border-radius: .5rem;
+  }
+  .callout {
+    background-color: #1A1E3F;
+    border: 1px solid rgba(#fff, .08) !important;
+    border-left-width: 4px !important;
+    border-radius: .5rem;
+  }
+  .callout .callout-header { background-color: transparent !important; }
+  .callout-note { border-left-color: #8EA2E8 !important; }
+  .callout-tip  { border-left-color: #7CC788 !important; }
+  .quarto-grid-item.card { background-color: #1A1E3F; border-color: rgba(#fff, .08); }
+}
+
+// Fil d'Ariane sans bandeau de fond
+.quarto-title-breadcrumbs .breadcrumb { background: none; padding: 0; }
+body.quarto-dark .quarto-title-breadcrumbs .breadcrumb {
+  a, .breadcrumb-item, .breadcrumb-item::before { color: #8EA2E8; }
+}
+
+// Code en ligne : pastille discrète
+:not(pre) > code {
+  color: $brand-blue;
+  background-color: rgba($brand-blue, .08);
+  padding: .1em .35em;
+  border-radius: .3rem;
+  font-size: .875em;
+}
+// …mais pas dans les titres ni la table des matières
+body.quarto-dark :not(pre) > code {
+  color: #A9B8F0;
+  background-color: rgba(#fff, .07);
+}
+body :is(h1, h2, h3, h4, h5, h6, nav[role="doc-toc"]) code {
+  color: inherit;
+  background: none;
+  padding: 0;
+  font-size: .92em;
+}
+
+// Cartes de la galerie
+.quarto-grid-item.card {
+  border-radius: .75rem;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba($brand-navy, .10);
+  }
+  .card-img-top { border-radius: 0; }
+}
+body.quarto-light .quarto-grid-item.card { border-color: $brand-line; }
+
+// Images (galerie, captures) : cartes arrondies
+main img {
+  border-radius: .5rem;
+}
+body.quarto-light main .quarto-figure img,
+body.quarto-light main p > img {
+  background: #fff;
+  border: 1px solid $brand-line;
+}
+
+// ---------- Pied de page, façon « DIGITAL FARMING SCHOOL · SAS » ----------
+.nav-footer {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #6B7090;
+}
+body.quarto-dark .nav-footer {
+  background-color: rgba(#12152E, .7);
+  border-top: 1px solid rgba(#fff, .08);
+  color: #8A8FB0;
+}
+body.quarto-light .nav-footer {
+  background-color: rgba(#fff, .7);
+  border-top: 1px solid $brand-line;
 }
 
 /* --- Widget Google Translate (pied de page) --- */
@@ -58,4 +282,6 @@ body { top: 0 !important; }
   padding: 0.15rem 0.4rem;
   margin: 0;
   border-radius: 4px;
+  text-transform: none;
+  letter-spacing: 0;
 }
