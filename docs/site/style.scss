@@ -212,6 +212,10 @@ body.quarto-dark .quarto-title-breadcrumbs .breadcrumb {
   padding: .1em .35em;
   border-radius: .3rem;
   font-size: .875em;
+  // Le thème impose `white-space: pre` hors paragraphes : une signature longue
+  // (`get_sentinel2(bbox, start, end, …)`) débordait alors sur mobile.
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 // …mais pas dans les titres ni la table des matières
 body.quarto-dark :not(pre) > code {
