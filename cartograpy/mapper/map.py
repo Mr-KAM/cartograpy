@@ -422,7 +422,44 @@ class Map:
     # ================Add map layer=========================================
     # ----------------------------------------------------------------------
 
-    def _validate_geodataframe(self, gdf, expected_geom_type=None):
+    @staticmethod
+    def _layer_ref(name):
+        return f"'{name}'" if name else "(sans nom)"
+
+    @staticmethod
+    def _in_degree_range(gdf):
+        minx, miny, maxx, maxy = gdf.total_bounds
+        return -360 <= minx and maxx <= 360 and -90.5 <= miny and maxy <= 90.5
+
+    def _to_lonlat(self, gdf, name=None):
+        """Reprojects a layer to EPSG:4326 (what the Cartopy axes consume),
+        with errors naming the layer when its CRS cannot be right."""
+        layer = self._layer_ref(name)
+        target = getattr(self.projection, "name", None) or type(self.projection).__name__
+        if gdf.crs.is_geographic and not self._in_degree_range(gdf):
+            raise ValueError(
+                f"La couche {layer} déclare le CRS géographique {gdf.crs.to_string()}, mais ses coordonnées "
+                f"(étendue {np.round(gdf.total_bounds, 1).tolist()}) ne sont pas des degrés : le CRS déclaré est "
+                f"faux. Indiquez le CRS réel des coordonnées avec "
+                f"gdf.set_crs('EPSG:xxxx', allow_override=True) ; la carte ({target}) les reprojettera."
+            )
+        if gdf.crs.equals("EPSG:4326"):
+            return gdf
+        try:
+            out = gdf.to_crs(epsg=4326)
+        except Exception as e:
+            raise ValueError(
+                f"La couche {layer} (CRS {gdf.crs.to_string()}) ne peut pas être reprojetée vers EPSG:4326, "
+                f"CRS attendu pour la projection de la carte ({target}) : {e}"
+            ) from e
+        if not np.isfinite(out.total_bounds).all():
+            raise ValueError(
+                f"La couche {layer} (CRS {gdf.crs.to_string()}) donne des coordonnées non finies une fois "
+                f"reprojetée vers EPSG:4326 : vérifiez que ce CRS est bien celui des coordonnées."
+            )
+        return out
+
+    def _validate_geodataframe(self, gdf, expected_geom_type=None, name=None, default_crs=None):
         """
         Validates and prepares a GeoDataFrame for display.
 
@@ -432,6 +469,10 @@ class Map:
             GeoDataFrame to validate
         expected_geom_type : str, optional
             Expected geometry type ('Point', 'LineString', 'Polygon')
+        name : str, optional
+            Layer name, quoted in warnings and errors
+        default_crs : str, optional
+            CRS assumed when the layer has none (default: ``data_crs``)
 
         Returns:
         --------
@@ -452,9 +493,19 @@ class Map:
 
         # Check the CRS
         if gdf.crs is None:
-            msg = f"Aucun CRS défini. Attribution du CRS par défaut: {self.data_crs}"
+            default_crs = default_crs or self.data_crs
+            layer = self._layer_ref(name)
+            if (self.projection is not None and pyproj.CRS.from_user_input(default_crs).is_geographic
+                    and not self._in_degree_range(gdf)):
+                raise ValueError(
+                    f"La couche {layer} n'a pas de CRS et ses coordonnées (étendue "
+                    f"{np.round(gdf.total_bounds, 1).tolist()}) ne sont pas des degrés : impossible de supposer "
+                    f"{default_crs}. Déclarez le CRS des données, par ex. gdf.set_crs('EPSG:32630')."
+                )
+            msg = (f"Aucun CRS défini pour la couche {layer} : {default_crs} est supposé. "
+                   f"Déclarez-le avec gdf.set_crs(...) pour supprimer cet avertissement.")
             warnings.warn(msg, UserWarning, stacklevel=3)
-            gdf = gdf.set_crs(self.data_crs)
+            gdf = gdf.set_crs(default_crs)
 
         # Check the geometry type if specified
         if expected_geom_type:
@@ -494,11 +545,7 @@ class Map:
         color_key : str
             Color key to remove if column is used ('color' or 'facecolor')
         """
-        gdf = self._validate_geodataframe(gdf)
-
-        # Reproject to EPSG:4326 for cartopy PlateCarree compatibility
-        if gdf.crs is not None and not gdf.crs.equals("EPSG:4326"):
-            gdf = gdf.to_crs(epsg=4326)
+        gdf = self._to_lonlat(self._validate_geodataframe(gdf, name=label), name=label)
 
         plot_kwargs = {
             "ax": self.ax,
@@ -684,7 +731,7 @@ class Map:
                 f"Attendu : GeoDataFrame, numpy.ndarray ou str (chemin fichier)."
             )
 
-        gdf = self._validate_geodataframe(data)
+        gdf = self._validate_geodataframe(data, name=legend_label)
 
         # Automatic detection of the geometry type(s)
         _TYPE_BUCKETS = {
@@ -2119,20 +2166,9 @@ class Map:
         default_crs : str
             Default CRS if geodf doesn't have one
         """
-        # Check and set the CRS if needed
-        geodf = gdf.copy()
-        if geodf.crs is None:
-            self._log(
-                f"⚠️  Aucun CRS défini. Attribution du CRS par défaut: {default_crs}"
-            )
-            geodf = geodf.set_crs(default_crs)
-
-        # Reproject to EPSG:4326 for cartopy compatibility
-        if geodf.crs is not None and not geodf.crs.equals("EPSG:4326"):
-            try:
-                geodf = geodf.to_crs(epsg=4326)
-            except Exception as e:
-                logger.warning(f"Erreur de transformation CRS: {e}. Utilisation des coordonnées originales.")
+        # CRS: assume default_crs if missing, then reproject to EPSG:4326
+        geodf = self._validate_geodataframe(gdf.copy(), name=title or column_to_plot, default_crs=default_crs)
+        geodf = self._to_lonlat(geodf, name=title or column_to_plot)
 
         # Check that the column exists
         if column_to_plot not in geodf.columns:
@@ -2280,20 +2316,9 @@ class Map:
         default_crs : str
             Default CRS if geodf doesn't have one
         """
-        # Check and set the CRS if needed
-        geodf = gdf.copy()
-        if geodf.crs is None:
-            self._log(
-                f"⚠️  Aucun CRS défini. Attribution du CRS par défaut: {default_crs}"
-            )
-            geodf = geodf.set_crs(default_crs)
-
-        # Reproject to EPSG:4326 for cartopy compatibility
-        if geodf.crs is not None and not geodf.crs.equals("EPSG:4326"):
-            try:
-                geodf = geodf.to_crs(epsg=4326)
-            except Exception as e:
-                logger.warning(f"Erreur de transformation CRS: {e}. Utilisation des coordonnées originales.")
+        # CRS: assume default_crs if missing, then reproject to EPSG:4326
+        geodf = self._validate_geodataframe(gdf.copy(), name=title or column_to_plot, default_crs=default_crs)
+        geodf = self._to_lonlat(geodf, name=title or column_to_plot)
 
         # Check that the column exists
         if column_to_plot not in geodf.columns:
@@ -2471,11 +2496,7 @@ class Map:
         geodf = self._validate_geodataframe(gdf)
         if self.projection is None:
             return geodf, None
-        if geodf.crs is not None and not geodf.crs.equals("EPSG:4326"):
-            try:
-                geodf = geodf.to_crs(epsg=4326)
-            except Exception as e:
-                logger.warning(f"Erreur de transformation CRS: {e}")
+        geodf = self._to_lonlat(geodf)
         return geodf, ccrs.PlateCarree()
 
     def _register_rendered_layer(self, layer_type, geodf, name=None, replay=None):

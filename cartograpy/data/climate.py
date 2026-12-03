@@ -10,6 +10,7 @@ from requests_cache import CachedSession
 
 from ._types import BBox
 from cartograpy.provenance import stamp
+from . import _http
 
 logger = logging.getLogger(__name__)
 
@@ -251,9 +252,7 @@ class Climate:
         ])
 
     def _get(self, url, params) -> dict:
-        resp = self._session.get(url, params=params, timeout=self.timeout)
-        if resp.status_code != 200:
-            raise RuntimeError(
-                f"NASA POWER a renvoyé {resp.status_code} — {resp.text[:300]}"
-            )
-        return resp.json()
+        resp = _http.get(self._session, url, "NASA POWER", cached=True, params=params, timeout=self.timeout)
+        if resp.status_code == 422:  # POWER's answer to invalid parameters: show its explanation
+            raise ValueError(f"NASA POWER a refusé la requête (HTTP 422) : {resp.text[:300]}")
+        return _http.check_response(resp, "NASA POWER", cached=True).json()

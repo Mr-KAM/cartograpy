@@ -85,9 +85,38 @@ class Gee:
                 ee.Initialize(credentials=credentials, project=self.project)
             else:
                 ee.Initialize(project=self.project)
-        except ee.EEException:
+            return
+        except ee.EEException as e:
+            if service_account and key_file:  # non-interactive: no browser login to fall back on
+                raise RuntimeError(self._auth_help(e, service_account)) from e
+        # Interactive fallback (previous behavior): log in once, then retry
+        try:
             ee.Authenticate()
             ee.Initialize(project=self.project)
+        except ee.EEException as e:
+            raise RuntimeError(self._auth_help(e)) from e
+
+    def _auth_help(self, error: Exception, service_account: Optional[str] = None) -> str:
+        """Message explaining how to get Earth Engine working."""
+        steps = []
+        if not self.project:
+            steps.append(
+                "aucun projet Google Cloud n'est indiqué : passez Gee(project='mon-projet') "
+                "ou définissez la variable d'environnement GEE_PROJECT"
+            )
+        if service_account:
+            steps.append(
+                f"vérifiez que le compte de service {service_account} a accès au projet et que le "
+                "fichier de clé JSON est le bon"
+            )
+        else:
+            steps.append("authentifiez-vous une fois avec : import ee; ee.Authenticate()")
+        steps.append(
+            f"puis vérifiez : ee.Initialize(project='{self.project or 'mon-projet'}') — le projet doit "
+            "avoir l'API Earth Engine activée et être enregistré sur https://code.earthengine.google.com/register"
+        )
+        return ("Earth Engine n'a pas pu être initialisé "
+                f"({type(error).__name__}: {error}). " + " ; ".join(steps) + ".")
 
     # ------------------------------------------------------------------ #
     # Geometry utilities                                                 #

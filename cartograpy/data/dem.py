@@ -30,6 +30,7 @@ from ._types import BBox
 import logging
 
 from cartograpy.provenance import stamp
+from . import _http
 
 logger = logging.getLogger(__name__)
 
@@ -181,7 +182,8 @@ class DEM:
                         return False
                     if not r.ok:
                         raise DEMDownloadError(
-                            f"Échec téléchargement {url} (HTTP {r.status_code})."
+                            f"AWS Terrain Tiles a répondu HTTP {r.status_code} pour {url}. "
+                            f"{_http._advice(r.status_code)}"
                         )
                     with open(tmp_dst, "wb") as f:
                         for chunk in r.iter_content(chunk_size=1024 * 1024):
@@ -241,7 +243,8 @@ class DEM:
         except OSError:
             pass
         raise DEMDownloadError(
-            f"Échec après {self._MAX_RETRIES} tentatives pour {url}"
+            f"AWS Terrain Tiles injoignable : échec après {self._MAX_RETRIES} tentatives pour {url} "
+            f"({type(last_exc).__name__}). Vérifiez la connexion internet et réessayez plus tard."
         ) from last_exc
 
     @staticmethod

@@ -8,9 +8,14 @@ from typing import Union, List, Optional
 from requests_cache import CachedSession, DO_NOT_CACHE
 from shapely.geometry import Point
 from cartograpy.provenance import stamp
+from . import _http
+import difflib
+import io
 import logging
 
 _NATURAL_EARTH_URL = "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip"
+_GB = "geoBoundaries"
+_VALID_ADM = "'ADM0' à 'ADM5', 0 à 5, -1 (niveau le plus fin disponible) ou 'ALL'"
 
 logger = logging.getLogger(__name__)
 
@@ -85,7 +90,9 @@ class GeoBoundaries:
             bool: True if the ADM level is valid
         """
         url = f"{self._base_url}/{iso3}/{adm}/"
-        resp = self._session.get(url, verify=True)
+        resp = _http.get(self._session, url, _GB, cached=True, verify=True)
+        if resp.status_code == 429 or resp.status_code >= 500:
+            _http.check_response(resp, _GB, cached=True)  # outage, not a missing level
         if resp.status_code != 200:
             return False
         try:
@@ -117,7 +124,7 @@ class GeoBoundaries:
         if str.upper(adm) in valid_adms:
             return str.upper(adm)
 
-        raise KeyError(f"Niveau ADM invalide: {adm}")
+        raise KeyError(f"Niveau ADM invalide : {adm!r}. Valeurs acceptées : {_VALID_ADM}.")
 
     def _get_smallest_adm(self, iso3: str) -> str:
         """
@@ -172,9 +179,13 @@ class GeoBoundaries:
             else:
                 raise KeyError(f"{name} non trouvé")
 
-        except KeyError as e:
-            logger.error(f"KeyError : Couldn't find country named {e}")
-            raise KeyError(f"Pays non trouvé: {name}")
+        except KeyError:
+            close = difflib.get_close_matches(name, list(countries_iso3), n=3, cutoff=0.6)
+            hint = f" Vouliez-vous dire : {', '.join(f'{c} ({countries_iso3[c]})' for c in close)} ?" if close else ""
+            raise KeyError(
+                f"Pays non trouvé : {name!r}. Utilisez un code ISO3 (ex. 'CIV'), ISO2 ou un nom de pays ; "
+                f"Bound().search_country('{name[:4]}') liste les correspondances.{hint}"
+            ) from None
 
     def get_iso3(self, territory: str) -> Union[str, List[tuple], None]:
         """
@@ -238,11 +249,19 @@ class GeoBoundaries:
             adm = self._get_smallest_adm(iso3)
 
         if not self.is_valid_adm(iso3, adm):
-            error_msg = f"ADM level '{adm}' doesn't exist for country '{territory}' ({iso3})"
-            logger.error(f"KeyError : {error_msg}")
-            raise KeyError(error_msg)
+            available = self.available_levels(iso3)
+            raise KeyError(
+                f"Le niveau {adm} n'existe pas dans geoBoundaries pour {territory!r} ({iso3}). "
+                f"Niveaux disponibles : {', '.join(available) or 'aucun'}."
+            )
 
         return f"{self._base_url}/{iso3}/{adm}/"
+
+    def available_levels(self, territory: str) -> List[str]:
+        """ADM levels published by geoBoundaries for a country (e.g. ['ADM0', 'ADM1', 'ADM2'])."""
+        iso3 = (str.upper(territory) if self._is_valid_iso3_code(territory)
+                else self._get_iso3_from_name_or_iso2(territory))
+        return [f"ADM{i}" for i in range(6) if self.is_valid_adm(iso3, f"ADM{i}")]
 
     def adminLevels(self) -> str:
         return """
@@ -269,7 +288,8 @@ class GeoBoundaries:
             dict: Metadata of the territory
         """
         url = self._generate_url(territory, adm)
-        return self._session.get(url, verify=True).json()
+        resp = _http.get(self._session, url, _GB, cached=True, verify=True)
+        return _http.check_response(resp, _GB, cached=True).json()
 
     def _get_data(self, territory: str, adm: Union[str, int], simplified: bool) -> str:
         return self._fetch(territory, adm, simplified)[0]
@@ -289,13 +309,8 @@ class GeoBoundaries:
         """
         geom_complexity = 'simplifiedGeometryGeoJSON' if simplified else 'gjDownloadURL'
 
-        try:
-            meta = self.metadata(territory, adm)
-            json_uri = meta[geom_complexity]
-        except Exception as e:
-            error_msg = f"Error while requesting geoboudaries API\n URL : {self._generate_url(territory, adm)}\n"
-            logger.error(error_msg)
-            raise e
+        meta = self.metadata(territory, adm)
+        json_uri = meta[geom_complexity]
 
         details = {
             "territory": territory,
@@ -304,7 +319,8 @@ class GeoBoundaries:
             "source": meta.get("boundarySource"),
             "license": meta.get("boundaryLicense"),
         }
-        return self._session.get(json_uri).text, details
+        resp = _http.check_response(_http.get(self._session, json_uri, _GB, cached=True), _GB, cached=True)
+        return resp.text, details
 
     def adm(self, territories: Union[str, List[str]], adm: Union[str, int], simplified: bool = True) -> gpd.GeoDataFrame:
         """
@@ -373,7 +389,7 @@ class GeoBoundaries:
 
         # Load and cache the naturalearth data
         if self._continents_gdf is None:
-            world = gpd.read_file(_NATURAL_EARTH_URL)
+            world = self._read_natural_earth()
             continent_col = 'CONTINENT' if 'CONTINENT' in world.columns else 'continent'
             continents_gdf = world.dissolve(by=continent_col, as_index=False)
             continents_gdf = continents_gdf[[continent_col, 'geometry']]
@@ -419,6 +435,12 @@ class GeoBoundaries:
 
         else:
             raise TypeError("Le paramètre 'continents' doit être une chaîne, une liste ou None")
+
+    def _read_natural_earth(self) -> gpd.GeoDataFrame:
+        """Natural Earth countries, fetched through the cached session."""
+        service = "Natural Earth"
+        resp = _http.get(self._session, _NATURAL_EARTH_URL, service, cached=True, timeout=120)
+        return gpd.read_file(io.BytesIO(_http.check_response(resp, service, cached=True).content))
 
     def list_continents_names(self) -> dict:
         return dict(self._CONTINENT_MAPPING)
@@ -536,7 +558,7 @@ class Bound(GeoBoundaries):
     def _load_countries(self) -> gpd.GeoDataFrame:
         """Loads and caches the Natural Earth countries."""
         if self._countries_gdf is None:
-            world = gpd.read_file(_NATURAL_EARTH_URL)
+            world = self._read_natural_earth()
             self._countries_gdf = stamp(
                 world[['NAME', 'ISO_A3', 'CONTINENT', 'geometry']].rename(
                     columns={'NAME': 'name', 'ISO_A3': 'iso3', 'CONTINENT': 'continent'}

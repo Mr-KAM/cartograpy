@@ -170,5 +170,5 @@ implicit_optional = true
 disable_error_code = ["import-untyped", "annotation-unchecked"]
 
 [[tool.mypy.overrides]]
-module = ["cartograpy._deprecation", "cartograpy.provenance", "cartograpy.data._optional"]
+module = ["cartograpy._deprecation", "cartograpy.provenance", "cartograpy.data._optional", "cartograpy.data._http"]
 disallow_untyped_defs = true

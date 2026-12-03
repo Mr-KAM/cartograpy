@@ -7,9 +7,11 @@ import zipfile
 import io
 import os
 import glob
+import shutil
 import logging
 
 from cartograpy.provenance import stamp
+from . import _http
 
 _HYDROSHEDS_LICENSE = "HydroSHEDS license (free, attribution required)"
 
@@ -47,12 +49,13 @@ class Hydro :
         if not os.path.exists(region_dir):
             os.makedirs(region_dir, exist_ok=True)
             try:
-                response = requests.get(url)
-                response.raise_for_status()
+                response = _http.check_response(_http.get(requests, url, "HydroSHEDS", timeout=600), "HydroSHEDS")
                 with zipfile.ZipFile(io.BytesIO(response.content)) as z:
                     z.extractall(region_dir)
-            except requests.exceptions.RequestException as e:
-                raise RuntimeError(f"Erreur lors du téléchargement : {e}")
+            except (_http.ServiceError, zipfile.BadZipFile):
+                # don't leave an empty folder that would skip the download next time
+                shutil.rmtree(region_dir, ignore_errors=True)
+                raise
 
         # Load the shapefile
 
@@ -95,12 +98,13 @@ class Hydro :
         if not os.path.exists(region_dir):
             os.makedirs(region_dir, exist_ok=True)
             try:
-                response = requests.get(url)
-                response.raise_for_status()
+                response = _http.check_response(_http.get(requests, url, "HydroSHEDS", timeout=600), "HydroSHEDS")
                 with zipfile.ZipFile(io.BytesIO(response.content)) as z:
                     z.extractall(region_dir)
-            except requests.exceptions.RequestException as e:
-                raise RuntimeError(f"Erreur lors du téléchargement : {e}")
+            except (_http.ServiceError, zipfile.BadZipFile):
+                # don't leave an empty folder that would skip the download next time
+                shutil.rmtree(region_dir, ignore_errors=True)
+                raise
 
         shapefiles = glob.glob(os.path.join(region_dir, "**", "*.shp"), recursive=True)
         if not shapefiles:
@@ -143,12 +147,13 @@ class Hydro :
         if not os.path.exists(region_dir):
             os.makedirs(region_dir, exist_ok=True)
             try:
-                response = requests.get(url)
-                response.raise_for_status()
+                response = _http.check_response(_http.get(requests, url, "HydroSHEDS", timeout=600), "HydroSHEDS")
                 with zipfile.ZipFile(io.BytesIO(response.content)) as z:
                     z.extractall(region_dir)
-            except requests.exceptions.RequestException as e:
-                raise RuntimeError(f"Erreur lors du téléchargement : {e}")
+            except (_http.ServiceError, zipfile.BadZipFile):
+                # don't leave an empty folder that would skip the download next time
+                shutil.rmtree(region_dir, ignore_errors=True)
+                raise
 
         shapefiles = glob.glob(os.path.join(region_dir, "**", "*.shp"), recursive=True)
         if not shapefiles:
