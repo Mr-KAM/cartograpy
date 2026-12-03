@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use cartograpy in your research, please cite it using the metadata below."
+type: software
+title: "cartograpy: A Unified Toolkit for Geospatial Data Acquisition, Processing, and Mapping in Python"
+abstract: >-
+  cartograpy is an open-source Python package that covers the geospatial
+  workflow from data acquisition (administrative boundaries, OpenStreetMap,
+  elevation, climate, World Bank indicators, Earth Engine, STAC catalogs) to
+  processing and publication-quality static and interactive maps.
+authors:
+  - family-names: KAMBOU
+    given-names: Anicet Cyrille
+    orcid: "https://orcid.org/0009-0000-4755-3196"
+    affiliation: "Institut National Polytechnique Félix Houphouët-Boigny (INP-HB)"
+version: 3.1.0
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/Mr-KAM/cartograpy"
+url: "https://Mr-KAM.github.io/cartograpy/"
+# doi: 10.5281/zenodo.XXXXXXX  # TODO: DOI Zenodo
+keywords:
+  - cartography
+  - GIS
+  - geospatial
+  - maps
+  - Python

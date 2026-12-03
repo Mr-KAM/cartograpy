@@ -105,10 +105,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://mr-kam.github.io/cartograpy/"
-Repository = "https://github.com/mr-kam/cartograpy"
-Documentation = "https://mr-kam.github.io/cartograpy/"
-"Bug Tracker" = "https://github.com/mr-kam/cartograpy/issues"
+Homepage = "https://Mr-KAM.github.io/cartograpy/"
+Repository = "https://github.com/Mr-KAM/cartograpy"
+Documentation = "https://Mr-KAM.github.io/cartograpy/"
+"Bug Tracker" = "https://github.com/Mr-KAM/cartograpy/issues"
 
 [tool.setuptools.packages.find]
 where = [
