@@ -269,3 +269,14 @@ class TestSTACSources:
             "Digital Earth Africa",
             "Copernicus Data Space Ecosystem",
         }
+
+
+class TestSTACProvenance:
+    def test_search_and_load_carry_provenance(self, stac):
+        results = stac.search("sentinel-2-l2a", bbox=[-4.05, 5.28, -3.95, 5.38],
+                              start="2024-01-01", end="2024-03-01")
+        assert results.provenance["provider"] == "STAC API (earth-search)"
+        assert results.provenance["request"].endswith("/search")
+        rt = results.best().load(["red"])
+        assert rt.provenance["parameters"]["item_id"] == "scene_clear"
+        assert rt.provenance["parameters"]["search"]["collections"] == ["sentinel-2-l2a"]

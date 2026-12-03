@@ -9,6 +9,7 @@ import geopandas as gpd
 from requests_cache import CachedSession
 
 from ._types import BBox
+from cartograpy.provenance import stamp
 
 logger = logging.getLogger(__name__)
 
@@ -112,19 +113,21 @@ class Climate:
             "end": self._fmt_date(end, temporal),
             "format": "JSON",
         }
-        payload = self._get(f"{self.BASE_URL}/{temporal}/point", query)
+        url = f"{self.BASE_URL}/{temporal}/point"
+        payload = self._get(url, query)
         series = payload["properties"]["parameter"]
         df = pd.DataFrame(series).replace(_FILL_VALUE, pd.NA).astype("Float64")
         df.index = self._parse_index(df.index, temporal)
         df.index.name = "date"
         if temporal == "monthly":  # drop the 'annual average' row (month 13)
             df = df[df.index.notna()]
-        return gpd.GeoDataFrame(
+        gdf = gpd.GeoDataFrame(
             df,
             geometry=gpd.points_from_xy([longitude] * len(df), [latitude] * len(df)),
             crs="EPSG:4326",
             index=df.index,
         )
+        return self._stamp(gdf, url, query)
 
     def get_region(
         self,
@@ -160,7 +163,8 @@ class Climate:
             "end": self._fmt_date(end, temporal),
             "format": "JSON",
         }
-        payload = self._get(f"{self.BASE_URL}/{temporal}/regional", query)
+        url = f"{self.BASE_URL}/{temporal}/regional"
+        payload = self._get(url, query)
 
         rows = []
         for feat in payload["features"]:
@@ -179,7 +183,12 @@ class Climate:
             geometry=gpd.points_from_xy(df["_lon"], df["_lat"]),
             crs="EPSG:4326",
         )
-        return gdf
+        return self._stamp(gdf, url, query)
+
+    @staticmethod
+    def _stamp(gdf, url, query):
+        return stamp(gdf, "NASA POWER (Prediction Of Worldwide Energy Resources)", url, query,
+                     license="Public domain (NASA)")
 
     # ------------------------------------------------------------------ #
     # Internal

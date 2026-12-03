@@ -3,6 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import geopandas as gpd
 from ._optional import _require_osmnx
+from cartograpy.provenance import stamp
 import logging
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,16 @@ class OSM :
         Returns:
             geopandas.GeoDataFrame: The OSM objects matching the query.
         """
+        gdf = self._query(place, tags, data_type)
+        endpoint = getattr(getattr(self._ox, "settings", None), "overpass_url", "https://overpass-api.de/api")
+        return stamp(
+            gdf, "OpenStreetMap (Overpass API via OSMnx)", endpoint,
+            {"place": place, "tags": tags, "data_type": data_type},
+            license="ODbL 1.0 (© OpenStreetMap contributors)",
+        )
+
+    def _query(self, place, tags, data_type):
+        """Runs the OSMnx query matching the type of `place` (see get_data)."""
 
         def filter_by_geometry_type(gdf, data_type):
             """Filters the GeoDataFrame by the requested geometry type."""

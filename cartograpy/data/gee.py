@@ -7,6 +7,7 @@ from pathlib import Path
 import datetime
 from ._types import BBox
 from ._optional import _require_ee, _require_geemap
+from cartograpy.provenance import stamp
 if TYPE_CHECKING:
     import ee
     import geemap
@@ -67,6 +68,7 @@ class Gee:
         self.project = project or os.environ.get("GEE_PROJECT")
         self._map: Optional[geemap.Map] = None   # lazy-init map
         self._last_collection = None
+        self._last_query: Optional[dict] = None  # provenance of the last get_*/collection call
 
         self._authenticate(service_account, key_file)
 
@@ -169,6 +171,7 @@ class Gee:
                .select(bands))
 
         self._last_collection = col
+        self._last_query = {"collection": self.SENTINEL2_COLLECTION, "bbox": bbox, "start": start, "end": end, "mosaic": mosaic}
 
         if mosaic:
             result = col.median()
@@ -214,6 +217,7 @@ class Gee:
                .select(bands))
 
         self._last_collection = col
+        self._last_query = {"collection": self.LANDSAT9_COLLECTION, "bbox": bbox, "start": start, "end": end, "mosaic": mosaic}
 
         if mosaic:
             result = col.median()
@@ -260,6 +264,7 @@ class Gee:
                .select(bands))
 
         self._last_collection = col
+        self._last_query = {"collection": self.SENTINEL1_COLLECTION, "bbox": bbox, "start": start, "end": end, "mosaic": mosaic}
 
         if mosaic:
             result = col.mean()
@@ -323,6 +328,8 @@ class Gee:
                 col = col.filter(ee.Filter.eq(prop, value))
 
         self._last_collection = col
+        self._last_query = {"collection": collection_id, "bbox": bbox, "start": start, "end": end,
+                            "properties": properties}
         return col
 
     def info(self, data: Union[ee.Image, ee.ImageCollection]) -> dict:
@@ -406,7 +413,14 @@ class Gee:
             crs=crs,
             file_per_band=False,
         )
-        return output_path
+        # The image is a server-side object: its origin is the last query made
+        # through this instance (get_sentinel2/landsat9/sentinel1/collection).
+        query = self._last_query or {}
+        return stamp(
+            output_path, "Google Earth Engine", query.get("collection", "unknown ee.Image"),
+            {**query, "scale": scale, "crs": crs, "export_bbox": bbox},
+            license="See the Earth Engine catalog terms of the collection",
+        )
 
     def export_to_drive(
         self,

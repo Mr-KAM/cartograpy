@@ -25,6 +25,11 @@ import rasterio
 from cartograpy.styling import load_cmap, get_available_palettes
 from cartograpy.data._optional import _import_optional_dependency
 from cartograpy._deprecation import renamed_kwargs
+from cartograpy import provenance
+from datetime import datetime, timezone
+import json
+import platform
+import pyproj
 from .helpers import read_image
 from .bivariate import plot_bivariate_choropleth
 from .hexgrid import make_hex_grid, aggregate_to_hex, plot_hexgrid_choropleth
@@ -5846,7 +5851,7 @@ class Map:
         )
         return Bbox.union([tight_bbox, arrow_bbox])
 
-    def save(self, filename, dpi=300, bbox_inches="tight", legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs):
+    def save(self, filename, dpi=300, bbox_inches="tight", legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, metadata=False, **kwargs):
         """
         Saves the map to a file.
 
@@ -5868,12 +5873,65 @@ class Map:
             Smart centering
         title : str
             Map title
+        metadata : bool
+            If True, also writes ``<name>.json`` next to the image: versions
+            of cartograpy and its main dependencies, map projection, CRS of
+            each layer and the provenance of the data (see
+            ``cartograpy.provenance``). Default False.
         """
         self._render(legend=legend, auto_extent=auto_extent, tight_layout=tight_layout, smart_centering=smart_centering, title=title, **kwargs)
         self.fig.savefig(filename, dpi=dpi, bbox_inches=self._resolve_bbox_inches(bbox_inches))
         self._log(f"Carte sauvegardée: {filename}")
+        if metadata:
+            meta_path = os.path.splitext(str(filename))[0] + ".json"
+            with open(meta_path, "w", encoding="utf-8") as f:
+                json.dump(self.metadata(filename=filename, dpi=dpi), f, indent=2, ensure_ascii=False)
+            self._log(f"Métadonnées sauvegardées: {meta_path}")
 
         return self
+
+    def metadata(self, filename=None, dpi=None) -> dict:
+        """Reproducibility record of the map: software versions, projection,
+        layers with their CRS and data provenance (written by
+        ``save(..., metadata=True)``)."""
+        def crs_info(crs):
+            if crs is None:
+                return None
+            try:
+                return {"name": crs.name, "epsg": crs.to_epsg(), "proj4": crs.to_proj4()}
+            except Exception:
+                return {"name": str(crs)}
+
+        layers = []
+        for layer in self.layers:
+            if layer.get("type") in ("scalebar",):
+                continue
+            data = layer.get("gdf") if layer.get("gdf") is not None else layer.get("data")
+            src = layer.get("src")
+            crs = getattr(data, "crs", None)
+            if crs is None and isinstance(src, str) and os.path.exists(src):
+                try:
+                    with rasterio.open(src) as ds:
+                        crs = ds.crs
+                    crs = pyproj.CRS.from_user_input(crs) if crs else None
+                except Exception:
+                    crs = None
+            layers.append({
+                "name": layer.get("name") or layer.get("label"),
+                "type": layer.get("type"),
+                "source_file": src if isinstance(src, str) else None,
+                "crs": crs_info(crs),
+                "provenance": provenance.get(data) or (provenance.get(src) if isinstance(src, str) else None),
+            })
+
+        return {
+            "file": os.path.basename(str(filename)) if filename else None,
+            "dpi": dpi,
+            "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "software": {"python": platform.python_version(), **provenance.library_versions()},
+            "projection": crs_info(self.projection),
+            "layers": layers,
+        }
 
     def to_image(self, format: str = "png", dpi: int = 300,
                  legend: bool = True, auto_extent: bool = True,

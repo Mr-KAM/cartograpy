@@ -29,6 +29,8 @@ except ImportError as e:
 from ._types import BBox
 import logging
 
+from cartograpy.provenance import stamp
+
 logger = logging.getLogger(__name__)
 
 
@@ -474,7 +476,11 @@ class DEM:
             dst.write(clipped, 1)
 
         self._cleanup()
-        return out_tif
+        return stamp(
+            out_tif, "AWS Terrain Tiles (SRTM, Skadi format)", self._base_url,
+            {"bbox": [west, south, east, north], "tiles": [f"{self._lat_code(la)}{self._lon_code(lo)}" for la, lo in all_tiles]},
+            license="See https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        )
 
     def sources(self) -> pd.DataFrame:
         """Returns a table of the data sources used by this class."""

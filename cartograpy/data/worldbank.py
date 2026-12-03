@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from ._optional import _require_wbdata
+from cartograpy.provenance import stamp
 import pandas as pd
 import logging
 
@@ -23,7 +24,15 @@ class WorldBank:
         return self._wbdata.get_countries(query=query)
     
     def get_data(self, indicators, country='all', **kwargs):
-        return self._wbdata.get_dataframe(indicators, country, **kwargs)
+        df = self._wbdata.get_dataframe(indicators, country, **kwargs)
+        codes = ";".join(indicators) if isinstance(indicators, dict) else str(indicators)
+        countries = ";".join(country) if isinstance(country, (list, tuple)) else country
+        return stamp(
+            df, "World Bank Open Data (API v2 via wbdata)",
+            f"https://api.worldbank.org/v2/country/{countries}/indicator/{codes}",
+            {"indicators": indicators, "country": country, **kwargs},
+            license="CC BY 4.0",
+        )
 
     def sources(self) -> pd.DataFrame:
         """Returns a table of the data sources used by this class."""

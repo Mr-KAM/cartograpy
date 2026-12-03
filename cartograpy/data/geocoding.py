@@ -9,6 +9,7 @@ from geopy.location import Location
 from shapely.geometry import Point
 import time
 from ._optional import _require_osmnx
+from cartograpy.provenance import stamp
 import logging
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,12 @@ class Geocoder:
         self.user_agent = user_agent
         self.geolocator = Nominatim(user_agent=self.user_agent)
         self.delay = delay
+
+    def _stamp(self, gdf, endpoint, parameters):
+        """Attaches provenance (Nominatim endpoint, queries, time) to a result."""
+        domain = getattr(self.geolocator, "domain", "nominatim.openstreetmap.org")
+        return stamp(gdf, "OpenStreetMap Nominatim (via geopy)", f"https://{domain}/{endpoint}",
+                     parameters, license="ODbL 1.0 (© OpenStreetMap contributors)")
 
     def _geocode_single(self, location_str):
         """
@@ -114,7 +121,7 @@ class Geocoder:
             # Build an empty GeoDataFrame with the expected columns
             geodataframe = gpd.GeoDataFrame(columns=['query', 'address', 'latitude', 'longitude', 'altitude', 'raw', 'geometry'], geometry=[], crs="EPSG:4326")
 
-        return geodataframe, not_found_places
+        return self._stamp(geodataframe, "search", {"places": places}), not_found_places
 
 
     def _reverse_geocode_single(self, coordinates_tuple):
@@ -194,7 +201,7 @@ class Geocoder:
         else:
             geodataframe = gpd.GeoDataFrame(columns=['query', 'address', 'latitude', 'longitude', 'altitude', 'raw', 'geometry'], geometry=[], crs="EPSG:4326")
 
-        return geodataframe, not_found_coordinates
+        return self._stamp(geodataframe, "reverse", {"coordinates": coordinates}), not_found_coordinates
 
     def bbox(self, place: str) -> tuple:
         ox = _require_osmnx()
@@ -252,7 +259,7 @@ class Geocoder:
             })
         df = pd.DataFrame(rows)
         geometry = [Point(xy) for xy in zip(df['longitude'], df['latitude'])]
-        return gpd.GeoDataFrame(df, geometry=geometry, crs="EPSG:4326")
+        return self._stamp(gpd.GeoDataFrame(df, geometry=geometry, crs="EPSG:4326"), "search", {"place": place, "limit": limit, "countrycodes": country_codes, "viewbox": viewbox, "bounded": bounded})
 
     def geocode_in_country(self, places: Union[str, List[str]],
                            country_codes: Union[str, List[str]]) -> tuple:
@@ -297,7 +304,7 @@ class Geocoder:
             gdf = gpd.GeoDataFrame(df, geometry=geometry, crs="EPSG:4326")
         else:
             gdf = gpd.GeoDataFrame(columns=['query', 'address', 'latitude', 'longitude', 'altitude', 'raw', 'geometry'], crs="EPSG:4326")
-        return gdf, not_found
+        return self._stamp(gdf, "search", {"places": places, "countrycodes": country_codes}), not_found
 
     def geocode_in_bbox(self, places: Union[str, List[str]],
                         bbox: tuple,
@@ -344,7 +351,7 @@ class Geocoder:
             gdf = gpd.GeoDataFrame(df, geometry=geometry, crs="EPSG:4326")
         else:
             gdf = gpd.GeoDataFrame(columns=['query', 'address', 'latitude', 'longitude', 'altitude', 'raw', 'geometry'], crs="EPSG:4326")
-        return gdf, not_found
+        return self._stamp(gdf, "search", {"places": places, "viewbox": bbox, "bounded": bounded}), not_found
 
     def boundary(self, place: str) -> gpd.GeoDataFrame:
         """
@@ -395,7 +402,7 @@ class Geocoder:
             Point(lon, lat) if lon is not None and lat is not None else None
             for lon, lat in zip(result['longitude'], result['latitude'])
         ]
-        return gpd.GeoDataFrame(result, geometry=geometry, crs="EPSG:4326")
+        return self._stamp(gpd.GeoDataFrame(result, geometry=geometry, crs="EPSG:4326"), "search", {"column": column, "n_queries": len(df)})
 
     def components(self, place: str) -> dict:
         """

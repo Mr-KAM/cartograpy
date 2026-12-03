@@ -9,6 +9,7 @@ import rasterio.warp
 
 from ._types import BBox
 from ._optional import _require_pystac_client, _require_planetary_computer
+from cartograpy.provenance import stamp
 from ..processing.raster import RasterTools
 
 if TYPE_CHECKING:
@@ -24,6 +25,9 @@ class STACResults:
     Result of a STAC search: a list of matched items, with helpers to
     inspect, narrow down, and load them as raster data.
     """
+
+    # Set by STAC.search(): provider, search URL and parameters (cartograpy.provenance)
+    provenance: Optional[dict] = None
 
     def __init__(self, items: List["pystac.Item"]):
         self.items = list(items)
@@ -66,7 +70,9 @@ class STACResults:
                 it.properties.get(sort_by, float("inf")),
             ),
         )
-        return STACResults([ranked[0]])
+        best = STACResults([ranked[0]])
+        best.provenance = self.provenance
+        return best
 
     def assets(self) -> pd.DataFrame:
         """
@@ -155,7 +161,14 @@ class STACResults:
             height=stacked.shape[1],
             width=stacked.shape[2],
         )
-        return RasterTools((stacked, profile))
+        search = self.provenance or {}
+        return stamp(
+            RasterTools((stacked, profile)), search.get("provider", "STAC"),
+            # signed hrefs (Planetary Computer) carry a SAS token: keep the path only
+            [href.split("?")[0] for href in hrefs],
+            {"item_id": item.id, "collection": getattr(item, "collection_id", None), "bands": bands,
+             "bbox": bbox, "search": search.get("parameters")},
+        )
 
 
 class STAC:
@@ -246,7 +259,11 @@ class STAC:
             max_items=limit,
             **kwargs,
         )
-        return STACResults(list(search.items()))
+        return stamp(
+            STACResults(list(search.items())), f"STAC API ({self.catalog_name})", f"{self.url}/search",
+            {"collections": collections, "bbox": list(bbox), "datetime": f"{start}/{end}",
+             "query": query or None, "limit": limit},
+        )
 
     def sources(self) -> pd.DataFrame:
         """Returns a table of the preset STAC catalogs known to this class."""

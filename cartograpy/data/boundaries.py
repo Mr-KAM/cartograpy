@@ -7,7 +7,10 @@ import geojson
 from typing import Union, List, Optional
 from requests_cache import CachedSession, DO_NOT_CACHE
 from shapely.geometry import Point
+from cartograpy.provenance import stamp
 import logging
+
+_NATURAL_EARTH_URL = "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip"
 
 logger = logging.getLogger(__name__)
 
@@ -269,6 +272,9 @@ class GeoBoundaries:
         return self._session.get(url, verify=True).json()
 
     def _get_data(self, territory: str, adm: Union[str, int], simplified: bool) -> str:
+        return self._fetch(territory, adm, simplified)[0]
+
+    def _fetch(self, territory: str, adm: Union[str, int], simplified: bool):
         """
         Retrieves the geographic data of a territory.
 
@@ -278,18 +284,27 @@ class GeoBoundaries:
             simplified: If True, uses simplified geometry
 
         Returns:
-            str: GeoJSON data as a string
+            (str, dict): GeoJSON data as a string, and the dataset's provenance
+            details (geometry URL, boundaryID, source, license).
         """
         geom_complexity = 'simplifiedGeometryGeoJSON' if simplified else 'gjDownloadURL'
 
         try:
-            json_uri = self.metadata(territory, adm)[geom_complexity]
+            meta = self.metadata(territory, adm)
+            json_uri = meta[geom_complexity]
         except Exception as e:
             error_msg = f"Error while requesting geoboudaries API\n URL : {self._generate_url(territory, adm)}\n"
             logger.error(error_msg)
             raise e
 
-        return self._session.get(json_uri).text
+        details = {
+            "territory": territory,
+            "url": json_uri,
+            "boundaryID": meta.get("boundaryID"),
+            "source": meta.get("boundarySource"),
+            "license": meta.get("boundaryLicense"),
+        }
+        return self._session.get(json_uri).text, details
 
     def adm(self, territories: Union[str, List[str]], adm: Union[str, int], simplified: bool = True) -> gpd.GeoDataFrame:
         """
@@ -317,15 +332,21 @@ class GeoBoundaries:
         if isinstance(territories, str):
             territories = [territories]
 
-        gdfs = []
+        gdfs, datasets = [], []
         for territory in territories:
+            text, details = self._fetch(territory, adm, simplified)
             # GeoJSON is WGS84 by definition (RFC 7946)
-            gdf = gpd.GeoDataFrame.from_features(
-                geojson.loads(self._get_data(territory, adm, simplified)), crs="EPSG:4326"
-            )
+            gdf = gpd.GeoDataFrame.from_features(geojson.loads(text), crs="EPSG:4326")
             gdfs.append(gdf)
+            datasets.append(details)
 
-        return pd.concat(gdfs, ignore_index=True) if len(gdfs) > 1 else gdfs[0]
+        result = pd.concat(gdfs, ignore_index=True) if len(gdfs) > 1 else gdfs[0]
+        licenses = sorted({d["license"] for d in datasets if d.get("license")})
+        return stamp(
+            result, "geoBoundaries (gbOpen API)", [d["url"] for d in datasets],
+            {"territories": territories, "adm": adm, "simplified": simplified, "datasets": datasets},
+            license="; ".join(licenses) or None,
+        )
 
 
     def continents(self,continents: Optional[Union[str, List[str]]] = None) -> gpd.GeoDataFrame:
@@ -352,12 +373,15 @@ class GeoBoundaries:
 
         # Load and cache the naturalearth data
         if self._continents_gdf is None:
-            naturalearth_url = "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip"
-            world = gpd.read_file(naturalearth_url)
+            world = gpd.read_file(_NATURAL_EARTH_URL)
             continent_col = 'CONTINENT' if 'CONTINENT' in world.columns else 'continent'
             continents_gdf = world.dissolve(by=continent_col, as_index=False)
             continents_gdf = continents_gdf[[continent_col, 'geometry']]
-            self._continents_gdf = continents_gdf.rename(columns={continent_col: 'continent'})
+            self._continents_gdf = stamp(
+                continents_gdf.rename(columns={continent_col: 'continent'}),
+                "Natural Earth (1:110m Admin 0, dissolved by continent)", _NATURAL_EARTH_URL,
+                license="Public domain",
+            )
 
         # If no continent specified, return every continent
         if continents is None:
@@ -512,10 +536,12 @@ class Bound(GeoBoundaries):
     def _load_countries(self) -> gpd.GeoDataFrame:
         """Loads and caches the Natural Earth countries."""
         if self._countries_gdf is None:
-            naturalearth_url = "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip"
-            world = gpd.read_file(naturalearth_url)
-            self._countries_gdf = world[['NAME', 'ISO_A3', 'CONTINENT', 'geometry']].rename(
-                columns={'NAME': 'name', 'ISO_A3': 'iso3', 'CONTINENT': 'continent'}
+            world = gpd.read_file(_NATURAL_EARTH_URL)
+            self._countries_gdf = stamp(
+                world[['NAME', 'ISO_A3', 'CONTINENT', 'geometry']].rename(
+                    columns={'NAME': 'name', 'ISO_A3': 'iso3', 'CONTINENT': 'continent'}
+                ),
+                "Natural Earth (1:110m Admin 0 countries)", _NATURAL_EARTH_URL, license="Public domain",
             )
         return self._countries_gdf.copy()
 

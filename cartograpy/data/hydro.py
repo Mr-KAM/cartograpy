@@ -9,6 +9,10 @@ import os
 import glob
 import logging
 
+from cartograpy.provenance import stamp
+
+_HYDROSHEDS_LICENSE = "HydroSHEDS license (free, attribution required)"
+
 logger = logging.getLogger(__name__)
 
 
@@ -56,7 +60,8 @@ class Hydro :
         if not os.path.exists(shapefile_path):
             raise FileNotFoundError(f"Fichier {shapefile_path} introuvable après extraction.")
 
-        rivers = gpd.read_file(shapefile_path)
+        rivers = stamp(gpd.read_file(shapefile_path), "HydroSHEDS HydroRIVERS v1.0", url,
+                       {"region": region}, license=_HYDROSHEDS_LICENSE)
         self.rivers_data = rivers
         return rivers
     
@@ -101,7 +106,8 @@ class Hydro :
         if not shapefiles:
             raise FileNotFoundError(f"Aucun fichier .shp trouvé dans {region_dir} après extraction.")
 
-        basins = gpd.read_file(shapefiles[0])
+        basins = stamp(gpd.read_file(shapefiles[0]), "HydroSHEDS", url,
+                       {"region": region, "resolution": resolution}, license=_HYDROSHEDS_LICENSE)
         self.basins_data = basins
         return basins
 
@@ -148,7 +154,8 @@ class Hydro :
         if not shapefiles:
             raise FileNotFoundError(f"Aucun fichier .shp trouvé dans {region_dir} après extraction.")
 
-        basins = gpd.read_file(shapefiles[0])
+        basins = stamp(gpd.read_file(shapefiles[0]), "HydroSHEDS HydroBASINS v1c", url,
+                       {"region": region, "level": level}, license=_HYDROSHEDS_LICENSE)
         self.hydrobasins_data = basins
         return basins
 
