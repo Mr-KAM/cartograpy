@@ -81,6 +81,8 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 ### Fixed
 - `Bound.get_admin()` / `adm()` returned GeoDataFrames without CRS; they are now in
   EPSG:4326 (GeoJSON is WGS84).
+- `Map(projection=ccrs.UTM(zone=...))` failed when saving a map with a scale bar or
+  north arrow (matplotlib-map-utils could not deep-copy `ccrs.UTM`).
 - `Map.add_labels()` placed labels in projection units, so on any projected map
   (UTM, Lambert...) they piled up near the origin.
 - A geoBoundaries outage (HTTP 5xx/429) was reported as a missing ADM level.

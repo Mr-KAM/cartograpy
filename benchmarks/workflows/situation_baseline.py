@@ -7,8 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from shapely.geometry import box
 
-UTM30N = ccrs.TransverseMercator(central_longitude=-3, false_easting=500_000, scale_factor=0.9996,
-                                 globe=ccrs.Globe(datum="WGS84", ellipse="WGS84"))
+UTM30N = ccrs.UTM(zone=30)
 
 
 def run(gpkg, csv, out):

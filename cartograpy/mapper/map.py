@@ -38,6 +38,13 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+# matplotlib-map-utils deep-copies the map projection when drawing a scale bar
+# or north arrow. ccrs.UTM cannot be deep-copied (its __init__ needs `zone`),
+# which made `Map(projection=ccrs.UTM(zone=30)).add_scale_bar()` fail at save
+# time. Cartopy CRS objects are immutable, so sharing the instance is safe.
+if "__deepcopy__" not in vars(ccrs.UTM):
+    ccrs.UTM.__deepcopy__ = lambda self, memo: self
+
 
 class Map:
     """

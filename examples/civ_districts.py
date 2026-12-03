@@ -27,15 +27,8 @@ from cartograpy.mapper import Map
 
 HERE = Path(__file__).parent
 DATA = HERE / "data" / "civ_districts.gpkg"
-# UTM zone 30N (EPSG:32630): Transverse Mercator centred on 3°W, which keeps
-# distortion low over Côte d'Ivoire (8.6°W–2.5°W). Spelled out rather than
-# ccrs.epsg(32630), whose domain is cut at the official zone edge (6°W) and
-# would crop the west of the country, or ccrs.UTM(30), which the
-# matplotlib-map-utils scale bar cannot deep-copy.
-PROJECTION = ccrs.TransverseMercator(
-    central_longitude=-3, central_latitude=0, false_easting=500_000, false_northing=0,
-    scale_factor=0.9996, globe=ccrs.Globe(datum="WGS84", ellipse="WGS84"),
-)
+# UTM zone 30N (EPSG:32630) keeps distortion low over Côte d'Ivoire (8.6°W–2.5°W)
+PROJECTION = ccrs.UTM(zone=30)
 
 
 def download():

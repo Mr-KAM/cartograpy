@@ -707,3 +707,15 @@ def test_add_labels_on_projected_map_uses_lonlat(sample_gdf):
     assert len(texts) == 2
     assert all(isinstance(t.get_transform(), type(ccrs.PlateCarree()._as_mpl_transform(m.ax))) for t in texts)
     assert texts[0].get_position() == pytest.approx((0.5, 0.5))
+
+
+def test_scale_bar_and_north_arrow_on_utm_projection(sample_gdf, tmp_path):
+    """matplotlib-map-utils deep-copies the projection: ccrs.UTM used to fail at save time."""
+    import cartopy.crs as ccrs
+
+    m = Map(projection=ccrs.UTM(zone=31), basemap=False, verbose=False)
+    m.add_polygons(sample_gdf)
+    m.add_scale_bar()
+    m.add_north_arrow()
+    m.save(str(tmp_path / "utm.png"), dpi=50)
+    assert (tmp_path / "utm.png").exists()
