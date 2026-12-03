@@ -51,7 +51,9 @@ pip install cartograpy
 > fails, install `geopandas rasterio cartopy` via `conda-forge` before
 > `pip install cartograpy`.
 
-Online data sources and web maps are optional extras:
+The core install covers data loading, geoBoundaries, geocoding, NASA POWER,
+elevation, HydroSHEDS, vector/raster processing and static maps (with north
+arrow, scale bar and inset maps). Everything else is an optional extra:
 
 | Extra | Enables | Installs |
 |---|---|---|
@@ -60,11 +62,22 @@ Online data sources and web maps are optional extras:
 | `gee` | `Gee` (Google Earth Engine) | `earthengine-api`, `geemap` |
 | `stac` | `STAC` catalogs (Planetary Computer…) | `pystac-client`, `planetary-computer` |
 | `webmap` | `WebMap` | `folium`, `lonboard`, `pyarrow`, `keplergl` (Python < 3.13), `rio-tiler` |
+| `styling` | Google fonts, pypalettes palettes, seaborn/cyberpunk/SciencePlots styles, highlighted text, curved arrows | `pyfonts`, `pypalettes`, `seaborn`, `mplcyberpunk`, `scienceplots`, `highlight-text`, `drawarrow` |
+| `export` | embedded SVG north arrows, `read_image()` on `.svg` | `reportlab`, `rlPyCairo`, `svglib` |
+| `hexgrid` | hexagonal grids (`make_hex_grid`, `Map.add_hexgrid`) | `geohexgrid` |
 | `all` | everything above | |
 
 ```bash
-pip install cartograpy[osm,stac]   # or cartograpy[all]
+pip install "cartograpy[osm,stac]"   # or "cartograpy[all]"
 ```
+
+A function that needs a missing extra raises an `ImportError` naming it, and
+`cartograpy doctor` lists the extras installed or missing.
+
+> [!IMPORTANT]
+> Since 3.1.0, `styling`, `export` and `hexgrid` are no longer installed by
+> default. Code using those features needs `pip install "cartograpy[styling,export,hexgrid]"`
+> (or `[all]`); see the [changelog](https://github.com/Mr-KAM/cartograpy/blob/master/CHANGELOG.md).
 
 ## How it works
 
@@ -87,7 +100,9 @@ m.add_north_arrow()
 m.add_scale_bar()
 m.show()
 
-m.save("cote-divoire.png", dpi=300)          # print-ready export
+m.save("cote-divoire.png", dpi=300, metadata=True)
+# print-ready PNG + cote-divoire.json: software versions, projection,
+# layer CRS and data provenance (provider, URL, license, access time)
 ```
 
 ## Command line
@@ -117,6 +132,35 @@ available at **[mr-kam.github.io/cartograpy](https://mr-kam.github.io/cartograpy
 
 For an interactive tour of all the features, see the notebooks folder
 [`notebooks/`](https://github.com/Mr-KAM/cartograpy/blob/master/notebooks/).
+
+A reproducible reference map, runnable offline with the bundled data, is in
+[`examples/civ_districts.py`](https://github.com/Mr-KAM/cartograpy/blob/master/examples/civ_districts.py);
+a comparison with plain GeoPandas + Cartopy + Matplotlib (lines of code, time,
+memory) is in [`benchmarks/`](https://github.com/Mr-KAM/cartograpy/blob/master/benchmarks/).
+
+Contributions are welcome: see
+[`CONTRIBUTING.md`](https://github.com/Mr-KAM/cartograpy/blob/master/CONTRIBUTING.md).
+
+## Citing cartograpy
+
+If cartograpy helps your research, please cite the version you used. The
+metadata is in [`CITATION.cff`](https://github.com/Mr-KAM/cartograpy/blob/master/CITATION.cff)
+(GitHub's "Cite this repository" button exports it as APA or BibTeX):
+
+```bibtex
+@software{kambou_cartograpy,
+  author  = {KAMBOU, Anicet Cyrille},
+  title   = {cartograpy: A Unified Toolkit for Geospatial Data Acquisition,
+             Processing, and Mapping in Python},
+  version = {3.1.0},
+  year    = {2026},
+  license = {MIT},
+  url     = {https://github.com/Mr-KAM/cartograpy}
+}
+```
+
+`cartograpy.__version__` gives the installed version, and
+`Map.save(..., metadata=True)` records it next to each map.
 
 ## License
 

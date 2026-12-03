@@ -47,11 +47,15 @@ versions + machine), `results/environment.json`, and the figures in `output/`
 
 ## Reading the results
 
-The run of 2026-12-03 (`results/benchmark.md`) shows cartograpy needing about
-half the lines of code, with similar time and memory for the first two
-workflows. The situation map is much slower with cartograpy (≈9 s against
-≈0.9 s). Profiling attributes most of the difference (≈6.8 s) to the
+The committed run (`results/benchmark.md`) shows cartograpy needing roughly
+half the lines of code (40 % to 53 % of the plain-stack version), with similar
+peak memory. It is slower: about 1.4–2× for the first two workflows (the
+generic layer, legend and extent machinery), and about 8× for the situation
+map. Profiling that workflow attributes most of the time to the
 matplotlib-map-utils scale bar, which compares Cartopy CRS objects 75 times,
-each comparison rebuilding a pyproj CRS. This cost comes from that
-dependency, not from data handling. Timings on a laptop vary between runs
-(see the min–max column): compare orders of magnitude, not small differences.
+each comparison rebuilding a pyproj CRS (≈6.8 s of 9.3 s in a profiled run).
+This cost comes from that dependency, not from data handling.
+
+Absolute timings depend on the machine and its load: two runs on the same
+laptop the same day differed by a factor of about 3, while the ratios between
+implementations stayed similar. Compare ratios, not seconds.

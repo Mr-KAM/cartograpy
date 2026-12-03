@@ -8,6 +8,34 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 
 ## [3.1.0] - 2026-12-03
 
+### Added
+- Data provenance (`cartograpy.provenance`): `Bound`/`GeoBoundaries` (and the Natural
+  Earth world layers), `OSM`, `WorldBank`, `Climate`, `Geocoder` and `Hydro` attach a
+  record to the returned (Geo)DataFrame in `attrs["provenance"]`: provider, request
+  URL(s), parameters, UTC access time, cartograpy version and data license when known.
+  `DEM.download` and `Gee.download` write a `<file>.provenance.json` sidecar; STAC search
+  results and loaded rasters carry a `provenance` attribute.
+- `Map.save(..., metadata=True)` writes `<name>.json` next to the image: versions of
+  cartograpy and its main dependencies, map projection, CRS of each layer (inset layers
+  included) and their provenance. `Map.metadata()` returns the same record. Default is
+  `False` (unchanged behavior).
+- `examples/civ_districts.py`: reproducible reference map of the 14 districts of Côte
+  d'Ivoire (UTM 30N, 600 dpi, metadata), with an `--offline` mode using bundled data
+  (`examples/data/`, sources and licenses documented).
+- `benchmarks/`: three workflows implemented with cartograpy and with plain GeoPandas +
+  Cartopy + Matplotlib on the same local data; `benchmarks/run.py` measures lines of
+  code, median time and peak memory.
+- `Bound.available_levels(country)`: ADM levels published by geoBoundaries.
+- `cartograpy.data._http.ServiceError` (a `RuntimeError`) for unreachable services and
+  HTTP errors.
+- New extras `styling`, `export`, `hexgrid` (see Changed).
+- `CITATION.cff`, `.zenodo.json`, `CHANGELOG.md`, `CONTRIBUTING.md` (including the
+  deprecation policy) and a design note for data-provider plugins
+  (`docs/design/provider-plugins.md`).
+- Tests: offline tests with fixtures for the data classes, a `network` pytest marker
+  (deselected by default) for tests against the live services, a guard that blocks
+  network access in the other tests, coverage with pytest-cov.
+
 ### Changed
 - Aesthetic and export libraries are no longer installed by `pip install cartograpy`.
   They moved to new extras, all included in `[all]`:
@@ -26,16 +54,38 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   (`add_points`, `add_polygons`, `add_point`, `add_polygon`, `add_points_choropleth`,
   `add_polygons_choropleth`, `add_swatch_legend`) and `facecolor` instead of `color`
   in `add_polygon`.
+- Clearer errors, each saying what to do:
+  - Earth Engine initialization failures name `ee.Authenticate()`,
+    `ee.Initialize(project=...)` and the missing project; service accounts no longer
+    fall back to an interactive browser login;
+  - a layer without CRS whose coordinates are not degrees, a layer declaring a
+    geographic CRS for metric coordinates, or a layer that cannot be reprojected now
+    raise a `ValueError` naming the layer and the CRS expected (previously the layer
+    was drawn in the wrong place, or silently skipped);
+  - `Bound.get_admin` lists the available ADM levels, the accepted level values, or
+    close country names;
+  - geoBoundaries, Natural Earth, NASA POWER, HydroSHEDS and AWS Terrain Tiles errors
+    give the service, HTTP code, advice for rate limits/outages and how the request
+    cache helps.
+- Natural Earth layers (`get_continent`, `get_world`) are fetched through the cached
+  HTTP session.
 - `cartograpy doctor` reports each extra as installed or missing.
+- CI: type checking with mypy (realistic baseline, strict on the new helper modules),
+  coverage report, and a weekly/manual workflow for the network tests.
 - Project URLs use the `Mr-KAM` spelling everywhere.
 
 ### Deprecated
 - `edge_color=` (all methods above) and `add_polygon(color=...)`: still accepted,
   with a `DeprecationWarning`.
 
-### Added
-- `CITATION.cff`, `.zenodo.json`, `CHANGELOG.md` and `CONTRIBUTING.md`
-  (including the deprecation policy).
+### Fixed
+- `Bound.get_admin()` / `adm()` returned GeoDataFrames without CRS; they are now in
+  EPSG:4326 (GeoJSON is WGS84).
+- `Map.add_labels()` placed labels in projection units, so on any projected map
+  (UTM, Lambert...) they piled up near the origin.
+- A geoBoundaries outage (HTTP 5xx/429) was reported as a missing ADM level.
+- A failed HydroSHEDS download left an empty folder that skipped the download on the
+  next call.
 
 ## [3.0.2] - 2026-10-12
 
