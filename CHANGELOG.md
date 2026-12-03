@@ -22,6 +22,8 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - `examples/civ_districts.py`: reproducible reference map of the 14 districts of Côte
   d'Ivoire (UTM 30N, 600 dpi, metadata), with an `--offline` mode using bundled data
   (`examples/data/`, sources and licenses documented).
+- `examples/tonkpi_relief.py`: relief and climate of the Tonkpi region (geoBoundaries ADM-2,
+  SRTM elevation, NASA POWER rainfall climatology), with summary statistics and a map.
 - `benchmarks/`: three workflows implemented with cartograpy and with plain GeoPandas +
   Cartopy + Matplotlib on the same local data; `benchmarks/run.py` measures lines of
   code, median time and peak memory.
