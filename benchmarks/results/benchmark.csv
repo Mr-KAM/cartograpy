@@ -1,0 +1,7 @@
+workflow,implementation,logical_loc,median_time_s,min_time_s,max_time_s,peak_memory_mib,import_time_s,runs
+Base map of boundaries,cartograpy,10,1.236,1.076,1.506,2.2,6.0,5
+Base map of boundaries,GeoPandas + Cartopy + Matplotlib,19,0.63,0.574,0.835,2.1,1.863,5
+Choropleth (boundaries + indicator),cartograpy,11,1.273,0.985,1.367,2.8,6.08,5
+Choropleth (boundaries + indicator),GeoPandas + Cartopy + Matplotlib,24,1.183,0.977,19.327,2.7,2.495,5
+Situation map with inset,cartograpy,16,9.286,7.062,9.938,2.2,12.385,5
+Situation map with inset,GeoPandas + Cartopy + Matplotlib,40,0.889,0.769,1.028,1.2,3.611,5

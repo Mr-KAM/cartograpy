@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-12-03T19:18:12+00:00",
+  "os": "Windows-11-10.0.26320-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_cpus": 16,
+  "ram_gb": 31.7,
+  "python": "3.13.12",
+  "cartograpy": "3.0.2",
+  "geopandas": "1.1.2",
+  "shapely": "2.1.2",
+  "pyproj": "3.7.2",
+  "cartopy": "0.25.0",
+  "matplotlib": "3.10.8",
+  "pandas": "2.3.3",
+  "numpy": "2.4.0"
+}
