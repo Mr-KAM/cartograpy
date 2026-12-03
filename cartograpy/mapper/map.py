@@ -1539,6 +1539,9 @@ class Map:
         ...     on=bound.get_continent("Africa"),
         ... )
         """
+        # Context layers of the inset, reported by metadata()
+        self._inset_layers = [(role, g) for role, g in (("inset data", data), ("inset context", on))
+                              if isinstance(g, gpd.GeoDataFrame)]
         if projection is None:
             projection = ccrs.PlateCarree()
 
@@ -2865,6 +2868,13 @@ class Map:
         # Filter if requested
         if filter_column and filter_values is not None:
             gdf = gdf[gdf[filter_column].isin(filter_values)]
+
+        # Label positions are computed in lon/lat and placed with a
+        # PlateCarree transform, so they land correctly whatever the map
+        # projection (without it, a projected map read them as meters).
+        if gdf.crs is not None and not gdf.crs.equals("EPSG:4326"):
+            gdf = gdf.to_crs("EPSG:4326")
+        text_kwargs.setdefault("transform", ccrs.PlateCarree())
 
         for idx, row in gdf.iterrows():
             geom = row.geometry
@@ -5898,7 +5908,9 @@ class Map:
             if crs is None:
                 return None
             try:
-                return {"name": crs.name, "epsg": crs.to_epsg(), "proj4": crs.to_proj4()}
+                with warnings.catch_warnings():  # PROJ string is lossy: kept as a readable summary
+                    warnings.simplefilter("ignore", UserWarning)
+                    return {"name": crs.name, "epsg": crs.to_epsg(), "proj4": crs.to_proj4()}
             except Exception:
                 return {"name": str(crs)}
 
@@ -5922,6 +5934,12 @@ class Map:
                 "source_file": src if isinstance(src, str) else None,
                 "crs": crs_info(crs),
                 "provenance": provenance.get(data) or (provenance.get(src) if isinstance(src, str) else None),
+            })
+
+        for role, gdf in getattr(self, "_inset_layers", []):
+            layers.append({
+                "name": role, "type": "inset", "source_file": None,
+                "crs": crs_info(gdf.crs), "provenance": provenance.get(gdf),
             })
 
         return {

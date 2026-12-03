@@ -695,3 +695,15 @@ class TestReadImage:
         assert (alpha == 255).any()
         import matplotlib.pyplot as plt
         plt.close(m.fig)
+
+
+def test_add_labels_on_projected_map_uses_lonlat(sample_gdf):
+    """Labels must be placed in lon/lat (PlateCarree transform), not read as projected meters."""
+    import cartopy.crs as ccrs
+
+    m = Map(projection=ccrs.TransverseMercator(central_longitude=1), verbose=False)
+    m.add_labels(sample_gdf, label_column="name")
+    texts = [t for t in m.ax.texts if t.get_text() in ("A", "B")]
+    assert len(texts) == 2
+    assert all(isinstance(t.get_transform(), type(ccrs.PlateCarree()._as_mpl_transform(m.ax))) for t in texts)
+    assert texts[0].get_position() == pytest.approx((0.5, 0.5))

@@ -1,0 +1,8 @@
+{
+  "provider": "Natural Earth (1:110m Admin 0, dissolved by continent)",
+  "request": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+  "parameters": {},
+  "accessed_utc": "2026-12-03T18:50:35+00:00",
+  "cartograpy_version": "3.0.2",
+  "license": "Public domain"
+}

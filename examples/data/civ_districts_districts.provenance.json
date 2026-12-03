@@ -1,0 +1,25 @@
+{
+  "provider": "geoBoundaries (gbOpen API)",
+  "request": [
+    "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CIV/ADM1/geoBoundaries-CIV-ADM1_simplified.geojson"
+  ],
+  "parameters": {
+    "territories": [
+      "CIV"
+    ],
+    "adm": 1,
+    "simplified": true,
+    "datasets": [
+      {
+        "territory": "CIV",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CIV/ADM1/geoBoundaries-CIV-ADM1_simplified.geojson",
+        "boundaryID": "CIV-ADM1-83157122",
+        "source": "World Bank Group, OCHA Côte d’Ivoire",
+        "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+      }
+    ]
+  },
+  "accessed_utc": "2026-12-03T18:49:38+00:00",
+  "cartograpy_version": "3.0.2",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+}
