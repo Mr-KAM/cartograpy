@@ -13,7 +13,7 @@ def _make_map(color="green", title="Panel"):
     m = Map(figsize=(3, 2), basemap=False, title=title)
     poly = Polygon([(-5, 4), (-3, 4), (-3, 6), (-5, 6)])
     gdf = gpd.GeoDataFrame({"val": [1]}, geometry=[poly], crs="EPSG:4326")
-    m.add_polygons(gdf, facecolor=color, edge_color="black")
+    m.add_polygons(gdf, facecolor=color, edgecolor="black")
     m.legend_elements = [Patch(facecolor=color, edgecolor="black", label=f"{title} class")]
     return m
 

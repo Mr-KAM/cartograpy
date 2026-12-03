@@ -24,6 +24,7 @@ from pyproj import Geod
 import rasterio
 from cartograpy.styling import load_cmap, get_available_palettes
 from cartograpy.data._optional import _import_optional_dependency
+from cartograpy._deprecation import renamed_kwargs
 from .helpers import read_image
 from .bivariate import plot_bivariate_choropleth
 from .hexgrid import make_hex_grid, aggregate_to_hex, plot_hexgrid_choropleth
@@ -596,14 +597,14 @@ class Map:
             Style parameters specific to the layer type (backward compatible).
             For rasters: cmap, alpha, vmin, vmax, extent, title,
             show_colorbar.
-            For vectors: color, facecolor, edge_color, linewidth, etc.
+            For vectors: color, facecolor, edgecolor, linewidth, etc.
             style_kwargs keys are overridden by those in the style dict.
         """
         # --- Merge the style dict into style_kwargs ---
         if style is not None:
             _STYLE_KEY_MAP = {
                 "palette": "cmap",
-                "border": "edge_color",
+                "border": "edgecolor",
                 "border_width": "border_linewidth",
             }
             for key, value in style.items():
@@ -807,6 +808,7 @@ class Map:
 
         return result
 
+    @renamed_kwargs(edge_color="edgecolor")
     def add_points(
         self,
         gdf,
@@ -815,7 +817,7 @@ class Map:
         size=50,
         marker="o",
         alpha=1.0,
-        edge_color="black",
+        edgecolor="black",
         linewidth=0.5,
         column=None,
         scheme=None,
@@ -840,7 +842,8 @@ class Map:
             Marker style ('o', 's', '^', etc.)
         alpha : float
             Transparency (0-1)
-        edge_color : str
+        edgecolor : str
+            (deprecated alias: ``edge_color``)
             Outline color
         linewidth : float
             Outline width
@@ -855,7 +858,7 @@ class Map:
         """
         style = {
             "color": color, "markersize": size, "marker": marker,
-            "alpha": alpha, "edgecolor": edge_color, "linewidth": linewidth,
+            "alpha": alpha, "edgecolor": edgecolor, "linewidth": linewidth,
             **kwargs,
         }
 
@@ -863,7 +866,7 @@ class Map:
             return plt.scatter(
                 [], [], c=color if not use_column else "gray",
                 s=size, marker=marker, alpha=alpha,
-                edgecolors=edge_color, linewidth=linewidth, label=label,
+                edgecolors=edgecolor, linewidth=linewidth, label=label,
             )
 
         return self._add_gdf_layer(
@@ -925,13 +928,14 @@ class Map:
             gdf, "line", style, label, _legend, column, scheme, cmap, "color"
         )
 
+    @renamed_kwargs(edge_color="edgecolor")
     def add_polygons(
         self,
         gdf,
         label=None,
         facecolor="green",
         alpha=0.5,
-        edge_color="black",
+        edgecolor="black",
         linewidth=1,
         column=None,
         scheme=None,
@@ -952,7 +956,8 @@ class Map:
             Fill color(s) or column name for coloring
         alpha : float
             Transparency (0-1)
-        edge_color : str
+        edgecolor : str
+            (deprecated alias: ``edge_color``)
             Outline color
         linewidth : float
             Outline width
@@ -967,20 +972,21 @@ class Map:
         """
         style = {
             "facecolor": facecolor, "alpha": alpha,
-            "edgecolor": edge_color, "linewidth": linewidth,
+            "edgecolor": edgecolor, "linewidth": linewidth,
             **kwargs,
         }
 
         def _legend(use_column):
             return Patch(
                 facecolor=facecolor if not use_column else "gray",
-                edgecolor=edge_color, linewidth=linewidth, alpha=alpha, label=label,
+                edgecolor=edgecolor, linewidth=linewidth, alpha=alpha, label=label,
             )
 
         return self._add_gdf_layer(
             gdf, "polygon", style, label, _legend, column, scheme, cmap, "facecolor"
         )
 
+    @renamed_kwargs(edge_color="edgecolor")
     def add_point(
         self,
         coordinates,
@@ -989,7 +995,7 @@ class Map:
         size=50,
         marker="o",
         alpha=1.0,
-        edge_color="black",
+        edgecolor="black",
         linewidth=0.5,
         transform=None,
     ):
@@ -1011,7 +1017,8 @@ class Map:
             Marker style ('o', 's', '^', etc.)
         alpha : float
             Transparency (0-1)
-        edge_color : str
+        edgecolor : str
+            (deprecated alias: ``edge_color``)
             Outline color
         linewidth : float
             Outline width
@@ -1035,14 +1042,14 @@ class Map:
 
         style = {
             "color": color, "markersize": size, "marker": marker,
-            "alpha": alpha, "edgecolor": edge_color, "linewidth": linewidth,
+            "alpha": alpha, "edgecolor": edgecolor, "linewidth": linewidth,
             "transform": transform,
         }
 
         def _legend():
             return plt.scatter(
                 [], [], c=color, s=size, marker=marker, alpha=alpha,
-                edgecolors=edge_color, linewidth=linewidth, label=label,
+                edgecolors=edgecolor, linewidth=linewidth, label=label,
             )
 
         return self._add_raw_layer(gdf, "point", style, label, _legend)
@@ -1101,13 +1108,14 @@ class Map:
 
         return self._add_raw_layer(gdf, "line", style, label, _legend)
 
+    @renamed_kwargs(edge_color="edgecolor", color="facecolor")
     def add_polygon(
         self,
         coordinates,
         label=None,
-        color="green",
+        facecolor="green",
         alpha=0.5,
-        edge_color="black",
+        edgecolor="black",
         linewidth=1,
         fill=True,
         transform=None,
@@ -1122,11 +1130,12 @@ class Map:
             Or [[(lon1, lat1), ...], [(lon3, lat3), ...]] for several polygons
         label : str
             Legend label
-        color : str
-            Fill color
+        facecolor : str
+            Fill color (deprecated alias: ``color``)
         alpha : float
             Transparency (0-1)
-        edge_color : str
+        edgecolor : str
+            (deprecated alias: ``edge_color``)
             Outline color
         linewidth : float
             Outline width
@@ -1146,15 +1155,15 @@ class Map:
             transform = ccrs.PlateCarree()
 
         style = {
-            "color": color if fill else "none",
-            "edgecolor": edge_color, "linewidth": linewidth,
+            "color": facecolor if fill else "none",
+            "edgecolor": edgecolor, "linewidth": linewidth,
             "alpha": alpha, "transform": transform,
         }
 
         def _legend():
             return Patch(
-                facecolor=color if fill else "none",
-                edgecolor=edge_color, linewidth=linewidth, alpha=alpha, label=label,
+                facecolor=facecolor if fill else "none",
+                edgecolor=edgecolor, linewidth=linewidth, alpha=alpha, label=label,
             )
 
         return self._add_raw_layer(gdf, "polygon", style, label, _legend)
@@ -2049,6 +2058,7 @@ class Map:
 
         return im
 
+    @renamed_kwargs(edge_color="edgecolor")
     def add_polygons_choropleth(
         self,
         gdf,
@@ -2056,7 +2066,7 @@ class Map:
         label_column=None,
         cmap="viridis",
         alpha=1,
-        edge_color="black",
+        edgecolor="black",
         linewidth=0.5,
         show_labels=True,
         label_size=10,
@@ -2081,7 +2091,8 @@ class Map:
             Color palette
         alpha : float
             Transparency
-        edge_color : str
+        edgecolor : str
+            (deprecated alias: ``edge_color``)
             Outline color
         linewidth : float
             Outline width
@@ -2133,7 +2144,7 @@ class Map:
             cmap=cmap_obj,
             ax=self.ax,
             alpha=alpha,
-            edgecolor=edge_color,
+            edgecolor=edgecolor,
             linewidth=linewidth,
             vmin=vmin,
             vmax=vmax,
@@ -2196,6 +2207,7 @@ class Map:
 
         return self
 
+    @renamed_kwargs(edge_color="edgecolor")
     def add_points_choropleth(
         self,
         gdf,
@@ -2206,7 +2218,7 @@ class Map:
         alpha=0.7,
         min_point_size=40,
         max_point_size=200,
-        edge_color="black",
+        edgecolor="black",
         linewidth=0.5,
         show_labels=True,
         label_size=10,
@@ -2238,7 +2250,8 @@ class Map:
             Minimum point size
         max_point_size : float
             Maximum point size
-        edge_color : str
+        edgecolor : str
+            (deprecated alias: ``edge_color``)
             Outline color
         linewidth : float
             Outline width
@@ -2317,7 +2330,7 @@ class Map:
             s=sizes,
             c=colors,
             alpha=alpha,
-            edgecolor=edge_color,
+            edgecolor=edgecolor,
             linewidth=linewidth,
             transform=ccrs.PlateCarree(),
         )
@@ -4950,6 +4963,7 @@ class Map:
 
         return self
 
+    @renamed_kwargs(edge_color="edgecolor")
     def add_swatch_legend(
         self,
         items,
@@ -4961,7 +4975,7 @@ class Map:
         label_dy=0.7,
         fontsize=12,
         color="black",
-        edge_color="black",
+        edgecolor="black",
         linewidth=0.6,
         font=None,
         ha="left",
@@ -4989,7 +5003,8 @@ class Map:
             Text size.
         color : str
             Text color.
-        edge_color, linewidth :
+        edgecolor, linewidth :
+            (deprecated alias of edgecolor: ``edge_color``)
             Rectangle outline.
         font : FontProperties, optional
             Text font (via google_font/local_font/path_font).
@@ -5030,7 +5045,7 @@ class Map:
             add_patch(
                 plt.Rectangle(
                     (x0, y), rect_width, rect_height,
-                    color=swatch_color, ec=edge_color, lw=linewidth,
+                    color=swatch_color, ec=edgecolor, lw=linewidth,
                     transform=rect_transform,
                 )
             )

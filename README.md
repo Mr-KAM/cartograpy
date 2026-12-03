@@ -82,7 +82,7 @@ bound = Bound()
 civ = bound.get_admin("CIV", adm=0)          # national boundaries, via GeoBoundaries
 
 m = Map(title="Côte d'Ivoire")
-m.add_polygons(civ, facecolor="lightyellow", edge_color="black", alpha=1)
+m.add_polygons(civ, facecolor="lightyellow", edgecolor="black", alpha=1)
 m.add_north_arrow()
 m.add_scale_bar()
 m.show()
