@@ -29,8 +29,8 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - `cartograpy.data._http.ServiceError` (a `RuntimeError`) for unreachable services and
   HTTP errors.
 - New extras `styling`, `export`, `hexgrid` (see Changed).
-- `CITATION.cff`, `.zenodo.json`, `CHANGELOG.md`, `CONTRIBUTING.md` (including the
-  deprecation policy) and a design note for data-provider plugins
+- `CITATION.cff` (Zenodo DOI 10.5281/zenodo.23309521), `.zenodo.json`, `CHANGELOG.md`,
+  `CONTRIBUTING.md` (including the deprecation policy) and a design note for data-provider plugins
   (`docs/design/provider-plugins.md`).
 - Tests: offline tests with fixtures for the data classes, a `network` pytest marker
   (deselected by default) for tests against the live services, a guard that blocks

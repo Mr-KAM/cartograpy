@@ -6,6 +6,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/cartograpy.svg)](https://pypi.org/project/cartograpy/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Mr-KAM/cartograpy/blob/master/LICENSE)
 [![Docs](https://img.shields.io/badge/docs-mr--kam.github.io-blue.svg)](https://mr-kam.github.io/cartograpy/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23309521.svg)](https://doi.org/10.5281/zenodo.23309521)
 
 **Mapping in Python, the way it was always meant to be.**
 
@@ -155,7 +156,8 @@ metadata is in [`CITATION.cff`](https://github.com/Mr-KAM/cartograpy/blob/master
   version = {3.1.0},
   year    = {2026},
   license = {MIT},
-  url     = {https://github.com/Mr-KAM/cartograpy}
+  doi     = {10.5281/zenodo.23309521},
+  url     = {https://doi.org/10.5281/zenodo.23309521}
 }
 ```
 

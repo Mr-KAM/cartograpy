@@ -17,7 +17,7 @@ date-released: "2026-12-03"
 license: MIT
 repository-code: "https://github.com/Mr-KAM/cartograpy"
 url: "https://Mr-KAM.github.io/cartograpy/"
-# doi: 10.5281/zenodo.XXXXXXX  # TODO: DOI Zenodo
+doi: 10.5281/zenodo.23309521
 keywords:
   - cartography
   - GIS
