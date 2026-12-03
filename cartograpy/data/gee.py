@@ -65,7 +65,7 @@ class Gee:
         self._ee = _require_ee()
         self._geemap = _require_geemap()
         self.project = project or os.environ.get("GEE_PROJECT")
-        self._map = None   # lazy-init map
+        self._map: Optional[geemap.Map] = None   # lazy-init map
         self._last_collection = None
 
         self._authenticate(service_account, key_file)

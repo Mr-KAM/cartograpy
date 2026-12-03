@@ -11,12 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.11"
-      - run: pip install ruff
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev --python 3.11
       - name: Lint
-        run: ruff check cartograpy test
+        run: uv run --no-sync ruff check cartograpy test
+      - name: Type check
+        run: uv run --no-sync mypy cartograpy
 
   test:
     needs: lint
@@ -41,5 +45,11 @@ jobs:
           enable-cache: true
       - name: Install dependencies (versions verrouillées via uv.lock)
         run: uv sync --frozen --extra dev --extra stac --extra webmap --extra styling --extra export --extra hexgrid --python ${{ matrix.python-version }}
-      - name: Run tests
-        run: uv run --no-sync pytest test/ -v
+      - name: Run tests (offline; network tests run in network.yml)
+        run: uv run --no-sync pytest test/ -v --cov=cartograpy --cov-report=term --cov-report=xml
+      - name: Upload coverage report
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml

@@ -334,7 +334,7 @@ def get_available_palettes(
     """
     # list of custom palettes
     custom_color_list=list(custom_palettes().keys())
-    palettes = {
+    palettes: Dict[str, List[str]] = {
         "custom": [],
         "seaborn_qualitative": [],
         "seaborn_sequential": [],
@@ -540,11 +540,11 @@ def show_palette(palette, n_colors: int = 8, custom_palettes: dict = None, ax=No
     if custom_palettes is None:
         custom_palettes = {}
 
-    colors = []
+    colors: list = []
 
     # 1. List of colors (list or tuple)
     if isinstance(palette, (list, tuple)):
-        colors = palette[:n_colors]
+        colors = list(palette[:n_colors])
     # 2. matplotlib colormap object
     elif hasattr(palette, "__call__") and hasattr(palette, "colors") is False:
         # Generate n_colors from the colormap

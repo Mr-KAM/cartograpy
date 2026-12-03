@@ -1,0 +1,134 @@
+"""Offline tests of the data-access classes: remote services are replaced by fakes."""
+
+import json
+import types
+from pathlib import Path
+
+import geopandas as gpd
+import pandas as pd
+import pytest
+from shapely.geometry import Point, box
+
+FIXTURES = Path(__file__).parent / "fixtures"
+GB_BASE = "https://www.geoboundaries.org/api/current/gbOpen"
+
+
+class FakeResponse:
+    def __init__(self, status_code=200, payload=None, text=None, url=""):
+        self.status_code = status_code
+        self._payload = payload
+        self.text = text if text is not None else json.dumps(payload)
+        self.url = url
+        self.reason = "OK" if status_code == 200 else "Error"
+
+    def json(self):
+        if self._payload is None:
+            return json.loads(self.text)
+        return self._payload
+
+
+class FakeGeoBoundariesSession:
+    """Answers the geoBoundaries URLs used by Bound with the CIV ADM1 fixtures."""
+
+    def __init__(self):
+        self.meta = json.loads((FIXTURES / "geoboundaries_CIV_ADM1_meta.json").read_text(encoding="utf-8"))
+        self.geojson = (FIXTURES / "geoboundaries_CIV_ADM1.geojson").read_text(encoding="utf-8")
+        self.calls = []
+
+    def get(self, url, **kwargs):
+        self.calls.append(url)
+        if url == f"{GB_BASE}/CIV/ADM1/":
+            return FakeResponse(200, self.meta, url=url)
+        if url in (self.meta["simplifiedGeometryGeoJSON"], self.meta["gjDownloadURL"]):
+            return FakeResponse(200, text=self.geojson, url=url)
+        return FakeResponse(404, text="Not Found", url=url)
+
+
+@pytest.fixture
+def bound():
+    from cartograpy.data import Bound
+
+    b = Bound()
+    b._session = FakeGeoBoundariesSession()
+    return b
+
+
+class TestBoundOffline:
+    def test_get_admin_parses_geojson(self, bound):
+        gdf = bound.get_admin("CIV", adm=1)
+        assert isinstance(gdf, gpd.GeoDataFrame)
+        assert list(gdf["shapeName"]) == ["Abidjan", "Yamoussoukro"]
+        assert gdf.crs is not None and gdf.crs.to_epsg() == 4326
+
+    def test_country_name_resolves_to_iso3(self, bound):
+        gdf = bound.get_admin("Côte d'Ivoire", adm="ADM1")
+        assert len(gdf) == 2
+
+    def test_unsimplified_uses_full_resolution_url(self, bound):
+        bound.get_admin("CIV", adm=1, simplified=False)
+        assert bound._session.meta["gjDownloadURL"] in bound._session.calls
+
+    def test_missing_level_raises(self, bound):
+        with pytest.raises(KeyError, match="ADM3"):
+            bound.get_admin("CIV", adm=3)
+
+
+class TestOSMOffline:
+    @pytest.fixture
+    def osm(self, monkeypatch):
+        import cartograpy.data.osm as osm_mod
+
+        features = gpd.GeoDataFrame(
+            {"amenity": ["school", "school"]},
+            geometry=[Point(-4.0, 5.3), box(-4.1, 5.3, -4.0, 5.4)], crs="EPSG:4326",
+        )
+        fake_ox = types.SimpleNamespace(
+            features_from_place=lambda place, tags: features,
+            features_from_bbox=lambda bbox, tags: features,
+            features_from_polygon=lambda polygon, tags: features,
+        )
+        monkeypatch.setattr(osm_mod, "_require_osmnx", lambda: fake_ox)
+        return osm_mod.OSM()
+
+    def test_place_query_filters_points(self, osm):
+        gdf = osm.get_data("Abidjan", {"amenity": "school"}, data_type="points")
+        assert list(gdf.geometry.geom_type) == ["Point"]
+
+    def test_bbox_query(self, osm):
+        gdf = osm.get_data((-4.2, 5.2, -3.9, 5.5), {"amenity": "school"})
+        assert len(gdf) == 2
+
+    def test_gdf_area_query_polygons(self, osm):
+        area = gpd.GeoDataFrame(geometry=[box(-4.2, 5.2, -3.9, 5.5)], crs="EPSG:4326")
+        gdf = osm.get_data(area, {"amenity": "school"}, data_type="polygons")
+        assert list(gdf.geometry.geom_type) == ["Polygon"]
+
+
+class TestWorldBankOffline:
+    def test_get_data_forwards_to_wbdata(self, monkeypatch):
+        import cartograpy.data.worldbank as wb_mod
+
+        seen = {}
+
+        def get_dataframe(indicators, country, **kwargs):
+            seen.update(indicators=indicators, country=country, **kwargs)
+            return pd.DataFrame({"pop": [31.2]}, index=pd.Index(["Cote d'Ivoire"], name="country"))
+
+        monkeypatch.setattr(wb_mod, "_require_wbdata", lambda: types.SimpleNamespace(get_dataframe=get_dataframe))
+        df = wb_mod.WorldBank().get_data({"SP.POP.TOTL": "pop"}, country="CIV")
+        assert df.loc["Cote d'Ivoire", "pop"] == 31.2
+        assert seen == {"indicators": {"SP.POP.TOTL": "pop"}, "country": "CIV"}
+
+
+class TestGeocoderOffline:
+    def test_geocode_builds_points(self, monkeypatch):
+        from cartograpy.data import Geocoder
+
+        abidjan = types.SimpleNamespace(address="Abidjan, Côte d'Ivoire", latitude=5.32, longitude=-4.02,
+                                        altitude=0.0, raw={"place_id": 1})
+        geo = Geocoder(delay=0)
+        monkeypatch.setattr(geo.geolocator, "geocode", lambda q, **kw: abidjan if q == "Abidjan" else None)
+        gdf, missing = geo.geocode(["Abidjan", "Nowhere"])
+        assert missing == ["Nowhere"]
+        assert gdf.crs.to_epsg() == 4326
+        assert (gdf.geometry.iloc[0].x, gdf.geometry.iloc[0].y) == (-4.02, 5.32)

@@ -127,7 +127,7 @@ class STACResults:
         hrefs = [self._resolve_asset(item, band).href for band in bands]
 
         arrays = []
-        profile = None
+        profile: Optional[dict] = None
         for href in hrefs:
             with rasterio.open(href) as src:
                 if bbox is not None:
@@ -148,6 +148,7 @@ class STACResults:
                     profile = dict(src.profile)
             arrays.append(data)
         stacked = np.stack(arrays, axis=0)
+        assert profile is not None  # set by the first band read above
         profile.update(
             transform=transform,
             count=stacked.shape[0],

@@ -1,0 +1,10 @@
+{
+  "boundaryID": "CIV-ADM1-fixture",
+  "boundaryName": "Cote d'Ivoire",
+  "boundaryISO": "CIV",
+  "boundaryType": "ADM1",
+  "boundaryLicense": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+  "boundarySource": "fixture (shapes simplified to rectangles)",
+  "gjDownloadURL": "https://github.com/wmgeolab/geoBoundaries/raw/fixture/CIV_ADM1.geojson",
+  "simplifiedGeometryGeoJSON": "https://github.com/wmgeolab/geoBoundaries/raw/fixture/CIV_ADM1_simplified.geojson"
+}

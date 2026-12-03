@@ -283,7 +283,7 @@ def get_multipolygon_info(multipolygon: Union[MultiPolygon, str]) -> dict:
         'smallest_polygon_area': min(areas)
     }
 
-def get_geometry_types(df: gpd.GeoDataFrame) -> str:
+def get_geometry_types(df: gpd.GeoDataFrame) -> None:
     types = df.geometry.geom_type.value_counts()
     output={}
     for geom_type, count in types.items():

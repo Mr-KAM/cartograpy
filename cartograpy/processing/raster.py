@@ -1,5 +1,6 @@
 import geopandas as gpd
 import os
+from typing import Optional
 import numpy as np
 from shapely.geometry import MultiPolygon, Polygon, LineString, Point, box
 import warnings
@@ -62,6 +63,7 @@ class RasterTools:
                   never triggers a full load.
         """
         self._data = None
+        self.path: Optional[str]
         if isinstance(source, (str, os.PathLike)):
             self.path = str(source)
             with rasterio.open(self.path) as src:
@@ -778,7 +780,7 @@ class RasterTools:
                 pixels = pixels[~np.isnan(pixels)]
             except Exception:
                 pixels = np.array([])
-            stat_row = {}
+            stat_row: dict = {}
             for s in stats:
                 if pixels.size == 0:
                     stat_row[s] = None

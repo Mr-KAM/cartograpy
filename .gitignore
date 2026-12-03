@@ -100,3 +100,9 @@ Thumbs.db
 # === Claude Code ===
 .claude/
 CLAUDE.md
+
+# Coverage reports (pytest-cov)
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/

@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type": "Feature",
+     "properties": {"shapeName": "Abidjan", "shapeISO": "CI-AB", "shapeID": "fixture-1", "shapeGroup": "CIV", "shapeType": "ADM1"},
+     "geometry": {"type": "Polygon", "coordinates": [[[-4.3, 5.2], [-3.7, 5.2], [-3.7, 5.6], [-4.3, 5.6], [-4.3, 5.2]]]}},
+    {"type": "Feature",
+     "properties": {"shapeName": "Yamoussoukro", "shapeISO": "CI-YM", "shapeID": "fixture-2", "shapeGroup": "CIV", "shapeType": "ADM1"},
+     "geometry": {"type": "Polygon", "coordinates": [[[-5.5, 6.6], [-5.0, 6.6], [-5.0, 7.0], [-5.5, 7.0], [-5.5, 6.6]]]}}
+  ]
+}

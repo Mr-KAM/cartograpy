@@ -99,6 +99,7 @@ webmap = [
 ]
 dev = [
     "pytest>=7.0.0",
+    "pytest-cov>=5.0",
     "ruff>=0.6",
     "mypy>=1.0.0",
     "jupyterlab>=4.0.0",
@@ -151,9 +152,23 @@ python_classes = [
 python_functions = [
     "test_*",
 ]
+markers = [
+    "network: calls a real remote service (deselected by default; run with -m network)",
+]
+addopts = "-m 'not network'"
 
+# Realistic baseline, enforced in CI (lint job): the legacy code base is mostly
+# unannotated, so untyped functions are allowed and implicit Optional defaults
+# (`x: str = None`) are tolerated. New helper modules are held to
+# disallow_untyped_defs; tighten module by module as annotations are added.
 [tool.mypy]
 python_version = "3.11"
-warn_return_any = true
 warn_unused_configs = true
+ignore_missing_imports = true
+implicit_optional = true
+# untyped third-party packages (requests ships no stubs)
+disable_error_code = ["import-untyped", "annotation-unchecked"]
+
+[[tool.mypy.overrides]]
+module = ["cartograpy._deprecation", "cartograpy.data._optional"]
 disallow_untyped_defs = true

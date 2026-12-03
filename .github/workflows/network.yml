@@ -1,0 +1,25 @@
+name: Network tests
+
+# Tests marked `network` call the real remote services (geoBoundaries,
+# Nominatim, NASA POWER, OSM, World Bank, STAC). They run weekly and on
+# demand, never on push/PR, and a failure does not block anything: it
+# signals that a provider changed or is down.
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  network:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev --extra osm --extra worldbank --extra stac --python 3.12
+      - name: Run network tests
+        run: uv run --no-sync pytest test/ -m network -v

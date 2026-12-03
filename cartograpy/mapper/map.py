@@ -14,7 +14,7 @@ import matplotlib.colors as mcolors
 import matplotlib.patheffects as patheffects
 import os
 import warnings
-from typing import Optional, Union, List, Tuple, Dict, Any
+from typing import Optional, Union, List, Tuple, Dict, Any, Callable
 import matplotlib.font_manager as fm
 from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 from matplotlib.transforms import Bbox
@@ -761,7 +761,7 @@ class Map:
         # with its own style and its own legend entry.
         if _mixed_buckets is not None:
             _SUFFIXES = {"point": "points", "line": "lignes", "polygon": "polygones"}
-            _ADD_METHODS = {
+            _ADD_METHODS: Dict[str, Callable[..., Any]] = {
                 "point": self.add_points,
                 "line": self.add_lines,
                 "polygon": self.add_polygons,
@@ -3733,6 +3733,7 @@ class Map:
                 if size is not None:
                     MmuNorthArrow.set_size(size)
 
+                rot: Any
                 if rotation == "auto":
                     rot = {"crs": self.projection, "reference": "center"}
                 elif isinstance(rotation, (int, float)):

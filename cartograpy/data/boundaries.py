@@ -43,8 +43,8 @@ class GeoBoundaries:
         """
         self._session = self._new_session(cache_expire_seconds)
         self._base_url = "https://www.geoboundaries.org/api/current/gbOpen"
-        self._continents_gdf = None
-        self._countries_gdf = None
+        self._continents_gdf: Optional[gpd.GeoDataFrame] = None
+        self._countries_gdf: Optional[gpd.GeoDataFrame] = None
 
     @staticmethod
     def _new_session(expire_after) -> CachedSession:
@@ -319,8 +319,9 @@ class GeoBoundaries:
 
         gdfs = []
         for territory in territories:
+            # GeoJSON is WGS84 by definition (RFC 7946)
             gdf = gpd.GeoDataFrame.from_features(
-                geojson.loads(self._get_data(territory, adm, simplified))
+                geojson.loads(self._get_data(territory, adm, simplified)), crs="EPSG:4326"
             )
             gdfs.append(gdf)
 

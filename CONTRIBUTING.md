@@ -24,7 +24,8 @@ When you change dependencies in `pyproject.toml`, regenerate the lock file with
 ## Running the tests
 
 ```bash
-uv run pytest test/
+uv run pytest test/                                   # offline suite
+uv run pytest test/ --cov=cartograpy --cov-report=term  # with coverage
 ```
 
 Tests must not need the network by default. A test that calls a real remote
@@ -42,9 +43,14 @@ fixture in `test/fixtures/`.
 
 ```bash
 uv run ruff check cartograpy test
+uv run mypy cartograpy
 ```
 
-CI runs the same command and fails on any finding. Keep public functions
+CI runs the same commands and fails on any finding. The mypy configuration in
+`pyproject.toml` is a realistic baseline for a mostly unannotated code base;
+new helper modules are checked with `disallow_untyped_defs` (see the
+`[[tool.mypy.overrides]]` list) and modules can be added to it as they get
+annotated. Keep public functions
 documented (NumPy-style docstrings) and use Matplotlib argument names
 (`facecolor`, `edgecolor`, `linewidth`) for styling parameters.
 

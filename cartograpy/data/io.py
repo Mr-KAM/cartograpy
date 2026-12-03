@@ -113,7 +113,7 @@ def describe(filepath) -> dict:
     raster_exts = ['tif', 'tiff']
     tabular_exts = ['csv', 'parquet']
 
-    result = {"path": filepath_str, "format": ext}
+    result: dict = {"path": filepath_str, "format": ext}
 
     if ext in raster_exts:
         result["type"] = "raster"
