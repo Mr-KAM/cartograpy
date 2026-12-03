@@ -11,7 +11,8 @@ import logging
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
-import geohexgrid as ghg
+
+from cartograpy.data._optional import _import_optional_dependency
 
 logger = logging.getLogger(__name__)
 
@@ -59,6 +60,7 @@ def make_hex_grid(source, hex_size, crs=None, trim_mode="intersect"):
         >>> grid = make_hex_grid(civ_regions, hex_size=25_000)  # 25 km, projected CRS
         >>> grid = make_hex_grid(points.total_bounds, hex_size=250, crs="EPSG:32630")
     """
+    ghg = _import_optional_dependency("geohexgrid", "hexgrid")
     if isinstance(source, gpd.GeoDataFrame):
         if source.crs is None:
             raise ValueError("`source` doit avoir un CRS défini.")

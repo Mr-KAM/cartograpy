@@ -396,47 +396,47 @@ source = { editable = "." }
 dependencies = [
     { name = "cartopy" },
     { name = "click" },
-    { name = "drawarrow" },
-    { name = "geohexgrid" },
     { name = "geojson" },
     { name = "geopandas" },
     { name = "geopy" },
-    { name = "highlight-text" },
     { name = "matplotlib" },
     { name = "matplotlib-map-utils" },
-    { name = "mplcyberpunk" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "pillow" },
-    { name = "pyfonts" },
-    { name = "pypalettes" },
     { name = "pyproj" },
     { name = "rasterio" },
-    { name = "reportlab" },
     { name = "requests" },
     { name = "requests-cache" },
-    { name = "rlpycairo" },
-    { name = "scienceplots" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "seaborn" },
     { name = "shapely" },
-    { name = "svglib" },
     { name = "tqdm" },
 ]
 
 [package.optional-dependencies]
 all = [
+    { name = "drawarrow" },
     { name = "earthengine-api" },
     { name = "folium" },
     { name = "geemap" },
+    { name = "geohexgrid" },
+    { name = "highlight-text" },
     { name = "keplergl", marker = "python_full_version < '3.13'" },
     { name = "lonboard" },
+    { name = "mplcyberpunk" },
     { name = "osmnx" },
     { name = "planetary-computer" },
     { name = "pyarrow" },
+    { name = "pyfonts" },
+    { name = "pypalettes" },
     { name = "pystac-client" },
+    { name = "reportlab" },
     { name = "rio-tiler" },
+    { name = "rlpycairo" },
+    { name = "scienceplots" },
+    { name = "seaborn" },
+    { name = "svglib" },
     { name = "wbdata" },
 ]
 dev = [
@@ -445,9 +445,17 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+export = [
+    { name = "reportlab" },
+    { name = "rlpycairo" },
+    { name = "svglib" },
+]
 gee = [
     { name = "earthengine-api" },
     { name = "geemap" },
+]
+hexgrid = [
+    { name = "geohexgrid" },
 ]
 notebook = [
     { name = "jupyter" },
@@ -458,6 +466,15 @@ osm = [
 stac = [
     { name = "planetary-computer" },
     { name = "pystac-client" },
+]
+styling = [
+    { name = "drawarrow" },
+    { name = "highlight-text" },
+    { name = "mplcyberpunk" },
+    { name = "pyfonts" },
+    { name = "pypalettes" },
+    { name = "scienceplots" },
+    { name = "seaborn" },
 ]
 webmap = [
     { name = "folium" },
@@ -472,25 +489,25 @@ worldbank = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cartograpy", extras = ["osm", "worldbank", "gee", "stac", "webmap"], marker = "extra == 'all'" },
+    { name = "cartograpy", extras = ["osm", "worldbank", "gee", "stac", "webmap", "styling", "export", "hexgrid"], marker = "extra == 'all'" },
     { name = "cartopy", specifier = ">=0.23" },
     { name = "click", specifier = ">=8.0" },
-    { name = "drawarrow", specifier = ">=0.1" },
+    { name = "drawarrow", marker = "extra == 'styling'", specifier = ">=0.1" },
     { name = "earthengine-api", marker = "extra == 'gee'", specifier = ">=1.0" },
     { name = "folium", marker = "extra == 'webmap'", specifier = ">=0.15" },
     { name = "geemap", marker = "extra == 'gee'", specifier = ">=0.37.2" },
-    { name = "geohexgrid", specifier = ">=3.0" },
+    { name = "geohexgrid", marker = "extra == 'hexgrid'", specifier = ">=3.0" },
     { name = "geojson", specifier = ">=3.0" },
     { name = "geopandas", specifier = ">=0.14" },
     { name = "geopy", specifier = ">=2.4" },
-    { name = "highlight-text", specifier = ">=0.2" },
+    { name = "highlight-text", marker = "extra == 'styling'", specifier = ">=0.2" },
     { name = "jupyter", marker = "extra == 'notebook'", specifier = ">=1.1.1" },
     { name = "jupyterlab", marker = "extra == 'dev'", specifier = ">=4.0.0" },
     { name = "keplergl", marker = "python_full_version < '3.13' and extra == 'webmap'", specifier = ">=0.3.2" },
     { name = "lonboard", marker = "extra == 'webmap'", specifier = ">=0.9" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "matplotlib-map-utils", specifier = "==3.1.2" },
-    { name = "mplcyberpunk", specifier = ">=0.7" },
+    { name = "mplcyberpunk", marker = "extra == 'styling'", specifier = ">=0.7" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0.0" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "osmnx", marker = "extra == 'osm'", specifier = ">=1.9" },
@@ -498,27 +515,27 @@ requires-dist = [
     { name = "pillow", specifier = ">=10.0" },
     { name = "planetary-computer", marker = "extra == 'stac'", specifier = ">=1.0" },
     { name = "pyarrow", marker = "extra == 'webmap'", specifier = ">=16" },
-    { name = "pyfonts", specifier = ">=1.3.0" },
-    { name = "pypalettes", specifier = ">=0.1" },
+    { name = "pyfonts", marker = "extra == 'styling'", specifier = ">=1.3.0" },
+    { name = "pypalettes", marker = "extra == 'styling'", specifier = ">=0.1" },
     { name = "pyproj", specifier = ">=3.6" },
     { name = "pystac-client", marker = "extra == 'stac'", specifier = ">=0.8" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0.0" },
     { name = "rasterio", specifier = ">=1.3" },
-    { name = "reportlab", specifier = ">=4.0" },
+    { name = "reportlab", marker = "extra == 'export'", specifier = ">=4.0" },
     { name = "requests", specifier = ">=2.31" },
     { name = "requests-cache", specifier = ">=1.1" },
     { name = "rio-tiler", marker = "extra == 'webmap'", specifier = ">=6.0" },
-    { name = "rlpycairo", specifier = ">=0.4" },
+    { name = "rlpycairo", marker = "extra == 'export'", specifier = ">=0.4" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
-    { name = "scienceplots", specifier = ">=2.1" },
+    { name = "scienceplots", marker = "extra == 'styling'", specifier = ">=2.1" },
     { name = "scipy", specifier = ">=1.11" },
-    { name = "seaborn", specifier = ">=0.13" },
+    { name = "seaborn", marker = "extra == 'styling'", specifier = ">=0.13" },
     { name = "shapely", specifier = ">=2.0" },
-    { name = "svglib", specifier = ">=1.5" },
+    { name = "svglib", marker = "extra == 'export'", specifier = ">=1.5" },
     { name = "tqdm", specifier = ">=4.66" },
     { name = "wbdata", marker = "extra == 'worldbank'", specifier = ">=1.0" },
 ]
-provides-extras = ["osm", "worldbank", "gee", "stac", "all", "notebook", "webmap", "dev"]
+provides-extras = ["osm", "worldbank", "gee", "stac", "styling", "export", "hexgrid", "all", "notebook", "webmap", "dev"]
 
 [[package]]
 name = "cartopy"

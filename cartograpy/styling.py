@@ -1,14 +1,25 @@
-import pypalettes
-from pypalettes import create_cmap, show_cmap
-from pyfonts import load_google_font, load_font
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
-import seaborn as sns
 from typing import Optional, Union, List, Dict
 import matplotlib.font_manager as fm
 import logging
 
+from cartograpy.data._optional import _import_optional_dependency
+
 logger = logging.getLogger(__name__)
+
+
+# Aesthetic libraries live in the optional 'styling' extra: imported on demand.
+def _require_styling(module_name: str, package_name: Optional[str] = None):
+    return _import_optional_dependency(module_name, "styling", package_name)
+
+
+def _try_import(module_name: str):
+    """Returns the module, or None if it isn't installed (graceful fallbacks)."""
+    try:
+        return __import__(module_name)
+    except ImportError:
+        return None
 # ----------------------------------------------------------------------
 # ================ font style management ================================
 # ----------------------------------------------------------------------
@@ -44,7 +55,8 @@ def google_font(family: str, weight: Union[int, str, None] = None, italic: Optio
         font = google_font("Roboto", weight="bold")
         ax.text(0.5, 0.5, "Hello", font=font, fontsize=20)
     """
-    return _sanitize_font(load_google_font(family, weight=weight, italic=italic))
+    pyfonts = _require_styling("pyfonts")
+    return _sanitize_font(pyfonts.load_google_font(family, weight=weight, italic=italic))
 
 
 def path_font(font_url: str) -> fm.FontProperties:
@@ -64,7 +76,7 @@ def path_font(font_url: str) -> fm.FontProperties:
         font = path_font("https://github.com/google/fonts/blob/main/ofl/amaranth/Amaranth-Bold.ttf?raw=true")
         ax.text(0.5, 0.5, "Hello", font=font, fontsize=20)
     """
-    return _sanitize_font(load_font(font_url=font_url))
+    return _sanitize_font(_require_styling("pyfonts").load_font(font_url=font_url))
 
 
 def local_font(font_path: str) -> fm.FontProperties:
@@ -84,7 +96,7 @@ def local_font(font_path: str) -> fm.FontProperties:
         font = local_font("path/to/myfont/Ultra-Regular.ttf")
         ax.text(0.5, 0.5, "Hello", font=font, fontsize=20)
     """
-    return _sanitize_font(load_font(font_path=font_path))
+    return _sanitize_font(_require_styling("pyfonts").load_font(font_path=font_path))
 
 
 def get_fonts(pattern: str = None, sort: bool = True) -> List[str]:
@@ -225,8 +237,22 @@ color_palettes = {
 
 
 def load_cmap(cmap):
-    """Loads a colormap from pypalettes."""
-    return pypalettes.load_cmap(cmap)
+    """Loads a colormap from pypalettes (extra 'styling').
+
+    Without pypalettes, falls back to Matplotlib's registered colormaps
+    (viridis, Blues, RdYlGn...), so basic choropleths work on a core install.
+    Colormap objects are returned unchanged.
+    """
+    if isinstance(cmap, mcolors.Colormap):
+        return cmap
+    pypalettes = _try_import("pypalettes")
+    if pypalettes is not None:
+        return pypalettes.load_cmap(cmap)
+    try:
+        return plt.get_cmap(cmap)
+    except ValueError:
+        # Not a Matplotlib name: only pypalettes knows it.
+        return _require_styling("pypalettes").load_cmap(cmap)
 
 # Function to display a palette
 def show_palette_details(nom_palette):
@@ -263,7 +289,12 @@ def palettes_with_color(couleur_recherchee):
 
 def to_cmap(colors,cmap_type="continuous"):
     """Converts a list of colors into a matplotlib colormap."""
-    return create_cmap(colors,cmap_type)
+    pypalettes = _try_import("pypalettes")
+    if pypalettes is not None:
+        return pypalettes.create_cmap(colors, cmap_type)
+    if cmap_type == "continuous":
+        return mcolors.LinearSegmentedColormap.from_list("custom", colors)
+    return mcolors.ListedColormap(colors)
 
 
 def custom_palettes():
@@ -445,7 +476,7 @@ def get_available_palettes(
     return palettes
 
 
-def preview_multiple_palettes(palette_names: list, n_colors: int = 8, custom_palettes= get_available_palettes()):
+def preview_multiple_palettes(palette_names: list, n_colors: int = 8, custom_palettes=None):
     """
     Preview of several color palettes in a grid.
 
@@ -465,6 +496,8 @@ def preview_multiple_palettes(palette_names: list, n_colors: int = 8, custom_pal
     Example:
         preview_multiple_palettes(['p1', 'p2', 'p3'], custom_palettes=color_palettes)
     """
+    if custom_palettes is None:
+        custom_palettes = get_available_palettes()
     n_palettes = len(palette_names)
     fig, axes = plt.subplots(n_palettes, 1, figsize=(10, 2 * n_palettes))
 
@@ -526,6 +559,9 @@ def show_palette(palette, n_colors: int = 8, custom_palettes: dict = None, ax=No
     # 4. Seaborn or matplotlib palette name
     elif isinstance(palette, str):
         try:
+            sns = _try_import("seaborn")
+            if sns is None:
+                raise ValueError("seaborn not installed")
             colors = sns.color_palette(palette, n_colors)
         except Exception:
             try:
@@ -533,7 +569,7 @@ def show_palette(palette, n_colors: int = 8, custom_palettes: dict = None, ax=No
                 colors = [mcolors.to_hex(cmap(i / (n_colors - 1))) for i in range(n_colors)]
             except Exception:
                 try:
-                    show_cmap(palette)
+                    _require_styling("pypalettes").show_cmap(palette)
                     return
                 except Exception:
                     logger.warning(f"Palette '{palette}' introuvable")
@@ -595,28 +631,25 @@ def set_style(style_name, source="matplotlib"):
             logger.warning(f"Style '{style_name}' non trouvé dans Matplotlib.")
 
     elif source.lower() == "seaborn":
-        try:
-            import seaborn as sns
-            seaborn_styles = ["darkgrid", "whitegrid", "dark", "white", "ticks"]
-            if style_name in seaborn_styles:
-                sns.set_style(style_name)
-            else:
-                logger.warning(f"Style '{style_name}' non trouvé dans Seaborn.")
-        except ImportError:
-            logger.warning("Seaborn n'est pas installé.")
+        sns = _require_styling("seaborn")
+        seaborn_styles = ["darkgrid", "whitegrid", "dark", "white", "ticks"]
+        if style_name in seaborn_styles:
+            sns.set_style(style_name)
+        else:
+            logger.warning(f"Style '{style_name}' non trouvé dans Seaborn.")
 
     elif source.lower() == "mplcyberpunk":
+        _require_styling("mplcyberpunk")  # registers the 'cyberpunk' style
         try:
-            import mplcyberpunk  # noqa: F401 -- registers the 'cyberpunk' style
             if style_name == "cyberpunk":
                 plt.style.use("cyberpunk")
             else:
                 logger.warning("Seul le style 'cyberpunk' est disponible pour mplcyberpunk.")
-        except (ImportError, AttributeError):
-            logger.warning("mplcyberpunk n'est pas installé ou incompatible avec cette version de matplotlib.")
+        except (OSError, AttributeError):
+            logger.warning("mplcyberpunk est incompatible avec cette version de matplotlib.")
 
     elif source.lower() == "scienceplots":
-        import scienceplots  # noqa: F401 -- registers the SciencePlots styles
+        _require_styling("scienceplots")  # registers the SciencePlots styles
         # SciencePlots styles show up in plt.style.available
         if style_name in plt.style.available:
             # plt.style.use(style_name)
@@ -679,11 +712,7 @@ def list_all_styles():
 
 
 def create_palette(colors,mode="continuous"):
-    cmap = create_cmap(
-    colors=colors,
-    cmap_type=mode,
-    )
-    return cmap
+    return to_cmap(colors, mode)
 
 def palette(name,mode="continuous"):
     cmap = load_cmap(name, cmap_type=mode)

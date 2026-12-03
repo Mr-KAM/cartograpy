@@ -294,6 +294,29 @@ def map_(src, output, column, title):
     click.echo(f"OK: map -> {output}")
 
 
+# Distribution names checked by `cartograpy doctor`, per optional extra
+# (mirror of [project.optional-dependencies] in pyproject.toml).
+OPTIONAL_EXTRAS = {
+    "styling": ["drawarrow", "highlight-text", "mplcyberpunk", "pyfonts", "pypalettes", "scienceplots", "seaborn"],
+    "export": ["reportlab", "rlPyCairo", "svglib"],
+    "hexgrid": ["geohexgrid"],
+    "osm": ["osmnx"],
+    "worldbank": ["wbdata"],
+    "gee": ["earthengine-api", "geemap"],
+    "stac": ["pystac-client", "planetary-computer"],
+    # keplergl is only declared for Python < 3.13 (no wheels yet)
+    "webmap": ["folium", "lonboard", "pyarrow", "rio-tiler"] + (["keplergl"] if sys.version_info < (3, 13) else []),
+}
+
+
+def _installed(dist):
+    try:
+        _im.version(dist)
+        return True
+    except _im.PackageNotFoundError:
+        return False
+
+
 @cli.command()
 def doctor():
     """Checks the GIS environment (GDAL/PROJ/GEOS, core and optional deps)."""
@@ -334,17 +357,13 @@ def doctor():
         except _im.PackageNotFoundError:
             fail(f"{pkg} not installed")
 
-    optional = {
-        "folium": "webmap", "lonboard": "webmap", "pyarrow": "webmap", "keplergl": "webmap",
-        "rio-tiler": "webmap",
-        "osmnx": "osm", "wbdata": "worldbank", "geemap": "gee",
-        "pystac-client": "stac", "planetary-computer": "stac",
-    }
-    for pkg, extra in optional.items():
-        try:
-            ok(f"{pkg} {_im.version(pkg)}")
-        except _im.PackageNotFoundError:
-            warn(f"{pkg} not installed (pip install cartograpy[{extra}])")
+    click.echo("\nExtras:")
+    for extra, pkgs in OPTIONAL_EXTRAS.items():
+        missing = [p for p in pkgs if not _installed(p)]
+        if not missing:
+            ok(f"[{extra}] installed ({', '.join(pkgs)})")
+        else:
+            warn(f"[{extra}] missing: {', '.join(missing)} (pip install 'cartograpy[{extra}]')")
 
     try:
         from ee.oauth import get_credentials_path

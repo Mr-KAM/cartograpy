@@ -25,32 +25,21 @@ classifiers = [
 dependencies = [
     "cartopy>=0.23",
     "click>=8.0",
-    "drawarrow>=0.1",
     "geopandas>=0.14",
     "geojson>=3.0",
     "geopy>=2.4",
-    "highlight-text>=0.2",
     "matplotlib>=3.8",
+    "matplotlib-map-utils==3.1.2",
     "numpy>=1.26",
     "pandas>=2.1",
     "pillow>=10.0",
-    "pypalettes>=0.1",
     "pyproj>=3.6",
     "rasterio>=1.3",
-    "reportlab>=4.0",
-    "rlPyCairo>=0.4",
     "requests>=2.31",
     "requests-cache>=1.1",
     "scipy>=1.11",
-    "seaborn>=0.13",
     "shapely>=2.0",
-    "svglib>=1.5",
     "tqdm>=4.66",
-    "matplotlib-map-utils==3.1.2",
-    "pyfonts>=1.3.0",
-    "scienceplots>=2.1",
-    "mplcyberpunk>=0.7",
-    "geohexgrid>=3.0",
 ]
 
 [project.license]
@@ -74,8 +63,27 @@ stac = [
     "pystac-client>=0.8",
     "planetary-computer>=1.0",
 ]
+# Aesthetic helpers: palettes, Google fonts, styles, rich text, curved arrows
+styling = [
+    "drawarrow>=0.1",
+    "highlight-text>=0.2",
+    "mplcyberpunk>=0.7",
+    "pyfonts>=1.3.0",
+    "pypalettes>=0.1",
+    "scienceplots>=2.1",
+    "seaborn>=0.13",
+]
+# SVG rasterization (embedded SVG north arrows, read_image on .svg)
+export = [
+    "reportlab>=4.0",
+    "rlPyCairo>=0.4",
+    "svglib>=1.5",
+]
+hexgrid = [
+    "geohexgrid>=3.0",
+]
 all = [
-    "cartograpy[osm,worldbank,gee,stac,webmap]",
+    "cartograpy[osm,worldbank,gee,stac,webmap,styling,export,hexgrid]",
 ]
 notebook = [
     "jupyter>=1.1.1",

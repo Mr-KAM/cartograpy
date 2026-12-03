@@ -2,12 +2,10 @@ import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import matplotlib.patheffects as patheffects
 import os
-from svglib.svglib import svg2rlg
-from reportlab.graphics import renderPM
-from reportlab.lib import colors as _rl_colors
 from io import BytesIO
 from PIL import Image
 from cartograpy.styling import load_cmap
+from cartograpy.data._optional import _import_optional_dependency
 import logging
 
 logger = logging.getLogger(__name__)
@@ -16,6 +14,10 @@ logger = logging.getLogger(__name__)
 def read_image(path, color=None):
     ext = os.path.splitext(path)[1].lower()
     if ext == ".svg":
+        # SVG rasterization lives in the optional 'export' extra.
+        svg2rlg = _import_optional_dependency("svglib.svglib", "export", "svglib").svg2rlg
+        renderPM = _import_optional_dependency("reportlab.graphics.renderPM", "export", "reportlab")
+        _rl_colors = _import_optional_dependency("reportlab.lib.colors", "export", "reportlab")
         # Read the SVG as text
         with open(path, "r", encoding="utf-8") as f:
             svg_content = f.read()

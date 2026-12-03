@@ -14,8 +14,8 @@ def _import_optional_dependency(module_name: str, extra: str, package_name: Opti
     except ImportError as e:
         install_name = package_name or module_name
         raise ImportError(
-            f"Cette fonctionnalité nécessite le paquet optionnel '{install_name}'. "
-            f"Installez-le avec: pip install cartograpy[{extra}]"
+            f"Cette fonction nécessite l'extra '{extra}' : pip install 'cartograpy[{extra}]' "
+            f"(paquet manquant : '{install_name}')"
         ) from e
 
 

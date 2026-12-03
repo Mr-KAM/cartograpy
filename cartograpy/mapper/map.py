@@ -23,7 +23,7 @@ from PIL import Image
 from pyproj import Geod
 import rasterio
 from cartograpy.styling import load_cmap, get_available_palettes
-import seaborn as sns
+from cartograpy.data._optional import _import_optional_dependency
 from .helpers import read_image
 from .bivariate import plot_bivariate_choropleth
 from .hexgrid import make_hex_grid, aggregate_to_hex, plot_hexgrid_choropleth
@@ -3028,7 +3028,7 @@ class Map:
         ...     ha="center", va="center",
         ... )
         """
-        from highlight_text import ax_text
+        ax_text = _import_optional_dependency("highlight_text", "styling", "highlight-text").ax_text
 
         text_params = {
             "fontsize": fontsize,
@@ -3093,7 +3093,7 @@ class Map:
         ...     ha="center", va="top",
         ... )
         """
-        from highlight_text import fig_text
+        fig_text = _import_optional_dependency("highlight_text", "styling", "highlight-text").fig_text
 
         text_params = {
             "fontsize": fontsize,
@@ -3307,7 +3307,7 @@ class Map:
         --------
         >>> map_obj.add_fig_arrow((0.32, 0.70), (0.375, 0.45), radius=0.3)
         """
-        from drawarrow import fig_arrow
+        fig_arrow = _import_optional_dependency("drawarrow", "styling").fig_arrow
 
         fig_arrow(
             tail_position=tail_position,
@@ -4161,9 +4161,10 @@ class Map:
             colors = self.custom_palettes[palette_name][:n_colors]
         else:
             try:
-                # Try seaborn palette
+                # Try seaborn palette (extra 'styling'), else matplotlib/pypalettes
+                import seaborn as sns
                 colors = sns.color_palette(palette_name, n_colors)
-            except (ValueError, KeyError):
+            except (ImportError, ValueError, KeyError):
                 try:
                     # Try matplotlib colormap
                     cmap = load_cmap(palette_name)
