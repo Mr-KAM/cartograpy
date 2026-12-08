@@ -45,6 +45,8 @@ jobs:
           enable-cache: true
       - name: Install dependencies (versions verrouillées via uv.lock)
         run: uv sync --frozen --extra dev --extra stac --extra webmap --extra styling --extra export --extra hexgrid --python ${{ matrix.python-version }}
+      - name: Download Natural Earth data used by Cartopy
+        run: uv run --no-sync python test/fetch_natural_earth.py
       - name: Run tests (offline; network tests run in network.yml)
         run: uv run --no-sync pytest test/ -v --cov=cartograpy --cov-report=term --cov-report=xml
       - name: Upload coverage report

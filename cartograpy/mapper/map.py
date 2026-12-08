@@ -3408,7 +3408,9 @@ class Map:
                 for item in arrows_dir.iterdir():
                     if item.is_file():
                         files.append(str(item))
-            return files
+            # iterdir() order is filesystem-dependent: sort so an index names
+            # the same arrow on every OS.
+            return sorted(files)
         except Exception:
             try:
                 import cartograpy
@@ -3422,7 +3424,7 @@ class Map:
                             files.append(fpath)
             except Exception as e:
                 logger.error(f"Impossible de retrouver le dossier : {e}")
-        return files
+        return sorted(files)
 
     def add_image(
         self,
