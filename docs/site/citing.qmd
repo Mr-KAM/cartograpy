@@ -1,0 +1,60 @@
+---
+title: "Citer cartograpy"
+description: "Comment citer cartograpy dans un article, un mémoire ou un rapport, avec son archive Zenodo."
+---
+
+Si cartograpy vous a servi dans un travail de recherche, citez la version que
+vous avez utilisée. Chaque version publiée est archivée sur
+[Zenodo](https://doi.org/10.5281/zenodo.22432996) avec un DOI permanent.
+
+## DOI
+
+| Ce que vous citez | DOI |
+|---|---|
+| cartograpy 3.1.0 | [10.5281/zenodo.24979431](https://doi.org/10.5281/zenodo.24979431) |
+| Toutes les versions (renvoie toujours vers la plus récente) | [10.5281/zenodo.22432996](https://doi.org/10.5281/zenodo.22432996) |
+
+Préférez le DOI de la version : il garantit que le lecteur retrouve exactement
+le code que vous avez exécuté. Pour une autre version, ouvrez la
+[fiche Zenodo](https://doi.org/10.5281/zenodo.22432996) et choisissez-la dans
+le panneau « Versions ».
+
+## APA
+
+> KAMBOU, A. C. (2026). *cartograpy: A Unified Toolkit for Geospatial Data
+> Acquisition, Processing, and Mapping in Python* (Version 3.1.0) [Computer
+> software]. Zenodo. https://doi.org/10.5281/zenodo.24979431
+
+## BibTeX
+
+```bibtex
+@software{kambou_cartograpy_2026,
+  author    = {KAMBOU, Anicet Cyrille},
+  title     = {cartograpy: A Unified Toolkit for Geospatial Data Acquisition,
+               Processing, and Mapping in Python},
+  version   = {3.1.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  license   = {MIT},
+  doi       = {10.5281/zenodo.24979431},
+  url       = {https://doi.org/10.5281/zenodo.24979431}
+}
+```
+
+## Autres formats
+
+Le fichier
+[`CITATION.cff`](https://github.com/Mr-KAM/cartograpy/blob/master/CITATION.cff)
+contient les mêmes métadonnées. Sur GitHub, le bouton « Cite this repository »
+les exporte en APA ou BibTeX ; la fiche Zenodo propose aussi CSL, RIS, DataCite
+et d'autres styles (menu « Export »).
+
+## Retrouver la version utilisée
+
+```python
+import cartograpy
+print(cartograpy.__version__)
+```
+
+`Map.save(..., metadata=True)` enregistre aussi cette version dans le fichier
+`<nom>.json` écrit à côté de chaque carte.

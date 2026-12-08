@@ -26,6 +26,8 @@ website:
         href: gallery/index.qmd
       - text: Référence API
         href: reference/api-overview.qmd
+      - text: Citer
+        href: citing.qmd
     right:
       - icon: github
         href: https://github.com/mr-kam/cartograpy
@@ -80,6 +82,8 @@ website:
           - explanations/crs-and-projections.qmd
           - explanations/data-sources-and-dependencies.qmd
           - explanations/known-gaps.qmd
+      - text: Citer cartograpy
+        href: citing.qmd
 
 format:
   html:
