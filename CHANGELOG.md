@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Entries before 3.1.0 were reconstructed from the git tags and commit history.
 
-## [3.1.0] - 2026-12-03
+## [3.1.0] - 2026-12-08
 
 ### Added
 - Data provenance (`cartograpy.provenance`): `Bound`/`GeoBoundaries` (and the Natural
@@ -31,7 +31,7 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - `cartograpy.data._http.ServiceError` (a `RuntimeError`) for unreachable services and
   HTTP errors.
 - New extras `styling`, `export`, `hexgrid` (see Changed).
-- `CITATION.cff` (Zenodo DOI 10.5281/zenodo.23309521), `.zenodo.json`, `CHANGELOG.md`,
+- `CITATION.cff` (Zenodo concept DOI 10.5281/zenodo.22432996), `.zenodo.json`, `CHANGELOG.md`,
   `CONTRIBUTING.md` (including the deprecation policy) and a design note for data-provider plugins
   (`docs/design/provider-plugins.md`).
 - Tests: offline tests with fixtures for the data classes, a `network` pytest marker
