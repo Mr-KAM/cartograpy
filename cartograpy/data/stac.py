@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, List, Optional, Union
 import numpy as np
 import pandas as pd
 import rasterio
+import rasterio.errors
 import rasterio.windows
 import rasterio.warp
 
@@ -145,6 +146,18 @@ class STACResults:
                     window = rasterio.windows.from_bounds(
                         *native_bbox, transform=src.transform
                     )
+                    # Keep only the part of the window that lies on the
+                    # raster: reading a window that overflows the file
+                    # returns the in-bounds pixels only, and anchoring the
+                    # transform on the overflowing window would shift them.
+                    full = rasterio.windows.Window(0, 0, src.width, src.height)
+                    try:
+                        window = window.intersection(full)
+                    except rasterio.errors.WindowError:
+                        raise ValueError(
+                            f"bbox {bbox} ne recouvre pas la scène {item.id}"
+                        ) from None
+                    window = window.round_offsets().round_lengths()
                     data = src.read(1, window=window)
                     transform = src.window_transform(window)
                 else:

@@ -6,6 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Entries before 3.1.0 were reconstructed from the git tags and commit history.
 
+## [Unreleased]
+
+### Fixed
+- `STACResults.load(bbox=...)`: when the bbox overflowed the scene, the pixels
+  read were anchored on the bbox corner instead of the scene corner, so the
+  raster was shifted (seen on Sentinel-2 tiles and `io-lulc-annual-v02`). The
+  window is now intersected with the scene before reading.
+- `RasterTools`: a NaN `nodata` value was never detected (`NaN != NaN`), so
+  `band_statistics`, `raster_statistics`, `histogram_raster`, `stretch_contrast`,
+  `class_areas`, the classifications and the other nodata-aware methods kept the
+  empty pixels. A shared `_is_nodata()` helper now handles NaN nodata and NaN values.
+- `Map.add_raster`: a map holding only a raster crashed in `show()`/`save()`
+  with "Axis limits cannot be NaN or Inf" in a projected map; the raster
+  footprint now feeds the automatic extent.
+- `Map.add_raster`: when the map projection equals the raster CRS (e.g.
+  `ccrs.UTM(30)` and EPSG:32630) the image is drawn without resampling;
+  otherwise it is resampled on a grid as fine as the raster (no more blocky
+  rasters from cartopy's 750-pixel default).
+- `Map`: the "Geodetic latitude/longitude [degree]" axis titles that
+  geopandas >= 1.0 adds are removed when rendering.
+
+### Docs
+- Gallery: `edge_color` replaced by `edgecolor` (deprecated in 3.1.0).
+- Gallery, CO₂ in Europe and women in agriculture in Africa: the map and the
+  class legend now share the same colours (the legend used to be computed
+  separately from a continuous colour scale); the Africa map uses a sequential
+  palette (`YlOrBr`) instead of the qualitative `atomic_clock`.
+
 ## [3.1.0] - 2026-12-08
 
 ### Added

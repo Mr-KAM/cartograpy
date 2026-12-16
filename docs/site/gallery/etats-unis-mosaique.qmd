@@ -94,7 +94,7 @@ m = cp.Map(figsize=(9, 6.5), dpi=600, basemap=False, title="", verbose=False)
 m.set_background_color("#DCEEF2")
 m.add_polygons(
     us, column="color_group", cmap=ListedColormap(palette), categorical=True,
-    edge_color="white", linewidth=1.3, alpha=1.0,
+    edgecolor="white", linewidth=1.3, alpha=1.0,
 )
 m.set_extent([-127, -66, 20, 50])
 m.hide_gridline()

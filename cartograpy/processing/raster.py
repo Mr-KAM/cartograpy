@@ -10,6 +10,24 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+
+def _is_nodata(arr, nodata):
+    """
+    Boolean mask of the nodata pixels of ``arr``.
+
+    Handles a NaN nodata value (``NaN != NaN`` is always True, so a plain
+    ``arr != nodata`` test would keep every pixel) and NaN values in
+    floating-point data.
+    """
+    arr = np.asarray(arr)
+    floating = np.issubdtype(arr.dtype, np.floating)
+    if nodata is None or (isinstance(nodata, (float, np.floating)) and np.isnan(nodata)):
+        return np.isnan(arr) if floating else np.zeros(arr.shape, dtype=bool)
+    mask = arr == nodata
+    if floating:
+        mask |= np.isnan(arr)
+    return mask
+
 class RasterTools:
     """
     Toolbox for raster data processing.
@@ -161,7 +179,7 @@ class RasterTools:
         nodata = self.profile.get("nodata")
         total = int(self.data.size)
         if nodata is not None:
-            count = int(np.sum(self.data == nodata))
+            count = int(np.sum(_is_nodata(self.data, nodata)))
         else:
             count = int(np.sum(np.isnan(self.data))) if np.issubdtype(self.data.dtype, np.floating) else 0
         return {
@@ -401,7 +419,7 @@ class RasterTools:
         for i in range(data.shape[0]):
             band = data[i]
             if nodata is not None:
-                mask_arr = (band != nodata).astype(np.uint8)
+                mask_arr = (~_is_nodata(band, nodata)).astype(np.uint8)
             else:
                 mask_arr = (~np.isnan(band)).astype(np.uint8)
             fillnodata(band, mask=mask_arr,
@@ -432,7 +450,7 @@ class RasterTools:
         for b in bands:
             band = data[b]
             if nodata is not None:
-                valid = band[band != nodata]
+                valid = band[~_is_nodata(band, nodata)]
             else:
                 valid = band[~np.isnan(band)]
             if valid.size == 0:
@@ -441,7 +459,7 @@ class RasterTools:
             if bmax - bmin > 0:
                 band_norm = (band - bmin) / (bmax - bmin) * (vmax - vmin) + vmin
                 if nodata is not None:
-                    band_norm[band == nodata] = nodata
+                    band_norm[_is_nodata(band, nodata)] = nodata
                 data[b] = band_norm
         profile = dict(self.profile)
         profile["dtype"] = "float64"
@@ -669,7 +687,7 @@ class RasterTools:
         band = self.data[band_index].astype("float64")
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            valid = band[band != nodata]
+            valid = band[~_is_nodata(band, nodata)]
         else:
             valid = band[~np.isnan(band)]
         if valid.size == 0:
@@ -694,7 +712,7 @@ class RasterTools:
         band = self.data[band_index].astype("float64").ravel()
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            band = band[band != nodata]
+            band = band[~_is_nodata(band, nodata)]
         else:
             band = band[~np.isnan(band)]
         counts, edges = np.histogram(band, bins=bins)
@@ -721,7 +739,7 @@ class RasterTools:
         band = src.data[band_index].ravel()
         nodata = src.profile.get("nodata")
         if nodata is not None:
-            band = band[band != nodata]
+            band = band[~_is_nodata(band, nodata)]
         if np.issubdtype(band.dtype, np.floating):
             band = band[~np.isnan(band)]
         classes, counts = np.unique(band, return_counts=True)
@@ -776,7 +794,7 @@ class RasterTools:
                 )
                 pixels = band[mask_arr]
                 if nodata is not None:
-                    pixels = pixels[pixels != nodata]
+                    pixels = pixels[~_is_nodata(pixels, nodata)]
                 pixels = pixels[~np.isnan(pixels)]
             except Exception:
                 pixels = np.array([])
@@ -1072,7 +1090,7 @@ class RasterTools:
         pixels = bands.reshape(-1, nb)
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            valid_mask = ~np.any(pixels == nodata, axis=1)
+            valid_mask = ~np.any(_is_nodata(pixels, nodata), axis=1)
         else:
             valid_mask = ~np.any(np.isnan(pixels), axis=1)
         valid_pixels = pixels[valid_mask]
@@ -1134,7 +1152,7 @@ class RasterTools:
         pixels_all = bands.reshape(-1, nb)
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            valid_mask = ~np.any(pixels_all == nodata, axis=1)
+            valid_mask = ~np.any(_is_nodata(pixels_all, nodata), axis=1)
         else:
             valid_mask = ~np.any(np.isnan(pixels_all), axis=1)
         result = np.full(pixels_all.shape[0], -1, dtype="int32")
@@ -1195,7 +1213,7 @@ class RasterTools:
         pixels = bands.reshape(-1, nb)
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            valid_mask = ~np.any(pixels == nodata, axis=1)
+            valid_mask = ~np.any(_is_nodata(pixels, nodata), axis=1)
         else:
             valid_mask = ~np.any(np.isnan(pixels), axis=1)
         result = np.full(pixels.shape[0], -1, dtype="int32")
@@ -1406,7 +1424,7 @@ class RasterTools:
         band = self.data[band_index].astype("float64")
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            valid = band != nodata
+            valid = ~_is_nodata(band, nodata)
         else:
             valid = ~np.isnan(band)
         if method == "minmax":
@@ -1506,7 +1524,7 @@ class RasterTools:
         for i in range(band.shape[0]):
             for j in range(band.shape[1]):
                 val = band[i, j]
-                if skip_nodata and nodata is not None and val == nodata:
+                if skip_nodata and nodata is not None and bool(_is_nodata(np.asarray(val), nodata)):
                     continue
                 if skip_nodata and np.isnan(val):
                     continue
@@ -1556,7 +1574,7 @@ class RasterTools:
         band = self.data[band_index].astype("float64")
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            valid = band[band != nodata]
+            valid = band[~_is_nodata(band, nodata)]
         else:
             valid = band[~np.isnan(band)]
         bmin = valid.min() if valid.size > 0 else 0
@@ -1578,7 +1596,7 @@ class RasterTools:
         band = self.data[band_index].astype("float64")
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            valid = band[band != nodata]
+            valid = band[~_is_nodata(band, nodata)]
         else:
             valid = band[~np.isnan(band)]
         if valid.size == 0:
@@ -1587,7 +1605,7 @@ class RasterTools:
         high = np.percentile(valid, percentile_high)
         stretched = np.clip((band - low) / (high - low) * 255, 0, 255)
         if nodata is not None:
-            stretched[band == nodata] = 0
+            stretched[_is_nodata(band, nodata)] = 0
         profile = dict(self.profile)
         profile["dtype"] = "float64"
         return self._wrap(stretched[np.newaxis, ...], profile)
@@ -1688,7 +1706,7 @@ class RasterTools:
         band = self.data[band_index].astype("float64")
         nodata = self.profile.get("nodata")
         if nodata is not None:
-            band = np.where(band == nodata, np.nan, band)
+            band = np.where(_is_nodata(band, nodata), np.nan, band)
         fig, ax = plt.subplots(figsize=(10, 10))
         im = ax.imshow(band, cmap=colormap)
         plt.colorbar(im, ax=ax, shrink=0.7)
