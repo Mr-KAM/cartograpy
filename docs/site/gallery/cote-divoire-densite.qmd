@@ -78,7 +78,7 @@ m = cp.Map(figsize=(8, 8), dpi=150, basemap=False, title="")
 m.set_background_color("white")
 m.add_polygons_choropleth(
     regions, column_to_plot="log_densite", cmap="YlOrRd",
-    edge_color="black", linewidth=0.5,
+    edgecolor="black", linewidth=0.5,
     show_labels=False, show_colorbar=False,
 )
 m.hide_gridline()

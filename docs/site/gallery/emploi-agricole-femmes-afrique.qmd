@@ -36,8 +36,12 @@ import cartograpy as cp
 from cartograpy.data import WorldBank, Bound
 from cartograpy.styling import load_cmap
 
-my_cmap = "atomic_clock"
-cmap = load_cmap(my_cmap)
+# Valeur continue, du faible au fort : palette SÉQUENTIELLE
+# (atomic_clock, utilisée auparavant, est qualitative)
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+my_cmap = "YlOrBr"
+cmap = plt.get_cmap(my_cmap)
 
 font_title = cp.google_font("Bebas Neue")
 font_text = cp.google_font("Fira Sans", weight="light")
@@ -68,21 +72,23 @@ gdf = africa.merge(df[["iso3", "valeur"]], on="iso3", how="inner")
 
 # --- 4. Carte ---
 m = cp.Map(figsize=(10, 10), title="", dpi=600, basemap=False)
-m.add_polygons_choropleth(
-    gdf, column_to_plot="valeur", cmap=my_cmap, show_colorbar=False,
-)
-
-# Légende en déciles
+# Déciles : la carte et la légende partagent les mêmes couleurs
 n_bins = 10
 bin_edges = np.quantile(gdf["valeur"], np.linspace(0, 1, n_bins + 1))
+colors = [cmap(0.1 + 0.85 * i / (n_bins - 1)) for i in range(n_bins)]
+gdf["classe"] = np.clip(np.digitize(gdf["valeur"], bin_edges[1:-1]), 0, n_bins - 1)
+m.add_polygons(
+    gdf, column="classe", cmap=ListedColormap(colors), categorical=True,
+    edgecolor="white", linewidth=0.4, alpha=1,
+)
 items = [
-    (f"{bin_edges[i]:.0f} - {bin_edges[i + 1]:.0f} %", cmap(i / (n_bins - 1)))
+    (f"{bin_edges[i]:.0f} - {bin_edges[i + 1]:.0f} %", colors[i])
     for i in range(n_bins)
 ]
 m.add_swatch_legend(
     items, xy=(-5, -1),
     rect_width=2, rect_height=3, y_step=3,
-    fontsize=12, color=text_color, edge_color="black", linewidth=0.6,
+    fontsize=12, color=text_color, edgecolor="black", linewidth=0.6,
     font=font_text,
 )
 

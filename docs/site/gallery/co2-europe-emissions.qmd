@@ -62,14 +62,21 @@ background_color = "white"
 # --- Carte de base ---
 m = cp.Map(figsize=(10, 10), dpi=400, basemap=False, title="")
 m.set_background_color(background_color)
-m.add_polygons_choropleth(
+# Classes manuelles : la carte et la légende utilisent les MÊMES couleurs
+from matplotlib.colors import ListedColormap
+value_ranges = [0, 2, 4, 6, 8, 10, 12, 15]
+cmap_obj = cp.load_cmap(my_cmap)
+class_colors = [cmap_obj(k / (len(value_ranges) - 2))
+                for k in range(len(value_ranges) - 1)]
+data["classe"] = pd.cut(data["Total"], value_ranges, labels=False)
+m.add_polygons(
     data,
-    column_to_plot="Total",
-    cmap=my_cmap,
-    edge_color="black",
+    column="classe",
+    cmap=ListedColormap(class_colors),
+    categorical=True,
+    edgecolor="black",
     linewidth=0.5,
-    show_labels=True,
-    show_colorbar=False,
+    alpha=1,
 )
 m.set_extent([-11, 40, 30, 75])
 m.hide_gridline()
@@ -131,19 +138,13 @@ if not lux.empty:
     )
 
 # --- Légende par classes ---
-value_ranges = [0, 2, 4, 6, 8, 10, 12, 15]
 labels = ["0-2 t", "2-4 t", "4-6 t", "6-8 t", "8-10 t", "10-12 t", "12+ t"]
-cmap_obj = cp.load_cmap(my_cmap)
-
-items = [
-    (lab, cmap_obj((value_ranges[i] + value_ranges[i + 1]) / 2 / value_ranges[-1]))
-    for i, lab in enumerate(labels)
-]
+items = list(zip(labels, class_colors))   # mêmes couleurs que la carte
 m.add_swatch_legend(
     items, xy=(35, 70),
     rect_width=2, rect_height=1.5, y_step=1.5,
     fontsize=9, color=text_color,
-    edge_color="black", linewidth=0.6,
+    edgecolor="black", linewidth=0.6,
     font=font_text,
 )
 

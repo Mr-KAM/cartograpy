@@ -2061,6 +2061,20 @@ class Map:
         # Mask NaN values
         raster_data = np.ma.masked_invalid(raster_data)
 
+        # Include the raster footprint in the automatic extent: without it,
+        # a map holding only a raster kept the default world bounds and the
+        # automatic extent failed in projected maps (NaN axis limits).
+        try:
+            import geopandas as gpd
+            from shapely.geometry import box as _box
+            src_crs = raster_crs if raster_crs is not None else "EPSG:4326"
+            footprint = gpd.GeoSeries(
+                [_box(extent[0], extent[2], extent[1], extent[3])], crs=src_crs
+            ).to_crs("EPSG:4326")
+            self._update_bounds(footprint)
+        except Exception as exc:  # pragma: no cover - best effort
+            self._log(f"⚠️  emprise du raster non prise en compte : {exc}")
+
         # Normalization
         if vmin is None:
             vmin = np.nanmin(raster_data)
@@ -2080,6 +2094,19 @@ class Map:
                         f"utilisation de PlateCarree par défaut"
                     )
 
+        # Same CRS as the map (e.g. ccrs.UTM(30) and EPSG:32630): draw in the
+        # map projection directly, so cartopy does not resample the image.
+        # Otherwise, resample on a grid as fine as the raster itself (the
+        # cartopy default, 750 px, made large rasters look blocky).
+        regrid = {}
+        try:
+            if self.ax.projection.equals(data_transform, ignore_axis_order=True):
+                data_transform = self.ax.projection
+            else:
+                regrid["regrid_shape"] = int(min(max(raster_data.shape), 3000))
+        except Exception:
+            pass
+
         # Display the raster
         im = self.ax.imshow(
             raster_data,
@@ -2090,6 +2117,7 @@ class Map:
             vmin=vmin,
             vmax=vmax,
             origin="upper",
+            **regrid,
         )
 
         # Add the colorbar
@@ -2114,6 +2142,7 @@ class Map:
                 "vmin": vmin,
                 "vmax": vmax,
                 "origin": "upper",
+                **regrid,
             }
         }
         self.layers.append(layer_info)
@@ -5839,7 +5868,7 @@ class Map:
             self.ax.set_title(title)
 
         # Automatic extent adjustment
-        if auto_extent and hasattr(self, "_first_layer"):
+        if auto_extent and getattr(self, "_first_layer", False):
             if smart_centering:
                 self._apply_smart_centering()
             else:
@@ -5853,6 +5882,11 @@ class Map:
                     self.bounds[3] + height * margin,
                 ]
                 self.ax.set_extent(extent, crs=ccrs.PlateCarree())
+
+        # geopandas (>= 1.0) names the axes after the CRS ("Geodetic
+        # latitude [degree]"); a map uses gridline labels instead.
+        self.ax.set_xlabel("")
+        self.ax.set_ylabel("")
 
         legend_params = self.legend_params
         if legend and self.legend_elements:
