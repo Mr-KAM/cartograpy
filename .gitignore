@@ -110,3 +110,9 @@ htmlcov/
 # Outputs of examples/ and benchmarks/ scripts
 examples/output/
 benchmarks/output/
+
+# Word files
+~$*
+*.doc
+*.docx
+*.dotx
