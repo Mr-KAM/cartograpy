@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a45b502e70875a8e39aad6b6c3342726.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f73dbb7307418def7ade2aa6b0e8701c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -389,6 +389,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../guides/land-cover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Occupation du sol</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../guides/vector-processing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Traitements vectoriels</span></a>
   </div>
@@ -678,6 +684,10 @@ ul.task-list li input[type="checkbox"] {
 <h4 class="anchored" data-anchor-id="catalogues-stac">Catalogues STAC</h4>
 <p>Recherche et chargement d’imagerie satellite via le standard STAC (SpatioTemporal Asset Catalog) : Microsoft Planetary Computer, AWS Earth Search, Digital Earth Africa, Copernicus Data Space. Utilisé par <code>STAC</code>. Les bandes sont lues directement via <code>rasterio</code> (jamais de téléchargement complet du fichier).</p>
 </section>
+<section id="occupation-du-sol" class="level4">
+<h4 class="anchored" data-anchor-id="occupation-du-sol">Occupation du sol</h4>
+<p>Quatre produits mondiaux lus par <code>LandCover</code>, sans compte ni clé : GHLC v1.2 (OpenGeoHub), Esri / Impact Observatory 10 m, ESA WorldCover et ESA CCI (ce dernier via Planetary Computer). Seuls les blocs qui couvrent la zone sont lus.</p>
+</section>
 </section>
 <section id="ce-qui-a-besoin-du-réseau-et-ce-qui-nen-a-pas-besoin" class="level2">
 <h2 class="anchored" data-anchor-id="ce-qui-a-besoin-du-réseau-et-ce-qui-nen-a-pas-besoin">Ce qui a besoin du réseau : et ce qui n’en a pas besoin</h2>
@@ -746,18 +756,22 @@ ul.task-list li input[type="checkbox"] {
 <td>Oui (catalogue STAC + hrefs des assets), sauf <code>sources()</code></td>
 </tr>
 <tr class="even">
+<td><code>LandCover</code></td>
+<td>Oui (fichiers des producteurs) ; regrouper ou renommer les classes d’une analyse déjà calculée ne relit rien</td>
+</tr>
+<tr class="odd">
 <td><code>google_font()</code> (styling)</td>
 <td>Oui (Google Fonts) : <code>path_font()</code>/<code>local_font()</code> sont locaux</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Map.add_basemap()</code></td>
 <td>Oui (tuiles web via <code>contextily</code>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>WebMap</code> (<code>engine="folium"</code>)</td>
 <td>Non pour la génération de la carte (tuiles chargées côté navigateur), sauf <code>add_wms</code>/<code>add_cog</code>/<code>add_raster</code> sur une URL distante (lues au moment de l’appel Python via <code>rio-tiler</code>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>WebMap</code> (<code>engine="lonboard"</code>/<code>"kepler.gl"</code>)</td>
 <td>Non : rendu local, sauf source de données distante</td>
 </tr>
@@ -844,21 +858,26 @@ Avertissement
 <td>Oui, extra <code>stac</code></td>
 </tr>
 <tr class="odd">
+<td><code>plutovizu</code></td>
+<td>Graphiques de <code>LandCover</code> et <code>LandCoverChange</code></td>
+<td>Oui, extra <code>charts</code></td>
+</tr>
+<tr class="even">
 <td><code>folium</code></td>
 <td><code>WebMap</code> avec <code>engine="folium"</code> (moteur par défaut)</td>
 <td>Oui, extra <code>webmap</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>lonboard</code>, <code>pyarrow</code></td>
 <td><code>WebMap</code> avec <code>engine="lonboard"</code> (rendu GPU deck.gl)</td>
 <td>Oui, extra <code>webmap</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>keplergl</code></td>
 <td><code>WebMap</code> avec <code>engine="kepler.gl"</code></td>
 <td>Oui, extra <code>webmap</code> (Python &lt; 3.13 uniquement : pas de wheel publié)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>rio-tiler</code></td>
 <td><code>WebMap.add_raster()</code>/<code>.add_cog()</code></td>
 <td>Oui, extra <code>webmap</code></td>

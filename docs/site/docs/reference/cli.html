@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a45b502e70875a8e39aad6b6c3342726.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f73dbb7307418def7ade2aa6b0e8701c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -424,6 +424,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../guides/land-cover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Occupation du sol</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../guides/vector-processing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Traitements vectoriels</span></a>
   </div>
@@ -646,6 +652,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#fetch-climate" id="toc-fetch-climate" class="nav-link" data-scroll-target="#fetch-climate"><code>fetch climate</code></a></li>
   <li><a href="#fetch-gee" id="toc-fetch-gee" class="nav-link" data-scroll-target="#fetch-gee"><code>fetch gee</code></a></li>
   <li><a href="#fetch-stac" id="toc-fetch-stac" class="nav-link" data-scroll-target="#fetch-stac"><code>fetch stac</code></a></li>
+  <li><a href="#fetch-landcover" id="toc-fetch-landcover" class="nav-link" data-scroll-target="#fetch-landcover"><code>fetch landcover</code></a></li>
   </ul></li>
   <li><a href="#cartograpy-inspect" id="toc-cartograpy-inspect" class="nav-link" data-scroll-target="#cartograpy-inspect"><code>cartograpy inspect</code></a></li>
   <li><a href="#cartograpy-convert" id="toc-cartograpy-convert" class="nav-link" data-scroll-target="#cartograpy-convert"><code>cartograpy convert</code></a></li>
@@ -764,23 +771,29 @@ Astuce
 </div>
 </div>
 </section>
+<section id="fetch-landcover" class="level3">
+<h3 class="anchored" data-anchor-id="fetch-landcover"><code>fetch landcover</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> fetch landcover CIV <span class="at">--year</span> 2024 <span class="at">--lang</span> fr <span class="at">-o</span> civ_2024.tif</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> fetch landcover <span class="at">--bbox</span><span class="op">=</span>-5.45,6.6,-5.1,6.95 <span class="at">--source</span> esri <span class="at">--year</span> 2025 <span class="at">-o</span> yakro.csv</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Occupation du sol d’un pays (nom ou code ISO), d’un fichier vectoriel ou d’une emprise (<code>LandCover</code>). Un <code>.tif</code> contient la carte (noms et couleurs des classes inclus), un <code>.csv</code> la superficie de chaque classe. <code>--source</code> : <code>ghlc</code>, <code>esri</code>, <code>worldcover</code> ou <code>esa_cci</code> ; <code>--level 2</code> pour les classes détaillées.</p>
+</section>
 </section>
 <section id="cartograpy-inspect" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-inspect"><code>cartograpy inspect</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect landcover.tif</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect frontieres.gpkg</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect landcover.tif</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect frontieres.gpkg</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Affiche les métadonnées d’un fichier géospatial (type, format, couches, CRS, emprise…) via <code>describe()</code>. Voir <a href="../reference/data.html#describe">Reference data</a>.</p>
 </section>
 <section id="cartograpy-convert" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-convert"><code>cartograpy convert</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert data.shp data.gpkg</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert points.geojson points.csv</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert data.shp data.gpkg</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert points.geojson points.csv</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Charge <code>SRC</code> (<code>load()</code>) et réenregistre en <code>DST</code> (<code>save()</code>), le format de sortie étant déduit de l’extension de <code>DST</code>.</p>
 </section>
 <section id="cartograpy-map" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-map"><code>cartograpy map</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map regions.gpkg <span class="at">--column</span> population <span class="at">-o</span> population.png</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map landcover.tif <span class="at">-o</span> landcover.png <span class="at">--title</span> <span class="st">"Occupation du sol"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map regions.gpkg <span class="at">--column</span> population <span class="at">-o</span> population.png</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map landcover.tif <span class="at">-o</span> landcover.png <span class="at">--title</span> <span class="st">"Occupation du sol"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Rendu rapide en une commande : <code>Map()</code> + <code>add_layer()</code> (+ <code>column</code> pour une choroplèthe) + <code>save()</code>. Pour un contrôle fin (projection, légende, mise en page), utilisez directement <code>Map</code> en Python — voir <a href="../reference/mapper.html">Reference mapper</a>.</p>
 <ul>
 <li><code>--column</code> : colonne pour une carte choroplèthe (vecteur uniquement).</li>
@@ -790,8 +803,8 @@ Astuce
 </section>
 <section id="cartograpy-doctor" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-doctor"><code>cartograpy doctor</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> doctor</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Diagnostique l’environnement GIS : version de Python, des bibliothèques C sous-jacentes (GDAL, PROJ, GEOS via <code>rasterio</code>/<code>pyproj</code>/<code>shapely</code>), des dépendances cœur (<code>rasterio</code>, <code>geopandas</code>, <code>cartopy</code>), des paquets des extras optionnels (<code>webmap</code>, <code>osm</code>, <code>worldbank</code>, <code>gee</code>, <code>stac</code>) avec l’extra à installer s’ils manquent, et de <code>earthengine-api</code> (installation + authentification <code>ee.Authenticate()</code>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> doctor</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Diagnostique l’environnement GIS : version de Python, des bibliothèques C sous-jacentes (GDAL, PROJ, GEOS via <code>rasterio</code>/<code>pyproj</code>/<code>shapely</code>), des dépendances cœur (<code>rasterio</code>, <code>geopandas</code>, <code>cartopy</code>), des paquets des extras optionnels (<code>webmap</code>, <code>osm</code>, <code>worldbank</code>, <code>gee</code>, <code>stac</code>, <code>charts</code>) avec l’extra à installer s’ils manquent, et de <code>earthengine-api</code> (installation + authentification <code>ee.Authenticate()</code>).</p>
 <pre><code>Cartograpy 3.1.0
 
 [OK] Python 3.12.13
