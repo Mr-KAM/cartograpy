@@ -13,6 +13,8 @@ from .worldbank import WorldBank
 from .climate import Climate
 from .gee import Gee
 from .stac import STAC, STACResults
+from .landcover import LandCover
+from .landcover_change import LandCoverChange
 
 __all__ = [
     "load", "save", "describe", "list_geofiles",
@@ -25,4 +27,5 @@ __all__ = [
     "Climate",
     "Gee",
     "STAC", "STACResults",
+    "LandCover", "LandCoverChange",
 ]

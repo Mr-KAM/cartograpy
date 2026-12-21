@@ -123,6 +123,18 @@ sur le COG distant : pour une grande emprise ou des bandes à pleine résolution
 commande peut prendre plusieurs dizaines de secondes selon la bande passante.
 :::
 
+### `fetch landcover`
+
+```bash
+cartograpy fetch landcover CIV --year 2024 --lang fr -o civ_2024.tif
+cartograpy fetch landcover --bbox=-5.45,6.6,-5.1,6.95 --source esri --year 2025 -o yakro.csv
+```
+
+Occupation du sol d'un pays (nom ou code ISO), d'un fichier vectoriel ou d'une
+emprise (`LandCover`). Un `.tif` contient la carte (noms et couleurs des classes
+inclus), un `.csv` la superficie de chaque classe. `--source` : `ghlc`, `esri`,
+`worldcover` ou `esa_cci` ; `--level 2` pour les classes détaillées.
+
 ## `cartograpy inspect`
 
 ```bash
@@ -167,7 +179,7 @@ cartograpy doctor
 Diagnostique l'environnement GIS : version de Python, des bibliothèques C sous-jacentes
 (GDAL, PROJ, GEOS via `rasterio`/`pyproj`/`shapely`), des dépendances cœur
 (`rasterio`, `geopandas`, `cartopy`), des paquets des extras optionnels
-(`webmap`, `osm`, `worldbank`, `gee`, `stac`) avec l'extra à installer s'ils
+(`webmap`, `osm`, `worldbank`, `gee`, `stac`, `charts`) avec l'extra à installer s'ils
 manquent, et de `earthengine-api` (installation + authentification `ee.Authenticate()`).
 
 ```

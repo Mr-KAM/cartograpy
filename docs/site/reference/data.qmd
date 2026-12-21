@@ -539,14 +539,15 @@ bbox_abidjan = [-4.10, 5.25, -3.85, 5.40]
 s2 = gee.get_sentinel2(bbox_abidjan, "2024-01-01", "2024-03-01", cloud=0.15)
 ```
 
-### `download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True)`
+### `download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True, reducer=None)`
 
 ```python
-download(data, bbox=None, filename: str = "image.tif", scale: int = 10, crs: str = "EPSG:4326", bands: list[str] | None = None, output_dir: str = ".", mosaic_col: bool = True) -> Path
+download(data, bbox=None, filename: str = "image.tif", scale: int = 10, crs: str = "EPSG:4326", bands: list[str] | None = None, output_dir: str = ".", mosaic_col: bool = True, reducer: str | None = None) -> Path
 ```
 
 - **`data`** (`ee.Image` ou `ee.ImageCollection`, requis) : à exporter : une collection est réduite en médiane (ou mosaïquée si `mosaic_col=False`) avant export.
 - **`bbox`** (optionnel) : région d'export : nécessaire si `data` n'est pas déjà découpée sur une zone.
+- **`reducer`** (optionnel) : `"median"`, `"mean"`, `"min"`, `"max"`, `"mode"`, `"first"` ou `"mosaic"`. Pour une carte de classes, prenez `"mode"` ou `"mosaic"` : la médiane invente des codes.
 - **`filename`** (`str`, défaut `"image.tif"`) : nom du fichier de sortie.
 - **`scale`** (`int`, défaut `10`) : résolution en mètres (10 pour S2, 30 pour L9/SRTM).
 - **`crs`** (`str`, défaut `"EPSG:4326"`), **`bands`** (optionnel), **`output_dir`** (`str`, défaut `"."`).
@@ -645,7 +646,9 @@ images = stac.search(
 | `best(sort_by="eo:cloud_cover")` | Nouveau `STACResults` ne contenant que l'élément avec la plus petite valeur de `sort_by` (les éléments sans cette propriété sont classés derniers). |
 | `assets()` | `DataFrame` (`key`, `common_name`, `media_type`, `href`) des assets disponibles sur le premier élément. |
 | `to_dataframe()` | Résumé des éléments trouvés (`id`, `datetime`, `cloud_cover`, `collection`). |
-| `load(bands, bbox=None)` | Charge les bandes demandées en `RasterTools`, empilées dans l'ordre. `bands` accepte des clés d'asset exactes (`"B04"`) ou des noms communs de l'extension STAC `eo` (`"red"`, `"nir"`). Nécessite un seul élément (`.best()` d'abord). `bbox` restreint optionnellement la lecture à une fenêtre (au lieu de la scène entière). |
+| `filter_year(year)` | Garde les éléments de l'année demandée. Une recherche sur une année renvoie aussi l'élément de l'année précédente, qui se termine le 1er janvier. |
+| `classes(band=None)` | Légende publiée avec les éléments (cartes d'occupation du sol) : `DataFrame` (`value`, `name`, `color`). |
+| `load(bands, bbox=None, mosaic=False, crs=None, resolution=None, resampling="nearest")` | Charge les bandes demandées en `RasterTools`, empilées dans l'ordre. `bands` accepte des clés d'asset exactes (`"B04"`) ou des noms communs de l'extension STAC `eo` (`"red"`, `"nir"`). Nécessite un seul élément (`.best()` d'abord). `bbox` restreint optionnellement la lecture à une fenêtre (au lieu de la scène entière). `mosaic=True` assemble toutes les tuiles sur `bbox`, y compris dans des zones UTM différentes ; `crs` et `resolution` (dans l'unité du CRS) définissent alors la grille. |
 
 ```python
 best = images.best()
@@ -663,6 +666,54 @@ au préalable.
 
 `stac.sources()` retourne un `DataFrame` (`name`, `url`, `description`) listant les 4 catalogues prédéfinis.
 
+## `LandCover` et `LandCoverChange`
+
+Occupation du sol : téléchargement, statistiques, cartes et analyse
+multitemporelle. Le guide [Occupation du sol](../guides/land-cover.qmd) montre
+l'usage complet.
+
+### `LandCover(source="ghlc", level=1, lang="en", classes=None, colors=None)`
+
+| `source` | Produit | Résolution | Années | Classes (`level=1` / `2`) |
+|---|---|---|---|---|
+| `"ghlc"` | GHLC v1.2 (OpenGeoHub) | 30 m (10 m en 2020) | 2020–2024 | 10 / 44, dont cacao, hévéa, palmier |
+| `"esri"` | Esri / Impact Observatory | 10 m | 2017–2025 | 9 |
+| `"worldcover"` | ESA WorldCover | 10 m | 2020, 2021 | 11 |
+| `"esa_cci"` | ESA CCI / C3S (extra `stac`) | 300 m | 1992–2020 | 10 / 37 |
+
+Chaque source a sa légende et ses couleurs officielles. `lang="fr"` donne les noms
+en français. `classes` et `colors` regroupent dès la création (voir `group()`).
+
+Une **zone** est un nom de pays ou code ISO, un fichier vectoriel, un
+`GeoDataFrame`, une géométrie shapely (longitude/latitude) ou
+`[ouest, sud, est, nord]`.
+
+| Méthode | Description |
+|---|---|
+| `sources()` | `DataFrame` des produits : années, résolution, licence, citation. |
+| `legend()` | Classes courantes : `value`, `name`, `color`, `codes` du produit. |
+| `group(mapping, colors=None, others="keep")` | Réunit des classes : `{"Cultures pérennes": ["Cacao", "Hévéa", 9]}`. `others="drop"` écarte les autres classes, un autre texte les réunit sous ce nom. |
+| `rename(mapping)` / `set_colors(mapping)` | Renomme ou recolore des classes. |
+| `download(zone, year=None, path=None, resolution=None, crs=None)` | `RasterTools` découpé à la zone ; GeoTIFF avec noms et couleurs si `path`. |
+| `statistics(zone, year=None, output="dataframe", unit="km2", resolution=None)` | Superficie et part de chaque classe. `output` : `"dataframe"`, `"pie"` ou `"bar"`. |
+| `plot(zone, year=None, title=None, resolution=None, …)` | Carte de la zone (`Map` modifiable). |
+| `multitemporal(zone, years, resolution=None)` | Analyse de 2 ou 3 dates (`LandCoverChange`). |
+
+`group()`, `rename()` et `set_colors()` renvoient un **nouvel** objet.
+
+### `LandCoverChange`
+
+| Méthode | Description |
+|---|---|
+| `areas(unit="km2")` | Superficie de chaque classe à chaque date. |
+| `statistics(unit="km2")` | Par classe et par période : `net_change`, `speed`, `change_rate`, `annual_rate`, `gain`, `loss`, `stable`. |
+| `summary(unit="km2")` | Superficie totale changée et vitesse, toutes classes réunies. |
+| `transitions(start=None, end=None, output="dataframe", unit="km2", percent=False)` | Matrice de transition (`"heatmap"` pour un graphique). |
+| `chart(kind="sankey", unit="km2", min_share=0)` | `"sankey"`, `"bar"`, `"line"`, `"gain_loss"` ou `"rate"`. |
+| `plot(orientation="horizontal", path=None, …)` | Cartes des dates côte à côte ou l'une sous l'autre, légende commune. |
+| `plot_changes(focus=None, pairs="consecutive", …)` | Cartes des changements 2 à 2 ; `focus="Forêts et boisements"` montre pertes, gains et stabilité d'une classe. |
+| `group()`, `rename()`, `set_colors()` | Comme `LandCover`, sans relire les données. |
+
 ## Organisation
 
 `cartograpy.data` est un sous-package, un fichier par responsabilité :
@@ -679,5 +730,6 @@ au préalable.
 | `climate.py` | `Climate` |
 | `gee.py` | `Gee` |
 | `stac.py` | `STAC`, `STACResults` |
+| `landcover.py`, `landcover_change.py` | `LandCover`, `LandCoverChange` |
 
 Tout reste importable depuis `cartograpy.data` directement (`from cartograpy.data import GeoBoundaries`) : l'organisation en fichiers est un détail d'implémentation, pas une API à connaître.

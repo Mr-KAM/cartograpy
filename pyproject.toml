@@ -79,11 +79,15 @@ export = [
     "rlPyCairo>=0.4",
     "svglib>=1.5",
 ]
+# Charts of LandCover statistics (pie, bar, Sankey...)
+charts = [
+    "plutovizu>=0.2",
+]
 hexgrid = [
     "geohexgrid>=3.0",
 ]
 all = [
-    "cartograpy[osm,worldbank,gee,stac,webmap,styling,export,hexgrid]",
+    "cartograpy[osm,worldbank,gee,stac,webmap,styling,export,hexgrid,charts]",
 ]
 notebook = [
     "jupyter>=1.1.1",
