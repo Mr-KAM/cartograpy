@@ -23,6 +23,11 @@ boundaries to the final static map, ready to export, anywhere in the world.
   indicators, weather/climate series (NASA POWER), Google Earth Engine
   imagery, or STAC catalogs (Planetary Computer, AWS Earth Search…) in one
   line; results returned as `GeoDataFrame`/`DataFrame`/`RasterTools`.
+- **Land cover**: global land cover maps without account or key (GHLC,
+  Esri, ESA WorldCover, ESA CCI) with their official legends; statistics,
+  maps and change analysis over 2 or 3 dates (`LandCover`). Classify your
+  own satellite image from training areas drawn in a notebook or a tkinter
+  window (`ROI`, `LandCover.from_image`), with an accuracy assessment.
 - **Processing**: import/export all common formats (Shapefile, GeoJSON, KML,
   GPX, GPKG, CSV, Parquet…), reproject, clip, merge, compute centroids,
   joins, and dynamic attributes (`VectorTools`, `RasterTools`); automatic
