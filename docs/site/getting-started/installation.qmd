@@ -128,6 +128,7 @@ optionnels, à ajouter selon vos besoins :
 | `gee` | `Gee` (Google Earth Engine) | `earthengine-api`, `geemap` |
 | `stac` | `STAC` (Planetary Computer…) | `pystac-client`, `planetary-computer` |
 | `charts` | Graphiques de `LandCover` (circulaire, bâtons, Sankey…) | `plutovizu` |
+| `classification` | `LandCover.from_image`, `ROI.edit()` | `scikit-learn`, `ipyleaflet`, `ipywidgets` |
 | `webmap` | `WebMap` | `folium`, `lonboard`, `pyarrow`, `keplergl` (Python < 3.13), `rio-tiler` |
 | `all` | tout ce qui précède | |
 

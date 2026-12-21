@@ -21,6 +21,16 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   maps, maps of the changes, net change, speed, annual rate, gains and losses,
   transition matrix, and Sankey, bar, line, gain/loss and rate charts. Optional filters
   against false changes: `min_patch` (hectares) and `temporal_filter` (3 dates).
+- `LandCover.from_image()`: land cover map of a satellite image (one or several bands)
+  from training areas, with random forest, SVM, gradient boosting or any scikit-learn
+  classifier, spectral indices and local texture. Read and classified by blocks. Whole
+  areas are kept for validation: `accuracy()` gives producer's and user's accuracy, F1,
+  overall accuracy, kappa and the confusion matrix. `LandCover.from_raster()` opens a
+  classified raster and `LandCover.compare()` compares 2 or 3 maps made from images.
+- `ROI`: training areas (classes, colors, points and polygons) drawn on the image in a
+  notebook (`edit()`) or in a tkinter window (`gui()`, `cartograpy roi`), or imported from
+  GeoPackage, GeoJSON, Shapefile or CSV.
+- Extra `classification` (scikit-learn, ipyleaflet, ipywidgets).
 - Extra `charts` (plutovizu), only needed for the charts of `LandCover`.
 - `cartograpy fetch landcover`.
 - `STACResults.load(mosaic=True)` assembles tiles, also across UTM zones;
@@ -60,6 +70,11 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   and raises an error for rasters on different grids.
 
 ### Fixed
+- `RasterTools.supervised_classification()`, `train_classifier()` and
+  `accuracy_assessment()` accept class names (they raised an error) and reproject the
+  samples to the CRS of the raster; samples that cannot be used are reported instead of
+  being silently skipped, and an unknown `method` raises an error instead of running a
+  random forest. A point is now always the pixel that contains it.
 - `RasterTools.post_classification_comparison()` gave the same code to different
   transitions when a class code exceeded 99 (10 -> 190 and 11 -> 90): the base is now
   1000 in that case (`result.transition_base`).

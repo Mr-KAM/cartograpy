@@ -714,6 +714,45 @@ Une **zone** est un nom de pays ou code ISO, un fichier vectoriel, un
 | `plot_changes(focus=None, pairs="consecutive", …)` | Cartes des changements 2 à 2 ; `focus="Forêts et boisements"` montre pertes, gains et stabilité d'une classe. |
 | `group()`, `rename()`, `set_colors()` | Comme `LandCover`, sans relire les données. |
 
+## `ROI` et `LandCoverMap` : classer une image
+
+Zones d'entraînement et cartes faites à partir d'une image satellite (extra
+`classification`). Usage complet : [Classer une image satellite](../guides/image-classification.qmd).
+
+### `ROI(image=None, bands=None, classes=None)`
+
+| Méthode | Description |
+|---|---|
+| `edit(image=None, bands=None, height=560, lang="fr")` | Éditeur interactif dans un notebook. |
+| `gui(image=None, bands=None, lang="fr")` | Même éditeur dans une fenêtre tkinter ; renvoie la ROI à la fermeture. |
+| `add_class(name, color=None, class_id=None)`, `remove_class()`, `rename_class()`, `set_color()` | Gestion des classes. |
+| `add(name, geometry, crs=4326)`, `remove(index)`, `undo()` | Gestion des zones (points ou polygones). |
+| `classes` | `DataFrame` des classes, avec le nombre de points et de polygones. |
+| `ROI.from_file(path, class_column=None, x=None, y=None, crs=None)` | Import : GeoPackage, GeoJSON, Shapefile, CSV. |
+| `ROI.from_gdf(gdf, class_column=None)` / `to_gdf(crs=4326)` | Depuis et vers un `GeoDataFrame`. |
+| `save(path, crs=4326)` | Export selon l'extension. |
+
+### Créer une carte
+
+| Méthode de `LandCover` | Description |
+|---|---|
+| `from_image(image, roi, method="random_forest", bands=None, indices=(), band_names=None, texture=False, validation=0.3, buffer=None, class_column=None, max_pixels=5000, year=None, title=None, lang="en", random_state=0, **options)` | Classification supervisée. `indices` : `ndvi`, `gndvi`, `ndre`, `ndwi`, `mndwi`, `ndmi`, `ndbi`, `nbr`. `options` va au classificateur (`n_estimators=500`). |
+| `from_raster(path, classes=None, colors=None, year=None)` | Ouvre un raster déjà classé (uint8, 0 = sans donnée). |
+| `compare({2020: carte1, 2024: carte2}, min_patch=None, temporal_filter=False)` | Compare 2 ou 3 cartes (`LandCoverChange`). |
+
+Les bandes sont numérotées à partir de 1.
+
+### `LandCoverMap`
+
+Les méthodes de `LandCover`, avec une zone facultative (toute l'image par défaut), plus :
+
+| Méthode | Description |
+|---|---|
+| `accuracy(reference=None, output="dataframe", buffer=None)` | Précision par classe (producteur, utilisateur, F1) ou matrice de confusion (`"matrix"`) ; précision globale et kappa dans `.attrs`. |
+| `training` | ROI et pixels utilisés pour chaque classe. |
+| `save(path)` | GeoTIFF avec noms et couleurs des classes. |
+| `model`, `features` | Classificateur entraîné et ses variables. |
+
 ## Organisation
 
 `cartograpy.data` est un sous-package, un fichier par responsabilité :
@@ -730,6 +769,7 @@ Une **zone** est un nom de pays ou code ISO, un fichier vectoriel, un
 | `climate.py` | `Climate` |
 | `gee.py` | `Gee` |
 | `stac.py` | `STAC`, `STACResults` |
-| `landcover.py`, `landcover_change.py` | `LandCover`, `LandCoverChange` |
+| `landcover.py`, `landcover_change.py`, `landcover_image.py` | `LandCover`, `LandCoverChange`, `LandCoverMap` |
+| `roi.py` | `ROI` |
 
 Tout reste importable depuis `cartograpy.data` directement (`from cartograpy.data import GeoBoundaries`) : l'organisation en fichiers est un détail d'implémentation, pas une API à connaître.

@@ -27,7 +27,7 @@ cp.__version__   # ex. "3.1.0"
 ## Objets majeurs
 
 - `Map`, `Map2D`, `WebMap`, `SituationMap`, `Layout`
-- `GeoBoundaries`, `Bound`, `Geocoder`, `OSM`, `Hydro`, `DEM`, `DEMDownloadError`, `WorldBank`, `Climate`, `Gee`, `STAC`, `STACResults`, `LandCover`, `LandCoverChange`
+- `GeoBoundaries`, `Bound`, `Geocoder`, `OSM`, `Hydro`, `DEM`, `DEMDownloadError`, `WorldBank`, `Climate`, `Gee`, `STAC`, `STACResults`, `LandCover`, `LandCoverChange`, `LandCoverMap`, `ROI`
 - `VectorTools`, `RasterTools`
 - `Project`
 

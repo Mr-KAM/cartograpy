@@ -139,8 +139,9 @@ Liste complète des méthodes par famille : [Reference RasterTools](/reference/r
 
 ::: {.callout-warning}
 `unsupervised_classification`, `supervised_classification`, `train_classifier` et
-`predict_raster_classes` nécessitent `scikit-learn`, non inclus dans les
-dépendances cœur de cartograpy.
+`predict_raster_classes` nécessitent `scikit-learn` (`pip install 'cartograpy[classification]'`).
+Pour une carte complète (validation, légende, statistiques), voir
+[Classer une image satellite](image-classification.qmd).
 :::
 
 ## Aller plus loin

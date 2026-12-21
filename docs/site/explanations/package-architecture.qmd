@@ -33,7 +33,8 @@ lignes et mélangé plusieurs responsabilités indépendantes dans un seul fichi
   `osm.py` (`OSM`), `hydro.py` (`Hydro`), `dem.py` (`DEM`), `worldbank.py` (`WorldBank`),
   `climate.py` (`Climate`, NASA POWER), `gee.py` (`Gee`), `stac.py` (`STAC`,
   `STACResults` : catalogues STAC), `landcover.py` (`LandCover`) et
-  `landcover_change.py` (`LandCoverChange`) : occupation du sol, plus `_optional.py`/`_types.py`
+  `landcover_change.py` (`LandCoverChange`) : occupation du sol, `landcover_image.py`
+  (`LandCoverMap`) et `roi.py` (`ROI`) : classification d'images, plus `_optional.py`/`_types.py`
   pour le code partagé en interne.
 - `cartograpy/processing/` : `vector.py` (fonctions vectorielles + `VectorTools`) et
   `raster.py` (`RasterTools`).

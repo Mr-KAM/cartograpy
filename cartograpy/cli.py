@@ -293,6 +293,27 @@ def fetch_landcover(zone, bbox, source, year, level, lang, resolution, output):
 
 
 @cli.command()
+@click.argument("image")
+@click.option("-r", "--roi", "existing", default=None, help="Training areas to complete (vector file or CSV).")
+@click.option("--bands", default=None, help="Bands displayed, e.g. 4,3,2 or 1.")
+@click.option("-o", "--output", default=None, help="File written when the window is closed (default: ask in the window).")
+@click.option("--lang", type=click.Choice(["fr", "en"]), default="fr", show_default=True)
+def roi(image, existing, bands, output, lang):
+    """Opens a window to draw training areas on IMAGE (tkinter)."""
+    from cartograpy.data import ROI
+
+    try:
+        shown = [int(b) for b in bands.split(",")] if bands else None
+    except ValueError:
+        raise click.UsageError("--bands expects numbers, e.g. 4,3,2.") from None
+    areas = ROI.from_file(existing) if existing else ROI()
+    areas.gui(image, shown, lang=lang)
+    if output and len(areas):
+        areas.save(output)
+        click.echo(f"OK: {len(areas)} area(s) -> {output}")
+
+
+@cli.command()
 @click.argument("path")
 def inspect(path):
     """Prints metadata (layers, CRS, bounds...) for a geospatial file."""
@@ -339,6 +360,7 @@ OPTIONAL_EXTRAS = {
     "gee": ["earthengine-api", "geemap"],
     "stac": ["pystac-client", "planetary-computer"],
     "charts": ["plutovizu"],
+    "classification": ["scikit-learn", "ipyleaflet", "ipywidgets"],
     # keplergl is only declared for Python < 3.13 (no wheels yet)
     "webmap": ["folium", "lonboard", "pyarrow", "rio-tiler"] + (["keplergl"] if sys.version_info < (3, 13) else []),
 }

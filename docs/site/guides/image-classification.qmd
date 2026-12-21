@@ -1,0 +1,144 @@
+---
+title: "Classer une image satellite"
+description: "Dessiner des zones d'entraînement (ROI) et produire une carte d'occupation du sol."
+---
+
+`LandCover.from_image()` produit une carte d'occupation du sol à partir d'une image
+satellite (une ou plusieurs bandes) et de **zones d'entraînement** (ROI) : des points
+ou des polygones dont vous connaissez la classe.
+
+```bash
+pip install 'cartograpy[classification]'
+```
+
+## 1. Créer les ROI
+
+### Dans un notebook
+
+```python
+import cartograpy as cp
+
+roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2))    # bandes affichées en rouge, vert, bleu
+roi.edit()
+```
+
+![L'éditeur dans JupyterLab](../assets/roi-notebook.png)
+
+1. Donnez un nom à la classe, choisissez sa couleur, puis **Ajouter**.
+2. Outil **Point** : cliquez sur la carte. Outil **Polygone** : prenez l'outil de
+   dessin à gauche de la carte, cliquez les sommets et refermez sur le premier.
+3. **Supprimer** enlève la zone cliquée, **Annuler** revient en arrière.
+
+L'objet `roi` se met à jour pendant que vous travaillez : pas besoin d'enregistrer
+pour lancer la classification dans la cellule suivante.
+
+### Dans une fenêtre (tkinter)
+
+```python
+roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2)).gui()   # rend la main à la fermeture
+```
+
+ou, depuis le terminal : `cartograpy roi sentinel2.tif --bands 4,3,2 -o roi.gpkg`
+
+![La fenêtre tkinter](../assets/roi-tkinter.png)
+
+La molette zoome, le bouton droit déplace l'image, un double-clic ferme le polygone.
+Sous Linux, tkinter s'installe avec `sudo apt install python3-tk`.
+
+### Dans le code
+
+```python
+roi = cp.ROI(classes={"Cacao": "#6e4b3a", "Forêt": "#1b7837"})
+roi.add("Cacao", (-5.28, 6.82))                 # longitude, latitude
+roi.add("Forêt", mon_polygone, crs=32630)
+```
+
+## 2. Importer ou enregistrer les ROI
+
+```python
+roi.save("roi.gpkg")                            # ou .geojson, .shp, .csv
+roi = cp.ROI.from_file("roi.gpkg")
+roi = cp.ROI.from_file("parcelles.shp", class_column="culture")
+roi = cp.ROI.from_file("terrain.csv", x="X", y="Y", crs=32630)
+roi.to_gdf()                                    # GeoDataFrame
+```
+
+| Colonne | Contenu |
+|---|---|
+| `class_id` | code de la classe dans la carte (1 à 250) |
+| `class` | nom de la classe |
+| `color` | couleur (`#6e4b3a`) |
+| `geometry` | point ou polygone, en longitude/latitude (EPSG:4326) |
+
+Le **GeoPackage** est conseillé : il garde points et polygones ensemble. Un CSV ne
+garde que des points (`class_id, class, color, x, y`) ; à l'import, seules la classe et
+les coordonnées sont nécessaires.
+
+## 3. Classer l'image
+
+```python
+carte = cp.LandCover.from_image(
+    "sentinel2.tif", roi,                       # ou "roi.gpkg", ou un GeoDataFrame
+    indices=["ndvi", "mndwi", "ndbi"],          # facultatif
+    band_names={"green": 2, "red": 3, "nir": 4, "swir1": 5},
+    buffer=15,                                  # points élargis à 15 m
+    year=2024, lang="fr",
+)
+carte.plot(percent=True).save("carte.png")
+carte.statistics(output="pie").save("parts.png")
+carte.save("carte.tif")                         # avec noms et couleurs des classes
+```
+
+- **`method`** : `"random_forest"` (défaut), `"gradient_boosting"`, `"svm"` (précis avec
+  peu d'échantillons, mais lent sur une grande image), ou un classificateur scikit-learn.
+- **`buffer`** : sans lui, un point vaut le seul pixel qui le contient.
+- **`texture=True`** : ajoute la moyenne et l'écart-type du voisinage (5 × 5 pixels).
+  Presque indispensable avec **une seule bande**, où les classes se confondent.
+- **Bandes dans des fichiers séparés** : passez une liste, `["B02.tif", "B03.tif", "B11.tif"]`.
+  Elles sont mises sur la grille de la première.
+
+`group()`, `rename()`, `set_colors()`, `download()` marchent comme pour les
+[cartes mondiales](land-cover.qmd). `cp.LandCover.from_raster("carte.tif")` rouvre une
+carte enregistrée.
+
+## 4. Mesurer la précision
+
+```python
+carte.accuracy()                     # par classe : producteur, utilisateur, F1
+carte.accuracy().attrs               # précision globale et kappa
+carte.accuracy(output="matrix")      # matrice de confusion
+carte.accuracy("terrain_2024.gpkg")  # avec des ROI indépendantes
+carte.training                       # ROI et pixels utilisés par classe
+```
+
+Par défaut, 30 % des ROI de chaque classe sont mises de côté (`validation=0.3`) et ne
+servent jamais à l'entraînement. Ce sont des ROI **entières** : des pixels voisins se
+ressemblent, et les partager entre les deux lots surestimerait la précision.
+
+::: {.callout-warning}
+## Pour une précision honnête
+
+- Dessinez au moins 10 ROI par classe, réparties sur toute l'image : deux points
+  voisins dans la même parcelle n'apportent presque rien, et faussent la validation.
+- La précision obtenue décrit vos ROI, pas toute la carte. Pour une publication,
+  utilisez un échantillon de validation tiré au hasard et vérifié sur le terrain.
+- Une classe oubliée (nuages, sol nu…) est forcément rangée dans une autre.
+:::
+
+## 5. Comparer deux dates
+
+```python
+c2020 = cp.LandCover.from_image("s2_2020.tif", "roi_2020.gpkg", lang="fr")
+c2024 = cp.LandCover.from_image("s2_2024.tif", "roi_2024.gpkg", lang="fr")
+
+evo = cp.LandCover.compare({2020: c2020, 2024: c2024}, min_patch=0.5)
+evo.plot(path="deux_dates.png")
+evo.statistics(unit="ha")
+evo.chart("sankey").save("sankey.png")
+```
+
+Les classes sont rapprochées par leur nom. Les erreurs des deux cartes s'ajoutent :
+`min_patch` écarte les petites taches isolées.
+
+L'exemple complet, avec une image Sentinel-2 de Yamoussoukro, est dans
+`examples/classify_image.py`.

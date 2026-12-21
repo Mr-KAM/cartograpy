@@ -58,6 +58,7 @@ class Source:
     geographic: bool = True
     unusable: Tuple[int, ...] = ()  # codes that are not a land cover (clouds): ignored in change analysis
     notes: str = ""
+    files: Tuple[Tuple[int, Tile], ...] = ()  # maps made from images: (year, file)
 
     def legend(self, level: int, lang: str) -> Tuple[LegendClass, ...]:
         """Classes of a level: 1 (groups) or 2 (all the classes of the product)."""
@@ -75,6 +76,8 @@ class Source:
 
     def tiles(self, bounds: Tuple[float, float, float, float], year: int, resolution: float) -> List[Tile]:
         """Files covering ``bounds`` (longitude/latitude) for one year."""
+        if self.files:
+            return [t for y, t in self.files if y == year]
         return _TILES[self.key](bounds, year, resolution)
 
     def lut(self, resolution: float) -> np.ndarray:
