@@ -23,8 +23,9 @@ class SituationMap:
 
     Parameters:
     -----------
-    figsize : tuple
-        Figure size
+    figsize : tuple, str or dict
+        Figure size: (width, height) in inches, a paper format ("A4"...,
+        landscape) or {"paper": "A4", "orientation": "portrait"}
     title : str
         Main map title
     projection : cartopy.crs
@@ -47,6 +48,14 @@ class SituationMap:
         Resolution
     verbose : bool
         Display information messages
+    inset_extent : tuple, optional
+        (xmin, xmax, ymin, ymax) in degrees to crop the inset (e.g.
+        ``(-20, 55, -36, 38)`` for Africa). Default: whole world.
+    layout : str
+        "inset" (default): main map with one inset, as above.
+        "chain": returns a :class:`ChainSituationMap`, 1 to 4 context boxes
+        linked by arrows plus a large main map (see its documentation for
+        the parameters it takes).
 
     Example:
     --------
@@ -54,7 +63,20 @@ class SituationMap:
     >>> sm.add_main_layer(gdf_civ, facecolor="khaki")
     >>> sm.set_inset_box_from_gdf(gdf_civ)
     >>> sm.show()
+
+    >>> csm = SituationMap(layout="chain", title="Zone d'étude")
+    >>> csm.add_context(africa, highlight=civ, title="Afrique")
+    >>> csm.add_main_layer(districts, label_column="shapeName")
+    >>> csm.save("carte.png")
     """
+
+    def __new__(cls, *args, layout="inset", **kwargs):
+        if layout == "chain":
+            from .situation_chain import ChainSituationMap
+            return ChainSituationMap(*args, **kwargs)
+        if layout != "inset":
+            raise ValueError(f"layout doit être 'inset' ou 'chain', reçu {layout!r}")
+        return super().__new__(cls)
 
     def __init__(
         self,
@@ -69,13 +91,20 @@ class SituationMap:
         style="auto",
         dpi=200,
         verbose=False,
+        inset_extent=None,
+        layout="inset",
     ):
+        if inset_extent is not None and len(inset_extent) != 4:
+            raise ValueError("inset_extent doit être (xmin, xmax, ymin, ymax).")
+        self.inset_extent = inset_extent
         if projection is None:
             projection = ccrs.PlateCarree()
         if inset_projection is None:
             inset_projection = ccrs.PlateCarree()
 
         self.verbose = verbose
+        from .situation_chain import resolve_figsize
+        figsize = resolve_figsize(figsize)
         self.figsize = figsize
         self.dpi = dpi
         self.projection = projection
@@ -116,13 +145,20 @@ class SituationMap:
             self.inset_ax = self.fig.add_axes(
                 inset_position, projection=inset_projection, frameon=True,
             )
-            self.inset_ax.set_global()
+            self._apply_inset_extent()
             self.inset_ax.add_feature(cfeature.LAND, facecolor="lightgray")
             self.inset_ax.add_feature(cfeature.OCEAN, facecolor="lightblue")
             self.inset_ax.add_feature(cfeature.BORDERS, linewidth=0.3, edgecolor="gray")
             self.inset_ax.coastlines(resolution="110m", linewidth=0.4)
             self._inset_params = None
             self._resolved_style = "classic"
+
+    def _apply_inset_extent(self):
+        """Whole world by default, or ``inset_extent`` when given."""
+        if self.inset_extent is None:
+            self.inset_ax.set_global()
+        else:
+            self.inset_ax.set_extent(list(self.inset_extent), crs=ccrs.PlateCarree())
 
     def _ensure_inset_ax(self):
         """Creates the map-utils inset axes if it doesn't exist yet."""
@@ -137,7 +173,7 @@ class SituationMap:
 
         im = MmuInsetMap(**im_kwargs)
         self.inset_ax = im.create(self.ax, projection=proj)
-        self.inset_ax.set_global()
+        self._apply_inset_extent()
         self.inset_ax.add_feature(cfeature.LAND, facecolor="lightgray")
         self.inset_ax.add_feature(cfeature.OCEAN, facecolor="lightblue")
         self.inset_ax.add_feature(cfeature.BORDERS, linewidth=0.3, edgecolor="gray")

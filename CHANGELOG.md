@@ -6,6 +6,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Entries before 3.1.0 were reconstructed from the git tags and commit history.
 
+## [Unreleased]
+
+### Added
+- `ChainSituationMap` (`cartograpy.mapper.situation_chain`, also exported at top level):
+  chained location map with 1 to 4 context boxes linked by arrows and a large main
+  map (`add_context`, `add_main_layer`, `add_north_arrow`, `add_scale_bar`,
+  `add_legend`, `add_source`). Boxes on the `left`, `right`, `top` or `bottom`;
+  straight or elbow arrows; main map reprojected to its UTM zone by default.
+  By default each box highlights the geometry of the next box (the last one, the
+  main map's area), so the chain needs no `highlight` argument (`auto_highlight`).
+  Straight arrows centered between facing box edges by default (`arrow_from="box"`;
+  `"highlight"` starts them from the highlighted entity); boxes aligned in a row or
+  a column (`context_orientation`); `add_gridlines()` draws a graticule labelled in
+  degrees-minutes on the main map, whatever its CRS.
+  `figsize` takes a paper format (`"A4"`, `{"paper": "A4", "orientation": "portrait"}`)
+  as in `Map`, for `ChainSituationMap` and `SituationMap`.
+  Maps widen their limits to fill their cells (`fit_layout`), so the main map spans
+  the height of a column (or width of a row) of boxes; margins are fitted so the
+  content fills the figure (`fill_figure`, `figure_pad`); same layout at any dpi.
+  All texts are sized from `base_fontsize` (10 pt by default); grid labels on the
+  four edges by default, a label under an arrow is hidden.
+  `SituationMap(layout="chain")` returns one.
+- `SituationMap(inset_extent=(xmin, xmax, ymin, ymax))` crops the inset (whole world
+  before).
+- `examples/civ_chain_situation.py`: Africa -> West Africa -> Côte d'Ivoire ->
+  District Autonome de Yamoussoukro.
+
+### Fixed
+- `Bound.get_iso3` matched short codes inside country names: `"ESH"` returned `BGD`
+  (in "Bangladesh") and ISO2 codes returned the first such match (`"SN"` -> `BIH`,
+  `"CI"` -> `TCD`). Codes of 3 letters or fewer are now matched exactly.
+- `Bound.get_countries_by_continent("Africa")` included Bangladesh (through `ESH`);
+  codes unknown to geoBoundaries are now skipped and logged.
+
 ## [3.1.0] - 2026-12-08
 
 ### Added

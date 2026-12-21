@@ -202,6 +202,12 @@ class GeoBoundaries:
         """
         if self._is_valid_iso3_code(territory):
             return str.upper(territory)
+        elif len(territory) <= 3:
+            # An unknown 2- or 3-letter code must not fall back to substring
+            # matching on names: "ESH" would match "Bangladesh".
+            matches = [iso for name, iso in countries_iso3.items()
+                       if name.lower() == territory.lower()]
+            return matches[0].upper() if matches else None
         else:
             list_iso3 = [(countrie_name,iso) for countrie_name, iso in countries_iso3.items() if str.lower(territory) in str.lower(countrie_name)]
             # If no country matches, return None
@@ -642,6 +648,11 @@ class Bound(GeoBoundaries):
         iso_codes_list = countries_in_continent['iso3'].tolist()
         # Filter out invalid codes (-99, etc.)
         iso_codes_list = [c for c in iso_codes_list if len(c) == 3 and c != '-99']
+        # Keep only codes geoBoundaries knows (Natural Earth lists e.g. ESH)
+        skipped = [c for c in iso_codes_list if not self._is_valid_iso3_code(c)]
+        if skipped:
+            logger.info("Codes ignorés (absents de geoBoundaries) : %s", ", ".join(skipped))
+        iso_codes_list = [c for c in iso_codes_list if self._is_valid_iso3_code(c)]
 
         return self.get_admin(iso_codes_list, adm=adm, simplified=simplified)
 
