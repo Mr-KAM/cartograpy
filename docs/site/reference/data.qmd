@@ -679,7 +679,7 @@ l'usage complet.
 | `"ghlc"` | GHLC v1.2 (OpenGeoHub) | 30 m (10 m en 2020) | 2020–2024 | 10 / 44, dont cacao, hévéa, palmier |
 | `"esri"` | Esri / Impact Observatory | 10 m | 2017–2025 | 9 |
 | `"worldcover"` | ESA WorldCover | 10 m | 2020, 2021 | 11 |
-| `"esa_cci"` | ESA CCI / C3S (extra `stac`) | 300 m | 1992–2020 | 10 / 37 |
+| `"esa_cci"` | ESA CCI / C3S | 300 m | 1992–2020 | 10 / 37 |
 
 Chaque source a sa légende et ses couleurs officielles. `lang="fr"` donne les noms
 en français. `classes` et `colors` regroupent dès la création (voir `group()`).
@@ -697,7 +697,7 @@ Une **zone** est un nom de pays ou code ISO, un fichier vectoriel, un
 | `download(zone, year=None, path=None, resolution=None, crs=None)` | `RasterTools` découpé à la zone ; GeoTIFF avec noms et couleurs si `path`. |
 | `statistics(zone, year=None, output="dataframe", unit="km2", resolution=None)` | Superficie et part de chaque classe. `output` : `"dataframe"`, `"pie"` ou `"bar"`. |
 | `plot(zone, year=None, title=None, resolution=None, …)` | Carte de la zone (`Map` modifiable). |
-| `multitemporal(zone, years, resolution=None)` | Analyse de 2 ou 3 dates (`LandCoverChange`). |
+| `multitemporal(zone, years, resolution=None, progress=True, min_patch=None, temporal_filter=False)` | Analyse de 2 ou 3 dates (`LandCoverChange`). `min_patch` (ha) ignore les taches de changement plus petites ; `temporal_filter` (3 dates) ignore les allers-retours A → B → A. |
 
 `group()`, `rename()` et `set_colors()` renvoient un **nouvel** objet.
 

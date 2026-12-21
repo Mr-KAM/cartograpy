@@ -13,6 +13,7 @@ import rasterio
 from rasterio.features import geometry_mask
 from rasterio.warp import Resampling, reproject, transform_bounds, transform_geom
 from rasterio.windows import Window
+from scipy import ndimage
 from shapely.geometry import box, mapping, shape
 from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
@@ -37,6 +38,43 @@ class Tabulation(NamedTuple):
     pairs: Dict[Tuple[int, int], np.ndarray]  # (year1, year2) -> (256, 256)
     excluded: float  # m² without a usable class for every year
     resolution: float  # m, resolution actually read
+    filtered: float = 0.0  # m² whose class was corrected at one date or more by the filter
+
+
+class ChangeFilter(NamedTuple):
+    """Removes the changes that are probably classification errors (see ``LandCover.multitemporal``)."""
+
+    positions: np.ndarray  # (256,) class of each product code: only changes of class count
+    min_area: float  # m², smallest patch of changed pixels kept
+    temporal: bool  # drops A -> B -> A
+    unusable: Tuple[int, ...] = ()  # codes that are not a land cover (clouds)
+
+    def min_pixels(self, pixel_area: float) -> int:
+        return max(1, int(np.ceil(self.min_area / pixel_area - 1e-6)))
+
+    def apply(self, codes: List[np.ndarray], min_pixels: int) -> List[np.ndarray]:
+        """Codes of the successive dates (0 = no data), corrected."""
+        usable = np.logical_and.reduce([(c > 0) & ~np.isin(c, self.unusable) for c in codes])
+        out = list(codes)
+        if self.temporal:
+            first, middle, last = (self.positions[c] for c in out)
+            out[1] = np.where(usable & (first == last) & (middle != first), out[0], out[1])
+        if min_pixels > 1:
+            for i in range(1, len(out)):
+                changed = usable & (self.positions[out[i]] != self.positions[out[i - 1]])
+                patches, _ = ndimage.label(changed, structure=np.ones((3, 3)))
+                small = np.bincount(patches.ravel()) < min_pixels
+                small[0] = False
+                out[i] = np.where(small[patches], out[i - 1], out[i])
+        return out
+
+    def apply_rasters(self, rasters: List[RasterTools]) -> None:
+        """Same, in place, on rasters in degrees read for a map."""
+        transform = rasters[0].profile["transform"]
+        height = rasters[0].data.shape[1]
+        pixel = float(geodesic_row_areas(transform, height)[height // 2])
+        for raster, data in zip(rasters, self.apply([r.data[0] for r in rasters], self.min_pixels(pixel))):
+            raster._data = data[np.newaxis]
 
 
 def _is_missing(error: Exception) -> bool:
@@ -89,7 +127,8 @@ def _pixel_areas(src: Any, window: Window) -> np.ndarray:
 
 
 def tabulate(source: Source, geom: BaseGeometry, years: Sequence[int], native: float,
-             resolution: Optional[float] = None, progress: bool = True) -> Tabulation:
+             resolution: Optional[float] = None, progress: bool = True,
+             change_filter: Optional[ChangeFilter] = None) -> Tabulation:
     """Areas per class (and per transition) inside ``geom``, window by window.
 
     With several years, only the pixels with a usable class every year are counted, so
@@ -108,6 +147,7 @@ def tabulate(source: Source, geom: BaseGeometry, years: Sequence[int], native: f
         raise RuntimeError(f"{source.title} : les fichiers des années {years} ne se correspondent pas.")
 
     jobs: List[Tuple[List[str], Optional[int], Window, Any]] = []
+    min_pixels = 0  # smallest patch kept by the filter: the same number in every window
     actual = native
     found = 0
     with rasterio.Env(**_grid.GDAL_OPTIONS):
@@ -131,6 +171,15 @@ def tabulate(source: Source, geom: BaseGeometry, years: Sequence[int], native: f
             if any(g != grids[0] for g in grids[1:]):
                 raise RuntimeError(f"{source.title} : les grilles des années {years} diffèrent.")
             found += 1
+            if change_filter is not None and not min_pixels:
+                lon, lat = geom.representative_point().coords[0]
+                if not crs.is_geographic:
+                    lon, lat = pyproj.Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform(lon, lat)
+                row = int(np.clip((lat - transform.f) / transform.e, 0, height - 1))
+                with _open(hrefs[0], level) as src:
+                    min_pixels = change_filter.min_pixels(float(_pixel_areas(src, Window(0, row, 1, 1))[0]))
+                if min_pixels > 1000:
+                    raise ValueError("min_patch est trop grand pour cette résolution (1000 pixels au plus).")
             piece = _project(geom.intersection(tile.cell), crs)
             if piece.is_empty:
                 continue
@@ -147,19 +196,33 @@ def tabulate(source: Source, geom: BaseGeometry, years: Sequence[int], native: f
     if not found:
         raise ValueError(f"{source.title} ne publie aucun fichier pour cette zone ({years[0]}).")
 
-    def count(job: Tuple[List[str], Optional[int], Window, Any]) -> Tuple[list, list, float]:
+    def count(job: Tuple[List[str], Optional[int], Window, Any]) -> Tuple[list, list, float, float]:
         hrefs, level, window, piece = job
         codes = []
+        # The filter needs the neighborhood: a patch smaller than min_pixels extends less than
+        # min_pixels away, and each date depends on the previous one.
+        pad = min_pixels * (len(hrefs) - 1) if min_pixels > 1 else 0
         with rasterio.Env(**_grid.GDAL_OPTIONS):
             for href in hrefs:
                 with _open(href, level) as src:
-                    codes.append(lut[src.read(1, window=window)])
+                    c0, r0 = max(0, window.col_off - pad), max(0, window.row_off - pad)
+                    c1 = min(src.width, window.col_off + window.width + pad)
+                    r1 = min(src.height, window.row_off + window.height + pad)
+                    codes.append(lut[src.read(1, window=Window(c0, r0, c1 - c0, r1 - r0))])
                     transform = src.window_transform(window)
                     row_area = _pixel_areas(src, window)
+        touched = None
+        if change_filter is not None:
+            core = (slice(window.row_off - r0, window.row_off - r0 + window.height),
+                    slice(window.col_off - c0, window.col_off - c0 + window.width))
+            raw = [c[core] for c in codes]
+            codes = [c[core] for c in change_filter.apply(codes, min_pixels)]
+            touched = np.logical_or.reduce([a != b for a, b in zip(raw, codes)])
         inside = (np.ones(codes[0].shape, dtype=bool) if piece is None else
                   geometry_mask([piece], codes[0].shape, transform, invert=True))
         usable = inside & np.logical_and.reduce([c > 0 for c in codes])
         lost = float(((inside & ~usable).sum(axis=1) * row_area).sum())
+        corrected = 0.0 if touched is None else float(((usable & touched).sum(axis=1) * row_area).sum())
         # codes renumbered 0..k-1 to keep the counting tables small
         present = np.flatnonzero(np.bincount(np.concatenate([np.bincount(c.ravel(), minlength=256).nonzero()[0]
                                                              for c in codes]), minlength=256))
@@ -182,24 +245,25 @@ def tabulate(source: Source, geom: BaseGeometry, years: Sequence[int], native: f
             matrix = np.zeros((256, 256))
             matrix[np.ix_(present, present)] = add_up(small[a] * k + small[b], k * k).reshape(k, k)
             doubles.append(matrix)
-        return singles, doubles, lost
+        return singles, doubles, lost, corrected
 
     areas = {y: np.zeros(256) for y in years}
     pairs = {p: np.zeros((256, 256)) for p in combinations(years, 2)}
-    excluded = 0.0
+    excluded = filtered = 0.0
     try:
         with ThreadPoolExecutor(WORKERS) as pool:
             results = tqdm(pool.map(count, jobs), total=len(jobs), desc=f"{source.key} {'-'.join(map(str, years))}",
                            disable=not progress or len(jobs) < 12, leave=False)
-            for singles, doubles, lost in results:
+            for singles, doubles, lost, corrected in results:
                 for y, s in zip(years, singles):
                     areas[y] += s
                 for p, d in zip(combinations(years, 2), doubles):
                     pairs[p] += d
                 excluded += lost
+                filtered += corrected
     except rasterio.errors.RasterioIOError as e:
         raise _service_error(source, e) from e
-    return Tabulation(areas, pairs, excluded, actual)
+    return Tabulation(areas, pairs, excluded, actual, filtered)
 
 
 def read_raster(source: Source, geom: BaseGeometry, year: int, native: float, resolution: Optional[float] = None,

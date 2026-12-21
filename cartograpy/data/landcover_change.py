@@ -39,12 +39,17 @@ class LandCoverChange:
     """
 
     def __init__(self, landcover: LandCover, zone: Zone, years: Sequence[int],
-                 resolution: Optional[float] = None, progress: bool = True):
+                 resolution: Optional[float] = None, progress: bool = True,
+                 min_patch: Optional[float] = None, temporal_filter: bool = False):
         dates = sorted({landcover._year(y) for y in years})
         if len(dates) != len(list(years)):
             raise ValueError("Les années doivent être différentes.")
         if len(dates) not in (2, 3):
             raise ValueError(f"L'analyse multitemporelle prend 2 ou 3 années, reçu : {len(dates)}.")
+        if min_patch is not None and min_patch <= 0:
+            raise ValueError("min_patch doit être positif (en hectares)")
+        if temporal_filter and len(dates) != 3:
+            raise ValueError("temporal_filter demande 3 dates.")
         if landcover.source == "worldcover":
             import warnings
 
@@ -59,7 +64,14 @@ class LandCoverChange:
         self.resolution = resolution
         self._geom = zone_geometry(zone)
         native = landcover._native(resolution, dates)
-        self._result = _read.tabulate(landcover._source, self._geom, dates, native, resolution, progress)
+        self.min_patch = min_patch
+        self.temporal_filter = temporal_filter
+        self._filter = None
+        if min_patch is not None or temporal_filter:
+            self._filter = _read.ChangeFilter(landcover._positions(), 1e4 * (min_patch or 0), temporal_filter,
+                                              landcover._source.unusable)
+        self._result = _read.tabulate(landcover._source, self._geom, dates, native, resolution, progress,
+                                      self._filter)
         self._rasters: Dict[Tuple[int, float], Tuple["RasterTools", "RasterTools"]] = {}
 
     def __repr__(self) -> str:
@@ -114,7 +126,8 @@ class LandCoverChange:
             index=pd.Index(self._names(), name="class"),
         )
         table = table[(table > 0).any(axis=1)]
-        table.attrs.update(unit=unit, resolution_m=self._result.resolution, excluded=self._result.excluded / factor)
+        table.attrs.update(unit=unit, resolution_m=self._result.resolution, excluded=self._result.excluded / factor,
+                           filtered=self._result.filtered / factor)
         return self.landcover._describe(table, self._geom_label(), years=self.years, resolution=self.resolution)
 
     def _geom_label(self) -> Any:
@@ -239,8 +252,15 @@ class LandCoverChange:
         if (year, res) not in self._rasters:
             native = self.landcover._native(res, self.years)
             oversample = min(6, max(1, int(round(res / native))))
-            self._rasters[year, res] = _read.read_raster(self.landcover._source, self._geom, year, native, res,
-                                                         "EPSG:4326", oversample)
+            years = [year] if self._filter is None else self.years  # a filter compares the dates
+            rasters = [_read.read_raster(self.landcover._source, self._geom, y, native, res, "EPSG:4326", oversample)
+                       for y in years]
+            if self._filter is not None:
+                self._filter.apply_rasters([r[0] for r in rasters])
+                if rasters[0][0] is not rasters[0][1]:
+                    self._filter.apply_rasters([r[1] for r in rasters])
+            for y, pair in zip(years, rasters):
+                self._rasters[y, res] = pair
         return self._rasters[year, res]
 
     @staticmethod

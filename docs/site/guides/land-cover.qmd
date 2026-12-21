@@ -5,7 +5,7 @@ description: "Télécharger, cartographier et comparer l'occupation du sol avec 
 
 `LandCover` lit quatre cartes mondiales d'occupation du sol, sans compte ni clé, et
 seulement sur la zone demandée. Les graphiques demandent l'extra `charts`
-(`pip install 'cartograpy[charts]'`), la source `"esa_cci"` l'extra `stac`.
+(`pip install 'cartograpy[charts]'`).
 
 ## Choisir la source
 
@@ -72,6 +72,28 @@ evo.transitions(2020, 2024)                         # matrice de transition
 evo.chart("sankey").save("sankey.png")              # "bar", "line", "gain_loss", "rate"
 ```
 
+### Réduire les faux changements
+
+Une erreur de classification à une date apparaît comme un changement. Deux filtres
+facultatifs écartent les cas les plus courants, dans les tableaux, les graphiques et
+les cartes :
+
+```python
+evo = lc.multitemporal(yakro, [2020, 2022, 2024], min_patch=0.5, temporal_filter=True)
+evo.areas().attrs["filtered"]    # superficie corrigée
+```
+
+- `min_patch=0.5` : une tache de changement de moins de 0,5 ha garde sa classe précédente.
+- `temporal_filter=True` (3 dates) : un pixel qui change puis revient à sa classe de
+  départ est considéré comme inchangé.
+
+Regroupez les classes avant l'analyse : les filtres comparent les classes courantes.
+Ils peuvent aussi effacer de petits changements réels (petites parcelles de cacao) :
+précisez leurs valeurs quand vous publiez des chiffres. Sur les cartes, ils
+s'appliquent à la résolution affichée.
+
+### Indicateurs
+
 Avec S1 et S2 les superficies aux deux dates et t le nombre d'années :
 
 | Colonne | Calcul |
@@ -86,7 +108,7 @@ Avec S1 et S2 les superficies aux deux dates et t le nombre d'années :
 ## À savoir avant d'interpréter
 
 - Une différence entre deux cartes mêle changements réels et erreurs de
-  classification. Vérifiez les changements importants sur des images ou sur le terrain.
+  classification, même filtrée. Vérifiez les changements importants sur des images ou sur le terrain.
 - Les versions 2020 et 2021 de WorldCover viennent d'algorithmes différents : leur
   comparaison déclenche un avertissement.
 - Les pixels sans classe à l'une des dates (nuages, bord de carte) sont exclus de la

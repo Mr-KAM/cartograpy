@@ -61,7 +61,7 @@ arrow, scale bar and inset maps). Everything else is an optional extra:
 | `osm` | `OSM`, OSM geocoding helpers | `osmnx` |
 | `worldbank` | `WorldBank` | `wbdata` |
 | `gee` | `Gee` (Google Earth Engine) | `earthengine-api`, `geemap` |
-| `stac` | `STAC` catalogs (Planetary Computer…), `LandCover("esa_cci")` | `pystac-client`, `planetary-computer` |
+| `stac` | `STAC` catalogs (Planetary Computer…) | `pystac-client`, `planetary-computer` |
 | `charts` | Charts of `LandCover` (pie, bar, Sankey…) | `plutovizu` |
 | `webmap` | `WebMap` | `folium`, `lonboard`, `pyarrow`, `keplergl` (Python < 3.13), `rio-tiler` |
 | `styling` | Google fonts, pypalettes palettes, seaborn/cyberpunk/SciencePlots styles, highlighted text, curved arrows | `pyfonts`, `pypalettes`, `seaborn`, `mplcyberpunk`, `scienceplots`, `highlight-text`, `drawarrow` |

@@ -19,7 +19,8 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   rename and recolor classes.
 - `LandCover.multitemporal()` compares 2 or 3 dates (`LandCoverChange`): side by side
   maps, maps of the changes, net change, speed, annual rate, gains and losses,
-  transition matrix, and Sankey, bar, line, gain/loss and rate charts.
+  transition matrix, and Sankey, bar, line, gain/loss and rate charts. Optional filters
+  against false changes: `min_patch` (hectares) and `temporal_filter` (3 dates).
 - Extra `charts` (plutovizu), only needed for the charts of `LandCover`.
 - `cartograpy fetch landcover`.
 - `STACResults.load(mosaic=True)` assembles tiles, also across UTM zones;

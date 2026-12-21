@@ -70,7 +70,7 @@ du fichier).
 
 Quatre produits mondiaux lus par `LandCover`, sans compte ni clé : GHLC v1.2
 (OpenGeoHub), Esri / Impact Observatory 10 m, ESA WorldCover et ESA CCI (ce
-dernier via Planetary Computer, extra `stac`). Seuls les blocs qui couvrent la
+dernier via Planetary Computer). Seuls les blocs qui couvrent la
 zone sont lus.
 
 ## Ce qui a besoin du réseau : et ce qui n'en a pas besoin

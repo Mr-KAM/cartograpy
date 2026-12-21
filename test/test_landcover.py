@@ -346,6 +346,90 @@ def test_worldcover_change_warns(ghlc, tmp_path, monkeypatch):
         cp.LandCover("worldcover").multitemporal([WEST, NORTH - 10 * RES, WEST + 10 * RES, NORTH], [2020, 2021])
 
 
+# ── Filters against false changes ───────────────────────────────────────────────────
+
+def _dates(tmp_path, monkeypatch, *grids):
+    files = {y: _write(tmp_path / f"f{y}.tif", g.astype("uint8")) for y, g in zip((2020, 2022, 2024), grids)}
+    monkeypatch.setitem(sources._TILES, "ghlc", lambda b, year, r: [Tile(files[year], box(-180, -90, 180, 90))])
+    return cp.LandCover("ghlc", level=2)
+
+
+def test_min_patch_ignores_small_patches(tmp_path, monkeypatch):
+    first = np.full((SIZE, SIZE), FOREST)
+    second = first.copy()
+    second[10:20, 10:20] = COCOA  # 100 pixels, about 7.6 ha
+    second[40, 40:43] = COCOA  # 3 pixels
+    second[60, 60] = second[61, 61] = COCOA  # 2 pixels touching by a corner
+    lc = _dates(tmp_path, monkeypatch, first, second)
+    raw = lc.multitemporal(ZONE, [2020, 2022])
+    clean = lc.multitemporal(ZONE, [2020, 2022], min_patch=0.5)  # 7 pixels
+    pixel = _km2(slice(0, 1)) / SIZE
+    assert raw.summary()["changed"][0] == pytest.approx(105 * pixel, rel=1e-4)
+    assert clean.summary()["changed"][0] == pytest.approx(100 * pixel, rel=1e-4)
+    assert clean.areas().attrs["filtered"] == pytest.approx(5 * pixel, rel=1e-4)
+    assert clean.areas()[2022].sum() == pytest.approx(raw.areas()[2022].sum())
+    assert raw.areas().attrs["filtered"] == 0
+
+
+def test_temporal_filter_drops_returns(tmp_path, monkeypatch):
+    first = np.full((SIZE, SIZE), FOREST)
+    second, third = first.copy(), first.copy()
+    second[:10] = COCOA  # comes back in 2024: classification error
+    second[10:20] = third[10:20] = COCOA  # confirmed
+    lc = _dates(tmp_path, monkeypatch, first, second, third)
+    evo = lc.multitemporal(ZONE, [2020, 2022, 2024], temporal_filter=True)
+    changed = evo.summary().set_index(["start", "end"])["changed"]
+    assert changed[(2020, 2022)] == pytest.approx(_km2(slice(10, 20)))
+    assert changed[(2022, 2024)] == pytest.approx(0)
+    shown = evo.plot(dpi=40).axes[1].images[0].get_array()
+    assert (shown[~np.isnan(shown)] == lc._positions()[7]).mean() == pytest.approx(10 / SIZE, abs=0.02)
+
+
+@pytest.mark.parametrize("window", [16, 33])
+def test_filters_do_not_depend_on_the_blocks(tmp_path, monkeypatch, window):
+    rng = np.random.default_rng(0)
+    grids = [rng.choice([FOREST, COCOA, BUILT, NODATA], (SIZE, SIZE), p=[0.7, 0.2, 0.09, 0.01]) for _ in range(3)]
+    lc = _dates(tmp_path, monkeypatch, *grids)
+    options = {"min_patch": 0.7, "temporal_filter": True}
+    whole = lc.multitemporal(ZONE, [2020, 2022, 2024], **options)
+    monkeypatch.setattr(read, "WINDOW", window)
+    blocks = lc.multitemporal(ZONE, [2020, 2022, 2024], **options)
+    pd.testing.assert_frame_equal(whole.statistics(), blocks.statistics())
+    assert whole.areas().attrs["filtered"] == pytest.approx(blocks.areas().attrs["filtered"]) and \
+        whole.areas().attrs["filtered"] > 0
+
+
+def test_filter_arguments(ghlc):
+    with pytest.raises(ValueError, match="3 dates"):
+        ghlc.multitemporal(ZONE, [2020, 2024], temporal_filter=True)
+    with pytest.raises(ValueError, match="positif"):
+        ghlc.multitemporal(ZONE, [2020, 2024], min_patch=0)
+    with pytest.raises(ValueError, match="trop grand"):
+        ghlc.multitemporal(ZONE, [2020, 2024], min_patch=1000)
+
+
+def test_esa_cci_needs_no_extra(monkeypatch):
+    """Catalog answers include the previous year; files get the public read token."""
+    import sys
+
+    monkeypatch.setitem(sys.modules, "pystac_client", None)
+
+    def item(year, west):
+        return {"bbox": [west, 0, west + 45, 45], "properties": {"start_datetime": f"{year}-01-01T00:00:00Z"},
+                "assets": {"lccs_class": {"href": f"https://x/{year}_{west}.tif"}}}
+
+    class Answer:
+        status_code = 200
+
+        def __init__(self, content):
+            self.json = lambda: content
+
+    monkeypatch.setattr(sources, "get", lambda session, url, service, **k: Answer(
+        {"token": "abc"} if "token" in url else {"features": [item(2009, -45), item(2010, -45), item(2010, 0)]}))
+    tiles = sources._cci_tiles((-6, 5, -4, 7), 2010, 300)
+    assert [t.href for t in tiles] == ["https://x/2010_-45.tif?abc"]
+
+
 # ── Maps ────────────────────────────────────────────────────────────────────────────
 
 def test_plot_returns_an_editable_map(ghlc, tmp_path):

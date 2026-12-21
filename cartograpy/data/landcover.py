@@ -130,7 +130,7 @@ class LandCover:
                 "source": s.key, "title": s.title, "first_year": s.years[0], "last_year": s.years[-1],
                 "resolution_m": s.resolution, "coverage": s.coverage,
                 "classes_level_1": len(s.legend(1, "en")), "classes_level_2": len(s.rows),
-                "license": s.license, "extra": s.extra, "notes": s.notes, "citation": s.citation, "url": s.url,
+                "license": s.license, "notes": s.notes, "citation": s.citation, "url": s.url,
             }
             for s in SOURCES.values()
         ])
@@ -424,7 +424,8 @@ class LandCover:
                            percent, width, dpi)
 
     def multitemporal(self, zone: Zone, years: Sequence[int], resolution: Optional[float] = None,
-                      progress: bool = True) -> "LandCoverChange":
+                      progress: bool = True, min_patch: Optional[float] = None,
+                      temporal_filter: bool = False) -> "LandCoverChange":
         """
         Compares 2 or 3 dates of an area.
 
@@ -434,6 +435,14 @@ class LandCover:
         (``chart``). ``resolution`` (meters): coarser and faster, but
         approximate, areas.
 
+        Two optional filters reduce the false changes due to classification
+        errors (group the classes first, the filters use the current ones):
+
+        - ``min_patch`` (hectares): patches of changed pixels smaller than
+          this are ignored, the previous class is kept;
+        - ``temporal_filter`` (3 dates): a pixel that changes at the second
+          date and returns to its first class at the third is left unchanged.
+
         Example
         -------
         >>> evo = LandCover("ghlc", level=2).multitemporal("CIV", [2020, 2022, 2024])
@@ -442,4 +451,4 @@ class LandCover:
         """
         from .landcover_change import LandCoverChange
 
-        return LandCoverChange(self, zone, years, resolution, progress)
+        return LandCoverChange(self, zone, years, resolution, progress, min_patch, temporal_filter)

@@ -12,8 +12,11 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 
 import numpy as np
+import requests
 from shapely.geometry import box
 from shapely.geometry.base import BaseGeometry
+
+from ._http import check_response, get
 
 
 class Tile(NamedTuple):
@@ -52,7 +55,6 @@ class Source:
     url: str
     rows: Tuple[_Row, ...]
     groups: _Groups = field(default_factory=dict)
-    extra: Optional[str] = None  # pip extra needed to read it
     geographic: bool = True
     unusable: Tuple[int, ...] = ()  # codes that are not a land cover (clouds): ignored in change analysis
     notes: str = ""
@@ -276,15 +278,26 @@ _CCI_ROWS: Tuple[_Row, ...] = (
 )
 
 
-def _cci_tiles(bounds: Any, year: int, resolution: float) -> List[Tile]:
-    from .stac import STAC
+_PLANETARY_COMPUTER = "https://planetarycomputer.microsoft.com/api"
 
-    found = STAC("planetary-computer").search(
-        "esa-cci-lc", bbox=list(bounds), start=f"{year}-01-01", end=f"{year}-12-31",
-    ).filter_year(year)
+
+def _cci_tiles(bounds: Any, year: int, resolution: float) -> List[Tile]:
+    """Files listed by the Planetary Computer catalog, with its free read token (no account)."""
+    service = "Planetary Computer (ESA CCI)"
+    answer = check_response(get(
+        requests, f"{_PLANETARY_COMPUTER}/stac/v1/search", service, timeout=60,
+        params={"collections": "esa-cci-lc", "bbox": ",".join(map(str, bounds)), "limit": 500,
+                "datetime": f"{year}-01-01T00:00:00Z/{year}-12-31T23:59:59Z"},
+    ), service).json()
     area = box(*bounds)
-    tiles = [Tile(item.assets["lccs_class"].href, box(*item.bbox)) for item in found]
-    return sorted((t for t in tiles if t.cell.intersection(area).area > 0), key=lambda t: t.cell.bounds)
+    tiles = [Tile(f["assets"]["lccs_class"]["href"], box(*f["bbox"])) for f in answer["features"]
+             if str(f["properties"].get("start_datetime") or f["properties"].get("datetime")).startswith(str(year))]
+    tiles = sorted((t for t in tiles if t.cell.intersection(area).area > 0), key=lambda t: t.cell.bounds)
+    if not tiles:
+        return []
+    token = check_response(get(requests, f"{_PLANETARY_COMPUTER}/sas/v1/token/esa-cci-lc", service, timeout=60),
+                           service).json()["token"]
+    return [t._replace(href=f"{t.href}?{token}") for t in tiles]
 
 
 _TILES = {"ghlc": _ghlc_tiles, "esri": _esri_tiles, "worldcover": _worldcover_tiles, "esa_cci": _cci_tiles}
@@ -316,7 +329,7 @@ SOURCES: Dict[str, Source] = {s.key: s for s in (
         "esa_cci", "ESA CCI / C3S Land Cover", tuple(range(1992, 2021)), 300, "World",
         "ESA CCI licence", "ESA (2017), Land Cover CCI Product User Guide Version 2; "
         "Copernicus Climate Change Service, https://doi.org/10.24381/cds.006f2c9a",
-        "https://planetarycomputer.microsoft.com/dataset/esa-cci-lc", _CCI_ROWS, _CCI_GROUPS, extra="stac",
-        notes="Longest series, coarse pixels. Read from the Planetary Computer (extra 'stac', no account).",
+        "https://planetarycomputer.microsoft.com/dataset/esa-cci-lc", _CCI_ROWS, _CCI_GROUPS,
+        notes="Longest series, coarse pixels. Read from the Planetary Computer (no account).",
     ),
 )}
