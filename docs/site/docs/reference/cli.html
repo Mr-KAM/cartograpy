@@ -430,6 +430,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../guides/image-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classer une image satellite</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../guides/vector-processing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Traitements vectoriels</span></a>
   </div>
@@ -654,6 +660,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#fetch-stac" id="toc-fetch-stac" class="nav-link" data-scroll-target="#fetch-stac"><code>fetch stac</code></a></li>
   <li><a href="#fetch-landcover" id="toc-fetch-landcover" class="nav-link" data-scroll-target="#fetch-landcover"><code>fetch landcover</code></a></li>
   </ul></li>
+  <li><a href="#roi" id="toc-roi" class="nav-link" data-scroll-target="#roi"><code>roi</code></a></li>
   <li><a href="#cartograpy-inspect" id="toc-cartograpy-inspect" class="nav-link" data-scroll-target="#cartograpy-inspect"><code>cartograpy inspect</code></a></li>
   <li><a href="#cartograpy-convert" id="toc-cartograpy-convert" class="nav-link" data-scroll-target="#cartograpy-convert"><code>cartograpy convert</code></a></li>
   <li><a href="#cartograpy-map" id="toc-cartograpy-map" class="nav-link" data-scroll-target="#cartograpy-map"><code>cartograpy map</code></a></li>
@@ -778,22 +785,28 @@ Astuce
 <p>Occupation du sol d’un pays (nom ou code ISO), d’un fichier vectoriel ou d’une emprise (<code>LandCover</code>). Un <code>.tif</code> contient la carte (noms et couleurs des classes inclus), un <code>.csv</code> la superficie de chaque classe. <code>--source</code> : <code>ghlc</code>, <code>esri</code>, <code>worldcover</code> ou <code>esa_cci</code> ; <code>--level 2</code> pour les classes détaillées.</p>
 </section>
 </section>
+<section id="roi" class="level2">
+<h2 class="anchored" data-anchor-id="roi"><code>roi</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> roi sentinel2.tif <span class="at">--bands</span> 4,3,2 <span class="at">-o</span> roi.gpkg</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> roi sentinel2.tif <span class="at">--roi</span> roi.gpkg <span class="at">-o</span> roi.gpkg     <span class="co"># compléter des zones</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ouvre une fenêtre (tkinter) pour dessiner des zones d’entraînement sur une image.</p>
+</section>
 <section id="cartograpy-inspect" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-inspect"><code>cartograpy inspect</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect landcover.tif</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect frontieres.gpkg</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect landcover.tif</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> inspect frontieres.gpkg</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Affiche les métadonnées d’un fichier géospatial (type, format, couches, CRS, emprise…) via <code>describe()</code>. Voir <a href="../reference/data.html#describe">Reference data</a>.</p>
 </section>
 <section id="cartograpy-convert" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-convert"><code>cartograpy convert</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert data.shp data.gpkg</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert points.geojson points.csv</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert data.shp data.gpkg</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> convert points.geojson points.csv</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Charge <code>SRC</code> (<code>load()</code>) et réenregistre en <code>DST</code> (<code>save()</code>), le format de sortie étant déduit de l’extension de <code>DST</code>.</p>
 </section>
 <section id="cartograpy-map" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-map"><code>cartograpy map</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map regions.gpkg <span class="at">--column</span> population <span class="at">-o</span> population.png</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map landcover.tif <span class="at">-o</span> landcover.png <span class="at">--title</span> <span class="st">"Occupation du sol"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map regions.gpkg <span class="at">--column</span> population <span class="at">-o</span> population.png</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map landcover.tif <span class="at">-o</span> landcover.png <span class="at">--title</span> <span class="st">"Occupation du sol"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Rendu rapide en une commande : <code>Map()</code> + <code>add_layer()</code> (+ <code>column</code> pour une choroplèthe) + <code>save()</code>. Pour un contrôle fin (projection, légende, mise en page), utilisez directement <code>Map</code> en Python — voir <a href="../reference/mapper.html">Reference mapper</a>.</p>
 <ul>
 <li><code>--column</code> : colonne pour une carte choroplèthe (vecteur uniquement).</li>
@@ -803,7 +816,7 @@ Astuce
 </section>
 <section id="cartograpy-doctor" class="level2">
 <h2 class="anchored" data-anchor-id="cartograpy-doctor"><code>cartograpy doctor</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> doctor</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> doctor</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Diagnostique l’environnement GIS : version de Python, des bibliothèques C sous-jacentes (GDAL, PROJ, GEOS via <code>rasterio</code>/<code>pyproj</code>/<code>shapely</code>), des dépendances cœur (<code>rasterio</code>, <code>geopandas</code>, <code>cartopy</code>), des paquets des extras optionnels (<code>webmap</code>, <code>osm</code>, <code>worldbank</code>, <code>gee</code>, <code>stac</code>, <code>charts</code>) avec l’extra à installer s’ils manquent, et de <code>earthengine-api</code> (installation + authentification <code>ee.Authenticate()</code>).</p>
 <pre><code>Cartograpy 3.1.0
 

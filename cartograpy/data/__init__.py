@@ -15,6 +15,8 @@ from .gee import Gee
 from .stac import STAC, STACResults
 from .landcover import LandCover
 from .landcover_change import LandCoverChange
+from .landcover_image import LandCoverMap
+from .roi import ROI
 
 __all__ = [
     "load", "save", "describe", "list_geofiles",
@@ -27,5 +29,5 @@ __all__ = [
     "Climate",
     "Gee",
     "STAC", "STACResults",
-    "LandCover", "LandCoverChange",
+    "LandCover", "LandCoverChange", "LandCoverMap", "ROI",
 ]

@@ -50,6 +50,7 @@ website:
           - guides/boundaries-and-admin-data.qmd
           - guides/osm-and-online-data.qmd
           - guides/land-cover.qmd
+          - guides/image-classification.qmd
           - guides/vector-processing.qmd
           - guides/raster-processing.qmd
           - guides/static-maps.qmd

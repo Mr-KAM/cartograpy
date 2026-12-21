@@ -430,6 +430,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../guides/image-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classer une image satellite</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../guides/vector-processing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Traitements vectoriels</span></a>
   </div>
@@ -948,7 +954,7 @@ Note
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>unsupervised_classification(n_classes<span class="op">=</span><span class="dv">5</span>, band_indices<span class="op">=</span><span class="va">None</span>, method<span class="op">=</span><span class="st">"kmeans"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Classification non supervisée (KMeans / MiniBatchKMeans, nécessite <code>scikit-learn</code>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>supervised_classification(training_data, label_column, band_indices<span class="op">=</span><span class="va">None</span>, method<span class="op">=</span><span class="st">"random_forest"</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Classification supervisée à partir d’échantillons d’entraînement (<code>'random_forest'</code>, <code>'svm'</code>, <code>'gradient_boosting'</code>, nécessite <code>scikit-learn</code>).</p>
+<p>Classification supervisée à partir d’échantillons d’entraînement, points ou polygones (<code>'random_forest'</code>, <code>'svm'</code>, <code>'gradient_boosting'</code>, extra <code>classification</code>). Les échantillons sont reprojetés au besoin. Avec des classes en texte, les codes sont 1, 2, 3… et <code>resultat.classes</code> donne les noms. Voir aussi <a href="../reference/data.html"><code>LandCover.from_image()</code></a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>train_classifier(training_data, label_column, band_indices<span class="op">=</span><span class="va">None</span>, method<span class="op">=</span><span class="st">"random_forest"</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Entraîne un classificateur et le retourne, sans l’appliquer au raster.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>predict_raster_classes(classifier, band_indices<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>

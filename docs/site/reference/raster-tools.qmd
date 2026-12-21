@@ -376,7 +376,7 @@ Classification non supervisée (KMeans / MiniBatchKMeans, nécessite `scikit-lea
 ```python
 supervised_classification(training_data, label_column, band_indices=None, method="random_forest", **kwargs)
 ```
-Classification supervisée à partir d'échantillons d'entraînement (`'random_forest'`, `'svm'`, `'gradient_boosting'`, nécessite `scikit-learn`).
+Classification supervisée à partir d'échantillons d'entraînement, points ou polygones (`'random_forest'`, `'svm'`, `'gradient_boosting'`, extra `classification`). Les échantillons sont reprojetés au besoin. Avec des classes en texte, les codes sont 1, 2, 3… et `resultat.classes` donne les noms. Voir aussi [`LandCover.from_image()`](data.qmd).
 
 ```python
 train_classifier(training_data, label_column, band_indices=None, method="random_forest", **kwargs)

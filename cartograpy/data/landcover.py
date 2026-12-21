@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from ..mapper import Map
     from ..processing.raster import RasterTools
     from .landcover_change import LandCoverChange
+    from .landcover_image import LandCoverMap
 
 logger = logging.getLogger(__name__)
 
@@ -452,3 +453,84 @@ class LandCover:
         from .landcover_change import LandCoverChange
 
         return LandCoverChange(self, zone, years, resolution, progress, min_patch, temporal_filter)
+
+    # ── Maps made from an image ────────────────────────────────────────────────
+
+    @staticmethod
+    def from_image(image: Any, roi: Any, method: Any = "random_forest", bands: Optional[Sequence[int]] = None,
+                   indices: Sequence[str] = (), band_names: Optional[Dict[str, int]] = None, texture: bool = False,
+                   validation: float = 0.3, buffer: Optional[float] = None, class_column: Optional[str] = None,
+                   max_pixels: Optional[int] = 5000, year: Optional[int] = None, title: Optional[str] = None,
+                   lang: str = "en", random_state: Optional[int] = 0, progress: bool = True,
+                   **options: Any) -> "LandCoverMap":
+        """
+        Land cover map of a satellite image, from training areas (supervised
+        classification). Needs ``pip install 'cartograpy[classification]'``.
+
+        Parameters
+        ----------
+        image : georeferenced file (one or several bands), RasterTools, or list
+            of files, one per band for instance: they are put on the grid of the
+            first one.
+        roi : training areas: ``ROI``, GeoDataFrame, or file (GeoPackage,
+            GeoJSON, Shapefile, CSV of points).
+        method : "random_forest", "svm", "gradient_boosting", or a scikit-learn
+            classifier. ``options`` are passed to it (``n_estimators=500``).
+        bands : bands used, numbered from 1 (default: all).
+        indices : spectral indices added to the bands: "ndvi", "gndvi", "ndre",
+            "ndwi", "mndwi", "ndmi", "ndbi", "nbr".
+        band_names : numbers of the bands they need, for instance
+            ``{"green": 2, "red": 3, "nir": 4}``.
+        texture : adds the local mean and standard deviation (5 × 5 pixels) of
+            each band; useful with a single band.
+        validation : share of the ROI of each class kept to measure the
+            accuracy. Whole ROI are set aside, not pixels: neighboring pixels
+            look alike and would overestimate the accuracy.
+        buffer : a point stands for the pixel that contains it; ``buffer=20``
+            takes the pixels within 20 m.
+        class_column : column of the classes, if ``roi`` is a file or GeoDataFrame.
+        max_pixels : most training pixels per class, drawn at random.
+        year, title : for the titles.
+
+        Returns
+        -------
+        LandCoverMap : ``plot()``, ``statistics()``, ``accuracy()``, ``save()``,
+            ``group()``...
+
+        Example
+        -------
+        >>> land = LandCover.from_image("sentinel2.tif", "roi.gpkg", indices=["ndvi"],
+        ...                             band_names={"red": 3, "nir": 4})
+        >>> land.accuracy()
+        >>> land.plot().save("map.png")
+        """
+        from .landcover_image import LandCoverMap
+
+        return LandCoverMap._from_image(image, roi, method, bands, indices, band_names, texture, validation, buffer,
+                                        class_column, max_pixels, year, title, lang, random_state, progress, options)
+
+    @staticmethod
+    def from_raster(path: Union[str, os.PathLike], classes: Optional[Dict[int, str]] = None,
+                    colors: Optional[Dict[int, str]] = None, year: Optional[int] = None,
+                    title: Optional[str] = None, lang: str = "en") -> "LandCoverMap":
+        """
+        Opens a classified raster (uint8, 0 = no data), for instance written by
+        ``save()``. ``classes`` and ``colors`` (``{code: name}``, ``{code: color}``)
+        are only needed if the file does not contain them.
+        """
+        from .landcover_image import LandCoverMap
+
+        return LandCoverMap._from_raster(path, classes, colors, year, title, lang)
+
+    @staticmethod
+    def compare(maps: Dict[int, "LandCoverMap"], min_patch: Optional[float] = None, temporal_filter: bool = False,
+                progress: bool = True) -> "LandCoverChange":
+        """
+        Compares 2 or 3 maps made from images, ``{2020: map1, 2024: map2}``.
+
+        Classes are matched by name, and the maps put on the grid of the oldest
+        one. See ``multitemporal()`` for the filters and the result.
+        """
+        from .landcover_image import compare
+
+        return compare(maps, min_patch, temporal_filter, progress)

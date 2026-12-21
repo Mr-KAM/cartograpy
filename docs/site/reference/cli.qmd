@@ -135,6 +135,15 @@ emprise (`LandCover`). Un `.tif` contient la carte (noms et couleurs des classes
 inclus), un `.csv` la superficie de chaque classe. `--source` : `ghlc`, `esri`,
 `worldcover` ou `esa_cci` ; `--level 2` pour les classes détaillées.
 
+## `roi`
+
+```bash
+cartograpy roi sentinel2.tif --bands 4,3,2 -o roi.gpkg
+cartograpy roi sentinel2.tif --roi roi.gpkg -o roi.gpkg     # compléter des zones
+```
+
+Ouvre une fenêtre (tkinter) pour dessiner des zones d'entraînement sur une image.
+
 ## `cartograpy inspect`
 
 ```bash

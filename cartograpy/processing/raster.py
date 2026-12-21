@@ -1082,7 +1082,7 @@ class RasterTools:
         try:
             from sklearn.cluster import KMeans, MiniBatchKMeans
         except ImportError:
-            raise ImportError("scikit-learn est requis : pip install scikit-learn")
+            raise ImportError("scikit-learn est requis : pip install 'cartograpy[classification]'")
         indices = band_indices if band_indices is not None else list(range(self.data.shape[0]))
         bands = np.stack([self.data[i].astype("float64") for i in indices], axis=-1)
         h, w, nb = bands.shape
@@ -1106,62 +1106,79 @@ class RasterTools:
         profile["nodata"] = -1
         return self._wrap(result[np.newaxis, ...], profile)
 
+    def _training_pixels(self, training_data, label_column, band_indices):
+        """Pixels under the training samples (reprojected if needed) and their classes."""
+        from rasterio.features import geometry_mask
+        if label_column not in training_data.columns:
+            raise ValueError(f"Colonne {label_column!r} absente : {', '.join(map(str, training_data.columns))}")
+        crs = self.profile.get("crs")
+        if training_data.crs is not None and crs is not None:
+            training_data = training_data.to_crs(crs)
+        indices = band_indices if band_indices is not None else list(range(self.data.shape[0]))
+        h, w = self.data.shape[1:]
+        t = self.profile["transform"]
+        valid = self._valid_pixels(indices)
+        X, y, skipped = [], [], 0
+        for geom, label in zip(training_data.geometry, training_data[label_column]):
+            if geom is None or geom.is_empty or label is None or label != label:
+                skipped += 1
+                continue
+            if geom.geom_type == "Point":  # the pixel that contains it
+                col, row = ~t * (geom.x, geom.y)
+                rows, cols = np.array([int(np.floor(row))]), np.array([int(np.floor(col))])
+                if not (0 <= rows[0] < h and 0 <= cols[0] < w):
+                    skipped += 1
+                    continue
+            else:
+                try:
+                    rows, cols = np.nonzero(geometry_mask([geom], out_shape=(h, w), transform=t, invert=True))
+                except ValueError:
+                    rows = cols = np.array([], dtype=int)
+            ok = valid[rows, cols]
+            rows, cols = rows[ok], cols[ok]
+            if len(rows) == 0:
+                skipped += 1
+                continue
+            X.append(np.stack([self.data[i][rows, cols] for i in indices], axis=1).astype("float64"))
+            y.extend([label] * len(rows))
+        if skipped:
+            warnings.warn(f"{skipped} échantillon(s) ignoré(s) : hors du raster, sans pixel valide ou sans classe.",
+                          UserWarning, stacklevel=3)
+        if not X:
+            raise ValueError("Aucun pixel d'entraînement extrait : vérifiez l'emprise et le CRS des échantillons.")
+        return np.concatenate(X), np.array(y)
+
+    def _valid_pixels(self, indices):
+        nodata = self.profile.get("nodata")
+        valid = np.ones(self.data.shape[1:], dtype=bool)
+        for i in indices:
+            band = self.data[i]
+            if nodata is not None and nodata == nodata:
+                valid &= band != nodata
+            if np.issubdtype(band.dtype, np.floating):
+                valid &= np.isfinite(band)
+        return valid
+
     def supervised_classification(self, training_data, label_column, band_indices=None, method="random_forest", **kwargs):
         """
         Supervised classification.
 
+        ``LandCover.from_image()`` does the same from a file, block by block, with
+        validation, spectral indices, legend and maps.
+
         Args:
-            training_data: GeoDataFrame with the training samples.
-            label_column: Column containing the classes.
+            training_data: GeoDataFrame with the training samples (points or
+                polygons, reprojected to the CRS of the raster if needed).
+            label_column: Column containing the classes (numbers or names).
             band_indices: Bands to use (default: all).
             method: 'random_forest', 'svm', 'gradient_boosting'.
+
+        Returns:
+            RasterTools: class of each pixel, -1 = no data. With class names, codes
+            are 1, 2, 3... and ``result.classes`` gives ``{code: name}``.
         """
-        try:
-            from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
-            from sklearn.svm import SVC
-        except ImportError:
-            raise ImportError("scikit-learn est requis : pip install scikit-learn")
-        from rasterio.features import geometry_mask
-        indices = band_indices if band_indices is not None else list(range(self.data.shape[0]))
-        bands = np.stack([self.data[i].astype("float64") for i in indices], axis=-1)
-        h, w, nb = bands.shape
-        t = self.profile["transform"]
-        X_train, y_train = [], []
-        for _, row in training_data.iterrows():
-            geom = row.geometry
-            label_val = row[label_column]
-            try:
-                mask_arr = geometry_mask([geom], out_shape=(h, w), transform=t, invert=True)
-                pixels = bands[mask_arr]
-                X_train.extend(pixels.tolist())
-                y_train.extend([label_val] * len(pixels))
-            except Exception:
-                continue
-        if len(X_train) == 0:
-            raise ValueError("Aucun pixel d'entraînement extrait.")
-        X_train = np.array(X_train)
-        y_train = np.array(y_train)
-        if method == "svm":
-            clf = SVC(**kwargs)
-        elif method == "gradient_boosting":
-            clf = GradientBoostingClassifier(**kwargs)
-        else:
-            clf = RandomForestClassifier(n_estimators=kwargs.get("n_estimators", 100), **{k: v for k, v in kwargs.items() if k != "n_estimators"})
-        clf.fit(X_train, y_train)
-        pixels_all = bands.reshape(-1, nb)
-        nodata = self.profile.get("nodata")
-        if nodata is not None:
-            valid_mask = ~np.any(pixels_all == nodata, axis=1)
-        else:
-            valid_mask = ~np.any(np.isnan(pixels_all), axis=1)
-        result = np.full(pixels_all.shape[0], -1, dtype="int32")
-        if valid_mask.any():
-            result[valid_mask] = clf.predict(pixels_all[valid_mask])
-        result = result.reshape(h, w)
-        profile = dict(self.profile)
-        profile["dtype"] = "int32"
-        profile["nodata"] = -1
-        return self._wrap(result[np.newaxis, ...], profile)
+        clf = self.train_classifier(training_data, label_column, band_indices, method, **kwargs)
+        return self.predict_raster_classes(clf, band_indices)
 
     def train_classifier(self, training_data, label_column, band_indices=None, method="random_forest", **kwargs):
         """
@@ -1174,55 +1191,34 @@ class RasterTools:
             from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
             from sklearn.svm import SVC
         except ImportError:
-            raise ImportError("scikit-learn est requis : pip install scikit-learn")
-        from rasterio.features import geometry_mask
-        indices = band_indices if band_indices is not None else list(range(self.data.shape[0]))
-        bands = np.stack([self.data[i].astype("float64") for i in indices], axis=-1)
-        h, w, nb = bands.shape
-        t = self.profile["transform"]
-        X_train, y_train = [], []
-        for _, row in training_data.iterrows():
-            geom = row.geometry
-            label_val = row[label_column]
-            try:
-                mask_arr = geometry_mask([geom], out_shape=(h, w), transform=t, invert=True)
-                pixels = bands[mask_arr]
-                X_train.extend(pixels.tolist())
-                y_train.extend([label_val] * len(pixels))
-            except Exception:
-                continue
-        if len(X_train) == 0:
-            raise ValueError("Aucun pixel d'entraînement extrait.")
-        X_train = np.array(X_train)
-        y_train = np.array(y_train)
-        if method == "svm":
-            clf = SVC(**kwargs)
-        elif method == "gradient_boosting":
-            clf = GradientBoostingClassifier(**kwargs)
-        else:
-            clf = RandomForestClassifier(n_estimators=kwargs.get("n_estimators", 100), **{k: v for k, v in kwargs.items() if k != "n_estimators"})
+            raise ImportError("scikit-learn est requis : pip install 'cartograpy[classification]'")
+        models = {"random_forest": RandomForestClassifier, "gradient_boosting": GradientBoostingClassifier, "svm": SVC}
+        if method not in models:
+            raise ValueError(f"method inconnue : {method!r} ({', '.join(models)})")
+        X_train, y_train = self._training_pixels(training_data, label_column, band_indices)
+        clf = models[method](**kwargs)
         clf.fit(X_train, y_train)
         return clf
 
     def predict_raster_classes(self, classifier, band_indices=None):
         """Predicts classes over the whole raster with a trained classifier."""
         indices = band_indices if band_indices is not None else list(range(self.data.shape[0]))
-        bands = np.stack([self.data[i].astype("float64") for i in indices], axis=-1)
-        h, w, nb = bands.shape
-        pixels = bands.reshape(-1, nb)
-        nodata = self.profile.get("nodata")
-        if nodata is not None:
-            valid_mask = ~np.any(pixels == nodata, axis=1)
-        else:
-            valid_mask = ~np.any(np.isnan(pixels), axis=1)
-        result = np.full(pixels.shape[0], -1, dtype="int32")
-        if valid_mask.any():
-            result[valid_mask] = classifier.predict(pixels[valid_mask])
-        result = result.reshape(h, w)
+        valid = self._valid_pixels(indices)
+        rows, cols = np.nonzero(valid)
+        labels = np.asarray(getattr(classifier, "classes_", []))
+        named = labels.dtype.kind in "OUS"
+        result = np.full(valid.shape, -1, dtype="int32")
+        for start in range(0, len(rows), 500_000):  # by blocks: the pixel table of a whole scene is huge
+            r, c = rows[start:start + 500_000], cols[start:start + 500_000]
+            found = classifier.predict(np.stack([self.data[i][r, c] for i in indices], axis=1).astype("float64"))
+            result[r, c] = np.searchsorted(labels, found) + 1 if named else found
         profile = dict(self.profile)
         profile["dtype"] = "int32"
         profile["nodata"] = -1
-        return self._wrap(result[np.newaxis, ...], profile)
+        wrapped = self._wrap(result[np.newaxis, ...], profile)
+        if named:
+            wrapped.classes = {i: str(name) for i, name in enumerate(labels, start=1)}
+        return wrapped
 
     def accuracy_assessment(self, classified, reference_data, label_column, band_index=0):
         """
@@ -1230,8 +1226,10 @@ class RasterTools:
 
         Args:
             classified: Classified RasterTools (or self).
-            reference_data: GeoDataFrame of validation points.
-            label_column: Column of reference classes.
+            reference_data: GeoDataFrame of validation points (reprojected to the
+                CRS of the raster if needed).
+            label_column: Column of reference classes (numbers, or names if the
+                raster was classified from names).
             band_index: Band of the classified raster.
 
         Returns:
@@ -1240,20 +1238,22 @@ class RasterTools:
         try:
             from sklearn.metrics import accuracy_score, cohen_kappa_score, confusion_matrix as cm
         except ImportError:
-            raise ImportError("scikit-learn est requis : pip install scikit-learn")
-        if isinstance(classified, RasterTools):
-            cls_data = classified.data[band_index]
-            cls_transform = classified.profile["transform"]
-        else:
-            cls_data = self.data[band_index]
-            cls_transform = self.profile["transform"]
+            raise ImportError("scikit-learn est requis : pip install 'cartograpy[classification]'")
+        raster = classified if isinstance(classified, RasterTools) else self
+        cls_data, cls_transform = raster.data[band_index], raster.profile["transform"]
+        names = getattr(raster, "classes", None) or {}
+        codes = {name: code for code, name in names.items()}
+        crs = raster.profile.get("crs")
+        if reference_data.crs is not None and crs is not None:
+            reference_data = reference_data.to_crs(crs)
         y_true, y_pred = [], []
-        for _, row in reference_data.iterrows():
-            pt = row.geometry
+        for pt, label in zip(reference_data.geometry, reference_data[label_column]):
             col_idx, row_idx = ~cls_transform * (pt.x, pt.y)
-            r, c = int(row_idx), int(col_idx)
+            r, c = int(np.floor(row_idx)), int(np.floor(col_idx))
             if 0 <= r < cls_data.shape[0] and 0 <= c < cls_data.shape[1]:
-                y_true.append(row[label_column])
+                if isinstance(label, str) and label not in codes:
+                    raise ValueError(f"Classe de référence absente du raster : {label!r} ({', '.join(codes) or '-'})")
+                y_true.append(codes.get(label, label))
                 y_pred.append(int(cls_data[r, c]))
         if len(y_true) == 0:
             return {"overall_accuracy": None, "kappa": None,
@@ -1262,10 +1262,10 @@ class RasterTools:
         conf = cm(y_true, y_pred)
         classes = np.unique(np.concatenate([y_true, y_pred]))
         per_class = {}
-        for i, cls in enumerate(classes):
+        for cls in classes:
             mask_cls = y_true == cls
             if mask_cls.sum() > 0:
-                per_class[int(cls)] = float(np.sum(y_pred[mask_cls] == cls) / mask_cls.sum())
+                per_class[names.get(int(cls), int(cls))] = float(np.sum(y_pred[mask_cls] == cls) / mask_cls.sum())
         return {
             "overall_accuracy": float(accuracy_score(y_true, y_pred)),
             "kappa": float(cohen_kappa_score(y_true, y_pred)),

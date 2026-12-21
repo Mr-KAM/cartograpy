@@ -430,6 +430,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../guides/image-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classer une image satellite</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../guides/vector-processing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Traitements vectoriels</span></a>
   </div>
@@ -690,6 +696,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#landcoversourceghlc-level1-langen-classesnone-colorsnone" id="toc-landcoversourceghlc-level1-langen-classesnone-colorsnone" class="nav-link" data-scroll-target="#landcoversourceghlc-level1-langen-classesnone-colorsnone"><code>LandCover(source="ghlc", level=1, lang="en", classes=None, colors=None)</code></a></li>
   <li><a href="#landcoverchange" id="toc-landcoverchange" class="nav-link" data-scroll-target="#landcoverchange"><code>LandCoverChange</code></a></li>
+  </ul></li>
+  <li><a href="#roi-et-landcovermap-classer-une-image" id="toc-roi-et-landcovermap-classer-une-image" class="nav-link" data-scroll-target="#roi-et-landcovermap-classer-une-image"><code>ROI</code> et <code>LandCoverMap</code> : classer une image</a>
+  <ul class="collapse">
+  <li><a href="#roiimagenone-bandsnone-classesnone" id="toc-roiimagenone-bandsnone-classesnone" class="nav-link" data-scroll-target="#roiimagenone-bandsnone-classesnone"><code>ROI(image=None, bands=None, classes=None)</code></a></li>
+  <li><a href="#créer-une-carte" id="toc-créer-une-carte" class="nav-link" data-scroll-target="#créer-une-carte">Créer une carte</a></li>
+  <li><a href="#landcovermap" id="toc-landcovermap" class="nav-link" data-scroll-target="#landcovermap"><code>LandCoverMap</code></a></li>
   </ul></li>
   <li><a href="#organisation" id="toc-organisation" class="nav-link" data-scroll-target="#organisation">Organisation</a></li>
   </ul>
@@ -2000,6 +2012,123 @@ Note
 </table>
 </section>
 </section>
+<section id="roi-et-landcovermap-classer-une-image" class="level2">
+<h2 class="anchored" data-anchor-id="roi-et-landcovermap-classer-une-image"><code>ROI</code> et <code>LandCoverMap</code> : classer une image</h2>
+<p>Zones d’entraînement et cartes faites à partir d’une image satellite (extra <code>classification</code>). Usage complet : <a href="../guides/image-classification.html">Classer une image satellite</a>.</p>
+<section id="roiimagenone-bandsnone-classesnone" class="level3">
+<h3 class="anchored" data-anchor-id="roiimagenone-bandsnone-classesnone"><code>ROI(image=None, bands=None, classes=None)</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>edit(image=None, bands=None, height=560, lang="fr")</code></td>
+<td>Éditeur interactif dans un notebook.</td>
+</tr>
+<tr class="even">
+<td><code>gui(image=None, bands=None, lang="fr")</code></td>
+<td>Même éditeur dans une fenêtre tkinter ; renvoie la ROI à la fermeture.</td>
+</tr>
+<tr class="odd">
+<td><code>add_class(name, color=None, class_id=None)</code>, <code>remove_class()</code>, <code>rename_class()</code>, <code>set_color()</code></td>
+<td>Gestion des classes.</td>
+</tr>
+<tr class="even">
+<td><code>add(name, geometry, crs=4326)</code>, <code>remove(index)</code>, <code>undo()</code></td>
+<td>Gestion des zones (points ou polygones).</td>
+</tr>
+<tr class="odd">
+<td><code>classes</code></td>
+<td><code>DataFrame</code> des classes, avec le nombre de points et de polygones.</td>
+</tr>
+<tr class="even">
+<td><code>ROI.from_file(path, class_column=None, x=None, y=None, crs=None)</code></td>
+<td>Import : GeoPackage, GeoJSON, Shapefile, CSV.</td>
+</tr>
+<tr class="odd">
+<td><code>ROI.from_gdf(gdf, class_column=None)</code> / <code>to_gdf(crs=4326)</code></td>
+<td>Depuis et vers un <code>GeoDataFrame</code>.</td>
+</tr>
+<tr class="even">
+<td><code>save(path, crs=4326)</code></td>
+<td>Export selon l’extension.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="créer-une-carte" class="level3">
+<h3 class="anchored" data-anchor-id="créer-une-carte">Créer une carte</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode de <code>LandCover</code></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>from_image(image, roi, method="random_forest", bands=None, indices=(), band_names=None, texture=False, validation=0.3, buffer=None, class_column=None, max_pixels=5000, year=None, title=None, lang="en", random_state=0, **options)</code></td>
+<td>Classification supervisée. <code>indices</code> : <code>ndvi</code>, <code>gndvi</code>, <code>ndre</code>, <code>ndwi</code>, <code>mndwi</code>, <code>ndmi</code>, <code>ndbi</code>, <code>nbr</code>. <code>options</code> va au classificateur (<code>n_estimators=500</code>).</td>
+</tr>
+<tr class="even">
+<td><code>from_raster(path, classes=None, colors=None, year=None)</code></td>
+<td>Ouvre un raster déjà classé (uint8, 0 = sans donnée).</td>
+</tr>
+<tr class="odd">
+<td><code>compare({2020: carte1, 2024: carte2}, min_patch=None, temporal_filter=False)</code></td>
+<td>Compare 2 ou 3 cartes (<code>LandCoverChange</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Les bandes sont numérotées à partir de 1.</p>
+</section>
+<section id="landcovermap" class="level3">
+<h3 class="anchored" data-anchor-id="landcovermap"><code>LandCoverMap</code></h3>
+<p>Les méthodes de <code>LandCover</code>, avec une zone facultative (toute l’image par défaut), plus :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>accuracy(reference=None, output="dataframe", buffer=None)</code></td>
+<td>Précision par classe (producteur, utilisateur, F1) ou matrice de confusion (<code>"matrix"</code>) ; précision globale et kappa dans <code>.attrs</code>.</td>
+</tr>
+<tr class="even">
+<td><code>training</code></td>
+<td>ROI et pixels utilisés pour chaque classe.</td>
+</tr>
+<tr class="odd">
+<td><code>save(path)</code></td>
+<td>GeoTIFF avec noms et couleurs des classes.</td>
+</tr>
+<tr class="even">
+<td><code>model</code>, <code>features</code></td>
+<td>Classificateur entraîné et ses variables.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="organisation" class="level2">
 <h2 class="anchored" data-anchor-id="organisation">Organisation</h2>
 <p><code>cartograpy.data</code> est un sous-package, un fichier par responsabilité :</p>
@@ -2056,8 +2185,12 @@ Note
 <td><code>STAC</code>, <code>STACResults</code></td>
 </tr>
 <tr class="odd">
-<td><code>landcover.py</code>, <code>landcover_change.py</code></td>
-<td><code>LandCover</code>, <code>LandCoverChange</code></td>
+<td><code>landcover.py</code>, <code>landcover_change.py</code>, <code>landcover_image.py</code></td>
+<td><code>LandCover</code>, <code>LandCoverChange</code>, <code>LandCoverMap</code></td>
+</tr>
+<tr class="even">
+<td><code>roi.py</code></td>
+<td><code>ROI</code></td>
 </tr>
 </tbody>
 </table>

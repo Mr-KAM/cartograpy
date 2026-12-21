@@ -29,7 +29,7 @@ from .data import (
     OSM, Hydro, DEM, DEMDownloadError,
     WorldBank, Climate, Gee,
     STAC, STACResults,
-    LandCover, LandCoverChange,
+    LandCover, LandCoverChange, LandCoverMap, ROI,
 )
 
 from .processing import (
@@ -93,7 +93,7 @@ __all__ = [
     "load", "save", "describe", "list_geofiles", "GeoBoundaries", "Bound",
     "Geocoder", "OSM", "Hydro", "DEM", "DEMDownloadError", "WorldBank", "Climate", "Gee",
     "STAC", "STACResults",
-    "LandCover", "LandCoverChange",
+    "LandCover", "LandCoverChange", "LandCoverMap", "ROI",
     # processing
     "centroids", "join", "fusion", "add_column", "split_multipolygon", "VectorTools", "RasterTools",
     # mapper

@@ -134,3 +134,17 @@ def test_fetch_landcover(tmp_path, monkeypatch):
     assert "Cacao" in open(table, encoding="utf-8").read()
     assert run(cli, ["fetch", "landcover"]).exit_code == 2
     assert run(cli, ["fetch", "landcover", "CIV", "-o", "m.png"]).exit_code == 2
+
+
+def test_roi_command(tmp_path, monkeypatch):
+    from cartograpy.data import ROI
+
+    def fake(self, image, bands, lang):
+        assert (image, bands, lang) == ("image.tif", [4, 3, 2], "fr")
+        self.add_class("Cacao").add("Cacao", (-5, 7))
+
+    monkeypatch.setattr(ROI, "gui", fake)
+    out = str(tmp_path / "roi.gpkg")
+    result = CliRunner().invoke(cli, ["roi", "image.tif", "--bands", "4,3,2", "-o", out])
+    assert result.exit_code == 0 and "1 area" in result.output and len(ROI.from_file(out)) == 1
+    assert CliRunner().invoke(cli, ["roi", "image.tif", "--bands", "a"]).exit_code == 2
