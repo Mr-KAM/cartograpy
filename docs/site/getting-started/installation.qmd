@@ -127,6 +127,7 @@ optionnels, à ajouter selon vos besoins :
 | `worldbank` | `WorldBank` | `wbdata` |
 | `gee` | `Gee` (Google Earth Engine) | `earthengine-api`, `geemap` |
 | `stac` | `STAC` (Planetary Computer…) | `pystac-client`, `planetary-computer` |
+| `charts` | Graphiques de `LandCover` (circulaire, bâtons, Sankey…) | `plutovizu` |
 | `webmap` | `WebMap` | `folium`, `lonboard`, `pyarrow`, `keplergl` (Python < 3.13), `rio-tiler` |
 | `all` | tout ce qui précède | |
 

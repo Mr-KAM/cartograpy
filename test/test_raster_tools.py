@@ -358,11 +358,19 @@ class TestRasterStatistics:
         assert -9999 not in by_class  # nodata exclu
         assert abs(df["percent"].sum() - 100.0) < 1e-6
 
-    def test_class_areas_geographic_rejects_metric(self):
-        rt = _make_raster(np.array([[1, 2], [2, 1]], dtype="float64"))  # EPSG:4326
+    def test_class_areas_geographic_is_geodesic(self):
+        from pyproj import Geod
+        rt = _make_raster(np.array([[1, 2], [2, -9999]], dtype="float64"))  # EPSG:4326, pixels de 10°
+        df = rt.class_areas(unit="km2")
+        by_class = dict(zip(df["class"], df["area"]))
+        # sommets supplémentaires : les parallèles ne sont pas des géodésiques
+        cell = box(0, 10, 10, 20).segmentize(0.01)
+        expected = abs(Geod(ellps="WGS84").geometry_area_perimeter(cell)[0]) / 1e6
+        assert by_class[1] == pytest.approx(expected, rel=1e-5)
+        assert by_class[2] > 2 * by_class[1]  # plus près de l'équateur
+        assert rt.class_areas(unit="pixel")["area"].sum() == 3
         with pytest.raises(ValueError):
-            rt.class_areas(unit="ha")
-        assert rt.class_areas(unit="pixel")["area"].sum() == 4
+            rt.class_areas(unit="acre")
 
     def test_zonal_statistics(self):
         rt = _make_raster()
@@ -453,6 +461,29 @@ class TestChangeDetection:
         result = rt1.post_classification_comparison(rt2)
         # pixel (0,1): data1=2, data2=3 -> 2*100+3 = 203
         assert 203 in result.data
+        assert result.transition_base == 100
+
+    def test_post_classification_large_codes_are_not_ambiguous(self):
+        rt1 = _make_raster(np.array([[10, 11]], dtype="uint8"), nodata=0)
+        rt2 = _make_raster(np.array([[190, 90]], dtype="uint8"), nodata=0)
+        result = rt1.post_classification_comparison(rt2)
+        assert result.transition_base == 1000
+        assert result.data.ravel().tolist() == [10190, 11090]  # 1190 pour les deux avec base=100
+        with pytest.raises(ValueError, match="ambigu"):
+            rt1.post_classification_comparison(rt2, base=100)
+
+    def test_post_classification_nodata_and_shape(self):
+        rt1 = _make_raster(np.array([[1, 0, 2]], dtype="uint8"), nodata=0)
+        rt2 = _make_raster(np.array([[2, 1, 0]], dtype="uint8"), nodata=0)
+        result = rt1.post_classification_comparison(rt2)
+        assert result.data.ravel().tolist() == [102, -1, -1] and result.profile["nodata"] == -1
+        with pytest.raises(ValueError, match="align_rasters"):
+            rt1.post_classification_comparison(_make_raster(np.ones((2, 2), dtype="uint8")))
+
+    def test_create_overview_mode_keeps_classes(self):
+        data = np.array([[1, 1, 9, 9], [1, 9, 9, 9]], dtype="uint8")
+        reduced = _make_raster(data, nodata=0).create_overview(2, resampling="mode")
+        assert reduced.data.ravel().tolist() == [1, 9]
 
 
 class TestWeightedOverlay:

@@ -66,6 +66,13 @@ Search, Digital Earth Africa, Copernicus Data Space. Utilisé par `STAC`. Les
 bandes sont lues directement via `rasterio` (jamais de téléchargement complet
 du fichier).
 
+#### Occupation du sol
+
+Quatre produits mondiaux lus par `LandCover`, sans compte ni clé : GHLC v1.2
+(OpenGeoHub), Esri / Impact Observatory 10 m, ESA WorldCover et ESA CCI (ce
+dernier via Planetary Computer). Seuls les blocs qui couvrent la
+zone sont lus.
+
 ## Ce qui a besoin du réseau : et ce qui n'en a pas besoin
 
 | Fonctionnalité | Réseau requis ? |
@@ -83,6 +90,7 @@ du fichier).
 | `Climate` | Oui (API NASA POWER) : mis en cache après le premier appel |
 | `Gee` | Oui, + authentification Google Earth Engine préalable |
 | `STAC` | Oui (catalogue STAC + hrefs des assets), sauf `sources()` |
+| `LandCover` | Oui (fichiers des producteurs) ; regrouper ou renommer les classes d'une analyse déjà calculée ne relit rien |
 | `google_font()` (styling) | Oui (Google Fonts) : `path_font()`/`local_font()` sont locaux |
 | `Map.add_basemap()` | Oui (tuiles web via `contextily`) |
 | `WebMap` (`engine="folium"`) | Non pour la génération de la carte (tuiles chargées côté navigateur), sauf `add_wms`/`add_cog`/`add_raster` sur une URL distante (lues au moment de l'appel Python via `rio-tiler`) |
@@ -135,6 +143,7 @@ n'apparaît qu'au moment où la fonctionnalité est réellement utilisée.
 | `wbdata` | `WorldBank` | Oui, extra `worldbank` |
 | `earthengine-api` (`ee`), `geemap` | `Gee` (toutes les méthodes) | Oui, extra `gee` |
 | `pystac-client`, `planetary-computer` | `STAC` | Oui, extra `stac` |
+| `plutovizu` | Graphiques de `LandCover` et `LandCoverChange` | Oui, extra `charts` |
 | `folium` | `WebMap` avec `engine="folium"` (moteur par défaut) | Oui, extra `webmap` |
 | `lonboard`, `pyarrow` | `WebMap` avec `engine="lonboard"` (rendu GPU deck.gl) | Oui, extra `webmap` |
 | `keplergl` | `WebMap` avec `engine="kepler.gl"` | Oui, extra `webmap` (Python < 3.13 uniquement : pas de wheel publié) |

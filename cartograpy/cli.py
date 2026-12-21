@@ -258,6 +258,40 @@ def fetch_stac(collection, bbox, start, end, catalog, cloud_cover, bands, output
     click.echo(f"OK: {collection} -> {path}")
 
 
+@fetch.command("landcover")
+@click.argument("zone", required=False)
+@click.option("--bbox", default=None, help="Bounding box 'xmin,ymin,xmax,ymax' (instead of ZONE).")
+@click.option("--source", default="ghlc", show_default=True,
+              type=click.Choice(["ghlc", "esri", "worldcover", "esa_cci"]))
+@click.option("--year", type=int, default=None, help="Year (default: the latest one).")
+@click.option("--level", type=click.IntRange(1, 2), default=1, show_default=True,
+              help="1: main classes, 2: detailed classes.")
+@click.option("--lang", type=click.Choice(["en", "fr"]), default="en", show_default=True, help="Class names.")
+@click.option("--resolution", type=float, default=None, help="Pixel size in meters (default: native).")
+@click.option("-o", "--output", default=None,
+              help="Output: .tif (raster) or .csv (area of each class). Default: landcover_<source>_<year>.tif.")
+def fetch_landcover(zone, bbox, source, year, level, lang, resolution, output):
+    """Downloads a land cover map (or its statistics) for ZONE: country, ISO code or vector file."""
+    from cartograpy.data import LandCover
+
+    if bool(zone) == bool(bbox):
+        raise click.UsageError("Provide exactly one of ZONE or --bbox.")
+    lc = LandCover(source, level=level, lang=lang)
+    year = year or lc.years[-1]
+    area = _parse_bbox(bbox) if bbox else zone
+    output = output or f"landcover_{source}_{year}.tif"
+    if os.path.splitext(output)[1].lower() not in (".tif", ".tiff", ".csv"):
+        raise click.UsageError("--output must end with .tif or .csv.")
+    try:
+        if output.lower().endswith(".csv"):
+            lc.statistics(area, year, resolution=resolution).to_csv(output, index=False)
+        else:
+            lc.download(area, year, path=output, resolution=resolution)
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(f"OK: {source} {year} -> {output}")
+
+
 @cli.command()
 @click.argument("path")
 def inspect(path):
@@ -304,6 +338,7 @@ OPTIONAL_EXTRAS = {
     "worldbank": ["wbdata"],
     "gee": ["earthengine-api", "geemap"],
     "stac": ["pystac-client", "planetary-computer"],
+    "charts": ["plutovizu"],
     # keplergl is only declared for Python < 3.13 (no wheels yet)
     "webmap": ["folium", "lonboard", "pyarrow", "rio-tiler"] + (["keplergl"] if sys.version_info < (3, 13) else []),
 }

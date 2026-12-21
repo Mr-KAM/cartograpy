@@ -9,7 +9,7 @@ EXTRA_MODULES = [
     "seaborn", "pypalettes", "pyfonts", "mplcyberpunk", "scienceplots",
     "highlight_text", "drawarrow",
     "reportlab", "svglib", "rlPyCairo",
-    "geohexgrid",
+    "geohexgrid", "plutovizu",
 ]
 
 

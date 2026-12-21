@@ -10,6 +10,18 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+def geodesic_row_areas(transform, height):
+    """
+    Area (m²) of one pixel of each row of a north-up raster in degrees (WGS 84 ellipsoid).
+    """
+    a, e2 = 6378137.0, 0.00669437999014
+    e = np.sqrt(e2)
+    sin_lat = np.sin(np.radians(transform.f + transform.e * np.arange(height + 1)))
+    zone = a * a * (1 - e2) / 2 * (sin_lat / (1 - e2 * sin_lat**2)
+                                   + np.log((1 + e * sin_lat) / (1 - e * sin_lat)) / (2 * e))
+    return np.abs(np.radians(transform.a) * np.diff(zone))
+
+
 class RasterTools:
     """
     Toolbox for raster data processing.
@@ -706,10 +718,11 @@ class RasterTools:
 
         Args:
             band_index: Band to analyze.
-            unit: 'pixel', 'm2', 'ha', or 'km2'. Metric units require a
-                projected CRS; pass ``crs`` to reproject.
-            crs: Target projected CRS (e.g. 'EPSG:32630'). If None and the
-                raster is geographic, an error is raised for metric units.
+            unit: 'pixel', 'm2', 'ha', or 'km2'. For a raster in degrees,
+                metric units use the true (geodesic, WGS 84) area of the
+                pixels of each row: no reprojection is needed.
+            crs: Optional projected CRS (e.g. 'EPSG:32630') to reproject to
+                before counting.
 
         Returns:
             pandas.DataFrame sorted by class, with columns ``class``,
@@ -728,22 +741,26 @@ class RasterTools:
 
         unit = unit.lower()
         if unit == "pixel":
-            factor = 1.0
+            areas = counts * 1.0
         else:
             per_unit = {"m2": 1.0, "ha": 1e4, "km2": 1e6}
             if unit not in per_unit:
                 raise ValueError(f"unit inconnue : {unit} (pixel, m2, ha, km2)")
             crs_obj = src.profile.get("crs")
-            if crs_obj is not None and rasterio.crs.CRS.from_user_input(crs_obj).is_geographic:
-                raise ValueError(
-                    "CRS géographique : surface métrique impossible. "
-                    "Passe crs='EPSG:32630' (ou un autre CRS projeté)."
-                )
             t = src.profile["transform"]
-            px_area = abs(t.a * t.e - t.b * t.d)  # CRS units, squared
-            factor = px_area / per_unit[unit]
+            if crs_obj is not None and rasterio.crs.CRS.from_user_input(crs_obj).is_geographic:
+                full = src.data[band_index]
+                weights = np.broadcast_to(geodesic_row_areas(t, full.shape[0])[:, None], full.shape).ravel()
+                valid = np.ones(full.size, dtype=bool)
+                if nodata is not None:
+                    valid &= full.ravel() != nodata
+                if np.issubdtype(full.dtype, np.floating):
+                    valid &= ~np.isnan(full.ravel())
+                index = np.searchsorted(classes, full.ravel()[valid])
+                areas = np.bincount(index, weights=weights[valid], minlength=len(classes)) / per_unit[unit]
+            else:
+                areas = counts * (abs(t.a * t.e - t.b * t.d) / per_unit[unit])  # CRS units, squared
 
-        areas = counts * factor
         total = float(areas.sum())
         return pd.DataFrame({
             "class": classes,
@@ -1274,24 +1291,56 @@ class RasterTools:
         """Alias for change_detection."""
         return self.change_detection(other, band_index)
 
-    def post_classification_comparison(self, other, band_index=0):
+    def post_classification_comparison(self, other, band_index=0, base=None):
         """
         Post-classification comparison between two classified rasters.
 
+        Args:
+            other: Classified raster of the second date (same grid).
+            band_index: Band to compare.
+            base: Multiplier of the transition code. Default: 100, or the next
+                power of 10 when a class code exceeds 99 (with 100, codes such
+                as those of ESA CCI Land Cover are ambiguous: 10 -> 190 and
+                11 -> 90 would both give 1190).
+
         Returns:
-            RasterTools with the transition code (class_t1 * 100 + class_t2).
+            RasterTools with the transition code (class_t1 * base + class_t2),
+            -1 (nodata) where either date has no data. ``base`` is available as
+            ``result.transition_base``: ``class_t1, class_t2 = divmod(code, base)``.
         """
         if isinstance(other, RasterTools):
             other_data = other.data
         else:
             other = RasterTools(other)
             other_data = other.data
-        t1 = self.data[band_index].astype("int32")
-        t2 = other_data[band_index].astype("int32")
-        transition = t1 * 100 + t2
+        t1, t2 = self.data[band_index], other_data[band_index]
+        if t1.shape != t2.shape:
+            raise ValueError(
+                f"Grilles différentes ({t1.shape} et {t2.shape}) : alignez d'abord les rasters "
+                "avec align_rasters()."
+            )
+        valid = np.ones(t1.shape, dtype=bool)
+        for values, nodata in ((t1, self.profile.get("nodata")), (t2, other.profile.get("nodata"))):
+            if nodata is not None:
+                valid &= values != nodata
+            if np.issubdtype(values.dtype, np.floating):
+                valid &= ~np.isnan(values)
+        a = np.where(valid, t1, 0).astype("int64")
+        b = np.where(valid, t2, 0).astype("int64")
+        highest = int(max(a.max(), b.max()))
+        if base is None:
+            base = 100
+            while base <= highest:
+                base *= 10
+        elif base <= highest:
+            raise ValueError(f"base={base} est ambigu : le code de classe le plus élevé est {highest}.")
+        transition = np.where(valid, a * base + b, -1)
+        dtype = "int32" if highest * base + highest <= np.iinfo("int32").max else "int64"
         profile = dict(self.profile)
-        profile["dtype"] = "int32"
-        return self._wrap(transition[np.newaxis, ...], profile)
+        profile.update(dtype=dtype, nodata=-1)
+        result = self._wrap(transition.astype(dtype)[np.newaxis, ...], profile)
+        result.transition_base = base
+        return result
 
     def time_series_analysis(self, others, band_index=0, stat="mean"):
         """
@@ -1608,8 +1657,13 @@ class RasterTools:
             ds.update_tags(ns="rio_overview", resampling="nearest")
         return path
 
-    def create_overview(self, factor=4):
-        """Creates a reduced-resolution raster (preview)."""
+    def create_overview(self, factor=4, resampling="average"):
+        """
+        Creates a reduced-resolution raster (preview).
+
+        Use ``resampling="mode"`` (majority) or ``"nearest"`` for categorical
+        rasters: averaging class codes creates classes that do not exist.
+        """
         from rasterio.enums import Resampling
         from rasterio.warp import reproject
         new_h = max(1, self.profile["height"] // factor)
@@ -1630,7 +1684,7 @@ class RasterTools:
                 src_crs=self.profile["crs"],
                 dst_transform=new_t,
                 dst_crs=self.profile["crs"],
-                resampling=Resampling.average,
+                resampling=Resampling[resampling],
             )
         profile = dict(self.profile)
         profile.update(height=new_h, width=new_w, transform=new_t)

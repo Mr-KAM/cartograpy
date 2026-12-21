@@ -1,0 +1,120 @@
+---
+title: "Occupation du sol"
+description: "Télécharger, cartographier et comparer l'occupation du sol avec LandCover."
+---
+
+`LandCover` lit quatre cartes mondiales d'occupation du sol, sans compte ni clé, et
+seulement sur la zone demandée. Les graphiques demandent l'extra `charts`
+(`pip install 'cartograpy[charts]'`).
+
+## Choisir la source
+
+| Besoin | Source |
+|---|---|
+| Cacao, hévéa, palmier, évolution récente (2020–2024) | `"ghlc"` (30 m) |
+| Détail à 10 m, année la plus récente (2017–2025) | `"esri"` |
+| Une carte détaillée de 2020 ou 2021 | `"worldcover"` (10 m) |
+| Longue période (1992–2020) | `"esa_cci"` (300 m) |
+
+```python
+import cartograpy as cp
+
+cp.LandCover.sources()          # années, résolution, licence, citation à reprendre
+lc = cp.LandCover("ghlc", lang="fr")
+lc.legend()                     # classes et couleurs officielles
+```
+
+## Télécharger, mesurer, cartographier
+
+```python
+yakro = [-5.45, 6.60, -5.10, 6.95]     # ou "CIV", "zone.gpkg", un GeoDataFrame...
+
+lc.download(yakro, 2024, path="yakro_2024.tif")   # QGIS affiche les bonnes couleurs
+lc.statistics(yakro, 2024, unit="ha")             # DataFrame : class, area, percent
+lc.statistics(yakro, 2024, output="pie").save("parts.png")
+lc.statistics(yakro, 2024, output="bar").save("superficies.png")
+
+m = lc.plot(yakro, 2024, percent=True)            # une Map, encore modifiable
+m.add_text("Yamoussoukro", (-5.28, 6.82))
+m.save("carte.png")
+```
+
+Les superficies sont calculées sur les pixels du produit, avec leur surface réelle au
+sol. Pour un pays, `resolution=300` donne une valeur approchée en quelques secondes.
+
+## Regrouper ou renommer les classes
+
+```python
+detail = cp.LandCover("ghlc", level=2, lang="fr")
+
+pratique = detail.group(
+    {"Forêts": list(range(13, 27)),                        # par valeur
+     "Cultures pérennes": ["Café", "Cacao", "Hévéa", "Palmier à huile"]},   # par nom
+    colors={"Forêts": "#1b7837", "Cultures pérennes": "#a6611a"},
+    others="Autres",
+)
+pratique = pratique.rename({"Autres": "Autre occupation"}).set_colors({"Autre occupation": "#dddddd"})
+```
+
+`others="keep"` (défaut) garde les autres classes, `others="drop"` les écarte des
+statistiques et des cartes.
+
+## Comparer 2 ou 3 dates
+
+```python
+evo = lc.multitemporal(yakro, [2020, 2022, 2024])
+
+evo.plot("horizontal", path="trois_dates.png")      # ou "vertical"
+evo.plot_changes(path="changements.png")            # 2020-2022 et 2022-2024
+evo.plot_changes(focus="Forêts et boisements", pairs="overall")   # pertes, gains, stable
+evo.statistics(unit="ha")                           # vitesse et taux de changement
+evo.transitions(2020, 2024)                         # matrice de transition
+evo.chart("sankey").save("sankey.png")              # "bar", "line", "gain_loss", "rate"
+```
+
+### Réduire les faux changements
+
+Une erreur de classification à une date apparaît comme un changement. Deux filtres
+facultatifs écartent les cas les plus courants, dans les tableaux, les graphiques et
+les cartes :
+
+```python
+evo = lc.multitemporal(yakro, [2020, 2022, 2024], min_patch=0.5, temporal_filter=True)
+evo.areas().attrs["filtered"]    # superficie corrigée
+```
+
+- `min_patch=0.5` : une tache de changement de moins de 0,5 ha garde sa classe précédente.
+- `temporal_filter=True` (3 dates) : un pixel qui change puis revient à sa classe de
+  départ est considéré comme inchangé.
+
+Regroupez les classes avant l'analyse : les filtres comparent les classes courantes.
+Ils peuvent aussi effacer de petits changements réels (petites parcelles de cacao) :
+précisez leurs valeurs quand vous publiez des chiffres. Sur les cartes, ils
+s'appliquent à la résolution affichée.
+
+### Indicateurs
+
+Avec S1 et S2 les superficies aux deux dates et t le nombre d'années :
+
+| Colonne | Calcul |
+|---|---|
+| `net_change` | S2 − S1 |
+| `speed` | (S2 − S1) / t, par an |
+| `change_rate` | 100 × (S2 − S1) / S1, en % |
+| `annual_rate` | 100 × ln(S2 / S1) / t, en % par an |
+| `gain`, `loss`, `stable` | superficies gagnées, perdues et inchangées ; `net_change = gain − loss` |
+
+::: {.callout-warning}
+## À savoir avant d'interpréter
+
+- Une différence entre deux cartes mêle changements réels et erreurs de
+  classification, même filtrée. Vérifiez les changements importants sur des images ou sur le terrain.
+- Les versions 2020 et 2021 de WorldCover viennent d'algorithmes différents : leur
+  comparaison déclenche un avertissement.
+- Les pixels sans classe à l'une des dates (nuages, bord de carte) sont exclus de la
+  comparaison ; leur superficie est dans `evo.areas().attrs["excluded"]`.
+- Les sources n'ont pas les mêmes définitions : ne comparez pas une année d'un produit
+  avec une année d'un autre.
+:::
+
+L'exemple complet est dans `examples/land_cover.py`.

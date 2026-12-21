@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cartograpy"
-version = "3.1.0"
+version = "3.2.0.dev0"
 description = "Python package to create maps easily"
 authors = [
     { name = "Anicet Cyrille KAMBOU", email = "kanicetcyrille@gmail.com" },
@@ -79,11 +79,15 @@ export = [
     "rlPyCairo>=0.4",
     "svglib>=1.5",
 ]
+# Charts of LandCover statistics (pie, bar, Sankey...)
+charts = [
+    "plutovizu>=0.2",
+]
 hexgrid = [
     "geohexgrid>=3.0",
 ]
 all = [
-    "cartograpy[osm,worldbank,gee,stac,webmap,styling,export,hexgrid]",
+    "cartograpy[osm,worldbank,gee,stac,webmap,styling,export,hexgrid,charts]",
 ]
 notebook = [
     "jupyter>=1.1.1",

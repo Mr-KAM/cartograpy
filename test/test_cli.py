@@ -115,3 +115,22 @@ def test_map(tmp_path):
     )
     assert result.exit_code == 0
     assert out.exists()
+
+
+def test_fetch_landcover(tmp_path, monkeypatch):
+    import pandas as pd
+    from cartograpy.data import LandCover
+
+    seen = []
+    monkeypatch.setattr(LandCover, "download", lambda self, zone, year, path, resolution: seen.append((zone, year, path)))
+    monkeypatch.setattr(LandCover, "statistics",
+                        lambda self, zone, year, resolution: pd.DataFrame({"class": ["Cacao"], "area": [1.0]}))
+    run = CliRunner().invoke
+    out = str(tmp_path / "m.tif")
+    assert run(cli, ["fetch", "landcover", "CIV", "--source", "esri", "-o", out]).exit_code == 0
+    assert seen == [("CIV", 2025, out)]
+    table = str(tmp_path / "m.csv")
+    assert run(cli, ["fetch", "landcover", "--bbox=-5,6,-4,7", "-o", table]).exit_code == 0
+    assert "Cacao" in open(table, encoding="utf-8").read()
+    assert run(cli, ["fetch", "landcover"]).exit_code == 2
+    assert run(cli, ["fetch", "landcover", "CIV", "-o", "m.png"]).exit_code == 2

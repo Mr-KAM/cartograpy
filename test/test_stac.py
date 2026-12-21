@@ -280,3 +280,64 @@ class TestSTACProvenance:
         rt = results.best().load(["red"])
         assert rt.provenance["parameters"]["item_id"] == "scene_clear"
         assert rt.provenance["parameters"]["search"]["collections"] == ["sentinel-2-l2a"]
+
+
+class LandCoverAsset(FakeAsset):
+    def __init__(self, href, classes=None):
+        super().__init__(href)
+        self.extra_fields = {"classification:classes": classes} if classes else {}
+
+
+def _tile(tmp_path, name, value, west, crs="EPSG:4326", start="2023-01-01T00:00:00Z", x0=None, res=0.01):
+    """10 x 10 categorical tile, with its STAC item."""
+    path = str(tmp_path / f"{name}.tif")
+    transform = from_origin(west if x0 is None else x0, 7.0 if x0 is None else 773800, res, res)
+    with rasterio.open(path, "w", driver="GTiff", dtype="uint8", width=10, height=10, count=1, crs=crs,
+                       transform=transform, nodata=0) as dst:
+        dst.write(np.full((1, 10, 10), value, dtype="uint8"))
+    item = FakeItem(name, None, {"map": LandCoverAsset(path, [
+        {"value": 10, "description": "Tree cover", "color_hint": "006400"}, {"value": 40, "title": "Cropland"}])})
+    item.properties = {"start_datetime": start}
+    return item
+
+
+class TestSTACMosaic:
+    def test_tiles_are_assembled(self, tmp_path):
+        items = [_tile(tmp_path, "a", 10, -5.1), _tile(tmp_path, "b", 40, -5.0)]
+        rt = STACResults(items).load(["map"], bbox=[-5.05, 6.95, -4.95, 7.0], mosaic=True)
+        assert rt.data.shape == (1, 5, 10)
+        assert (rt.data[0, :, :5] == 10).all() and (rt.data[0, :, 5:] == 40).all()
+        assert rt.provenance["parameters"]["item_id"] == ["a", "b"]
+
+    def test_tiles_in_two_utm_zones(self, tmp_path):
+        items = [_tile(tmp_path, "z29", 10, None, "EPSG:32629", x0=830000, res=1000),
+                 _tile(tmp_path, "z30", 40, None, "EPSG:32630", x0=165000, res=1000)]
+        rt = STACResults(items).load(["map"], bbox=[-6.01, 6.93, -5.97, 6.97], mosaic=True, resolution=0.005)
+        assert rt.profile["crs"].to_epsg() == 4326
+        assert set(np.unique(rt.data)) <= {0, 10, 40} and (rt.data > 0).all()
+
+    def test_tile_on_the_other_side_of_the_world_is_ignored(self, tmp_path):
+        # UTM 60N crosses the antimeridian: its bbox is [-180, 180], every search returns it
+        items = [_tile(tmp_path, "far", 40, None, "EPSG:32660", x0=500000, res=1000), _tile(tmp_path, "a", 10, -5.1)]
+        rt = STACResults(items).load(["map"], bbox=[-5.08, 6.95, -5.02, 7.0], mosaic=True)
+        assert rt.provenance["parameters"]["item_id"] == ["a"] and set(np.unique(rt.data)) == {10}
+        with pytest.raises(ValueError, match="Aucune tuile"):
+            STACResults(items[:1]).load(["map"], bbox=[-5.08, 6.95, -5.02, 7.0], mosaic=True)
+
+    def test_years_are_not_mixed(self, tmp_path):
+        items = [_tile(tmp_path, "old", 40, -5.1, start="2022-01-01T00:00:00Z"), _tile(tmp_path, "new", 10, -5.1)]
+        results = STACResults(items)
+        with pytest.raises(ValueError, match="filter_year"):
+            results.load(["map"], bbox=[-5.08, 6.95, -5.02, 7.0], mosaic=True)
+        assert [i.id for i in results.filter_year(2023)] == ["new"]
+        with pytest.raises(ValueError, match="bbox"):
+            results.load(["map"], mosaic=True)
+
+    def test_classes(self, tmp_path):
+        legend = STACResults([_tile(tmp_path, "a", 10, -5.1)]).classes()
+        assert legend["name"].tolist() == ["Tree cover", "Cropland"]
+        assert legend["color"][0] == "#006400" and legend["color"][1] is None
+
+    def test_classes_missing(self, stac):
+        with pytest.raises(ValueError, match="légende"):
+            stac.search("sentinel-2-l2a", [-4, 5, -3, 6], "2024-01-01", "2024-03-01").classes()

@@ -9,6 +9,26 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 ## [Unreleased]
 
 ### Added
+- `LandCover` (`cartograpy.data`, also exported at top level): global land cover maps
+  without account or key, from four products with their official classes and colors:
+  GHLC v1.2 (30 m, 2020-2024, with cocoa, rubber and oil palm; 10 m in 2020), Esri /
+  Impact Observatory (10 m, 2017-2025), ESA WorldCover (10 m, 2020 and 2021) and ESA
+  CCI (300 m, 1992-2020). `download()`, `statistics()` (table, pie or bar chart) and
+  `plot()` take a country, a vector file, a GeoDataFrame, a geometry or a bounding box.
+  Class names in English or French; `group()`, `rename()` and `set_colors()` merge,
+  rename and recolor classes.
+- `LandCover.multitemporal()` compares 2 or 3 dates (`LandCoverChange`): side by side
+  maps, maps of the changes, net change, speed, annual rate, gains and losses,
+  transition matrix, and Sankey, bar, line, gain/loss and rate charts. Optional filters
+  against false changes: `min_patch` (hectares) and `temporal_filter` (3 dates).
+- Extra `charts` (plutovizu), only needed for the charts of `LandCover`.
+- `cartograpy fetch landcover`.
+- `STACResults.load(mosaic=True)` assembles tiles, also across UTM zones;
+  `STACResults.classes()` (published legend) and `STACResults.filter_year()`.
+- `Gee.download(reducer=...)`: `"mode"` or `"mosaic"` for categorical images.
+- `Map(ax=...)` draws in an existing GeoAxes; `Map.add_gridlines(lang="fr")` (8°O).
+- `RasterTools.create_overview(resampling="mode")` for rasters of classes.
+- `examples/land_cover.py` and a land cover guide.
 - `ChainSituationMap` (`cartograpy.mapper.situation_chain`, also exported at top level):
   chained location map with 1 to 4 context boxes linked by arrows and a large main
   map (`add_context`, `add_main_layer`, `add_north_arrow`, `add_scale_bar`,
@@ -33,7 +53,17 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - `examples/civ_chain_situation.py`: Africa -> West Africa -> Côte d'Ivoire ->
   District Autonome de Yamoussoukro.
 
+### Changed
+- `RasterTools.class_areas()` gives geodesic areas for rasters in degrees (it raised a
+  `ValueError` asking for a reprojection).
+- `RasterTools.post_classification_comparison()` returns `-1` where a date has no data,
+  and raises an error for rasters on different grids.
+
 ### Fixed
+- `RasterTools.post_classification_comparison()` gave the same code to different
+  transitions when a class code exceeded 99 (10 -> 190 and 11 -> 90): the base is now
+  1000 in that case (`result.transition_base`).
+- `Map` no longer shows the axis titles that GeoPandas adds ("Geodetic longitude").
 - `Bound.get_iso3` matched short codes inside country names: `"ESH"` returned `BGD`
   (in "Bangladesh") and ISO2 codes returned the first such match (`"SN"` -> `BIH`,
   `"CI"` -> `TCD`). Codes of 3 letters or fewer are now matched exactly.

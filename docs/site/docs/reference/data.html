@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a45b502e70875a8e39aad6b6c3342726.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f73dbb7307418def7ade2aa6b0e8701c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -424,6 +424,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../guides/land-cover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Occupation du sol</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../guides/vector-processing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Traitements vectoriels</span></a>
   </div>
@@ -673,12 +679,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#gee" id="toc-gee" class="nav-link" data-scroll-target="#gee"><code>Gee</code></a>
   <ul class="collapse">
   <li><a href="#get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone" id="toc-get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone" class="nav-link" data-scroll-target="#get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone"><code>get_sentinel2(bbox, start, end, mosaic=True, clip=True, cloud=0.2, bands=None)</code></a></li>
-  <li><a href="#downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue" id="toc-downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue" class="nav-link" data-scroll-target="#downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue"><code>download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True)</code></a></li>
+  <li><a href="#downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone" id="toc-downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone" class="nav-link" data-scroll-target="#downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone"><code>download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True, reducer=None)</code></a></li>
   </ul></li>
   <li><a href="#stac-et-stacresults" id="toc-stac-et-stacresults" class="nav-link" data-scroll-target="#stac-et-stacresults"><code>STAC</code> et <code>STACResults</code></a>
   <ul class="collapse">
   <li><a href="#searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs" id="toc-searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs" class="nav-link" data-scroll-target="#searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs"><code>search(collection, bbox, start, end, cloud_cover=None, limit=100, **kwargs)</code></a></li>
   <li><a href="#méthodes-de-stacresults" id="toc-méthodes-de-stacresults" class="nav-link" data-scroll-target="#méthodes-de-stacresults">Méthodes de <code>STACResults</code></a></li>
+  </ul></li>
+  <li><a href="#landcover-et-landcoverchange" id="toc-landcover-et-landcoverchange" class="nav-link" data-scroll-target="#landcover-et-landcoverchange"><code>LandCover</code> et <code>LandCoverChange</code></a>
+  <ul class="collapse">
+  <li><a href="#landcoversourceghlc-level1-langen-classesnone-colorsnone" id="toc-landcoversourceghlc-level1-langen-classesnone-colorsnone" class="nav-link" data-scroll-target="#landcoversourceghlc-level1-langen-classesnone-colorsnone"><code>LandCover(source="ghlc", level=1, lang="en", classes=None, colors=None)</code></a></li>
+  <li><a href="#landcoverchange" id="toc-landcoverchange" class="nav-link" data-scroll-target="#landcoverchange"><code>LandCoverChange</code></a></li>
   </ul></li>
   <li><a href="#organisation" id="toc-organisation" class="nav-link" data-scroll-target="#organisation">Organisation</a></li>
   </ul>
@@ -1587,12 +1598,13 @@ Avertissement
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>bbox_abidjan <span class="op">=</span> [<span class="op">-</span><span class="fl">4.10</span>, <span class="fl">5.25</span>, <span class="op">-</span><span class="fl">3.85</span>, <span class="fl">5.40</span>]</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> gee.get_sentinel2(bbox_abidjan, <span class="st">"2024-01-01"</span>, <span class="st">"2024-03-01"</span>, cloud<span class="op">=</span><span class="fl">0.15</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue" class="level3">
-<h3 class="anchored" data-anchor-id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue"><code>download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True)</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>download(data, bbox<span class="op">=</span><span class="va">None</span>, filename: <span class="bu">str</span> <span class="op">=</span> <span class="st">"image.tif"</span>, scale: <span class="bu">int</span> <span class="op">=</span> <span class="dv">10</span>, crs: <span class="bu">str</span> <span class="op">=</span> <span class="st">"EPSG:4326"</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"."</span>, mosaic_col: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone" class="level3">
+<h3 class="anchored" data-anchor-id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone"><code>download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True, reducer=None)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>download(data, bbox<span class="op">=</span><span class="va">None</span>, filename: <span class="bu">str</span> <span class="op">=</span> <span class="st">"image.tif"</span>, scale: <span class="bu">int</span> <span class="op">=</span> <span class="dv">10</span>, crs: <span class="bu">str</span> <span class="op">=</span> <span class="st">"EPSG:4326"</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"."</span>, mosaic_col: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, reducer: <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>data</code></strong> (<code>ee.Image</code> ou <code>ee.ImageCollection</code>, requis) : à exporter : une collection est réduite en médiane (ou mosaïquée si <code>mosaic_col=False</code>) avant export.</li>
 <li><strong><code>bbox</code></strong> (optionnel) : région d’export : nécessaire si <code>data</code> n’est pas déjà découpée sur une zone.</li>
+<li><strong><code>reducer</code></strong> (optionnel) : <code>"median"</code>, <code>"mean"</code>, <code>"min"</code>, <code>"max"</code>, <code>"mode"</code>, <code>"first"</code> ou <code>"mosaic"</code>. Pour une carte de classes, prenez <code>"mode"</code> ou <code>"mosaic"</code> : la médiane invente des codes.</li>
 <li><strong><code>filename</code></strong> (<code>str</code>, défaut <code>"image.tif"</code>) : nom du fichier de sortie.</li>
 <li><strong><code>scale</code></strong> (<code>int</code>, défaut <code>10</code>) : résolution en mètres (10 pour S2, 30 pour L9/SRTM).</li>
 <li><strong><code>crs</code></strong> (<code>str</code>, défaut <code>"EPSG:4326"</code>), <strong><code>bands</code></strong> (optionnel), <strong><code>output_dir</code></strong> (<code>str</code>, défaut <code>"."</code>).</li>
@@ -1802,8 +1814,16 @@ Avertissement
 <td>Résumé des éléments trouvés (<code>id</code>, <code>datetime</code>, <code>cloud_cover</code>, <code>collection</code>).</td>
 </tr>
 <tr class="even">
-<td><code>load(bands, bbox=None)</code></td>
-<td>Charge les bandes demandées en <code>RasterTools</code>, empilées dans l’ordre. <code>bands</code> accepte des clés d’asset exactes (<code>"B04"</code>) ou des noms communs de l’extension STAC <code>eo</code> (<code>"red"</code>, <code>"nir"</code>). Nécessite un seul élément (<code>.best()</code> d’abord). <code>bbox</code> restreint optionnellement la lecture à une fenêtre (au lieu de la scène entière).</td>
+<td><code>filter_year(year)</code></td>
+<td>Garde les éléments de l’année demandée. Une recherche sur une année renvoie aussi l’élément de l’année précédente, qui se termine le 1er janvier.</td>
+</tr>
+<tr class="odd">
+<td><code>classes(band=None)</code></td>
+<td>Légende publiée avec les éléments (cartes d’occupation du sol) : <code>DataFrame</code> (<code>value</code>, <code>name</code>, <code>color</code>).</td>
+</tr>
+<tr class="even">
+<td><code>load(bands, bbox=None, mosaic=False, crs=None, resolution=None, resampling="nearest")</code></td>
+<td>Charge les bandes demandées en <code>RasterTools</code>, empilées dans l’ordre. <code>bands</code> accepte des clés d’asset exactes (<code>"B04"</code>) ou des noms communs de l’extension STAC <code>eo</code> (<code>"red"</code>, <code>"nir"</code>). Nécessite un seul élément (<code>.best()</code> d’abord). <code>bbox</code> restreint optionnellement la lecture à une fenêtre (au lieu de la scène entière). <code>mosaic=True</code> assemble toutes les tuiles sur <code>bbox</code>, y compris dans des zones UTM différentes ; <code>crs</code> et <code>resolution</code> (dans l’unité du CRS) définissent alors la grille.</td>
 </tr>
 </tbody>
 </table>
@@ -1827,10 +1847,167 @@ Note
 <p><code>stac.sources()</code> retourne un <code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) listant les 4 catalogues prédéfinis.</p>
 </section>
 </section>
+<section id="landcover-et-landcoverchange" class="level2">
+<h2 class="anchored" data-anchor-id="landcover-et-landcoverchange"><code>LandCover</code> et <code>LandCoverChange</code></h2>
+<p>Occupation du sol : téléchargement, statistiques, cartes et analyse multitemporelle. Le guide <a href="../guides/land-cover.html">Occupation du sol</a> montre l’usage complet.</p>
+<section id="landcoversourceghlc-level1-langen-classesnone-colorsnone" class="level3">
+<h3 class="anchored" data-anchor-id="landcoversourceghlc-level1-langen-classesnone-colorsnone"><code>LandCover(source="ghlc", level=1, lang="en", classes=None, colors=None)</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>source</code></th>
+<th>Produit</th>
+<th>Résolution</th>
+<th>Années</th>
+<th>Classes (<code>level=1</code> / <code>2</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"ghlc"</code></td>
+<td>GHLC v1.2 (OpenGeoHub)</td>
+<td>30 m (10 m en 2020)</td>
+<td>2020–2024</td>
+<td>10 / 44, dont cacao, hévéa, palmier</td>
+</tr>
+<tr class="even">
+<td><code>"esri"</code></td>
+<td>Esri / Impact Observatory</td>
+<td>10 m</td>
+<td>2017–2025</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td><code>"worldcover"</code></td>
+<td>ESA WorldCover</td>
+<td>10 m</td>
+<td>2020, 2021</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td><code>"esa_cci"</code></td>
+<td>ESA CCI / C3S</td>
+<td>300 m</td>
+<td>1992–2020</td>
+<td>10 / 37</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque source a sa légende et ses couleurs officielles. <code>lang="fr"</code> donne les noms en français. <code>classes</code> et <code>colors</code> regroupent dès la création (voir <code>group()</code>).</p>
+<p>Une <strong>zone</strong> est un nom de pays ou code ISO, un fichier vectoriel, un <code>GeoDataFrame</code>, une géométrie shapely (longitude/latitude) ou <code>[ouest, sud, est, nord]</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sources()</code></td>
+<td><code>DataFrame</code> des produits : années, résolution, licence, citation.</td>
+</tr>
+<tr class="even">
+<td><code>legend()</code></td>
+<td>Classes courantes : <code>value</code>, <code>name</code>, <code>color</code>, <code>codes</code> du produit.</td>
+</tr>
+<tr class="odd">
+<td><code>group(mapping, colors=None, others="keep")</code></td>
+<td>Réunit des classes : <code>{"Cultures pérennes": ["Cacao", "Hévéa", 9]}</code>. <code>others="drop"</code> écarte les autres classes, un autre texte les réunit sous ce nom.</td>
+</tr>
+<tr class="even">
+<td><code>rename(mapping)</code> / <code>set_colors(mapping)</code></td>
+<td>Renomme ou recolore des classes.</td>
+</tr>
+<tr class="odd">
+<td><code>download(zone, year=None, path=None, resolution=None, crs=None)</code></td>
+<td><code>RasterTools</code> découpé à la zone ; GeoTIFF avec noms et couleurs si <code>path</code>.</td>
+</tr>
+<tr class="even">
+<td><code>statistics(zone, year=None, output="dataframe", unit="km2", resolution=None)</code></td>
+<td>Superficie et part de chaque classe. <code>output</code> : <code>"dataframe"</code>, <code>"pie"</code> ou <code>"bar"</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>plot(zone, year=None, title=None, resolution=None, …)</code></td>
+<td>Carte de la zone (<code>Map</code> modifiable).</td>
+</tr>
+<tr class="even">
+<td><code>multitemporal(zone, years, resolution=None, progress=True, min_patch=None, temporal_filter=False)</code></td>
+<td>Analyse de 2 ou 3 dates (<code>LandCoverChange</code>). <code>min_patch</code> (ha) ignore les taches de changement plus petites ; <code>temporal_filter</code> (3 dates) ignore les allers-retours A → B → A.</td>
+</tr>
+</tbody>
+</table>
+<p><code>group()</code>, <code>rename()</code> et <code>set_colors()</code> renvoient un <strong>nouvel</strong> objet.</p>
+</section>
+<section id="landcoverchange" class="level3">
+<h3 class="anchored" data-anchor-id="landcoverchange"><code>LandCoverChange</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>areas(unit="km2")</code></td>
+<td>Superficie de chaque classe à chaque date.</td>
+</tr>
+<tr class="even">
+<td><code>statistics(unit="km2")</code></td>
+<td>Par classe et par période : <code>net_change</code>, <code>speed</code>, <code>change_rate</code>, <code>annual_rate</code>, <code>gain</code>, <code>loss</code>, <code>stable</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>summary(unit="km2")</code></td>
+<td>Superficie totale changée et vitesse, toutes classes réunies.</td>
+</tr>
+<tr class="even">
+<td><code>transitions(start=None, end=None, output="dataframe", unit="km2", percent=False)</code></td>
+<td>Matrice de transition (<code>"heatmap"</code> pour un graphique).</td>
+</tr>
+<tr class="odd">
+<td><code>chart(kind="sankey", unit="km2", min_share=0)</code></td>
+<td><code>"sankey"</code>, <code>"bar"</code>, <code>"line"</code>, <code>"gain_loss"</code> ou <code>"rate"</code>.</td>
+</tr>
+<tr class="even">
+<td><code>plot(orientation="horizontal", path=None, …)</code></td>
+<td>Cartes des dates côte à côte ou l’une sous l’autre, légende commune.</td>
+</tr>
+<tr class="odd">
+<td><code>plot_changes(focus=None, pairs="consecutive", …)</code></td>
+<td>Cartes des changements 2 à 2 ; <code>focus="Forêts et boisements"</code> montre pertes, gains et stabilité d’une classe.</td>
+</tr>
+<tr class="even">
+<td><code>group()</code>, <code>rename()</code>, <code>set_colors()</code></td>
+<td>Comme <code>LandCover</code>, sans relire les données.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="organisation" class="level2">
 <h2 class="anchored" data-anchor-id="organisation">Organisation</h2>
 <p><code>cartograpy.data</code> est un sous-package, un fichier par responsabilité :</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Fichier</th>
@@ -1877,6 +2054,10 @@ Note
 <tr class="even">
 <td><code>stac.py</code></td>
 <td><code>STAC</code>, <code>STACResults</code></td>
+</tr>
+<tr class="odd">
+<td><code>landcover.py</code>, <code>landcover_change.py</code></td>
+<td><code>LandCover</code>, <code>LandCoverChange</code></td>
 </tr>
 </tbody>
 </table>

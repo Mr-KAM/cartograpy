@@ -104,6 +104,7 @@ class Map:
         dpi=300,
         verbose=False,
         basemap=True,
+        ax=None,
     ):
         """
         Initializes a new map with cartopy.
@@ -127,14 +128,26 @@ class Map:
             Set to False for a blank map (keeps the cartopy projection,
             useful if you need add_north_arrow/add_scale_bar/add_inset_map
             without the coastlines+borders background).
+        ax : cartopy.mpl.geoaxes.GeoAxes, optional
+            Draw in an existing GeoAxes (one panel of a larger figure) instead
+            of creating a new figure; ``figsize`` and ``projection`` then come
+            from it.
         """
         self.verbose = verbose
         self.basemap = basemap
         self.figsize = self._process_figsize(figsize)
         self.paper_info = self._get_paper_info(figsize)
         self.dpi = dpi
-        self.fig = plt.figure(figsize=self.figsize, dpi=self.dpi)
-        self.ax = self.fig.add_subplot(111, projection=projection)
+        if ax is None:
+            self.fig = plt.figure(figsize=self.figsize, dpi=self.dpi)
+            self.ax = self.fig.add_subplot(111, projection=projection)
+        else:
+            if not hasattr(ax, "projection"):
+                raise TypeError("ax doit être un GeoAxes cartopy (add_subplot(..., projection=ccrs.PlateCarree()))")
+            self.ax = ax
+            self.fig = ax.figure
+            projection = ax.projection
+            self.figsize = tuple(self.fig.get_size_inches())
         self.title = title
         self.projection = projection
         self.data_crs = data_crs
@@ -150,6 +163,8 @@ class Map:
         self._background_image_kwargs = None
         self._background_image_artist = None
         self._first_layer = False
+        # True when the figure is already laid out (LandCover.plot): save()/show() keep it as it is.
+        self.fixed_layout = False
 
         # Basic configuration
         self.ax.set_title(title, fontsize=16, fontweight="bold")
@@ -1856,6 +1871,7 @@ class Map:
                 gdf = item["data"] if isinstance(item, dict) else item
                 plot_kw = item.get("kwargs", {}) if isinstance(item, dict) else {}
                 gdf.plot(ax=inset_ax, transform=ccrs.PlateCarree(), **plot_kw)
+            inset_ax.set(xlabel="", ylabel="")
 
         self._inset_ax = inset_ax
         self._log("🔍 Carte de situation ajoutée")
@@ -2626,6 +2642,7 @@ class Map:
         linewidth=0.5,
         alpha=0.7,
         fontsize=10,
+        lang="en",
     ):
         """
         Adds a coordinate grid with cartopy.
@@ -2654,14 +2671,18 @@ class Map:
             Grid transparency
         fontsize : int
             Label font size
+        lang : str
+            "en" (8°W) or "fr" (8°O), for decimal degree labels
         """
+        if lang not in ("en", "fr"):
+            raise ValueError(f"lang doit être 'en' ou 'fr', reçu : {lang!r}")
         # Remember the parameters so the grid can be recreated after an
         # ax.clear() (remove_layer/clear_layers/set_projection).
         self._gridline_kwargs = dict(
             draw_labels=draw_labels, top_right=top_right, dms=dms,
             x_inline=x_inline, y_inline=y_inline, xlocs=xlocs, ylocs=ylocs,
             color=color, linestyle=linestyle, linewidth=linewidth,
-            alpha=alpha, fontsize=fontsize,
+            alpha=alpha, fontsize=fontsize, lang=lang,
         )
 
         # Remove the existing grid if present
@@ -2697,7 +2718,7 @@ class Map:
 
             # Coordinate formatting
             if not dms:
-                gl.xformatter = LongitudeFormatter()
+                gl.xformatter = LongitudeFormatter(cardinal_labels={"west": "O"} if lang == "fr" else None)
                 gl.yformatter = LatitudeFormatter()
 
         # Configure the grid line positions
@@ -5802,6 +5823,8 @@ class Map:
         Internal map rendering (layers, extent, legend) without calling plt.show().
         Used by show() and save() to avoid double rendering.
         """
+        if self.fixed_layout:
+            auto_extent = tight_layout = False
         # Render all layers
         for layer in self.layers:
             # Skip layers already rendered (choropleth, raster)
@@ -5819,7 +5842,11 @@ class Map:
                 column_to_plot = layer.get("column_to_plot")
                 if column_to_plot:
                     style["column"] = column_to_plot
+                # GeoPandas names the axes after the CRS ("Geodetic longitude [degree]"):
+                # keep the labels the user chose, if any.
+                labels = self.ax.get_xlabel(), self.ax.get_ylabel()
                 gdf.plot(ax=self.ax, transform=ccrs.PlateCarree(), **style)
+                self.ax.set(xlabel=labels[0], ylabel=labels[1])
                 layer["rendered"] = True
             elif layer_type == "raster":
                 rstyle = layer["style"].copy()
