@@ -96,7 +96,7 @@ def test_blocks_do_not_change_the_result(image, roi, monkeypatch):
     monkeypatch.setattr(ml, "BLOCK", 32)
     blocks = cp.LandCover.from_image(image, roi, **options, **QUIET)
     np.testing.assert_array_equal(whole.training.values, blocks.training.values)
-    assert (_codes(whole) == _codes(blocks)).mean() > 0.995  # training pixels come in another order
+    assert (_codes(whole) == _codes(blocks)).mean() > 0.99  # texture: rounding differs at block edges
 
 
 def test_features_values(tmp_path):

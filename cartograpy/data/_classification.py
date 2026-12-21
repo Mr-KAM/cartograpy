@@ -302,6 +302,9 @@ def train(features: Features, gdf: gpd.GeoDataFrame, names: Dict[int, str], meth
           progress: bool) -> Trained:
     model = make_classifier(method, random_state, options)  # first: a wrong option should fail before reading
     samples = _sample(features, gdf, progress)
+    # same order whatever the reading blocks, so that the result is reproducible
+    order = np.lexsort((*samples.X.T[::-1], samples.area))
+    samples = Samples(samples.X[order], samples.y[order], samples.area[order])
     outside = len(gdf) - len(np.unique(samples.area))
     if len(samples.y) == 0:
         raise ValueError("Aucune ROI ne tombe sur des pixels valides de l'image : vérifiez l'emprise et le CRS.")
