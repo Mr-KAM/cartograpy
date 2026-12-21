@@ -19,6 +19,7 @@ description: "Référence des cartes statiques et interactives."
 - `Map2D`
 - `WebMap`
 - `SituationMap`
+- `ChainSituationMap`
 - `Layout`
 
 ## Organisation
@@ -32,6 +33,7 @@ description: "Référence des cartes statiques et interactives."
 | `map2d.py` | `Map2D` (hérite de `Map`) : cartes sans projection cartographique |
 | `webmap.py` | `WebMap` : cartes interactives (Folium/Leaflet, lonboard, kepler.gl) |
 | `situation.py` | `SituationMap` : carte + mini-carte de localisation |
+| `situation_chain.py` | `ChainSituationMap` : carte de localisation en chaîne (1 à 4 boxes reliées par des flèches) |
 | `bivariate.py` | choroplèthes bivariées (croisement de deux variables) |
 | `hexgrid.py` | grilles hexagonales et cartes hexbin (via `geohexgrid`) |
 | `layout.py` | `Layout` : composition de plusieurs cartes en une planche multi-panneaux |
@@ -629,6 +631,11 @@ add_main_layer(gdf, facecolor='green', edgecolor='black', linewidth=0.5, alpha=0
 ```
 Ajoute un GeoDataFrame à la carte principale.
 
+Paramètres du constructeur ajoutés en 3.2.0 :
+
+- **`inset_extent`** (`tuple`, optionnel) : `(xmin, xmax, ymin, ymax)` en degrés pour recadrer la mini-carte, par exemple `(-20, 55, -36, 38)` pour l'Afrique. Par défaut, le monde entier.
+- **`layout`** (`"inset"` ou `"chain"`) : `"chain"` renvoie une `ChainSituationMap` (voir plus bas).
+
 ```python
 set_inset_box(bounds, box_color='red', box_linewidth=2, indicator='extent', indicator_facecolor='red', indicator_linecolor='red', indicator_alpha=0.5, indicator_linewidth=1)
 set_inset_box_from_gdf(gdf, **kwargs)
@@ -656,6 +663,77 @@ save(filename, dpi=300, bbox_inches='tight')
 to_bytes(format='png', dpi=300)
 ```
 Affiche / sauvegarde dans un fichier / exporte en mémoire.
+
+## Méthodes de ChainSituationMap
+
+Carte de localisation en chaîne, comme dans les mémoires et rapports :
+de 1 à 4 boxes de contexte, du plus large au plus précis (Afrique → pays →
+région…), chacune avec une entité surlignée. Une flèche part de cette entité
+vers la box suivante, la dernière vers la grande carte principale. Comme
+`Layout`, la construction est déclarative : la figure n'est créée qu'à
+`render()`/`save()`/`show()`/`to_bytes()`. `SituationMap(layout="chain")`
+renvoie la même classe.
+
+```python
+ChainSituationMap(figsize=(12, 8), title=None, side='left', main_crs='auto', context_ratio=0.5, highlight_color='#d4a017', arrow_color='black', arrow_style='straight', arrow_from='box', auto_highlight=True, context_orientation='auto', fit_layout=True, fill_figure=True, figure_pad=0.15, base_fontsize=10, dpi=200)
+```
+- **`figsize`** : `(largeur, hauteur)` en pouces, un format papier (`"A4"`, `"A3"`… en paysage) ou `{"paper": "A4", "orientation": "portrait"}`, comme pour `Map`. Pour garder la taille exacte du papier dans le fichier : `save(..., bbox_inches=None)`. `SituationMap` accepte les mêmes valeurs.
+- **`fit_layout`** : chaque carte élargit ses limites pour remplir sa cellule ; la carte principale a alors exactement la hauteur de la colonne de boxes (ou la largeur de la ligne), bords alignés.
+- **`fill_figure`** / **`figure_pad`** : les marges sont recalculées pour que le contenu remplisse la figure, à `figure_pad` pouces (0,15) des bords.
+- **`base_fontsize`** : taille de base des textes en points (10). Titre ×1,3, flèche du nord ×1,1, titres des boxes ×1, étiquettes de la carte principale ×0,9, légende et échelle ×0,85, grille et source ×0,8, étiquettes des boxes ×0,7. Un `fontsize` passé à une méthode reste prioritaire.
+- **`dpi`** : ne change que le nombre de pixels ; tailles en pouces et en points, donc mêmes proportions à tous les dpi.
+- **`side`** : côté où se trouve la bande des boxes : `"left"`, `"right"`, `"top"` ou `"bottom"`.
+- **`context_orientation`** : alignement des boxes dans cette bande : `"vertical"` (en colonne), `"horizontal"` (en ligne) ou `"auto"` (colonne à gauche/droite, ligne en haut/bas).
+- **`arrow_from`** : `"box"` (défaut) trace des flèches droites, horizontales ou verticales, centrées entre les bords en vis-à-vis des boxes ; `"highlight"` les fait partir de l'entité surlignée.
+- **`main_crs`** : `"auto"` reprojette la carte principale dans la zone UTM de sa première couche (échelle exacte) ; `None` garde le CRS des données.
+- **`arrow_style`** : `"straight"` ou `"elbow"` (flèches coudées), avec `arrow_from="highlight"`.
+- **`auto_highlight`** : sans `highlight`, chaque box met en évidence la géométrie de la box suivante (ses entités fusionnées en un contour) ; la dernière box met en évidence l'emprise de la carte principale.
+
+```python
+add_context(gdf, highlight=None, title=None, extent=None, crs=None, facecolor='white', edgecolor='#7a7a7a', linewidth=0.4, highlight_color=None, highlight_edgecolor='black', label_column=None, fontsize=6)
+```
+Ajoute une box (au plus 4). `highlight` : entité surlignée, point de départ de la flèche ; par défaut la géométrie de la box suivante (ou de la carte principale), `False` pour aucune. `extent=(xmin, xmax, ymin, ymax)` recadre la box.
+
+```python
+add_main_layer(gdf, facecolor='#e6e6e6', edgecolor='#555555', linewidth=0.6, alpha=1.0, column=None, cmap='viridis', label=None, label_column=None, fontsize=8, marker='o', markersize=None, **kwargs)
+```
+Ajoute une couche (polygones, lignes ou points) à la carte principale. `label` : nom dans la légende ; `label_column` : étiquette de chaque entité.
+
+```python
+add_north_arrow(location='upper right', size=0.08, label='N')
+add_scale_bar(length=None, location='lower left', units='km', fontsize=7)
+add_legend(loc='lower right', title=None, fontsize=7, extra=None)
+add_source(text, fontsize=7)
+add_gridlines(step=None, color='#8c8c8c', linewidth=0.4, linestyle='--', labels=True, fontsize=None, lang='fr', label_sides=('bottom', 'top', 'left', 'right'))
+```
+Flèche du Nord, barre d'échelle (longueur arrondie automatiquement), légende (couches ayant un `label` + entité surlignée), ligne de source, grille de coordonnées (méridiens et parallèles en degrés-minutes, étiquetés sur les quatre bords, quel que soit le CRS de la carte ; pas choisi automatiquement si `step=None` ; étiquettes sur les quatre bords par défaut, une étiquette touchée par une flèche est masquée ; `label_sides="auto"` étiquette tous les bords sauf celui tourné vers les boxes). `add_legend(**kwargs)` transmet `bbox_to_anchor`, `ncol`, etc. à matplotlib, par exemple pour placer la légende sous la carte.
+
+```python
+render()
+show()
+save(filename, dpi=300, bbox_inches='tight')
+to_bytes(format='png', dpi=300)
+```
+Construit la figure (attributs `fig`, `ax`, `context_axes`, `arrows`) / affiche / sauvegarde / exporte en mémoire.
+
+```python
+from cartograpy import ChainSituationMap
+from cartograpy.data import Bound
+
+b = Bound()
+afrique = b.get_countries_by_continent("Africa")
+districts = b.get_admin("CIV", adm=1)
+yam = districts[districts.shapeName == "District Autonome De Yamoussoukro"]
+
+csm = ChainSituationMap(title="District Autonome de Yamoussoukro")
+csm.add_context(afrique, title="Afrique", extent=(-20, 55, -36, 38))  # met en évidence la Côte d'Ivoire
+csm.add_context(districts, title="Côte d'Ivoire")  # met en évidence le district
+csm.add_main_layer(yam, label="Zone d'étude")
+csm.add_gridlines().add_north_arrow().add_scale_bar().add_legend()
+csm.save("carte_localisation.png")
+```
+
+Exemple complet : `examples/civ_chain_situation.py`.
 
 ## Méthodes de Layout {#méthodes-de-layout}
 

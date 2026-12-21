@@ -46,6 +46,7 @@ from .mapper import (
     Map2D,
     WebMap,
     SituationMap,
+    ChainSituationMap,
     Layout,
     plot_choropleth,
     read_image,
@@ -94,7 +95,7 @@ __all__ = [
     # processing
     "centroids", "join", "fusion", "add_column", "split_multipolygon", "VectorTools", "RasterTools",
     # mapper
-    "Map", "Map2D", "WebMap", "SituationMap", "Layout",
+    "Map", "Map2D", "WebMap", "SituationMap", "ChainSituationMap", "Layout",
     "plot_choropleth", "read_image",
     "plot_bivariate_choropleth", "plot_bivariate_legend",
     "assign_bivariate_classes", "classify_variable", "get_bivariate_palette",
