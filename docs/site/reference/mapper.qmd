@@ -48,9 +48,10 @@ découpage interne en mixins thématiques n'a pas encore été fait.
 
 ```python
 Map(figsize=(12, 8), title="", projection=ccrs.PlateCarree(),
-    data_crs="EPSG:4326", dpi=300, verbose=True, basemap=True)
+    data_crs="EPSG:4326", dpi=300, verbose=True, basemap=True, ax=None)
 ```
 
+- **`ax`** (`GeoAxes`, optionnel) : dessine dans un axe Cartopy existant (un panneau d'une figure plus grande) au lieu de créer une figure ; `figsize` et `projection` viennent alors de cet axe.
 - **`figsize`** (`tuple`, `str` ou `dict`, défaut `(12, 8)`) : taille en pouces, format papier (`"A4"`, `"A3"`...) ou `{"paper": ..., "orientation": ...}`.
 - **`title`** (`str`, défaut `""`) : titre de la carte : vide par défaut, aucun titre n'est affiché.
 - **`projection`** (`cartopy.crs`, défaut `ccrs.PlateCarree()`) : projection cartographique de l'axe.
@@ -201,7 +202,7 @@ Ajoute une barre de couleurs autonome à la carte (indépendante d'une couche ch
 ## Grille, titres, annotations et étiquettes
 
 ```python
-add_gridlines(draw_labels=True, top_right=True, dms=False, x_inline=False, y_inline=False, xlocs=None, ylocs=None, color='gray', linestyle='--', linewidth=0.5, alpha=0.7, fontsize=10)
+add_gridlines(draw_labels=True, top_right=True, dms=False, x_inline=False, y_inline=False, xlocs=None, ylocs=None, color='gray', linestyle='--', linewidth=0.5, alpha=0.7, fontsize=10, lang='en')
 ```
 Ajoute une grille de coordonnées avec cartopy.
 

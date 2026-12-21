@@ -408,9 +408,9 @@ raster_difference(other, band_index=0)
 Alias de `change_detection`.
 
 ```python
-post_classification_comparison(other, band_index=0)
+post_classification_comparison(other, band_index=0, base=None)
 ```
-Compare deux rasters classifiés (code de transition `classe_t1 * 100 + classe_t2`).
+Compare deux rasters classifiés de même grille (code de transition `classe_t1 * base + classe_t2`). `base` vaut 100, ou 1000 si un code dépasse 99 ; elle est rappelée dans `resultat.transition_base`. Un pixel sans donnée à l'une des dates vaut `-1`.
 
 ```python
 time_series_analysis(others, band_index=0, stat="mean")
@@ -476,9 +476,9 @@ build_pyramids(factors=None)
 Construit des pyramides (overviews) sur le fichier disque pour un affichage rapide. Défaut : `[2, 4, 8, 16]`.
 
 ```python
-create_overview(factor=4)
+create_overview(factor=4, resampling="average")
 ```
-Crée un raster à résolution réduite (aperçu, rééchantillonnage par moyenne).
+Crée un raster à résolution réduite (aperçu). `resampling` : `"average"` par défaut ; `"mode"` pour un raster de classes (classe majoritaire).
 
 ```python
 export_geotiff(path, compress="lzw")

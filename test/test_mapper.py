@@ -719,3 +719,34 @@ def test_scale_bar_and_north_arrow_on_utm_projection(sample_gdf, tmp_path):
     m.add_north_arrow()
     m.save(str(tmp_path / "utm.png"), dpi=50)
     assert (tmp_path / "utm.png").exists()
+
+
+def test_map_in_an_existing_axes():
+    import cartopy.crs as ccrs
+    import matplotlib.pyplot as plt
+    from cartograpy.mapper import Map
+
+    fig, axes = plt.subplots(1, 2, subplot_kw={"projection": ccrs.PlateCarree()})
+    m = Map(ax=axes[1], basemap=False)
+    assert m.fig is fig and m.ax is axes[1] and m.projection is axes[1].projection
+    _, plain = plt.subplots()
+    with pytest.raises(TypeError, match="GeoAxes"):
+        Map(ax=plain)
+    plt.close("all")
+
+
+def test_gridlines_in_french_and_no_geopandas_axis_titles():
+    import geopandas as gpd
+    import matplotlib.pyplot as plt
+    from shapely.geometry import box
+    from cartograpy.mapper import Map
+
+    m = Map(basemap=False)
+    m.add_polygons(gpd.GeoDataFrame(geometry=[box(-8, 4, -3, 10)], crs=4326))
+    m.add_gridlines(lang="fr", xlocs=[-8, -6, -4])
+    assert m.gridlines.xformatter.format_ticks([-8, -6, -4])[0].endswith("O")
+    m.to_bytes(dpi=40)
+    assert m.ax.get_xlabel() == "" and m.ax.get_ylabel() == ""
+    with pytest.raises(ValueError, match="lang"):
+        m.add_gridlines(lang="de")
+    plt.close("all")

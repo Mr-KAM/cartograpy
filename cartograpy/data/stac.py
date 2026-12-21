@@ -7,6 +7,7 @@ import rasterio
 import rasterio.windows
 import rasterio.warp
 
+from . import _grid
 from ._types import BBox
 from ._optional import _require_pystac_client, _require_planetary_computer
 from cartograpy.provenance import stamp
@@ -97,6 +98,48 @@ class STACResults:
             })
         return pd.DataFrame(rows)
 
+    def filter_year(self, year: int) -> "STACResults":
+        """
+        Keeps the items describing one year.
+
+        STAC searches return every item whose period touches the requested
+        dates: annual products of 2022 end on 2023-01-01 and are also found
+        when searching 2023. The start date of the items decides here.
+        """
+        def start(item) -> str:
+            return str(item.properties.get("start_datetime") or item.datetime or "")
+
+        kept = STACResults([item for item in self.items if start(item).startswith(str(year))])
+        kept.provenance = self.provenance
+        return kept
+
+    def classes(self, band: Optional[str] = None) -> pd.DataFrame:
+        """
+        Legend of a categorical asset (land cover...), read from the STAC
+        metadata: columns ``code``, ``name`` and ``color`` (hex or None).
+
+        Args:
+            band: Asset key; default: the first asset that publishes classes.
+        """
+        if not self.items:
+            raise ValueError("Aucun élément : la recherche n'a retourné aucun résultat.")
+        item = self.items[0]
+        candidates = {band: self._resolve_asset(item, band)} if band else dict(item.assets)
+        for asset in candidates.values():
+            fields = asset.extra_fields
+            rows = [
+                {"code": c.get("value"),
+                 "name": c.get("title") or c.get("description") or c.get("name"),
+                 "color": f"#{c['color_hint'].lstrip('#').lower()}" if c.get("color_hint") else None}
+                for c in fields.get("classification:classes") or []
+            ] or [
+                {"code": value, "name": c.get("summary"), "color": None}
+                for c in fields.get("file:values") or [] for value in c.get("values", [])
+            ]
+            if rows:
+                return pd.DataFrame(rows)
+        raise ValueError("Aucune légende (classification:classes, file:values) publiée pour cet élément.")
+
     def _resolve_asset(self, item: "pystac.Item", band: str):
         """Resolves `band` to an asset, by exact key or `eo:bands` common name."""
         if band in item.assets:
@@ -109,7 +152,9 @@ class STACResults:
             f"Bande '{band}' introuvable parmi les assets: {list(item.assets)}"
         )
 
-    def load(self, bands: List[str], bbox: Optional[BBox] = None) -> RasterTools:
+    def load(self, bands: List[str], bbox: Optional[BBox] = None, mosaic: bool = False,
+             crs: Optional[str] = None, resolution: Optional[float] = None,
+             resampling: str = "nearest") -> RasterTools:
         """
         Loads the given bands of the selected item as a RasterTools,
         stacking them in the requested order via rasterio (bands are
@@ -123,11 +168,22 @@ class STACResults:
         Bands must share the same grid (shape/transform); mixing bands
         of different native resolutions will raise — reproject/resample
         them to a common grid first if needed.
+
+        With ``mosaic=True``, all the items are assembled into one raster
+        covering ``bbox`` (required), reprojected on the fly when tiles have
+        different CRSs; tiles that do not actually cover the area are ignored.
+        ``crs``: output CRS (default: the CRS shared by the tiles, else
+        EPSG:4326); ``resolution``: output pixel size in units of ``crs``
+        (default: native); ``resampling``: "nearest" (default, the only safe
+        choice with "mode" for class codes), "bilinear", "cubic"...
         """
+        if mosaic:
+            return self._load_mosaic(bands, bbox, crs, resolution, resampling)
         if len(self.items) != 1:
             raise ValueError(
                 f"load() nécessite un seul élément (obtenu: {len(self.items)}). "
-                "Appelez .best() pour sélectionner le meilleur élément."
+                "Appelez .best() pour sélectionner le meilleur élément, ou "
+                "load(..., bbox=..., mosaic=True) pour assembler les tuiles."
             )
         item = self.items[0]
         hrefs = [self._resolve_asset(item, band).href for band in bands]
@@ -168,6 +224,59 @@ class STACResults:
             [href.split("?")[0] for href in hrefs],
             {"item_id": item.id, "collection": getattr(item, "collection_id", None), "bands": bands,
              "bbox": bbox, "search": search.get("parameters")},
+        )
+
+
+    def _load_mosaic(self, bands: List[str], bbox: Optional[BBox], crs: Optional[str],
+                     resolution: Optional[float], resampling: str) -> RasterTools:
+        if bbox is None:
+            raise ValueError("mosaic=True nécessite bbox=[xmin, ymin, xmax, ymax].")
+        if not self.items:
+            raise ValueError("Aucun élément : la recherche n'a retourné aucun résultat.")
+        years = {str(it.properties.get("start_datetime") or it.datetime or "")[:4] for it in self.items}
+        if len(years) > 1:
+            raise ValueError(
+                f"Les éléments couvrent plusieurs années ({', '.join(sorted(years))}) : "
+                "choisissez-en une avec .filter_year(année) avant load(mosaic=True)."
+            )
+        grids = []
+        with rasterio.Env(**_grid.GDAL_OPTIONS):
+            for item in self.items:
+                with rasterio.open(self._resolve_asset(item, bands[0]).href) as src:
+                    whole = _grid.make_grid((bbox[0], bbox[1], bbox[2], bbox[3]), abs(bbox[2] - bbox[0]))
+                    if _grid._overlap_window(src, *whole, "EPSG:4326") is not None:
+                        grids.append((item, src.crs, src.transform, src.nodata, src.dtypes[0]))
+        if not grids:
+            raise ValueError("Aucune tuile ne couvre réellement cette zone.")
+        items = [g[0] for g in grids]
+        _, src_crs, src_transform, nodata, dtype = grids[0]
+        same_crs = len({g[1].to_string() for g in grids}) == 1
+        out_crs = rasterio.crs.CRS.from_user_input(crs) if crs else (src_crs if same_crs else
+                                                                    rasterio.crs.CRS.from_epsg(4326))
+        native = out_crs == src_crs
+        if resolution is None:
+            resolution = src_transform.a
+            if not native and out_crs.is_geographic and not src_crs.is_geographic:
+                resolution /= _grid.M_PER_DEGREE
+            elif not native and src_crs.is_geographic and not out_crs.is_geographic:
+                resolution *= _grid.M_PER_DEGREE
+        bounds = rasterio.warp.transform_bounds("EPSG:4326", out_crs, *bbox)
+        origin = (src_transform.c, src_transform.f) if native else (0.0, 0.0)
+        transform, height, width = _grid.make_grid(bounds, resolution, origin)
+        fill = 0 if nodata is None else nodata
+        hrefs = {band: [self._resolve_asset(it, band).href for it in items] for band in bands}
+        stacked = np.stack([
+            _grid.mosaic(hrefs[band], transform, height, width, out_crs, fill, dtype, resampling)[0]
+            for band in bands
+        ])
+        profile = dict(driver="GTiff", dtype=dtype, count=len(bands), height=height, width=width,
+                       crs=out_crs, transform=transform, nodata=fill)
+        search = self.provenance or {}
+        return stamp(
+            RasterTools((stacked, profile)), search.get("provider", "STAC"),
+            [href.split("?")[0] for band in bands for href in hrefs[band]],
+            {"item_id": [it.id for it in items], "bands": bands, "bbox": bbox, "mosaic": True,
+             "search": search.get("parameters")},
         )
 
 

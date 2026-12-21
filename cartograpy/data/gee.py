@@ -397,6 +397,7 @@ class Gee:
         bands: Optional[list[str]] = None,
         output_dir: str = ".",
         mosaic_col: bool = True,
+        reducer: Optional[str] = None,
     ) -> Path:
         """
         Downloads an ee.Image (or ee.ImageCollection) locally via geemap.
@@ -411,6 +412,11 @@ class Gee:
         bands       : subset of bands to export
         output_dir  : destination folder
         mosaic_col  : if data is a collection, take the median before exporting
+                      (False: mosaic, most recent image on top)
+        reducer     : how to turn a collection into one image: "median", "mean", "min",
+                      "max", "mode", "first" or "mosaic". Takes priority over mosaic_col.
+                      Use "mode" or "mosaic" for categorical data (land cover): the
+                      median of class codes creates classes that do not exist.
 
         Returns
         -------
@@ -420,7 +426,10 @@ class Gee:
         geemap = self._geemap
         # Resolve a possible collection
         if isinstance(data, ee.ImageCollection):
-            data = data.median() if mosaic_col else data.mosaic()
+            method = reducer or ("median" if mosaic_col else "mosaic")
+            if method not in ("median", "mean", "min", "max", "mode", "first", "mosaic"):
+                raise ValueError(f"reducer inconnu : {method!r} (median, mean, min, max, mode, first, mosaic)")
+            data = getattr(data, method)()
 
         # Band selection
         if bands:
