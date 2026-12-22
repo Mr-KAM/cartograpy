@@ -156,14 +156,15 @@ release is archived on Zenodo:
 
 | What you cite | DOI |
 |---|---|
-| cartograpy 3.1.0 (this version) | [10.5281/zenodo.24979431](https://doi.org/10.5281/zenodo.24979431) |
+| cartograpy 3.2.0 (this version) | given by Zenodo at release: see the "Versions" panel of the [Zenodo record](https://doi.org/10.5281/zenodo.22432996) |
+| cartograpy 3.1.0 | [10.5281/zenodo.24979431](https://doi.org/10.5281/zenodo.24979431) |
 | All versions (always resolves to the latest) | [10.5281/zenodo.22432996](https://doi.org/10.5281/zenodo.22432996) |
 
 APA:
 
 > KAMBOU, A. C. (2026). *cartograpy: A Unified Toolkit for Geospatial Data
-> Acquisition, Processing, and Mapping in Python* (Version 3.1.0) [Computer
-> software]. Zenodo. https://doi.org/10.5281/zenodo.24979431
+> Acquisition, Processing, and Mapping in Python* (Version 3.2.0) [Computer
+> software]. Zenodo. https://doi.org/10.5281/zenodo.22432996
 
 BibTeX:
 
@@ -172,12 +173,12 @@ BibTeX:
   author    = {KAMBOU, Anicet Cyrille},
   title     = {cartograpy: A Unified Toolkit for Geospatial Data Acquisition,
                Processing, and Mapping in Python},
-  version   = {3.1.0},
+  version   = {3.2.0},
   year      = {2026},
   publisher = {Zenodo},
   license   = {MIT},
-  doi       = {10.5281/zenodo.24979431},
-  url       = {https://doi.org/10.5281/zenodo.24979431}
+  doi       = {10.5281/zenodo.22432996},
+  url       = {https://doi.org/10.5281/zenodo.22432996}
 }
 ```
 

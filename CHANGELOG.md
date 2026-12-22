@@ -8,6 +8,8 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-22
+
 ### Added
 - `LandCover` (`cartograpy.data`, also exported at top level): global land cover maps
   without account or key, from four products with their official classes and colors:
@@ -236,7 +238,9 @@ Released without a git tag (release commit `b91d1a7`).
 ### Fixed
 - README rendering on PyPI.
 
-[3.1.0]: https://github.com/Mr-KAM/cartograpy/compare/v3.0.2...release/3.1.0
+[Unreleased]: https://github.com/Mr-KAM/cartograpy/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/Mr-KAM/cartograpy/compare/v3.1.0...v3.2.0
+[3.1.0]: https://github.com/Mr-KAM/cartograpy/compare/v3.0.2...v3.1.0
 [3.0.2]: https://github.com/Mr-KAM/cartograpy/compare/v3.0.1...v3.0.2
 [3.0.1]: https://github.com/Mr-KAM/cartograpy/compare/b91d1a7...v3.0.1
 [3.0.0]: https://github.com/Mr-KAM/cartograpy/compare/v2.1.0...b91d1a7
