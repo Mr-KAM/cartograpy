@@ -48,7 +48,7 @@ découpage interne en mixins thématiques n'a pas encore été fait.
 
 ```python
 Map(figsize=(12, 8), title="", projection=ccrs.PlateCarree(),
-    data_crs="EPSG:4326", dpi=300, verbose=True, basemap=True, ax=None)
+    data_crs="EPSG:4326", dpi=300, verbose=False, basemap=True, ax=None)
 ```
 
 - **`ax`** (`GeoAxes`, optionnel) : dessine dans un axe Cartopy existant (un panneau d'une figure plus grande) au lieu de créer une figure ; `figsize` et `projection` viennent alors de cet axe.
@@ -57,7 +57,7 @@ Map(figsize=(12, 8), title="", projection=ccrs.PlateCarree(),
 - **`projection`** (`cartopy.crs`, défaut `ccrs.PlateCarree()`) : projection cartographique de l'axe.
 - **`data_crs`** (`str`, défaut `"EPSG:4326"`) : CRS supposé des données ajoutées.
 - **`dpi`** (`int`, défaut `300`) : résolution de la figure.
-- **`verbose`** (`bool`, défaut `True`) : afficher les messages d'information.
+- **`verbose`** (`bool`, défaut `False`) : afficher les messages d'information.
 - **`basemap`** (`bool`, défaut `True`) : ajouter automatiquement côtes et frontières (`cfeature.BORDERS`, `coastlines`). Mettre `False` pour une carte vierge : garde la projection cartopy (donc `add_north_arrow`/`add_scale_bar`/`add_inset_map` restent utilisables), contrairement à `Map2D` qui abandonne la projection cartopy entièrement.
 
 ```python

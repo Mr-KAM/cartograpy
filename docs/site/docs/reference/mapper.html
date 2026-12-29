@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f73dbb7307418def7ade2aa6b0e8701c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a45b502e70875a8e39aad6b6c3342726.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-0e9c808568b5922569ad29375a76f7e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -769,7 +769,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="constructeur-de-map" class="level2">
 <h2 class="anchored" data-anchor-id="constructeur-de-map">Constructeur de Map</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Map(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>), title<span class="op">=</span><span class="st">""</span>, projection<span class="op">=</span>ccrs.PlateCarree(),</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    data_crs<span class="op">=</span><span class="st">"EPSG:4326"</span>, dpi<span class="op">=</span><span class="dv">300</span>, verbose<span class="op">=</span><span class="va">True</span>, basemap<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    data_crs<span class="op">=</span><span class="st">"EPSG:4326"</span>, dpi<span class="op">=</span><span class="dv">300</span>, verbose<span class="op">=</span><span class="va">False</span>, basemap<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>ax</code></strong> (<code>GeoAxes</code>, optionnel) : dessine dans un axe Cartopy existant (un panneau d’une figure plus grande) au lieu de créer une figure ; <code>figsize</code> et <code>projection</code> viennent alors de cet axe.</li>
 <li><strong><code>figsize</code></strong> (<code>tuple</code>, <code>str</code> ou <code>dict</code>, défaut <code>(12, 8)</code>) : taille en pouces, format papier (<code>"A4"</code>, <code>"A3"</code>…) ou <code>{"paper": ..., "orientation": ...}</code>.</li>
@@ -777,7 +777,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong><code>projection</code></strong> (<code>cartopy.crs</code>, défaut <code>ccrs.PlateCarree()</code>) : projection cartographique de l’axe.</li>
 <li><strong><code>data_crs</code></strong> (<code>str</code>, défaut <code>"EPSG:4326"</code>) : CRS supposé des données ajoutées.</li>
 <li><strong><code>dpi</code></strong> (<code>int</code>, défaut <code>300</code>) : résolution de la figure.</li>
-<li><strong><code>verbose</code></strong> (<code>bool</code>, défaut <code>True</code>) : afficher les messages d’information.</li>
+<li><strong><code>verbose</code></strong> (<code>bool</code>, défaut <code>False</code>) : afficher les messages d’information.</li>
 <li><strong><code>basemap</code></strong> (<code>bool</code>, défaut <code>True</code>) : ajouter automatiquement côtes et frontières (<code>cfeature.BORDERS</code>, <code>coastlines</code>). Mettre <code>False</code> pour une carte vierge : garde la projection cartopy (donc <code>add_north_arrow</code>/<code>add_scale_bar</code>/<code>add_inset_map</code> restent utilisables), contrairement à <code>Map2D</code> qui abandonne la projection cartopy entièrement.</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Carte sans côtes ni frontières automatiques, mais avec projection cartopy</span></span>
