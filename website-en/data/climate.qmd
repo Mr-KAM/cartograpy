@@ -1,0 +1,62 @@
+---
+title: "Climate: NASA POWER weather series"
+description: "Download temperature, rainfall, solar radiation and humidity series at a point or on a grid in Python, from NASA POWER, without a key, with the Climate class of cartograpy."
+---
+
+`Climate` downloads the weather and climate data of
+[NASA POWER](https://power.larc.nasa.gov/): temperature, precipitation, solar
+radiation, humidity, wind. Responses are cached.
+
+| | |
+|---|---|
+| Data type | Time series at points (georeferenced table) |
+| Coverage | Worldwide, grid of about 0.5° |
+| Period | Since 1981 (daily) |
+| Authentication | None |
+| Returned object | `GeoDataFrame` of dated points |
+
+## Series at a point
+
+```python
+from cartograpy.data import Climate
+
+clim = Climate()
+
+series = clim.get_point(
+    -5.28, 6.82, "2023-01-01", "2023-12-31",      # longitude, latitude, start, end
+    parameters=["T2M", "T2M_MIN", "T2M_MAX", "PRECTOTCORR"],
+    temporal="daily",
+)
+```
+
+The result is indexed by date, with one column per parameter.
+
+## Grid of points over an area
+
+```python
+grid = clim.get_region(
+    (-6, 4, -2, 8), 2020, 2022,                   # extent, start and end years
+    parameters=["T2M", "PRECTOTCORR"],
+    temporal="monthly",
+)
+```
+
+The result is in long format: `parameter`, `date`, `value`, `geometry`.
+
+## Parameters
+
+- `parameters`: NASA POWER codes. If none are given,
+  `Climate.DEFAULT_PARAMETERS` is used: `T2M`, `T2M_MIN`, `T2M_MAX`, `T2MDEW`,
+  `PRECTOTCORR`, `WS2M`, `ALLSKY_SFC_SW_DWN`, `RH2M`. Full list:
+  <https://power.larc.nasa.gov/parameters/>.
+- `temporal`: `"daily"`, `"hourly"`, `"monthly"` or `"climatology"`
+  (long-term monthly means).
+- `community`: `"ag"` (agriculture, default), `"sb"` (buildings), `"re"`
+  (renewable energy). It sets the units returned.
+
+The gallery uses the rainfall climatology in
+[Relief of the Man region](../gallery/relief-man-tonkpi.qmd).
+
+## See also
+
+- [`Climate` reference](../reference/data.qmd#climate)

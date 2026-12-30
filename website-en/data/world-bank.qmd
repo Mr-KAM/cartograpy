@@ -1,0 +1,71 @@
+---
+title: "World Bank: indicators by country"
+description: "Download World Bank indicators (population, GDP, employment) by country and year in Python, then join them to country boundaries to make a choropleth map."
+---
+
+`WorldBank` queries the World Bank API, in particular the *World Development
+Indicators*: population, GDP, access to electricity, agricultural employment
+and thousands of other series by country and year.
+
+| | |
+|---|---|
+| Data type | Table, one row per country and year |
+| Coverage | More than 200 countries and territories |
+| Authentication | None |
+| Dependency | `worldbank` extra: `pip install "cartograpy[worldbank]"` |
+| Returned object | `DataFrame` |
+
+## Download an indicator
+
+```python
+from cartograpy.data import WorldBank
+
+wb = WorldBank()
+pop = wb.get_data({"SP.POP.TOTL": "population"}, country=["CIV", "SEN", "MLI"])
+```
+
+`indicators` maps the indicator code to the column name you want. `country`
+accepts ISO2 or ISO3 codes, or `"all"`. Other arguments (`date`, `freq`…) are
+passed to `wbdata`.
+
+## Find an indicator
+
+```python
+wb.get_sources()                 # API catalogues (WDI, Doing Business…)
+wb.get_indicators(source=2)      # indicators of a catalogue
+wb.get_countries(query="Africa") # recognised countries
+```
+
+::: {.callout-warning}
+The `query` argument of `get_indicators()` is accepted but not yet passed to
+the API: filter the returned table yourself, for example with
+`str.contains("population", case=False)`.
+:::
+
+## Map an indicator
+
+The table has no geometry and identifies countries by name. Convert the name
+to an ISO3 code, then join the table to the boundaries of `Bound.get_world()`:
+
+```python
+import wbdata
+from cartograpy.data import Bound
+
+df = wb.get_data({"SL.AGR.EMPL.FE.ZS": "value"}, country="all", date="2025").reset_index()
+
+name_to_iso3 = {c["name"]: c["id"] for c in wbdata.get_countries()
+                if c["region"]["value"] != "Aggregates"}       # regional aggregates removed
+df["iso3"] = df["country"].map(name_to_iso3)
+
+world = Bound().get_world("country")                           # name, iso3, continent, geometry
+africa = world[world["continent"] == "Africa"]
+map_data = africa.merge(df[["iso3", "value"]], on="iso3", how="inner")
+```
+
+The gallery turns this into a complete map:
+[Women's agricultural employment in Africa](../gallery/emploi-agricole-femmes-afrique.qmd).
+
+## See also
+
+- [Thematic maps](../maps/thematic-maps.qmd)
+- [`WorldBank` reference](../reference/data.qmd#worldbank)

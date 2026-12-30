@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/concepts/architecture.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/concepts/architecture.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/concepts/architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/concepts/architecture.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/concepts/architecture.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -792,7 +799,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#modules-pivots" id="toc-modules-pivots" class="nav-link active" data-scroll-target="#modules-pivots">Modules pivots</a></li>
   <li><a href="#organisation-interne" id="toc-organisation-interne" class="nav-link" data-scroll-target="#organisation-interne">Organisation interne</a></li>
   <li><a href="#messages-et-journalisation" id="toc-messages-et-journalisation" class="nav-link" data-scroll-target="#messages-et-journalisation">Messages et journalisation</a></li>
-  <li><a href="#but-de-cette-page" id="toc-but-de-cette-page" class="nav-link" data-scroll-target="#but-de-cette-page">But de cette page</a></li>
+  <li><a href="#quel-niveau-utiliser" id="toc-quel-niveau-utiliser" class="nav-link" data-scroll-target="#quel-niveau-utiliser">Quel niveau utiliser</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/concepts/architecture.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li></ul></div></nav>
     </div>
@@ -847,8 +854,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>data</code>, <code>processing</code> et <code>mapper</code> sont chacun un sous-package (un dossier), pas un seul fichier : découpage nécessaire une fois que chacun a dépassé plusieurs milliers de lignes et mélangé plusieurs responsabilités indépendantes dans un seul fichier plat :</p>
 <ul>
 <li><code>cartograpy/data/</code> : un fichier par source de données : <code>io.py</code> (lecture/écriture générique), <code>boundaries.py</code> (<code>GeoBoundaries</code>, <code>Bound</code>), <code>geocoding.py</code> (<code>Geocoder</code>), <code>osm.py</code> (<code>OSM</code>), <code>hydro.py</code> (<code>Hydro</code>), <code>dem.py</code> (<code>DEM</code>), <code>worldbank.py</code> (<code>WorldBank</code>), <code>climate.py</code> (<code>Climate</code>, NASA POWER), <code>gee.py</code> (<code>Gee</code>), <code>stac.py</code> (<code>STAC</code>, <code>STACResults</code> : catalogues STAC), <code>landcover.py</code> (<code>LandCover</code>) et <code>landcover_change.py</code> (<code>LandCoverChange</code>) : occupation du sol, <code>landcover_image.py</code> (<code>LandCoverMap</code>) et <code>roi.py</code> (<code>ROI</code>) : classification d’images, plus <code>_optional.py</code>/<code>_types.py</code> pour le code partagé en interne.</li>
+<li><code>cartograpy/provenance.py</code> : enregistrement de la provenance des données et écriture des métadonnées à côté des cartes (<code>Map.save(metadata=True)</code>) ; <code>cartograpy/cli.py</code> : la <a href="../cli/index.html">ligne de commande</a>.</li>
 <li><code>cartograpy/processing/</code> : <code>vector.py</code> (fonctions vectorielles + <code>VectorTools</code>) et <code>raster.py</code> (<code>RasterTools</code>).</li>
-<li><code>cartograpy/mapper/</code> : <code>helpers.py</code> (<code>read_image</code>, <code>plot_choropleth</code>), <code>map.py</code> (<code>Map</code>), <code>map2d.py</code> (<code>Map2D</code>), <code>webmap.py</code> (<code>WebMap</code> : moteurs Folium/lonboard/kepler.gl), <code>situation.py</code> (<code>SituationMap</code>), <code>bivariate.py</code> (choroplèthes bivariées), <code>hexgrid.py</code> (grilles hexagonales / hexbin, via <code>geohexgrid</code>), <code>layout.py</code> (<code>Layout</code> : planches multi-panneaux), plus <code>_optional_deps.py</code> pour les dépendances graphiques optionnelles (<code>contextily</code>, <code>matplotlib-scalebar</code>, <code>matplotlib-map-utils</code>) partagées entre <code>Map</code> et <code>SituationMap</code>.</li>
+<li><code>cartograpy/mapper/</code> : <code>helpers.py</code> (<code>read_image</code>, <code>plot_choropleth</code>), <code>map.py</code> (<code>Map</code>), <code>map2d.py</code> (<code>Map2D</code>), <code>webmap.py</code> (<code>WebMap</code> : moteurs Folium/lonboard/kepler.gl), <code>situation.py</code> (<code>SituationMap</code>), <code>situation_chain.py</code> (<code>ChainSituationMap</code>), <code>bivariate.py</code> (choroplèthes bivariées), <code>hexgrid.py</code> (grilles hexagonales / hexbin, via <code>geohexgrid</code>), <code>layout.py</code> (<code>Layout</code> : planches multi-panneaux), plus <code>_optional_deps.py</code> pour les dépendances graphiques optionnelles (<code>contextily</code>, <code>matplotlib-scalebar</code>, <code>matplotlib-map-utils</code>) partagées entre <code>Map</code> et <code>SituationMap</code>.</li>
 </ul>
 <p><code>Map</code> (dans <code>mapper/map.py</code>) reste volontairement une seule classe de grande taille : son découpage interne en mixins thématiques est un chantier à part, pas encore fait.</p>
 </section>
@@ -858,9 +866,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> logging</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>logging.getLogger(<span class="st">"cartograpy"</span>).setLevel(logging.ERROR)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="but-de-cette-page" class="level2">
-<h2 class="anchored" data-anchor-id="but-de-cette-page">But de cette page</h2>
-<p>Expliquer quand utiliser une fonction simple, quand passer à <code>VectorTools</code> ou <code>RasterTools</code>, et quand structurer le travail avec <code>Project</code>.</p>
+<section id="quel-niveau-utiliser" class="level2">
+<h2 class="anchored" data-anchor-id="quel-niveau-utiliser">Quel niveau utiliser</h2>
+<ul>
+<li>Une fonction simple (<code>load</code>, <code>centroids</code>, <code>clip_gdf_by_mask</code>…) pour une opération ponctuelle.</li>
+<li><code>VectorTools</code> ou <code>RasterTools</code> pour enchaîner plusieurs traitements sur une couche.</li>
+<li><code>Project</code> dès que le travail compte plusieurs jeux de données, scripts ou sorties à garder en ordre.</li>
+</ul>
 
 
 </section>

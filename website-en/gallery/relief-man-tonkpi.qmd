@@ -1,0 +1,106 @@
+---
+title: "Hypsometric relief: Man region"
+description: "SRTM elevation tinted by altitude + exaggerated hillshade (z_factor) on a navy background, clipped to the Tonkpi department (Tonkoui, Dents de Man)."
+image: /assets/relief-man-example.png
+---
+
+![](/assets/relief-man-example.png)
+
+The relief of the **Tonkpi** department (Tonkoui massif, Dents de Man), the
+highest point of Côte d'Ivoire, from a ~30 m SRTM elevation model downloaded
+and processed entirely with `cartograpy`: no direct call to `rasterio` or
+`numpy.nan` for clipping.
+
+The relief is enhanced by a **vertical exaggeration of the hillshade**
+(`z_factor=3`) combined with a low sun (`altitude=30°`): slopes stand out much
+more than with a "realistic" shading. The hypsometric palette (turquoise →
+green → gold → orange) is tightened on the 25th percentile of elevations to
+concentrate the warm colours on the heights rather than on valley floors.
+
+Techniques used:
+
+- `Bound().get_admin("CIV", adm=2)` filtered on `shapeName == "Tonkpi"` for
+  the extent (variant: `adm=1` + `"Montagnes"`)
+- `DEM(work_dir=...).download(bbox, out_tif=...)`: download and SRTM mosaic
+  over the extent, cached locally
+- `RasterTools(tif).mask_raster(zone, invert=False)`: clipping to the exact
+  shape of the department, the rest set to NoData (no manual
+  `geometry_mask`)
+- `DEM.hillshade(tif, azimuth=315, altitude=30, z_factor=3)`: hillshade with
+  vertical exaggeration
+- `cp.to_cmap([...], cmap_type="continuous")` for the custom hypsometric
+  palette, rather than `matplotlib.colors.LinearSegmentedColormap`
+- `Map.add_raster()` called twice (tinted elevation + hillshade with
+  `alpha=0.6`, `"gray"` mode) to overlay colour and relief
+- `google_font()` + `add_custom_text(..., to="fig")` for the typography,
+  independent of the map framing
+
+```python
+import numpy as np
+from pathlib import Path
+import cartograpy as cp
+from cartograpy.data import Bound, DEM
+from cartograpy.processing import RasterTools
+
+font_title = cp.google_font("Bebas Neue")
+font_text = cp.google_font("Swanky and Moo Moo")
+font_bold = cp.google_font("Fira Sans", weight="medium")
+
+# --- 1. Extent: "Man region" = Tonkpi department ---------------------
+bound = Bound()
+zone = bound.get_admin("CIV", adm=2).set_crs("EPSG:4326")
+zone = zone[zone["shapeName"] == "Tonkpi"]            # variant: adm=1 + "Montagnes"
+w, s, e, n = zone.total_bounds
+bbox = (w - 0.03, s - 0.03, e + 0.03, n + 0.03)
+
+# --- 2. SRTM elevation model ~30 m -------------------------------------
+tif = str(DEM(work_dir="_dem_cache").download(bbox, out_tif="_dem_cache/tonkpi_srtm.tif"))
+
+# --- 3. Clip to the shape of the area: the rest -> NoData (RasterTools) --
+rt = RasterTools(tif).mask_raster(zone, invert=False)
+elev = rt.data[0].astype("float32")
+nodata = rt.profile.get("nodata")
+if nodata is not None:
+    elev[elev == nodata] = np.nan
+left, bottom, right, top = rt.get_raster_info()["bounds"]
+extent = [left, right, bottom, top]
+
+# --- 4. Hillshade (low north-west light) ---------------------------
+#     z_factor = vertical exaggeration; low altitude = long shadows
+hs = DEM.hillshade(tif, azimuth=315, altitude=30, z_factor=3)
+hs[np.isnan(elev)] = np.nan
+
+# --- 5. Hypsometric palette (low turquoise -> green -> gold -> orange) --
+relief = cp.to_cmap([
+    "#1f6f6b", "#2f9e79", "#7cbf6a", "#c6cf5c", "#e7c452", "#df9a44", "#bd6c2f",
+], cmap_type="continuous")
+#     lower bound raised to the 25th percentile: colours concentrated on the heights
+lo, hi = np.nanpercentile(elev, [25, 99])
+
+# --- 6. cartograpy map: navy background, no axes ------------------------
+m = cp.Map(figsize=(8, 9), dpi=300, basemap=False, title="", verbose=False)
+m.set_background_color("#010F5F")
+m.add_raster(raster_array=elev, extent=extent, cmap=relief,
+             vmin=lo, vmax=hi, alpha=1.0, show_colorbar=False)
+m.add_raster(raster_array=hs, extent=extent, cmap="gray",
+             vmin=0, vmax=255, alpha=0.6, show_colorbar=False)
+m.set_extent(extent)
+m.hide_gridline()
+
+# --- 7. Typography -------------------------------------------------
+m.add_custom_text("RELIEF DE LA RÉGION DE MAN", (0.5, 0.95), to="fig",
+                  color="#ececec", fontsize=30, font=font_title, ha="center", va="top")
+m.add_custom_text("Département de Tonkpi (Tonkoui, Dents de Man) · MNT SRTM ~30 m",
+                  (0.5, 0.90), to="fig", color="#ffffff", fontsize=11, font=font_text,
+                  ha="center", va="top")
+m.add_custom_text(f"altitude : {np.nanmin(elev):.0f} - {np.nanmax(elev):.0f} m",
+                  (0.5, 0.08), to="fig", color="#8a8a8a", fontsize=10, font=font_text,
+                  ha="center", va="center")
+m.add_custom_text("<By> : Anicet Cyrille KAMBOU", (0.5, 0.05), to="fig",
+                  color="#ffffff", fontsize=9, font=font_text, ha="center", va="center",
+                  highlight_textprops=[{"font": font_bold}])
+
+Path("output_galerie").mkdir(exist_ok=True)
+m.save("output_galerie/relief_region_man_tonkpi.png", dpi=300, facecolor="#000000")
+m.show()
+```

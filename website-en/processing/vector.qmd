@@ -1,0 +1,173 @@
+---
+title: "Vector processing"
+description: "Process vector data in Python with VectorTools: cleaning, clipping, measuring in metres, spatial joins, proximity, spatial statistics and export."
+---
+
+`cartograpy.processing` offers a two-level API: simple functions for frequent
+operations, and `VectorTools`, a chainable class with more than 100 methods,
+for more advanced workflows.
+
+## Quick functions
+
+For a one-off need, there is no need to create a `VectorTools`:
+
+```python
+from cartograpy.processing import centroids, join, fusion, add_column, clip_gdf_by_mask
+
+centres = centroids(regions_gdf)
+
+pop = join((regions_gdf, "region_code"), (population_df, "region_code"))
+
+all_regions = fusion([regions_2021, regions_2022])
+
+add_column(gdf, "density", "population / area_km2")
+
+roads_civ = clip_gdf_by_mask(roads_gdf, civ_border)
+```
+
+Full details of each one: [Processing functions reference](/reference/processing-functions.qmd).
+
+## VectorTools: the chainable API
+
+`VectorTools` wraps a `GeoDataFrame`. Each transformation method returns a
+**new** instance (nothing is modified in place): operations are chained and the
+result is retrieved with `.gdf`:
+
+```python
+from cartograpy.processing import VectorTools
+
+vt = VectorTools(gdf)
+
+result = (
+    vt.fix_invalid()
+      .remove_empty()
+      .reproject_layer("EPSG:32630")
+      .filter_by_attribute("status", "active")
+      .buffer(500)
+      .simplify_geometry(tolerance=10)
+      .gdf
+)
+```
+
+::: {.callout-note}
+A few methods break this pattern and directly return a value (`dict`,
+`DataFrame`, file path) instead of a `VectorTools`: the exact list is in the
+[VectorTools reference](/reference/vector-tools.qmd).
+:::
+
+## By task
+
+::: {.callout-note collapse="true"}
+## Clean a layer before analysis
+
+```python
+clean = (
+    VectorTools(gdf)
+    .fix_invalid()
+    .remove_empty()
+    .drop_duplicates()
+    .remove_slivers(min_area=1.0)
+    .gdf
+)
+```
+:::
+::: {.callout-note collapse="true"}
+## Clip and select
+
+```python
+area = (
+    VectorTools(gdf)
+    .clip(civ_border)
+    .filter_by_attribute("type", ["primary_road", "secondary_road"])
+    .gdf
+)
+```
+:::
+::: {.callout-note collapse="true"}
+## Measure (area, perimeter, compactness)
+
+```python
+measures = (
+    VectorTools(gdf.to_crs("EPSG:32630"))  # reproject before measuring
+    .area(column_name="area_m2")
+    .perimeter(column_name="perimeter_m")
+    .compactness()
+    .gdf
+)
+```
+:::
+::: {.callout-note collapse="true"}
+## Spatial join and aggregation
+
+```python
+enriched = VectorTools(points_gdf).spatial_join(regions_gdf, predicate="within").gdf
+
+by_region = (
+    VectorTools(points_gdf)
+    .point_in_polygon_join(regions_gdf)
+    .group_and_summarize(by="region_name", summary={"population": "sum"})
+    .gdf
+)
+```
+:::
+::: {.callout-note collapse="true"}
+## Measure in metres on a layer in degrees (smart CRS)
+
+```python
+vt = VectorTools(gdf)              # gdf in EPSG:4326 (degrees)
+vt.crs_info()                      # {"is_geographic": True, ...}
+
+buffer_zone = vt.buffer(1000, unit="m").gdf     # a real 1000 m buffer, not 1000°
+areas_ha = vt.area(unit="ha").gdf["area"]       # area in hectares
+distances_km = vt.distance_to_nearest(roads, unit="km").gdf["dist_nearest"]
+```
+
+`buffer()`, `area()` and `distance_to_nearest()` reproject automatically to
+the estimated UTM zone (`estimate_utm()`) when the CRS is geographic, so that
+`distance` and `unit` are read as real metres and not degrees. Pass
+`auto_project=False` to compute directly in the units of the current CRS.
+:::
+::: {.callout-note collapse="true"}
+## Proximity analysis and clustering
+
+```python
+distances = VectorTools(schools_gdf).distance_to_nearest(hospitals_gdf).gdf
+
+clusters = VectorTools(points_gdf).spatial_clustering(eps=500, min_samples=5).gdf
+# requires scikit-learn, installed separately
+```
+:::
+::: {.callout-note collapse="true"}
+## Spatial statistics and autocorrelation
+
+```python
+report = VectorTools(regions_gdf).spatial_autocorrelation_report("poverty_rate")
+# requires libpysal and esda, installed separately
+```
+:::
+::: {.callout-note collapse="true"}
+## Export the result
+
+```python
+VectorTools(gdf).fix_invalid().to_gpkg("result.gpkg")
+VectorTools(gdf).to_csv("result.csv", include_geometry=False)
+```
+:::
+
+## All method families
+
+Geometric quality and validation · Projection and attribute schema ·
+Selection, filtering and clipping · Geometric transformations · Measures and
+indicators · Topological analysis · Overlay, joins and spatial aggregation ·
+Proximity, network and density · Spatial statistics and autocorrelation ·
+Change, fragmentation and landscape · Accessibility and spatial models ·
+Interpolation and surfaces · Reclassification, scoring and export.
+
+Full list of methods by family: [VectorTools reference](/reference/vector-tools.qmd).
+
+::: {.callout-warning}
+Some advanced families (network and accessibility, clustering, spatial
+statistics, kriging) load an optional dependency when called (`networkx`,
+`scikit-learn`, `libpysal`/`esda`, `pykrige`). They are not part of
+cartograpy's core dependencies: install them separately if you use them.
+:::

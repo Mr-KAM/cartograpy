@@ -1,0 +1,53 @@
+---
+title: "Rivers and watersheds"
+description: "Download the rivers (HydroRIVERS) and watersheds (HydroBASINS) of a continent as a GeoDataFrame in Python, with the Hydro class of cartograpy."
+---
+
+`Hydro` downloads the [HydroSHEDS](https://www.hydrosheds.org/) datasets for a
+continent: the HydroRIVERS river network and the HydroBASINS watersheds. The
+files are cached locally after the first download.
+
+| | |
+|---|---|
+| Data type | Vector: lines (rivers), polygons (watersheds) |
+| Coverage | Worldwide, by continent |
+| Authentication | None |
+| Returned object | `GeoDataFrame` |
+
+Region codes: `af` (Africa), `as` (Asia), `au` (Australia and Oceania), `eu`
+(Europe), `na` (North America), `sa` (South America).
+
+## Rivers
+
+```python
+from cartograpy.data import Hydro
+
+hydro = Hydro()
+rivers = hydro.download(region="af")         # HydroRIVERS
+print(hydro.describe_variables())            # meaning of the columns
+```
+
+The network of a continent is large. Clip it to your study area afterwards:
+
+```python
+from cartograpy.data import Bound
+
+civ = Bound().get_country("CIV")
+rivers_civ = rivers.clip(civ)
+```
+
+## Watersheds
+
+```python
+basins = hydro.basins(region="af", level="05")
+```
+
+`level` ranges from `"01"` (large basins) to `"12"` (very fine sub-basins).
+Despite its name, `rivers(region, resolution=15)` returns the basins of the
+HydroSHEDS v1 archive, at 15 or 30 arc-seconds, not rivers.
+
+## See also
+
+- [OpenStreetMap](openstreetmap.qmd) for more detailed rivers at local scale
+- [Elevation](elevation.qmd) to derive the terrain of a basin
+- [`Hydro` reference](../reference/data.qmd#hydro)

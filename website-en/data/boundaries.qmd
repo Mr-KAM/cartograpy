@@ -1,0 +1,131 @@
+---
+title: "Administrative boundaries: countries, regions, continents"
+description: "Download the administrative boundaries of any country (ADM0 to ADM5) and of continents as a GeoDataFrame in Python, with geoBoundaries and the Bound class of cartograpy."
+---
+
+`GeoBoundaries` and `Bound` (which inherits from `GeoBoundaries` and adds
+shortcuts) give access to the administrative boundaries of any country in the
+world, through the [geoboundaries.org](https://www.geoboundaries.org) API,
+plus continents and countries at world level from Natural Earth. There is no
+geographic restriction: `"France"`, `"SEN"`, `"เซเนกัล"` or `"Côte d'Ivoire"`
+all work the same way.
+
+::: {.callout-note}
+Use `Bound` rather than `GeoBoundaries` directly: it exposes the same features
+with more explicit methods (`get_country`, `get_continent`, `get_neighbors`…).
+:::
+
+## Get a country
+
+```python
+from cartograpy.data import Bound
+
+b = Bound()
+
+france = b.get_country("France")
+several = b.get_country(["France", "SEN", "Mali"])
+```
+
+Accepts a country name, an ISO2 or ISO3 code, in several languages.
+
+## Administrative levels (ADM0–ADM5)
+
+```python
+b.get_admin("CIV", adm=0)   # national boundary
+b.get_admin("CIV", adm=2)   # departments / districts
+b.get_admin("CIV", adm=-1)  # the finest level available for this country
+```
+
+| Level | Common name |
+|---|---|
+| ADM0 | Country |
+| ADM1 | Region / State / Province |
+| ADM2 | Department / District |
+| ADM3 | Sub-prefecture / Municipality |
+| ADM4 | Village / Locality |
+| ADM5 | Neighbourhood / Sector |
+
+::: {.callout-warning}
+Not every country has every level in geoBoundaries: `adm=-1` avoids guessing,
+or test with `b.is_valid_adm("CIV", "ADM3")` before calling `get_admin`.
+`b.available_levels("CIV")` lists the levels available for a country.
+:::
+
+## Continents and the whole world
+
+```python
+b.get_continent("Africa")                        # one continent
+b.get_continent(["Afrique", "Europe", "Asia"])   # several, French or English names
+
+b.get_world("continent")   # all continents (Natural Earth)
+b.get_world("country")     # all countries (Natural Earth, 110 m resolution)
+```
+
+::: {.callout-tip}
+`get_world()` comes from Natural Earth (low resolution, fast): for precise
+national borders, prefer `get_admin(country, adm=0)` (geoBoundaries), country
+by country.
+:::
+
+## Neighbouring countries and countries by continent
+
+```python
+b.get_neighbors("CIV")                    # bordering countries (Natural Earth)
+b.get_countries_by_continent("Africa")    # all countries of a continent (geoBoundaries)
+```
+
+## Geometry helpers
+
+```python
+b.get_bbox("CIV")           # (west, south, east, north) in WGS-84
+b.get_centroid("CIV")       # GeoDataFrame with a Point geometry
+b.get_area("CIV")           # km², computed in an equal-area projection
+b.get_area(["SEN", "Mali"], unit="ha")
+
+b.clip(roads_gdf, "CIV")                   # clips a GeoDataFrame to a border
+b.contains("CIV", (6.85, -5.28))           # True: is the point (lat, lon) in the country?
+```
+
+::: {.callout-note}
+`get_area()` reprojects to Mollweide (`ESRI:54009`) before computing: see
+[Coordinate reference systems](/concepts/crs.qmd). The area is therefore
+reliable without handling the CRS yourself.
+:::
+
+## Find a country by approximate name
+
+```python
+b.search_country("ivo")
+# [("Côte d'Ivoire", 'CIV')]
+
+b.list_countries()          # every known ISO3 code
+b.list_continents_names()   # French/English name -> Natural Earth name
+```
+
+## Cache and performance
+
+`Bound` and `GeoBoundaries` cache HTTP responses (`requests_cache`, 7 days by
+default): a second identical call does not go back to the network:
+
+```python
+b = Bound(cache_expire_seconds=3600)   # 1 hour instead of 7 days
+b.set_cache_expire_time(86400)         # adjusts without clearing the cache
+b.clear_cache()                        # clears the cache
+b.disable_cache()                      # disables it completely
+```
+
+## Raw metadata
+
+```python
+b.metadata("CIV", "ADM1")   # raw JSON returned by the geoBoundaries API
+b.adminLevels()             # table explaining the ADM levels
+```
+
+## Going further
+
+- [Coordinate reference systems](/concepts/crs.qmd): why `get_area()`
+  reprojects automatically
+- [Vector processing](/processing/vector.qmd): `clip_gdf_by_mask` to clip with
+  more options than `Bound.clip`
+- [`cartograpy.data` reference](/reference/data.qmd): full signatures of
+  `GeoBoundaries` and `Bound`

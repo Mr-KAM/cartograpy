@@ -1,0 +1,71 @@
+---
+title: "Districts of Côte d'Ivoire: reference map"
+description: "A clean administrative map: graticule, SVG north arrow, graduated scale bar, labels and a circular locator inset."
+image: /assets/civ-districts-example.png
+---
+
+![](/assets/civ-districts-example.png)
+
+Reference map of the 14 districts of Côte d'Ivoire (`GeoBoundaries`
+boundaries, ADM-1 level): no choropleth, just a clean administrative map with
+every expected map element: labelled graticule, north arrow, scale bar,
+district names and a circular locator inset placing the country within
+Africa.
+
+It is the typical skeleton of a location map or a report appendix.
+
+Techniques used:
+
+- `Bound.get_admin("CIV", adm=1)` for the district boundaries
+- `add_layer()`: generic vector layer (detects the geometry type)
+- `add_gridlines()` for the graticule with coordinate labels
+- `add_north_arrow(style="svg", arrow=12)`: north arrow from one of the
+  shipped SVG icons
+- `add_scale_bar(style="ticks")`: graduated scale bar
+- `add_labels(..., label_column="shapeName")` for the name of each district
+- `add_inset(..., on=bound.get_continent("Africa"), zoom_to_on=True,
+  circular=True)`: round locator inset, framed on Africa
+- `add_custom_text(..., to="fig")` for the off-map title and signature
+
+```python
+import cartograpy as cp
+from cartograpy.data import Bound
+from cartograpy.mapper import Map
+
+# --- Fonts ---
+font_title = cp.google_font("Bebas Neue")
+font_text = cp.google_font("Fira Sans", weight="light")
+font_bold = cp.google_font("Fira Sans", weight="medium")
+font = cp.google_font("Fira Sans", weight="medium")
+
+# --- Data: districts (ADM-1) of Côte d'Ivoire ---
+bound = Bound()
+civ = bound.get_admin("CIV", adm=1)
+
+# --- Map ---
+m = Map(basemap=False, dpi=600)
+m.set_background_color("white")
+
+m.add_layer(civ, facecolor="lightyellow", edgecolor="black")
+m.add_north_arrow(style="svg", arrow=12, zoom=0.4, color="black")
+m.add_gridlines()
+m.add_scale_bar(style="ticks")
+m.add_labels(civ, label_column="shapeName", font=font, color="black")
+m.add_inset(
+    data=civ, on=bound.get_continent("Africa"),
+    zoom_to_on=True, box_color="black", box_linewidth=1,
+    to="fig", circular=True, position=(0.7, 0.2),
+)
+
+m.add_custom_text(
+    "Districts of Côte d'Ivoire (2025)", (0.5, 1.05), to="fig",
+    color="black", fontsize=26, font=font_title, ha="center", va="top",
+)
+m.add_custom_text(
+    "<By>: Anicet Cyrille KAMBOU", (0.50, 0.08), to="fig",
+    color="black", fontsize=9, font=font_text, ha="center", va="center",
+    highlight_textprops=[{"font": font_bold}],
+)
+
+m.save("civ-districts.png", dpi=600)
+```

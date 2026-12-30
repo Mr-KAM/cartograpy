@@ -131,6 +131,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image-width" content="4486">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/maps/static-maps.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/maps/static-maps.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/maps/static-maps.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/maps/static-maps.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -338,6 +341,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/maps/static-maps.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -992,7 +999,7 @@ Note
 <h2 class="anchored" data-anchor-id="rendu-et-export">Rendu et export</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>m.show()</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>m.save(<span class="st">"carte_finale.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Référence complète des 70 méthodes de <code>Map</code>, groupées par thème : <a href="../reference/mapper.html">Reference mapper</a>.</p>
+<p>Référence complète des 70 méthodes de <code>Map</code>, groupées par thème : <a href="../reference/mapper.html">Référence de <code>cartograpy.mapper</code></a>.</p>
 </section>
 <section id="planches-multi-panneaux-layout" class="level2">
 <h2 class="anchored" data-anchor-id="planches-multi-panneaux-layout">Planches multi-panneaux (Layout)</h2>
@@ -1091,8 +1098,8 @@ Astuce
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>set_style(<span class="st">"ggplot"</span>)                              <span class="co"># matplotlib</span></span>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>set_style(<span class="st">"whitegrid"</span>, source<span class="op">=</span><span class="st">"seaborn"</span>)          <span class="co"># seaborn</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>set_style(<span class="st">"cyberpunk"</span>, source<span class="op">=</span><span class="st">"mplcyberpunk"</span>)     <span class="co"># mplcyberpunk (dépendance cœur)</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>set_style(<span class="st">"ieee"</span>, source<span class="op">=</span><span class="st">"scienceplots"</span>)          <span class="co"># SciencePlots (dépendance cœur)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>set_style(<span class="st">"cyberpunk"</span>, source<span class="op">=</span><span class="st">"mplcyberpunk"</span>)     <span class="co"># mplcyberpunk (extra styling)</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>set_style(<span class="st">"ieee"</span>, source<span class="op">=</span><span class="st">"scienceplots"</span>)          <span class="co"># SciencePlots (extra styling)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1206,7 +1213,7 @@ Avertissement
 </section>
 <section id="annotations-par-pays" class="level3">
 <h3 class="anchored" data-anchor-id="annotations-par-pays">3. Annotations par pays</h3>
-<p><code>add_custom_text(..., to="ax")</code> positionne du texte en coordonnées géographiques, avec segments <code>&lt;mis en évidence&gt;</code> (ici : le nom du pays en gras via <code>highlight_textprops</code>). <code>adjustments</code> décale chaque étiquette pour éviter les chevauchements sur les petits pays ; la couleur du texte bascule en blanc au-delà de 7 t pour rester lisible sur les teintes foncées de la palette.</p>
+<p><code>add_custom_text(..., to="ax")</code> positionne du texte en coordonnées géographiques, avec segments <code>&lt;mis en évidence&gt;</code> (ici : le nom du pays en gras via <code>highlight_textprops</code>). <code>adjustments</code> décale chaque étiquette pour éviter les chevauchements sur les petits pays ; le texte passe en blanc en dessous de 6 t pour rester lisible sur les teintes foncées de la palette.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>adjustments <span class="op">=</span> {</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"France"</span>: (<span class="dv">10</span>, <span class="dv">3</span>), <span class="st">"Italy"</span>: (<span class="op">-</span><span class="fl">2.4</span>, <span class="fl">2.5</span>), <span class="st">"Finland"</span>: (<span class="dv">0</span>, <span class="op">-</span><span class="dv">2</span>),</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Belarus"</span>: (<span class="dv">0</span>, <span class="op">-</span><span class="fl">0.4</span>), <span class="st">"Ireland"</span>: (<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>), <span class="st">"Germany"</span>: (<span class="op">-</span><span class="fl">0.2</span>, <span class="dv">0</span>),</span>
@@ -1338,8 +1345,9 @@ Avertissement
 <section id="aller-plus-loin" class="level2">
 <h2 class="anchored" data-anchor-id="aller-plus-loin">Aller plus loin</h2>
 <ul>
-<li><a href="../maps/static-maps.html#styles-palettes-et-polices">Styles, palettes et polices</a> : personnaliser les couleurs et polices utilisées par <code>Map</code></li>
+<li><a href="../maps/thematic-maps.html">Cartes thématiques</a> : choroplèthe, carte bivariée, grille hexagonale</li>
 <li><a href="../maps/web-maps.html">Cartes web</a> : l’équivalent interactif avec <code>WebMap</code></li>
+<li><a href="../reference/mapper.html">Référence de <code>cartograpy.mapper</code></a> et <a href="../reference/styling.html">de <code>cartograpy.styling</code></a></li>
 </ul>
 
 

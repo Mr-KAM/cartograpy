@@ -7,7 +7,7 @@ description: "Signatures des fonctions utilitaires de cartograpy.processing : ce
 
 Dix fonctions autonomes (pas besoin d'instancier une classe) définies dans
 `cartograpy/processing/vector.py`, aux côtés de `VectorTools` (voir
-[Reference VectorTools](/reference/vector-tools.qmd)). Elles couvrent les opérations
+[Référence de `VectorTools`](/reference/vector-tools.qmd)). Elles couvrent les opérations
 vectorielles les plus courantes : agrégation, jointure, colonnes calculées, et
 manipulation de `MultiPolygon`.
 

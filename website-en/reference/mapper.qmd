@@ -1,0 +1,911 @@
+---
+title: "Reference: cartograpy.mapper"
+description: "Signatures and parameters of Map, Layout, SituationMap, WebMap and of the thematic map functions."
+---
+
+## Functions
+
+- `read_image`
+- `plot_choropleth`
+- Bivariate choropleth: `plot_bivariate_choropleth`, `plot_bivariate_legend`,
+  `assign_bivariate_classes`, `classify_variable`, `get_bivariate_palette`,
+  `generate_bivariate_palette`, `list_bivariate_palettes`,
+  `preview_bivariate_palette`, `BIVARIATE_PALETTES`
+- Hexagonal grid: `make_hex_grid`, `aggregate_to_hex`, `plot_hexgrid_choropleth`
+
+## Classes
+
+- `Map`
+- `Map2D`
+- `WebMap`
+- `SituationMap`
+- `ChainSituationMap`
+- `Layout`
+
+## Organisation
+
+`cartograpy.mapper` is a sub-package, one file per class:
+
+| File | Content |
+|---|---|
+| `helpers.py` | `read_image`, `plot_choropleth` |
+| `map.py` | `Map`: the main class, static matplotlib/cartopy maps |
+| `map2d.py` | `Map2D` (inherits from `Map`): maps without a map projection |
+| `webmap.py` | `WebMap`: interactive maps (Folium/Leaflet, lonboard, kepler.gl) |
+| `situation.py` | `SituationMap`: map + locator inset |
+| `situation_chain.py` | `ChainSituationMap`: chained location map (1 to 4 boxes linked by arrows) |
+| `bivariate.py` | bivariate choropleths (crossing two variables) |
+| `hexgrid.py` | hexagonal grids and hexbin maps (through `geohexgrid`) |
+| `layout.py` | `Layout`: composition of several maps into a multi-panel plate |
+
+Everything can be imported from `cartograpy.mapper` directly
+(`from cartograpy.mapper import Map`).
+
+`Map` still concentrates most of the logic (creation, layers, legend, scale
+bar, north arrow, export…) in a single large class: it has not yet been split
+into thematic mixins.
+
+## Map constructor
+
+```python
+Map(figsize=(12, 8), title="", projection=ccrs.PlateCarree(),
+    data_crs="EPSG:4326", dpi=300, verbose=False, basemap=True, ax=None)
+```
+
+- **`ax`** (`GeoAxes`, optional): draws into an existing Cartopy axis (a panel of a larger figure) instead of creating a figure; `figsize` and `projection` then come from that axis.
+- **`figsize`** (`tuple`, `str` or `dict`, default `(12, 8)`): size in inches, paper size (`"A4"`, `"A3"`…) or `{"paper": ..., "orientation": ...}`.
+- **`title`** (`str`, default `""`): map title: empty by default, no title is shown.
+- **`projection`** (`cartopy.crs`, default `ccrs.PlateCarree()`): map projection of the axis.
+- **`data_crs`** (`str`, default `"EPSG:4326"`): assumed CRS of the added data.
+- **`dpi`** (`int`, default `300`): figure resolution.
+- **`verbose`** (`bool`, default `False`): print information messages.
+- **`basemap`** (`bool`, default `True`): automatically add coastlines and borders (`cfeature.BORDERS`, `coastlines`). Set `False` for a blank map: it keeps the cartopy projection (so `add_north_arrow`, `add_scale_bar` and `add_inset_map` remain usable), unlike `Map2D`, which drops the cartopy projection entirely.
+
+```python
+# Map without automatic coastlines or borders, but with a cartopy projection
+m = Map(title="Blank map", basemap=False)
+m.add_polygons(my_gdf, facecolor="lightyellow")
+m.add_north_arrow()
+m.show()
+```
+
+## Map methods
+
+70 public methods, grouped by theme. Full signature (with default values) and
+one-line description: for parameter details, see the method's docstring in
+`cartograpy/mapper/map.py`.
+
+::: {.callout-note collapse="true"}
+## General configuration
+
+```python
+set_paper(paper_format, orientation='landscape')
+```
+Sets the paper size and orientation of the map.
+
+```python
+list_paper_formats()
+```
+Shows every available paper size with its dimensions.
+
+```python
+set_background_color(color='white')
+```
+Sets the background colour of the map.
+
+```python
+set_extent(bounds, crs=None)
+```
+Sets the map limits. `bounds` in cartopy format `[x0, x1, y0, y1]` (west, east, south, north). `self.bounds` stays stored as `[minx, miny, maxx, maxy]` for the rest of the API (`add_background_image`, centring…).
+
+```python
+set_projection(projection)
+```
+Changes the map projection (requires recreating the axis).
+
+```python
+center_on_bounds(bounds, margin='auto')
+```
+Centres the map on given limits with suitable margins.
+
+```python
+get_optimal_margins()
+```
+Returns the optimal margins for the current paper size.
+
+```python
+zoom_to_layer(index=None, label=None, margin=0.05)
+```
+Zooms to the extent of a given layer.
+
+```python
+hide_gridline()
+```
+Hides every border, tick and label of the axis.
+:::
+
+::: {.callout-note collapse="true"}
+## Adding layers (vector, raster, choropleth)
+
+```python
+add_layer(data=None, layer_type='auto', label=None, name=None, style=None, **style_kwargs)
+```
+Adds a generic layer to the map (vector or raster).
+
+```python
+add_points(gdf, label=None, color='red', size=50, marker='o', alpha=1.0, edge_color='black', linewidth=0.5, column=None, scheme=None, cmap='viridis', **kwargs)
+```
+Adds points from a GeoDataFrame.
+
+```python
+add_lines(gdf, label=None, color='blue', linewidth=2, linestyle='-', alpha=1.0, column=None, scheme=None, cmap='viridis', **kwargs)
+```
+Adds lines from a GeoDataFrame.
+
+```python
+add_polygons(gdf, label=None, facecolor='green', alpha=0.5, edge_color='black', linewidth=1, column=None, scheme=None, cmap='viridis', **kwargs)
+```
+Adds polygons from a GeoDataFrame.
+
+```python
+add_point(coordinates, label=None, color='red', size=50, marker='o', alpha=1.0, edge_color='black', linewidth=0.5, transform=None)
+```
+Adds one or several points to the map (raw coordinates, no GeoDataFrame).
+
+```python
+add_line(coordinates, label=None, color='blue', linewidth=2, linestyle='-', alpha=1.0, transform=None)
+```
+Adds one or several lines to the map (raw coordinates).
+
+```python
+add_polygon(coordinates, label=None, color='green', alpha=0.5, edge_color='black', linewidth=1, fill=True, transform=None)
+```
+Adds one or several polygons to the map (raw coordinates).
+
+```python
+add_raster(raster_path=None, raster_array=None, extent=None, cmap='viridis', alpha=0.7, vmin=None, vmax=None, transform=None, title=None, show_colorbar=True)
+```
+Adds a raster layer to the map.
+
+```python
+add_natural_features(features=['coastline', 'borders'], coastline_color='black', coastline_width=0.5, border_color='gray', border_width=0.5, land_color=None, ocean_color=None, lakes=False, rivers=False)
+```
+Adds natural features (coastlines, borders, lakes, rivers) through cartopy.
+
+```python
+add_basemap(source=None, zoom='auto', alpha=1.0, attribution=True, attribution_size=8, crs=None)
+```
+Adds a basemap (web tiles) through contextily.
+
+```python
+add_polygons_choropleth(gdf, column_to_plot, label_column=None, cmap='viridis', alpha=1, edge_color='black', linewidth=0.5, show_labels=True, label_size=10, text_outline_color='white', text_outline_width=2, show_colorbar=True, title=None, default_crs='EPSG:4326')
+```
+Adds a choropleth vector layer (polygons coloured by a column).
+
+```python
+add_points_choropleth(gdf, column_to_plot, label_column=None, point_size_column=None, cmap='viridis', alpha=0.7, min_point_size=40, max_point_size=200, edge_color='black', linewidth=0.5, show_labels=True, label_size=10, text_outline_color='white', text_outline_width=2, show_colorbar=True, show_size_legend=True, title=None, default_crs='EPSG:4326')
+```
+Adds a layer of vector points, with size and/or colour proportional to a column.
+
+```python
+add_polygons_cloropleth(*args, **kwargs)
+add_points_cloropleth(*args, **kwargs)
+```
+Deprecated aliases (historical typo): use `add_polygons_choropleth` and `add_points_choropleth`.
+
+```python
+add_colorbar(cmap='viridis', vmin=0, vmax=1, label=None, orientation='vertical', shrink=0.6, pad=0.05, aspect=20, ticks=None, tick_labels=None)
+```
+Adds a standalone colour bar to the map (independent of a choropleth layer).
+:::
+
+::: {.callout-note collapse="true"}
+## Grid, titles, annotations and labels
+
+```python
+add_gridlines(draw_labels=True, top_right=True, dms=False, x_inline=False, y_inline=False, xlocs=None, ylocs=None, color='gray', linestyle='--', linewidth=0.5, alpha=0.7, fontsize=10, lang='en')
+```
+Adds a coordinate grid with cartopy.
+
+```python
+add_labels(gdf, label_column=None, custom_label=None, filter_column=None, filter_values=None, fontsize=10, color='#0f172a', outline_width=2, outline_color='white', format_str=None, **text_kwargs)
+```
+Adds text labels at the centroid of polygons or the position of points of a GeoDataFrame.
+
+```python
+add_title(title, fontsize=16, pad=20)
+set_title(title, fontsize=14, fontweight='bold', color='black', pad=20)
+```
+Adds or sets the map title (`set_title` offers more formatting options).
+
+```python
+add_annotation(text, xy, xytext=None, arrow=True, arrow_kwargs=None, text_kwargs=None)
+```
+Adds an annotation, with or without an arrow, on a matplotlib axis.
+
+```python
+add_text(text, xy, fontsize=12, color='black', outline_width=0, outline_color='white', **kwargs)
+```
+Adds custom text to the map.
+
+```python
+add_highlight_text(text, xy, fontsize=12, color='black', highlight_textprops=None, **kwargs)
+```
+Adds text with `<highlighted>` segments (different font or colour) through `highlight_text`, in geographic coordinates.
+
+```python
+add_highlight_fig_text(text, x, y, fontsize=12, color='black', highlight_textprops=None, **kwargs)
+```
+Equivalent of `add_highlight_text` but off-map, in figure coordinates (0-1): for titles and subtitles.
+
+```python
+add_custom_text(text, xy, to='ax', **kwargs)
+```
+Dispatches to `add_highlight_text` (`to="ax"`) or `add_highlight_fig_text` (`to="fig"`) depending on the coordinate system wanted.
+
+```python
+add_custom_labels(gdf, template, dx=0.0, dy=0.0, except_=None, highlight_textprops=None, **kwargs)
+```
+"Per feature" version of `add_custom_text`: labels each row of `gdf` with
+`template.format(**row)` (the `{...}` are column names, e.g.
+`"<{NAME_1}>\n{densite:.0f} hab/km²"`), with `<...>` segments highlighted
+through `highlight_textprops`. Anchor = the feature's point (`Point`,
+`MultiPoint`) or `representative_point()` for a `Polygon` or `MultiPolygon`
+(one point per feature, multipolygons included). `dx` and `dy` shift the
+anchor (axis unit). `except_=(column, [values])` excludes the features whose
+`row[column]` is in `values`. Reprojects to EPSG:4326 if needed.
+
+```python
+add_fig_arrow(tail_position, head_position, radius=0, color='black', width=1, head_width=4, head_length=8, **kwargs)
+```
+Adds an off-map arrow in figure coordinates (0-1) through `drawarrow`, to point at a feature too small to be annotated directly.
+:::
+
+::: {.callout-note collapse="true"}
+## Image, north arrow, scale bar and locator inset
+
+```python
+add_image(image, xy, to='fig', zoom=1, alpha=1.0, zorder=100, frameon=False, color=None, **kwargs)
+```
+Adds an image (logo, photo, illustration) at a precise place on the map, through `OffsetImage` + `AnnotationBbox`. `to="fig"` (default) for figure coordinates (0-1), `to="ax"` for geographic coordinates.
+
+```python
+add_background_image(image, extent=None, zoom=1, aspect='equal', alpha=1.0, zorder=-100, color=None, **kwargs)
+set_background_image(**kwargs)
+```
+Adds a background image behind every layer, over the map extent (`self.bounds` by default), or modifies the one already added. The image keeps its proportions (cropped if needed rather than distorted); `zoom` (> 0) is a scale factor around the centre: `> 1` enlarges the image, `< 1` shrinks it. One background image at a time (the previous one is removed), redrawn automatically after `set_paper` or `set_projection` (like the grid and the north arrow). `set_background_image` merges the given parameters with those of the last call (e.g. `set_background_image(alpha=0.25)`) and raises `RuntimeError` if no image has been added yet.
+
+```python
+get_north_arrows(arrows_subdir='arrows')
+```
+Lists the north arrow SVG files shipped with the package.
+
+```python
+add_north_arrow(arrow=1, position=(0.95, 0.95), zoom=1, color='black', style='auto', location='upper right', scale=None, rotation='auto', label='N', fancy=True, shadow=False, size=None, base=None, pack=None, aob=None, zorder=99, to='ax', **kwargs)
+set_north_arrow(**kwargs)
+```
+Adds a north arrow to the map, or modifies the one already created. `to="ax"` (default) anchors it to the map axis, `to="fig"` to the whole figure (e.g. a position in the margin, outside the axis).
+
+::: {.callout-note}
+In `style="svg"` mode, the 17 shipped icons have very different native
+resolutions once rasterised (from 5x16 to 580x580 px depending on the icon).
+They are automatically brought to a common reference size before `zoom` is
+applied: `zoom=1` therefore gives a consistent size whatever the icon, rather
+than depending on the raw resolution of the SVG file. The icon background is
+transparent (no opaque white square behind the arrow).
+:::
+
+```python
+add_scale_bar(length=None, location='lower left', linewidth=2, units='km', color='black', fontsize=11, pad=0.1, alpha=1, label=None, style='auto', box_color='white', box_alpha=0.8, scale_loc='bottom', label_loc='top', add_as_layer=True, bar_style='boxes', major_div=None, minor_div=None, size=None, bar=None, labels=None, text=None, to='ax', position=(0.05, 0.05), aob=None, font=None, **kwargs)
+set_scale_bar(**kwargs)
+```
+Adds a scale bar to the map, or modifies the one already created. `major_div` and `minor_div`: `None` by default (automatic computation by `matplotlib-map-utils`); only set them together with a `major_mult` (through the `bar=...` dict), otherwise the bar computation fails. `to` (default `"ax"`): `"fig"` anchors the bar to the whole figure rather than the map axis (`map-utils` and `scalebar` modes only; warning and fallback to the axis in `manual` mode, which is intrinsically geographic), same convention as `add_north_arrow(..., to=...)`. `position`: exact anchor point in figure coordinates (0-1), used only if `to="fig"`; `location` still decides which corner of the bar touches this point.
+
+::: {.callout-note}
+`font` (FontProperties, e.g. from `google_font()`): matplotlib-map-utils only
+supports a generic CSS family (`"serif"`, `"sans-serif"`, `"cursive"`,
+`"fantasy"`, `"monospace"`), not a specific font. If the resolved style is
+`map-utils` (`"auto"`, `"ticks"`, `"boxes"`) and `font` is given, it switches
+to `style="scalebar"` (with a warning) to actually apply it. Works natively in
+`"scalebar"` and `"manual"` modes.
+:::
+
+```python
+add_inset_map(data=None, on=None, mode='bbox', zoom_to_on=False, position=(0.65, 0.02, 0.33, 0.33), to='ax', circular=False, facecolor='white', edgecolor='black', linewidth=1.5, alpha=0.9, box_color='red', box_linewidth=2, land_color='lightgray', ocean_color='lightblue', projection=None, style='auto', location='lower right', size=None, pad=None, coords=None, transform=None, global_view=True, extent=None, indicator='extent', indicator_facecolor='red', indicator_linecolor='red', indicator_alpha=0.5, indicator_linewidth=1, indicator_straighten=True, indicator_pad=0.05, connector_color='black', connector_width=1, inset_size=None, zorder=99, show_borders=True, show_coastlines=True, **kwargs)
+set_inset(**kwargs)
+```
+Adds a locator inset showing the study area in its context, or modifies the one already created.
+
+- **`data`** (`list[float] | GeoDataFrame`, optional): area to highlight on the inset: bbox `[minx, miny, maxx, maxy]` or GeoDataFrame. `None` (default): uses `self.bounds`, indicator computed from the current extent of the main map (historical behaviour).
+- **`on`** (`GeoDataFrame | list`, optional): context layer(s) drawn on the inset (e.g. every country of a continent, to locate `data` within it). A single GeoDataFrame or a list of `{"data": gdf, "kwargs": {...}}`.
+- **`mode`** (`str`, default `"bbox"`): how to draw `data` when it is a GeoDataFrame: `"bbox"` (rectangle of its extent) or `"geometry"` (its real geometry). No effect if `data` is already a bbox.
+- **`zoom_to_on`** (`bool`, default `False`): if `True`, zooms the inset to the total extent of `on` (instead of the global view) and frames it with a rectangle (`box_color`, `box_linewidth`). No effect if `on` is not given (warning). Takes priority over `global_view` and `extent`.
+- **`to`** (`str`, default `"ax"`): positioning anchor: `"ax"`: `position` (classic mode) or `location`/`coords` (map-utils mode) relative to the axis of the main map. `"fig"`: relative to the whole figure. Same convention as `add_north_arrow(..., to=...)`.
+- **`circular`** (`bool`, default `False`): if `True`, clips the inset to a circle rather than a rectangle (`Axes.set_boundary`), with an aspect correction for a true circle even if the inset is not physically square (non-square `size` or `position`).
+
+```python
+m.add_inset_map(on=bound.get_continent("Africa"), zoom_to_on=True, circular=True)
+```
+
+```python
+from cartograpy.data import Bound
+
+bound = Bound()
+m.add_inset_map(
+    data=bound.get_country("Côte d'Ivoire"), mode="geometry",
+    on=bound.get_continent("Africa"), zoom_to_on=True,
+)
+```
+
+::: {.callout-warning}
+`data` accepts a GeoDataFrame or GeoSeries or a 4-item bbox: any other type
+(e.g. passing by mistake a GeoDataFrame where the old API expected a
+`bounds=` bbox) raises an explicit `TypeError` rather than being silently
+ignored or failing later with a confusing error.
+:::
+:::
+
+::: {.callout-note collapse="true"}
+## Palettes and fonts
+
+```python
+create_custom_palette(name, colors, save_palette=True)
+```
+Creates a custom colour palette.
+
+```python
+get_available_palettes(include_custom=True, include_seaborn=True, include_matplotlib=True)
+print_available_palettes(category='all', limit=None)
+```
+Gets or prints (formatted) the available colour palettes.
+
+```python
+preview_palette(palette_name, n_colors=8)
+```
+Previews a colour palette as a coloured bar.
+
+```python
+generate_gradient_palette(name, start_color, end_color, n_colors=10, save_palette=True)
+```
+Generates a gradient palette between two colours.
+
+```python
+get_available_fonts(pattern=None, sort=True)
+print_available_fonts(pattern=None, limit=None)
+```
+Gets or prints (formatted) the fonts available on the system.
+
+```python
+set_font(family='sans-serif', size=10, weight='normal')
+```
+Sets the global font properties.
+:::
+
+::: {.callout-note collapse="true"}
+## Legend
+
+```python
+custom_legend(elements=None, title=None, loc='best', bbox_to_anchor=None, ncol=1, fontsize=10, title_fontsize=12, frameon=True, fancybox=True, shadow=True, framealpha=0.9, facecolor='white', edgecolor='black', linewidth=1, columnspacing=2, handlelength=2, handletextpad=0.8, borderpad=1, markerscale=1, markerfirst=True, numpoints=1, scatterpoints=1, replace=True, **kwargs)
+```
+Creates a custom legend with full control over its appearance.
+
+```python
+add_legend_element(element_type, label, color='black', marker='o', linestyle='-', linewidth=2, markersize=8, alpha=1.0, **kwargs)
+```
+Adds a custom element to the legend.
+
+```python
+create_legend_from_column(gdf, column, element_type='patch', cmap=None, color_scheme='viridis', title=None, max_items=25, sort_by='value', **legend_kwargs)
+```
+Automatically creates a legend from a column of a GeoDataFrame.
+
+```python
+add_swatch_legend(items, xy, rect_width=2, rect_height=1.5, y_step=1.5, label_dx=2.5, label_dy=0.7, fontsize=12, color='black', edge_color='black', linewidth=0.6, font=None, ha='left', va='center')
+```
+Adds a "hand-made" legend: colour rectangles (`items` = list of `(label, colour)`) stacked vertically at a given geographic position, rather than in an axis corner with `custom_legend`.
+
+```python
+legend_presets(preset='default', **override_kwargs)
+```
+Applies legend presets.
+
+```python
+remove_legend()
+clear_legend_elements()
+```
+Removes the current legend, or empties the list of accumulated legend elements.
+:::
+
+::: {.callout-note collapse="true"}
+## Layer management
+
+```python
+list_layers()
+```
+Lists every layer added to the map.
+
+```python
+remove_layer(index=None, label=None)
+```
+Removes a layer by index or label.
+
+```python
+clear_layers()
+```
+Removes every layer from the map.
+:::
+
+::: {.callout-note collapse="true"}
+## Rendering and export
+
+```python
+show(legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)
+```
+Shows the map with every added layer.
+
+```python
+save(filename, dpi=300, bbox_inches='tight', legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)
+```
+Saves the map to a file. With `metadata=True`, also writes a `<name>.json`
+file with the provenance of the data, the dependency versions and the CRS of
+every layer.
+
+```python
+to_image(format='png', dpi=300, legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)
+```
+Exports the map as a `PIL.Image` object (in memory, no file).
+
+```python
+to_bytes(format='png', dpi=300, bbox_inches='tight', legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)
+```
+Exports the map as `BytesIO` (in memory, no file).
+
+```python
+layout(template='scientific', **kwargs)
+```
+Wraps this map as the single panel of a `Layout` (shortcut for
+`Layout(template=template, **kwargs).add_map(self)`). See
+[Layout methods](#layout-methods) below.
+:::
+
+## Map2D methods
+
+`Map2D` inherits from `Map` (every method above remains available) and adds or
+adapts 3 methods for rendering without a map projection:
+
+```python
+add_layer(gdf, column=None, cmap='viridis', label=None, edgecolor='black', linewidth=0.5, alpha=0.8, **kwargs)
+```
+Adds a GeoDataFrame as a layer (simplified version, without a cartopy axis).
+
+```python
+add_labels(gdf, label_column, fontsize=9, color='black', outline_width=2, outline_color='white', **text_kwargs)
+```
+Adds labels at the centroid or position of the geometries.
+
+```python
+hide_axes()
+```
+Hides the matplotlib axes.
+
+## WebMap methods
+
+21 public methods: interactive map, independent of `Map`. Three engines are
+available (`engine="folium"` by default, `"lonboard"`, `"kepler.gl"`); a method
+with no equivalent on the active engine raises an explicit
+`NotImplementedError` rather than failing silently.
+
+```python
+WebMap(engine='folium', location=(0, 0), zoom_start=6, tiles='OpenStreetMap', width='100%', height='600px')
+```
+- **`engine`**: `"folium"` (Leaflet, full feature set), `"lonboard"` (deck.gl/GeoArrow, GPU rendering for large volumes of points or polygons), `"kepler.gl"` (deck.gl, built-in "studio" interface).
+
+::: {.callout-warning}
+`folium`, `lonboard` and `keplergl` are not core dependencies:
+`pip install cartograpy[webmap]` installs all three (optional extra), except
+`keplergl` on Python 3.13+ (no wheel published). `add_cog` and `add_raster`
+also require `rio-tiler`, and `lonboard` requires `pyarrow` (both included in
+the same extra).
+:::
+
+::: {.callout-note collapse="true"}
+## Vector layers
+
+```python
+add_layer(gdf, column=None, cmap='YlOrRd', style_function=None, tooltip_columns=None, popup_columns=None, name=None, **kwargs)
+```
+Adds a GeoDataFrame as a layer. All 3 engines support it: folium (GeoJson or
+Choropleth), lonboard (`lonboard.viz()`, layer type inferred from the
+geometry), kepler.gl (`add_data`).
+
+```python
+add_geojson(data, name=None, style=None, tooltip_columns=None, popup_columns=None, **kwargs)
+```
+Adds raw GeoJSON (`dict`, file path, or `GeoDataFrame`).
+
+```python
+add_marker(location, popup=None, tooltip=None, icon=None)
+```
+Adds a marker (folium only).
+
+```python
+add_cluster(gdf, popup_columns=None, tooltip_columns=None, name=None)
+```
+Adds points as clustered markers (`folium.plugins.MarkerCluster`, folium only: a GPU engine shows every point directly, so clustering is not needed).
+
+```python
+add_heatmap(data, weight_column=None, radius=15, blur=15, name=None, **kwargs)
+```
+Adds a heatmap layer (`folium.plugins.HeatMap`, folium only). `data`: `GeoDataFrame` of points, or a list of `[lat, lon]` or `[lat, lon, weight]`.
+:::
+
+::: {.callout-note collapse="true"}
+## Basemaps and rasters
+
+```python
+add_basemap(tiles, name=None, attr=None, **kwargs)
+```
+Adds an extra basemap. folium: any name or URL accepted by `folium.TileLayer` (e.g. `"CartoDB positron"`). lonboard: a `lonboard.basemap.CartoStyle` name (e.g. `"positron"`, `"dark matter"`, `"voyager"`).
+
+```python
+add_xyz(url_template, name=None, attr='')
+```
+Adds a raw XYZ tile layer (`'.../{z}/{x}/{y}.png'`, folium only).
+
+```python
+add_wms(url, layers, name=None, fmt='image/png', transparent=True, version='1.1.1', attr='', **kwargs)
+```
+Adds a WMS layer (folium only).
+
+```python
+add_raster(source, bands=None, cmap=None, vmin=None, vmax=None, opacity=1.0, name=None, max_size=1024)
+```
+Adds a local raster (path or `RasterTools`) as an image overlay (folium only), read through `rio-tiler`. `cmap`: named colormap applied to a single band (e.g. `"terrain"`, `"viridis"`: see `rio_tiler.colormap.cmap.list()`). `max_size`: decimation before display.
+
+```python
+add_cog(url, bands=None, cmap=None, vmin=None, vmax=None, opacity=1.0, name=None, max_size=1024)
+```
+Adds a local or remote Cloud-Optimized GeoTIFF, read directly through
+`rio-tiler` (decimated preview, never a full download: see
+`Reader.preview()` of rio-tiler). Alias of `add_raster` with the same
+parameters.
+
+```python
+wm.add_cog("https://.../landcover.tif", cmap="terrain")
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Legend, controls and views
+
+```python
+add_legend(items, title=None, position='bottomright')
+```
+Adds a static legend with colour swatches (folium only). `items`: `dict {label: colour}` or list of `(label, colour)`.
+
+```python
+add_colorbar(vmin, vmax, cmap='YlOrRd', caption=None)
+```
+Adds a continuous colour bar (folium only).
+
+```python
+add_layer_control()
+```
+Adds a layer control (`folium.LayerControl`, folium only).
+
+```python
+add_measure_control(**kwargs)
+add_draw_control(**kwargs)
+add_fullscreen(**kwargs)
+```
+Add a measuring tool, drawing and editing tools, and a fullscreen button respectively (folium only).
+
+```python
+fit_bounds(gdf)
+```
+Fits the zoom to the bounds of a GeoDataFrame (folium only).
+
+```python
+split(left, right, left_name=None, right_name=None, column=None, cmap='YlOrRd', layout='horizontal')
+```
+Replaces the map with a side-by-side comparison of two layers (`folium.plugins.DualMap`, folium only).
+
+```python
+wm.split(left=land_cover_2015, right=land_cover_2025)
+```
+
+```python
+time_slider(gdf, time_column='date', style_columns=None, period='P1D', duration=None, transition_time=200, auto_play=True, loop=True)
+```
+Adds a layer animated over time (`folium.plugins.TimestampedGeoJson`, folium
+only): one row of `gdf` per (feature, date).
+:::
+
+```python
+show()
+```
+Returns the underlying map or widget object (displayed automatically in a notebook).
+
+```python
+save(filename='map.html')
+```
+Saves the map as standalone HTML (folium, lonboard) or through `save_to_html` (kepler.gl).
+
+## SituationMap methods
+
+9 public methods: main map + locator inset, independent of `Map`.
+
+```python
+add_main_layer(gdf, facecolor='green', edgecolor='black', linewidth=0.5, alpha=0.7, column=None, cmap='viridis', **kwargs)
+```
+Adds a GeoDataFrame to the main map.
+
+Constructor parameters added in 3.2.0:
+
+- **`inset_extent`** (`tuple`, optional): `(xmin, xmax, ymin, ymax)` in degrees to frame the inset, for example `(-20, 55, -36, 38)` for Africa. The whole world by default.
+- **`layout`** (`"inset"` or `"chain"`): `"chain"` returns a `ChainSituationMap` (see below).
+
+```python
+set_inset_box(bounds, box_color='red', box_linewidth=2, indicator='extent', indicator_facecolor='red', indicator_linecolor='red', indicator_alpha=0.5, indicator_linewidth=1)
+set_inset_box_from_gdf(gdf, **kwargs)
+```
+Draws on the inset the rectangle bounding the study area, from raw bounds or from the extent of a GeoDataFrame.
+
+```python
+add_north_arrow(style='auto', location='upper right', **kwargs)
+```
+Adds a north arrow to the main map.
+
+```python
+add_scale_bar(length=None, location='lower left', units='km', color='black', fontsize=11, linewidth=2, style='auto', bar_style='boxes', major_div=None, minor_div=None, box_color='white', box_alpha=0.8, scale_loc='bottom', label_loc='top', **kwargs)
+```
+Adds a scale bar to the main map. Same `major_div`/`minor_div=None` defaults as `Map.add_scale_bar()`.
+
+```python
+add_gridlines(**kwargs)
+```
+Adds gridlines to the main map.
+
+```python
+show()
+save(filename, dpi=300, bbox_inches='tight')
+to_bytes(format='png', dpi=300)
+```
+Shows / saves to a file / exports in memory.
+
+## ChainSituationMap methods
+
+Chained location map, as found in theses and reports: 1 to 4 context boxes,
+from the widest to the most precise (Africa → country → region…), each with a
+highlighted feature. An arrow goes from this feature to the next box, the last
+one to the large main map. Like `Layout`, construction is declarative: the
+figure is only created by `render()`, `save()`, `show()` or `to_bytes()`.
+`SituationMap(layout="chain")` returns the same class.
+
+```python
+ChainSituationMap(figsize=(12, 8), title=None, side='left', main_crs='auto', context_ratio=0.5, highlight_color='#d4a017', arrow_color='black', arrow_style='straight', arrow_from='box', auto_highlight=True, context_orientation='auto', fit_layout=True, fill_figure=True, figure_pad=0.15, base_fontsize=10, dpi=200)
+```
+- **`figsize`**: `(width, height)` in inches, a paper size (`"A4"`, `"A3"`… in landscape) or `{"paper": "A4", "orientation": "portrait"}`, as for `Map`. To keep the exact paper size in the file: `save(..., bbox_inches=None)`. `SituationMap` accepts the same values.
+- **`fit_layout`**: each map widens its limits to fill its cell; the main map then has exactly the height of the column of boxes (or the width of the row), with aligned edges.
+- **`fill_figure`** / **`figure_pad`**: margins are recomputed so that the content fills the figure, `figure_pad` inches (0.15) from the edges.
+- **`base_fontsize`**: base text size in points (10). Title ×1.3, north arrow ×1.1, box titles ×1, main map labels ×0.9, legend and scale bar ×0.85, grid and source ×0.8, box labels ×0.7. A `fontsize` passed to a method takes priority.
+- **`dpi`**: only changes the number of pixels; sizes are in inches and points, so proportions are the same at any dpi.
+- **`side`**: side of the band of boxes: `"left"`, `"right"`, `"top"` or `"bottom"`.
+- **`context_orientation`**: alignment of the boxes in this band: `"vertical"` (column), `"horizontal"` (row) or `"auto"` (column on the left or right, row at the top or bottom).
+- **`arrow_from`**: `"box"` (default) draws straight horizontal or vertical arrows, centred between the facing edges of the boxes; `"highlight"` starts them from the highlighted feature.
+- **`main_crs`**: `"auto"` reprojects the main map to the UTM zone of its first layer (exact scale); `None` keeps the CRS of the data.
+- **`arrow_style`**: `"straight"` or `"elbow"` (bent arrows), with `arrow_from="highlight"`.
+- **`auto_highlight`**: without `highlight`, each box highlights the geometry of the next box (its features dissolved into one outline); the last box highlights the footprint of the main map.
+
+```python
+add_context(gdf, highlight=None, title=None, extent=None, crs=None, facecolor='white', edgecolor='#7a7a7a', linewidth=0.4, highlight_color=None, highlight_edgecolor='black', label_column=None, fontsize=6)
+```
+Adds a box (4 at most). `highlight`: highlighted feature, starting point of the arrow; by default the geometry of the next box (or of the main map), `False` for none. `extent=(xmin, xmax, ymin, ymax)` frames the box.
+
+```python
+add_main_layer(gdf, facecolor='#e6e6e6', edgecolor='#555555', linewidth=0.6, alpha=1.0, column=None, cmap='viridis', label=None, label_column=None, fontsize=8, marker='o', markersize=None, **kwargs)
+```
+Adds a layer (polygons, lines or points) to the main map. `label`: name in the legend; `label_column`: label of each feature.
+
+```python
+add_north_arrow(location='upper right', size=0.08, label='N')
+add_scale_bar(length=None, location='lower left', units='km', fontsize=7)
+add_legend(loc='lower right', title=None, fontsize=7, extra=None)
+add_source(text, fontsize=7)
+add_gridlines(step=None, color='#8c8c8c', linewidth=0.4, linestyle='--', labels=True, fontsize=None, lang='fr', label_sides=('bottom', 'top', 'left', 'right'))
+```
+North arrow, scale bar (length rounded automatically), legend (layers with a
+`label` + highlighted feature), source line, coordinate grid (meridians and
+parallels in degrees-minutes, labelled on all four edges whatever the CRS of
+the map; step chosen automatically if `step=None`; labels on all four edges by
+default, a label touched by an arrow is hidden; `label_sides="auto"` labels
+every edge except the one facing the boxes). `add_legend(**kwargs)` passes
+`bbox_to_anchor`, `ncol`, etc. to matplotlib, for example to place the legend
+below the map. Grid labels are in French by default (`lang="fr"`).
+
+```python
+render()
+show()
+save(filename, dpi=300, bbox_inches='tight')
+to_bytes(format='png', dpi=300)
+```
+Builds the figure (attributes `fig`, `ax`, `context_axes`, `arrows`) / shows /
+saves / exports in memory.
+
+```python
+from cartograpy import ChainSituationMap
+from cartograpy.data import Bound
+
+b = Bound()
+africa = b.get_countries_by_continent("Africa")
+districts = b.get_admin("CIV", adm=1)
+yam = districts[districts.shapeName == "District Autonome De Yamoussoukro"]
+
+csm = ChainSituationMap(title="Autonomous District of Yamoussoukro")
+csm.add_context(africa, title="Africa", extent=(-20, 55, -36, 38))  # highlights Côte d'Ivoire
+csm.add_context(districts, title="Côte d'Ivoire")  # highlights the district
+csm.add_main_layer(yam, label="Study area")
+csm.add_gridlines(lang="en").add_north_arrow().add_scale_bar().add_legend()
+csm.save("location_map.png")
+```
+
+Complete example: `examples/civ_chain_situation.py`.
+
+## Layout methods {#layout-methods}
+
+8 public methods: composes several `Map` objects into a multi-panel plate
+(title, shared legend, source, credits, automatic panel letters). Each panel is
+rasterised through `Map.to_image()` then pasted on a new matplotlib canvas;
+title, legend and text remain vector. Construction (`add_map`, `add_title`…)
+is declarative: matplotlib rendering only happens in `export()` or `show()`.
+
+```python
+Layout(paper_format='A4', orientation='landscape', template=None, nrows=None, ncols=None, dpi=300, background=None)
+```
+- **`template`** (`str`, optional): one of the 7 visual presets (default `"scientific"`): `"scientific"`, `"journal"`, `"thesis"`, `"atlas"`, `"report"`, `"poster"`, `"minimal"`. Each one sets margins, font, panel letter style, title band and accent colour.
+- **`nrows`** / **`ncols`** (`int`, optional): forces the grid shape; otherwise inferred from the explicit panel positions, or an automatic grid (`⌈√n⌉` columns) if no position is given.
+
+```python
+add_map(map_obj, position=None, rowspan=1, colspan=1, rect=None, caption=None, label=None, show_label=None, dpi=None, **to_image_kwargs)
+```
+Adds a map panel. `position=(row, column)` places it in the grid (otherwise automatic placement in the order added); `rect=(left, bottom, width, height)` (figure fraction) places it freely, outside the grid. `caption`: text shown next to the letter (`"(a) Study area"`). A letter is added automatically as soon as the plate has more than one panel (or if `label` or `show_label=True` is given explicitly).
+
+```python
+add_title(text, subtitle=None, **kwargs)
+```
+Sets the title of the plate (and an optional subtitle), in the top band.
+
+```python
+add_legend(handles=None, labels=None, title=None, ncol=None, **kwargs)
+```
+Adds a single legend, built from the legend elements of each panel
+(`Map.legend_elements`, deduplicated by label), unless `handles` is given
+explicitly.
+
+```python
+add_source(text, **kwargs)
+add_credits(text, **kwargs)
+```
+Add a source line (bottom left) and a credits line (bottom right) in the bottom band.
+
+```python
+add_logo(path, position='top-right', size=0.08, **kwargs)
+```
+Places a logo image in a corner of the page (`"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"`). `size`: width as a fraction of the page width.
+
+```python
+show()
+export(path, dpi=None, **kwargs)
+```
+Builds and shows the plate (`plt.show()`) / builds and saves it (`path`: format inferred from the extension: `png`, `pdf`, `svg`…).
+
+```python
+from cartograpy import Layout
+
+layout = Layout("A4", orientation="landscape", template="scientific")
+layout.add_map(location_map, caption="Study area")
+layout.add_map(ndvi_map, caption="NDVI")
+layout.add_map(land_cover_map, caption="Land cover")
+layout.add_map(change_map, caption="Change 2020-2024")
+layout.add_title("Land cover monitoring")
+layout.add_legend()
+layout.add_source("Sentinel-2, ESA")
+layout.add_credits("Map: A. Kambou, 2026")
+layout.export("plate.pdf")
+```
+
+Shortcut for a single-panel plate: `m.layout("scientific")` (see
+`Map.layout()` above), which returns a `Layout` ready for `add_title()`,
+`add_legend()`… then `export()`.
+
+::: {.callout-note}
+Each panel keeps a light frame from its own `Map` axis (visible on the
+rasterised image), independent of the template's `panel_border` setting: a
+consequence of pasting images rather than merging the figures as vectors.
+:::
+
+## `Map` methods: bivariate and hexbin
+
+Besides the standalone functions below, `Map` exposes two methods that draw
+directly on the map axis (with north arrow, scale bar, inset… already in
+place) instead of creating a figure:
+
+```python
+add_bivariate(gdf, var1, var2, **kwargs)
+```
+Wrapper of `plot_bivariate_choropleth`: all its named parameters go through
+`**kwargs` (`var1_label`, `palette`, `n_classes`, `legend_position`…). The
+enriched GeoDataFrame is also stored in `Map.last_bivariate`.
+
+```python
+add_hexgrid(gdf, column, hex_size=None, hex_grid=None, value_cols=None,
+            agg_funcs=None, predicate="within", count_col="n_points", **kwargs)
+```
+Chains `make_hex_grid` → `aggregate_to_hex` → `plot_hexgrid_choropleth`. If
+`hex_size` (or `hex_grid`) is given, `gdf` is aggregated; otherwise `gdf` is
+assumed already aggregated and plotted as is. `**kwargs` go to
+`plot_hexgrid_choropleth`. The grid is stored in `Map.last_hexgrid`.
+
+```python
+from cartograpy.mapper import Map
+
+m = Map(title="Density × income")
+m.add_bivariate(regions, "density", "income", var1_label="Density", var2_label="Income")
+m.add_north_arrow()
+m.show()
+
+m = Map(title="Species richness")
+m.add_hexgrid(occurrence_points, "richness", hex_size=25_000, cmap="YlGn", min_count=3)
+m.show()
+```
+
+Both methods reproject the data to EPSG:4326 for the cartopy axis of `Map`
+(on `Map2D`, the data are left in their CRS).
+
+## Hexagonal grid (`hexgrid.py`)
+
+Three functions to produce a hexbin map: generate a regular grid over the
+study area, aggregate point or polygon data into it, plot the result. Requires
+the `geohexgrid` package (`hexgrid` extra). The aggregated GeoDataFrame is
+standard and can be reused as is with `plot_bivariate_choropleth` (or
+`Map.add_bivariate`) for a bivariate hexagonal map.
+
+```python
+make_hex_grid(source, hex_size, crs=None, trim_mode="intersect")
+```
+Generates a grid of regular (flat-top) hexagons covering an area. `source`: a
+`GeoDataFrame` (its extent and CRS are used; hexagons outside the area are
+dropped according to `trim_mode`: `"intersect"` by default, or `"clip"`)
+**or** a tuple of bounds `(minx, miny, maxx, maxy)`, in which case `crs` is
+required. `hex_size`: circumradius of the hexagon in the CRS unit (use a
+projected CRS in metres). Returns a `GeoDataFrame` with `cell_id` and
+`geometry`.
+
+```python
+aggregate_to_hex(source_gdf, hex_grid, value_cols, agg_funcs=None,
+                 count_col="n_points", predicate="within")
+```
+Aggregates `source_gdf` into each hexagon of `hex_grid` (reprojected if
+needed). `value_cols`: numeric columns to aggregate; `agg_funcs`: function per
+column (`"mean"` everywhere by default). `predicate`: `"within"` (points) or
+`"intersects"` (polygons straddling cells). Returns `hex_grid` with the
+aggregated columns and `count_col` (0 and NaN for hexagons without data: filter
+them, e.g. `result[result.n_points >= 3]`).
+
+```python
+plot_hexgrid_choropleth(hex_gdf, column, cmap="viridis", min_count=None,
+                        count_col="n_points", edgecolor="white", linewidth=0.3,
+                        title=None, figsize=(10, 8), show_colorbar=True,
+                        colorbar_label=None, ax_map=None, transform=None,
+                        save_path=None, dpi=300, **plot_kwargs)
+```
+Plots a choropleth on the hexagonal grid (one variable). `min_count` filters
+out under-sampled hexagons. `ax_map` draws on an existing axis (e.g. `Map.ax`),
+`transform` goes with a cartopy GeoAxes. Returns `(figure, axis)`.
+
+```python
+grid = make_hex_grid(regions, hex_size=25_000)          # 25 km, projected CRS
+hex_data = aggregate_to_hex(points, grid, value_cols=["richness", "structure"])
+hex_data = hex_data[hex_data["n_points"] >= 3]
+fig, ax = plot_hexgrid_choropleth(hex_data, "richness", cmap="YlGn", min_count=3)
+```

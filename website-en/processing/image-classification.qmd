@@ -1,0 +1,145 @@
+---
+title: "Classify a satellite image"
+description: "Classify a satellite image in Python from training areas drawn in a notebook or a window: random forest, spectral indices, accuracy and confusion matrix."
+---
+
+`LandCover.from_image()` produces a land cover map from a satellite image (one
+or several bands) and **training areas** (ROI): points or polygons whose class
+you know.
+
+```bash
+pip install 'cartograpy[classification]'
+```
+
+## 1. Create the ROI
+
+### In a notebook
+
+```python
+import cartograpy as cp
+
+roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2))    # bands shown as red, green, blue
+roi.edit(lang="en")                               # the interface is in French by default
+```
+
+![The editor in JupyterLab](../assets/roi-notebook.png)
+
+1. Name the class, choose its colour, then **Add**.
+2. **Point** tool: click on the map. **Polygon** tool: take the drawing tool on
+   the left of the map, click the vertices and close on the first one.
+3. **Delete** removes the clicked area, **Undo** steps back.
+
+The `roi` object updates while you work: there is no need to save before
+running the classification in the next cell.
+
+### In a window (tkinter)
+
+```python
+roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2)).gui(lang="en")   # returns when the window closes
+```
+
+or, from the terminal: `cartograpy roi sentinel2.tif --bands 4,3,2 -o roi.gpkg`
+
+![The tkinter window](../assets/roi-tkinter-en.png)
+
+The mouse wheel zooms, the right button pans the image, a double-click closes
+the polygon. On Linux, install tkinter with `sudo apt install python3-tk`.
+
+### In code
+
+```python
+roi = cp.ROI(classes={"Cocoa": "#6e4b3a", "Forest": "#1b7837"})
+roi.add("Cocoa", (-5.28, 6.82))                 # longitude, latitude
+roi.add("Forest", my_polygon, crs=32630)
+```
+
+## 2. Import or save the ROI
+
+```python
+roi.save("roi.gpkg")                            # or .geojson, .shp, .csv
+roi = cp.ROI.from_file("roi.gpkg")
+roi = cp.ROI.from_file("plots.shp", class_column="crop")
+roi = cp.ROI.from_file("field.csv", x="X", y="Y", crs=32630)
+roi.to_gdf()                                    # GeoDataFrame
+```
+
+| Column | Content |
+|---|---|
+| `class_id` | class code in the map (1 to 250) |
+| `class` | class name |
+| `color` | colour (`#6e4b3a`) |
+| `geometry` | point or polygon, in longitude/latitude (EPSG:4326) |
+
+**GeoPackage** is recommended: it keeps points and polygons together. A CSV
+keeps only points (`class_id, class, color, x, y`); on import, only the class
+and the coordinates are required.
+
+## 3. Classify the image
+
+```python
+lc_map = cp.LandCover.from_image(
+    "sentinel2.tif", roi,                       # or "roi.gpkg", or a GeoDataFrame
+    indices=["ndvi", "mndwi", "ndbi"],          # optional
+    band_names={"green": 2, "red": 3, "nir": 4, "swir1": 5},
+    buffer=15,                                  # points enlarged to 15 m
+    year=2024, lang="en",
+)
+lc_map.plot(percent=True).save("map.png")
+lc_map.statistics(output="pie").save("shares.png")
+lc_map.save("map.tif")                          # with class names and colours
+```
+
+- **`method`**: `"random_forest"` (default), `"gradient_boosting"`, `"svm"`
+  (accurate with few samples, but slow on a large image), or any scikit-learn
+  classifier.
+- **`buffer`**: without it, a point counts as the single pixel that contains it.
+- **`texture=True`**: adds the neighbourhood mean and standard deviation
+  (5 × 5 pixels). Almost essential with **a single band**, where classes overlap.
+- **Bands in separate files**: pass a list, `["B02.tif", "B03.tif", "B11.tif"]`.
+  They are put on the grid of the first one.
+
+`group()`, `rename()`, `set_colors()` and `download()` work as for the
+[global maps](land-cover.qmd). `cp.LandCover.from_raster("map.tif")` reopens a
+saved map.
+
+## 4. Measure the accuracy
+
+```python
+lc_map.accuracy()                     # per class: producer's, user's, F1
+lc_map.accuracy().attrs               # overall accuracy and kappa
+lc_map.accuracy(output="matrix")      # confusion matrix
+lc_map.accuracy("field_2024.gpkg")    # with independent ROI
+lc_map.training                       # ROI and pixels used per class
+```
+
+By default, 30 % of the ROI of each class are held out (`validation=0.3`) and
+never used for training. Whole ROI are held out: neighbouring pixels look
+alike, and sharing them between the two sets would overestimate the accuracy.
+
+::: {.callout-warning}
+## For an honest accuracy
+
+- Draw at least 10 ROI per class, spread over the whole image: two neighbouring
+  points in the same plot add almost nothing, and bias the validation.
+- The accuracy obtained describes your ROI, not the whole map. For a
+  publication, use a random validation sample checked in the field.
+- A forgotten class (clouds, bare soil…) is necessarily put in another one.
+:::
+
+## 5. Compare two dates
+
+```python
+c2020 = cp.LandCover.from_image("s2_2020.tif", "roi_2020.gpkg", lang="en")
+c2024 = cp.LandCover.from_image("s2_2024.tif", "roi_2024.gpkg", lang="en")
+
+evo = cp.LandCover.compare({2020: c2020, 2024: c2024}, min_patch=0.5)
+evo.plot(path="two_dates.png")
+evo.statistics(unit="ha")
+evo.chart("sankey").save("sankey.png")
+```
+
+Classes are matched by name. The errors of both maps add up: `min_patch`
+removes small isolated patches.
+
+The complete example, with a Sentinel-2 image of Yamoussoukro, is in
+`examples/classify_image.py`.

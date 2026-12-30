@@ -181,5 +181,5 @@ Le CRS choisi est stocké comme objet `pyproj.CRS` dans `project.crs`.
 ## Pages liées
 
 - [Premier projet](/project/first-project.qmd)
-- [Reference project](/reference/project.qmd)
+- [Référence de `Project`](/reference/project.qmd)
 - [Charger et enregistrer des données](/data/local-files.qmd)

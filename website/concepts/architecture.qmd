@@ -38,11 +38,14 @@ lignes et mélangé plusieurs responsabilités indépendantes dans un seul fichi
   `landcover_change.py` (`LandCoverChange`) : occupation du sol, `landcover_image.py`
   (`LandCoverMap`) et `roi.py` (`ROI`) : classification d'images, plus `_optional.py`/`_types.py`
   pour le code partagé en interne.
+- `cartograpy/provenance.py` : enregistrement de la provenance des données et
+  écriture des métadonnées à côté des cartes (`Map.save(metadata=True)`) ;
+  `cartograpy/cli.py` : la [ligne de commande](/cli/index.qmd).
 - `cartograpy/processing/` : `vector.py` (fonctions vectorielles + `VectorTools`) et
   `raster.py` (`RasterTools`).
 - `cartograpy/mapper/` : `helpers.py` (`read_image`, `plot_choropleth`), `map.py`
   (`Map`), `map2d.py` (`Map2D`), `webmap.py` (`WebMap` : moteurs Folium/lonboard/kepler.gl),
-  `situation.py` (`SituationMap`), `bivariate.py` (choroplèthes bivariées), `hexgrid.py`
+  `situation.py` (`SituationMap`), `situation_chain.py` (`ChainSituationMap`), `bivariate.py` (choroplèthes bivariées), `hexgrid.py`
   (grilles hexagonales / hexbin, via `geohexgrid`), `layout.py` (`Layout` : planches
   multi-panneaux), plus `_optional_deps.py` pour les dépendances graphiques
   optionnelles (`contextily`, `matplotlib-scalebar`, `matplotlib-map-utils`) partagées
@@ -60,6 +63,8 @@ import logging
 logging.getLogger("cartograpy").setLevel(logging.ERROR)
 ```
 
-## But de cette page
+## Quel niveau utiliser
 
-Expliquer quand utiliser une fonction simple, quand passer à `VectorTools` ou `RasterTools`, et quand structurer le travail avec `Project`.
+- Une fonction simple (`load`, `centroids`, `clip_gdf_by_mask`…) pour une opération ponctuelle.
+- `VectorTools` ou `RasterTools` pour enchaîner plusieurs traitements sur une couche.
+- `Project` dès que le travail compte plusieurs jeux de données, scripts ou sorties à garder en ordre.

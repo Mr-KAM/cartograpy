@@ -18,11 +18,18 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - Search engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards,
   SEO titles and descriptions, PyPI keywords and a more specific package description.
 - The documentation is built and deployed by a GitHub Actions workflow (`docs.yml`).
+- English version of the whole documentation website under `/en/` (sources in
+  `website-en/`), linked page by page to the French version (`hreflang`, language
+  switch in the navigation bar); `website/build.py` builds both languages and a
+  single sitemap.
 
 ### Removed
 - The "known gaps" documentation page and the Google Translate widget.
 
 ### Fixed
+- Documentation that no longer matched the package: core dependencies and extras
+  (`styling`, `hexgrid`, `export`), `load()` returns a `DataFrame` for CSV and
+  Parquet, `Hydro.rivers()` returns basins, the DOI of version 3.2.0.
 - Documentation examples that did not match the API: `DEM.download()` requires
   `out_tif`; `Gee.get_sentinel2()` takes `start` and `end`; `Gee.zonal_stats()` takes a
   bounding box; World Bank data are joined to boundaries through country names converted

@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/maps/web-maps.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/maps/web-maps.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/maps/web-maps.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/maps/web-maps.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/maps/web-maps.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -943,7 +950,7 @@ Astuce
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>wm.split(left<span class="op">=</span>occupation_2015, right<span class="op">=</span>occupation_2025,</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>         left_name<span class="op">=</span><span class="st">"2015"</span>, right_name<span class="op">=</span><span class="st">"2025"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>wm.time_slider(detections_gdf, time_column<span class="op">=</span><span class="st">"date"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>time_slider</code> attend une ligne par (entité, date) : voir <a href="../reference/mapper.html">Reference mapper</a> pour le détail des paramètres.</p>
+<p><code>time_slider</code> attend une ligne par (entité, date) : voir la <a href="../reference/mapper.html">référence de <code>cartograpy.mapper</code></a> pour le détail des paramètres.</p>
 </section>
 <section id="toutes-les-méthodes-se-chaînent" class="level2">
 <h2 class="anchored" data-anchor-id="toutes-les-méthodes-se-chaînent">Toutes les méthodes se chaînent</h2>
@@ -1021,7 +1028,7 @@ Astuce
 <h2 class="anchored" data-anchor-id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><a href="../maps/static-maps.html">Cartes statiques</a> : l’équivalent pour l’export image/PDF</li>
-<li><a href="../reference/mapper.html">Reference mapper</a> : signatures complètes</li>
+<li><a href="../reference/mapper.html">Référence de <code>cartograpy.mapper</code></a> : signatures complètes</li>
 </ul>
 
 

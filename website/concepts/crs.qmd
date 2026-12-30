@@ -28,7 +28,7 @@ distance réelle.
 ## Pourquoi ça casse silencieusement
 
 Un `GeoDataFrame` en `EPSG:4326` a des géométries en degrés. Appeler `.area` ou
-`.length` dessus renvoie un nombre : geopandas ne lève pas d'erreur : mais ce nombre
+`.length` dessus renvoie un nombre sans erreur (geopandas émet au mieux un avertissement), mais ce nombre
 est en degrés carrés ou en degrés, pas en m² ou en mètres. C'est le piège le plus
 courant.
 
@@ -36,8 +36,8 @@ courant.
 `cartograpy.processing.centroids()` émet un avertissement geopandas
 (`UserWarning: Geometry is in a geographic CRS...`) si vous calculez un centroïde
 sans reprojection préalable : le résultat reste utilisable pour un usage visuel,
-mais peut être imprécis pour de grands polygones (le vrai centre de masse dévie
-du calcul planaire near les pôles ou sur de grandes étendues est-ouest).
+mais peut être imprécis pour de grands polygones (le vrai centre de masse s'écarte
+du calcul planaire près des pôles ou sur de grandes étendues est-ouest).
 :::
 
 ## Comment cartograpy gère ça en interne
@@ -98,7 +98,7 @@ locale.
 :::
 
 `Project.available_crs(name_contains="UTM")` (voir
-[Reference project](/reference/project.qmd)) permet de retrouver le code EPSG d'une zone
+[Référence de `Project`](/reference/project.qmd)) permet de retrouver le code EPSG d'une zone
 UTM sans le chercher manuellement :
 
 ```python

@@ -1,0 +1,186 @@
+---
+title: "Installation"
+description: "Install cartograpy with pip, choose the extras (OpenStreetMap, Earth Engine, STAC, classification, web maps) and check your Python environment."
+---
+
+This page describes the recommended way to install cartograpy locally.
+
+## Requirements
+
+- Python 3.11 or later
+- A dedicated virtual environment (`venv`, `conda` or `uv`)
+- The system libraries required by `geopandas`, `rasterio` and `cartopy`
+  (GDAL, GEOS, PROJ): see the platform section below
+
+## Quick install
+
+cartograpy is published on PyPI. There is no conda-forge package, so `conda`
+and `uv` are used here to create the environment, and `pip` installs
+cartograpy itself.
+
+::: {.panel-tabset}
+## pip
+
+```bash
+pip install cartograpy
+```
+
+## Anaconda / conda
+
+```bash
+conda create -n cartograpy python=3.11
+conda activate cartograpy
+pip install cartograpy
+```
+
+::: {.callout-tip}
+On Windows, if `pip install cartograpy` fails because of GDAL, GEOS or PROJ,
+first install these binary dependencies from the `conda-forge` channel (see
+[Platform dependencies](#platform-dependencies) below), then run
+`pip install cartograpy` again in the conda environment.
+:::
+
+## uv
+
+```bash
+uv venv --python 3.11
+uv pip install cartograpy
+```
+
+In a project managed by `uv` (with a `pyproject.toml`):
+
+```bash
+uv add cartograpy
+```
+:::
+
+## Development install
+
+```bash
+git clone https://github.com/mr-kam/cartograpy.git
+cd cartograpy
+pip install -e .[dev]
+```
+
+`[dev]` adds `pytest`, `ruff`, `mypy` and `jupyterlab`: needed to contribute,
+not to use the package.
+
+## Platform dependencies
+
+::: {.panel-tabset}
+## Windows
+
+Prebuilt wheels (`.whl`) of `geopandas`, `rasterio`, `cartopy` and `pyproj`
+cover most cases with a plain `pip install cartograpy`: no local compilation is
+needed with recent versions of Python 3.11+ and pip.
+
+::: {.callout-tip}
+If the installation fails (compilation errors about GDAL, GEOS or PROJ), use
+`conda` or `mamba` with the `conda-forge` channel, which handles these binary
+dependencies more reliably than pip on Windows:
+
+```bash
+conda install -c conda-forge geopandas rasterio cartopy
+pip install cartograpy --no-deps
+pip install cartograpy  # then the remaining Python dependencies
+```
+:::
+
+## macOS
+
+Install GDAL, GEOS and PROJ with Homebrew before `pip install cartograpy` if
+you do not use prebuilt wheels:
+
+```bash
+brew install gdal geos proj
+pip install cartograpy
+```
+
+## Linux
+
+Depending on the distribution, install the development libraries before
+`pip install cartograpy`:
+
+```bash
+# Debian / Ubuntu
+sudo apt-get install libgdal-dev libgeos-dev libproj-dev
+
+pip install cartograpy
+```
+:::
+
+## Main dependencies
+
+- `geopandas` for vector data
+- `rasterio` for rasters
+- `cartopy` and `matplotlib` for static maps
+
+Online data sources, interactive maps and some styling tools are optional
+extras, to add as needed:
+
+| Extra | Feature | Installed packages |
+|---|---|---|
+| `osm` | `OSM`, geocoding through OSM | `osmnx` |
+| `worldbank` | `WorldBank` | `wbdata` |
+| `gee` | `Gee` (Google Earth Engine) | `earthengine-api`, `geemap` |
+| `stac` | `STAC` (Planetary Computer…) | `pystac-client`, `planetary-computer` |
+| `styling` | Fonts, palettes, plot styles, rich text, offset arrows | `pyfonts`, `pypalettes`, `highlight-text`, `drawarrow`, `seaborn`, `scienceplots`, `mplcyberpunk` |
+| `export` | SVG north arrows, `read_image()` on `.svg` | `svglib`, `reportlab`, `rlPyCairo` |
+| `hexgrid` | Hexagonal grids | `geohexgrid` |
+| `charts` | `LandCover` charts (pie, bar, Sankey…) | `plutovizu` |
+| `classification` | `LandCover.from_image`, `ROI.edit()` | `scikit-learn`, `ipyleaflet`, `ipywidgets` |
+| `webmap` | `WebMap` | `folium`, `lonboard`, `pyarrow`, `keplergl` (Python < 3.13), `rio-tiler` |
+| `all` | all of the above | |
+
+```bash
+pip install cartograpy[osm,stac]   # or cartograpy[all]
+```
+
+See [Sources](/sources/index.qmd) for the full list and the optional
+dependencies (`contextily`, `matplotlib-scalebar`).
+
+## Jupyter and Marimo
+
+No notebook environment is installed with cartograpy: add the one you use.
+
+::: {.panel-tabset}
+## Jupyter
+
+```bash
+pip install cartograpy[notebook]   # installs jupyter
+jupyter lab
+```
+
+## Marimo
+
+```bash
+pip install marimo
+marimo edit my_notebook.py
+```
+:::
+
+## Check the installation
+
+```python
+import cartograpy as cp
+
+print(cp.__version__)                  # e.g. "3.2.0"
+print(cp.COUNTRY_ISO3["france"])       # "fra"
+```
+
+::: {.callout-note}
+If this import fails with an error about GDAL, GEOS or PROJ, the problem comes
+from the system dependencies (see the platform section above), not from
+cartograpy itself.
+:::
+
+Or, without writing Python, with the command-line tool installed with the
+package:
+
+```bash
+cartograpy doctor
+```
+
+It checks Python, GDAL, PROJ and GEOS, the core dependencies and those of the
+optional extras (`webmap`, `osm`, `worldbank`, `gee`, `stac`) at a glance. See
+[Command line](/cli/index.qmd).

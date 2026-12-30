@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/reference/data.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/reference/data.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/reference/data.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/reference/data.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/reference/data.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -886,8 +893,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>load(filepath, layer<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>filepath</code></strong> (<code>str</code> ou <code>Path</code>, requis) : chemin du fichier à charger. L’extension détermine le type de retour.</li>
-<li><strong><code>layer</code></strong> (<code>str</code>, optionnel) : pour les fichiers multi-couches (GPX), nom de la couche à charger (<code>"tracks"</code> par défaut).</li>
-<li><strong>Retour</strong> : <code>geopandas.GeoDataFrame</code> pour les vecteurs (<code>shp</code>, <code>geojson</code>, <code>gpkg</code>, <code>kml</code>, <code>gpx</code>, <code>csv</code>, <code>parquet</code>) ; <code>rasterio.io.DatasetReader</code> pour les rasters (<code>tif</code>, <code>tiff</code>).</li>
+<li><strong><code>layer</code></strong> (<code>str</code>, optionnel) : pour les fichiers multi-couches (GeoPackage, GPX), nom de la couche à charger (<code>"tracks"</code> par défaut pour un GPX).</li>
+<li><strong>Retour</strong> : <code>geopandas.GeoDataFrame</code> pour les vecteurs (<code>shp</code>, <code>geojson</code>, <code>gpkg</code>, <code>kml</code>, <code>gpx</code>) ; <code>pandas.DataFrame</code> pour <code>csv</code> et <code>parquet</code> ; <code>rasterio.io.DatasetReader</code> pour les rasters (<code>tif</code>, <code>tiff</code>).</li>
 <li><strong>Erreurs</strong> : <code>ValueError</code> si l’extension n’est pas supportée ; <code>RuntimeError</code> en cas d’échec de lecture (KML, GPX, raster).</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> load</span>
@@ -1066,74 +1073,78 @@ Astuce
 <td><code>bool</code> : le niveau ADM existe-t-il pour ce pays.</td>
 </tr>
 <tr class="even">
+<td><code>available_levels(territory)</code></td>
+<td>Niveaux ADM disponibles pour un pays.</td>
+</tr>
+<tr class="odd">
 <td><code>get_iso3(territory)</code></td>
 <td>Code ISO3 ; <code>list[tuple]</code> si plusieurs pays correspondent (voir avertissement ci-dessus), <code>None</code> si aucun.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>list_countries()</code></td>
 <td>Liste de tous les codes ISO3 reconnus.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>adminLevels()</code></td>
 <td>Table Markdown des niveaux ADM0–ADM5.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>metadata(territory, adm)</code></td>
 <td><code>dict</code> des métadonnées brutes renvoyées par l’API pour un territoire/niveau.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>adm(territories, adm, simplified=True)</code></td>
 <td>Méthode sous-jacente de <code>get_admin</code> (identique).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>continents(continents=None)</code></td>
 <td>Géométries de continents (Natural Earth). <code>None</code> = tous. Lève <code>ValueError</code> si un continent est introuvable, <code>TypeError</code> si le type de <code>continents</code> est invalide.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>list_continents_names()</code></td>
 <td>Alias FR/EN de continents reconnus (<code>dict</code>).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>get_continent(name)</code></td>
 <td>Alias <code>Bound</code> de <code>continents()</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>get_world(level="continent")</code></td>
 <td>Monde entier par <code>"continent"</code> ou <code>"country"</code> (Natural Earth). Lève <code>ValueError</code> si <code>level</code> n’est ni l’un ni l’autre.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>get_neighbors(territory)</code></td>
 <td>Pays voisins (frontière commune), territoire(s) cible exclu(s).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>get_countries_by_continent(continent, adm=0, simplified=True)</code></td>
 <td>Tous les pays d’un continent via GeoBoundaries. Lève <code>ValueError</code> si le continent est introuvable.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>get_bbox(territory)</code></td>
 <td>Tuple <code>(west, south, east, north)</code> en WGS-84.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>get_centroid(territory)</code></td>
 <td><code>GeoDataFrame</code> des centroïdes (géométrie <code>Point</code>).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>clip(gdf, territory, adm=0)</code></td>
 <td>Découpe un <code>GeoDataFrame</code> selon les frontières d’un territoire.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>contains(territory, point)</code></td>
 <td><code>bool</code> : le point <code>(lat, lon)</code> est-il dans le territoire.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>search_country(keyword)</code></td>
 <td>Recherche floue : liste de <code>(nom, iso3)</code> contenant le mot-clé.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>get_area(territory, unit="km2")</code></td>
 <td>Superficie (<code>"km2"</code>, <code>"m2"</code> ou <code>"ha"</code>). <code>float</code> pour un seul territoire, <code>GeoDataFrame</code> avec colonne <code>area</code> pour une liste. Lève <code>ValueError</code> si l’unité est invalide.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>sources()</code></td>
 <td><code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) des sources de données utilisées (geoBoundaries).</td>
 </tr>
@@ -2147,6 +2158,10 @@ Note
 <td>Cartes des changements 2 à 2 ; <code>focus="Forêts et boisements"</code> montre pertes, gains et stabilité d’une classe.</td>
 </tr>
 <tr class="even">
+<td><code>periods</code></td>
+<td>Les périodes comparées.</td>
+</tr>
+<tr class="odd">
 <td><code>group()</code>, <code>rename()</code>, <code>set_colors()</code></td>
 <td>Comme <code>LandCover</code>, sans relire les données.</td>
 </tr>

@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/getting-started/first-project.html
 title: "Premier projet"
-description: "Un projet cartographique complet avec cartograpy : créer le dossier de travail, ajouter des données, les traiter et produire une carte."
+description: "Créer un premier projet avec Project : dossiers de travail, ajout de données, chargement, sauvegarde, organisation et validation."
 ---
 
 La classe `Project` sert à créer une structure simple pour stocker les données et les
@@ -94,5 +94,5 @@ project.save_manifest()      # écrit project.json (CRS, inventaire, dates)
 
 ## Pages liées
 
-- [Reference project](/reference/project.qmd) : référence complète de la classe
+- [Référence de `Project`](/reference/project.qmd) : référence complète de la classe
 - [Organisation de projet](/project/index.qmd) : guide détaillé

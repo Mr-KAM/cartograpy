@@ -158,7 +158,7 @@ m.save("carte_finale.png", dpi=300)
 ```
 
 Référence complète des 70 méthodes de `Map`, groupées par thème :
-[Reference mapper](/reference/mapper.qmd).
+[Référence de `cartograpy.mapper`](/reference/mapper.qmd).
 
 ## Planches multi-panneaux (Layout)
 
@@ -279,8 +279,8 @@ list_all_styles()               # tout ce qui est disponible, par source
 
 set_style("ggplot")                              # matplotlib
 set_style("whitegrid", source="seaborn")          # seaborn
-set_style("cyberpunk", source="mplcyberpunk")     # mplcyberpunk (dépendance cœur)
-set_style("ieee", source="scienceplots")          # SciencePlots (dépendance cœur)
+set_style("cyberpunk", source="mplcyberpunk")     # mplcyberpunk (extra styling)
+set_style("ieee", source="scienceplots")          # SciencePlots (extra styling)
 ```
 
 ::: {.callout-warning}
@@ -403,9 +403,8 @@ m.hide_gridline()
 `add_custom_text(..., to="ax")` positionne du texte en coordonnées
 géographiques, avec segments `<mis en évidence>` (ici : le nom du pays en
 gras via `highlight_textprops`). `adjustments` décale chaque étiquette pour
-éviter les chevauchements sur les petits pays ; la couleur du texte bascule
-en blanc au-delà de 7 t pour rester lisible sur les teintes foncées de la
-palette.
+éviter les chevauchements sur les petits pays ; le texte passe en blanc
+en dessous de 6 t pour rester lisible sur les teintes foncées de la palette.
 
 ```python
 adjustments = {
@@ -562,6 +561,8 @@ sm.show()
 
 ## Aller plus loin
 
-- [Styles, palettes et polices](/maps/static-maps.qmd#styles-palettes-et-polices) : personnaliser les
-  couleurs et polices utilisées par `Map`
+- [Cartes thématiques](/maps/thematic-maps.qmd) : choroplèthe, carte bivariée,
+  grille hexagonale
 - [Cartes web](/maps/web-maps.qmd) : l'équivalent interactif avec `WebMap`
+- [Référence de `cartograpy.mapper`](/reference/mapper.qmd) et
+  [de `cartograpy.styling`](/reference/styling.qmd)

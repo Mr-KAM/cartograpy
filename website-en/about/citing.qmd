@@ -1,0 +1,59 @@
+---
+title: "Citing cartograpy"
+description: "How to cite cartograpy in a paper, a thesis or a report, with its Zenodo archive and DOI."
+---
+
+If cartograpy helped your research, cite the version you used. Every release
+is archived on [Zenodo](https://doi.org/10.5281/zenodo.22432996) with a
+permanent DOI.
+
+## DOI
+
+| What you cite | DOI |
+|---|---|
+| cartograpy 3.2.0 | [10.5281/zenodo.25547336](https://doi.org/10.5281/zenodo.25547336) |
+| cartograpy 3.1.0 | [10.5281/zenodo.24979431](https://doi.org/10.5281/zenodo.24979431) |
+| All versions (always resolves to the latest) | [10.5281/zenodo.22432996](https://doi.org/10.5281/zenodo.22432996) |
+
+Prefer the version DOI: it ensures readers find exactly the code you ran. For
+another version, open the [Zenodo record](https://doi.org/10.5281/zenodo.22432996)
+and choose it in the "Versions" panel.
+
+## APA
+
+> KAMBOU, A. C. (2026). *cartograpy: A Unified Toolkit for Geospatial Data
+> Acquisition, Processing, and Mapping in Python* (Version 3.2.0) [Computer
+> software]. Zenodo. https://doi.org/10.5281/zenodo.25547336
+
+## BibTeX
+
+```bibtex
+@software{kambou_cartograpy_2026,
+  author    = {KAMBOU, Anicet Cyrille},
+  title     = {cartograpy: A Unified Toolkit for Geospatial Data Acquisition,
+               Processing, and Mapping in Python},
+  version   = {3.2.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  license   = {MIT},
+  doi       = {10.5281/zenodo.25547336},
+  url       = {https://doi.org/10.5281/zenodo.25547336}
+}
+```
+
+## Other formats
+
+The [`CITATION.cff`](https://github.com/Mr-KAM/cartograpy/blob/master/CITATION.cff)
+file contains the same metadata. On GitHub, the "Cite this repository" button
+exports it as APA or BibTeX; the Zenodo record also offers CSL, RIS, DataCite
+and other styles ("Export" menu).
+
+## Find the version you used
+
+```python
+import cartograpy
+print(cartograpy.__version__)
+```
+
+`Map.save(..., metadata=True)` also records this version in the `<name>.json`
+file written next to each map.

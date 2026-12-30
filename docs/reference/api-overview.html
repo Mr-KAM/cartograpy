@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/reference/api-overview.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/reference/api-overview.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/reference/api-overview.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/reference/api-overview.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/reference/api-overview.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -794,7 +801,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#objets-majeurs" id="toc-objets-majeurs" class="nav-link" data-scroll-target="#objets-majeurs">Objets majeurs</a></li>
   <li><a href="#fonctions-cartographiques" id="toc-fonctions-cartographiques" class="nav-link" data-scroll-target="#fonctions-cartographiques">Fonctions cartographiques</a></li>
   <li><a href="#ligne-de-commande" id="toc-ligne-de-commande" class="nav-link" data-scroll-target="#ligne-de-commande">Ligne de commande</a></li>
-  <li><a href="#recommandation" id="toc-recommandation" class="nav-link" data-scroll-target="#recommandation">Recommandation</a></li>
+  <li><a href="#pages-de-référence" id="toc-pages-de-référence" class="nav-link" data-scroll-target="#pages-de-référence">Pages de référence</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/reference/api-overview.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li></ul></div></nav>
     </div>
@@ -847,7 +854,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="objets-majeurs" class="level2">
 <h2 class="anchored" data-anchor-id="objets-majeurs">Objets majeurs</h2>
 <ul>
-<li><code>Map</code>, <code>Map2D</code>, <code>WebMap</code>, <code>SituationMap</code>, <code>Layout</code></li>
+<li><code>Map</code>, <code>Map2D</code>, <code>WebMap</code>, <code>SituationMap</code>, <code>ChainSituationMap</code>, <code>Layout</code></li>
 <li><code>GeoBoundaries</code>, <code>Bound</code>, <code>Geocoder</code>, <code>OSM</code>, <code>Hydro</code>, <code>DEM</code>, <code>DEMDownloadError</code>, <code>WorldBank</code>, <code>Climate</code>, <code>Gee</code>, <code>STAC</code>, <code>STACResults</code>, <code>LandCover</code>, <code>LandCoverChange</code>, <code>LandCoverMap</code>, <code>ROI</code></li>
 <li><code>VectorTools</code>, <code>RasterTools</code></li>
 <li><code>Project</code></li>
@@ -864,11 +871,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="ligne-de-commande" class="level2">
 <h2 class="anchored" data-anchor-id="ligne-de-commande">Ligne de commande</h2>
-<p><code>pip install cartograpy</code> installe aussi une commande <code>cartograpy</code> (<code>init</code>, <code>fetch boundary</code>/<code>fetch dem</code>, <code>inspect</code>, <code>convert</code>, <code>map</code>, <code>doctor</code>) pour les tâches courantes sans écrire de script Python. Voir <a href="../cli/index.html">Reference CLI</a>.</p>
+<p><code>pip install cartograpy</code> installe aussi une commande <code>cartograpy</code> (<code>init</code>, <code>fetch</code>, <code>roi</code>, <code>inspect</code>, <code>convert</code>, <code>map</code>, <code>doctor</code>) pour les tâches courantes sans écrire de script Python. Voir <a href="../cli/index.html">Ligne de commande</a>.</p>
 </section>
-<section id="recommandation" class="level2">
-<h2 class="anchored" data-anchor-id="recommandation">Recommandation</h2>
-<p>Chaque page de référence doit lister les signatures, paramètres, retours, erreurs courantes et exemples courts.</p>
+<section id="pages-de-référence" class="level2">
+<h2 class="anchored" data-anchor-id="pages-de-référence">Pages de référence</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../reference/data.html"><code>cartograpy.data</code></a></td>
+<td>Lecture et écriture de fichiers, toutes les sources de données, <code>LandCover</code>, <code>ROI</code></td>
+</tr>
+<tr class="even">
+<td><a href="../reference/processing-functions.html">Fonctions de traitement</a></td>
+<td><code>centroids</code>, <code>join</code>, <code>fusion</code>, <code>add_column</code>, découpes, multipolygones</td>
+</tr>
+<tr class="odd">
+<td><a href="../reference/vector-tools.html"><code>VectorTools</code></a></td>
+<td>Toutes les méthodes vectorielles, par famille</td>
+</tr>
+<tr class="even">
+<td><a href="../reference/raster-tools.html"><code>RasterTools</code></a></td>
+<td>Toutes les méthodes raster, par famille</td>
+</tr>
+<tr class="odd">
+<td><a href="../reference/mapper.html"><code>cartograpy.mapper</code></a></td>
+<td><code>Map</code>, <code>Layout</code>, <code>SituationMap</code>, <code>WebMap</code>, cartes thématiques</td>
+</tr>
+<tr class="even">
+<td><a href="../reference/styling.html"><code>cartograpy.styling</code></a></td>
+<td>Polices, palettes, styles</td>
+</tr>
+<tr class="odd">
+<td><a href="../reference/project.html"><code>Project</code></a></td>
+<td>Organisation de projet</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

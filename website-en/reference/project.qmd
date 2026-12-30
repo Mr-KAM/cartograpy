@@ -1,0 +1,353 @@
+---
+title: "Reference: Project"
+description: "Signatures and methods of the Project class and of init_project."
+---
+
+The `project` module provides a lightweight container to organise a mapping
+project around a root folder, a data folder and an output folder.
+
+## Public exports
+
+- `Project`
+- `init_project`
+- `VECTOR_EXTENSIONS`
+- `RASTER_EXTENSIONS`
+- `TABULAR_EXTENSIONS`
+- `SHAPEFILE_SIDECARS`
+- `TAB_SIDECARS`
+
+## The Project class
+
+### Constructor
+
+```python
+Project(path=None, data_dir="data", output_dir="output", crs="EPSG:4326")
+```
+
+### Parameters
+
+- `path`: root folder of the project. If `None`, the current folder is used.
+- `data_dir`: name of the folder storing the data.
+- `output_dir`: name of the folder storing the outputs.
+- `crs`: reference coordinate system of the project.
+
+### Main attributes
+
+- `path`: absolute path of the project
+- `data_dir`: absolute path of the data folder
+- `output_dir`: absolute path of the output folder
+- `crs`: `pyproj.CRS` object
+- `vector_files`: list of sorted vector files
+- `raster_files`: list of sorted raster files
+- `tabular_files`: list of sorted tabular files
+
+## Methods
+
+### `init()`
+
+Creates the `data/` and `output/` folders if needed and returns the project
+path.
+
+```python
+project = Project("./my_project")
+project.init()
+```
+
+### `available_crs(auth_name="EPSG", crs_type=None, name_contains="")`
+
+Static method that queries the available CRS through
+`pyproj.database.query_crs_info`.
+
+```python
+Project.available_crs(name_contains="UTM")
+```
+
+Expected return: a list of dictionaries containing at least the authority, the
+code, the name, the type and the area of use.
+
+### `add_data(data, file_extension=None, filename="output", timestamp=False, raster_meta=None, overwrite=False, mode="copy", category=None)`
+
+Saves a dataset directly in the project's `data/` folder, reusing
+`cartograpy.data.save`. Also accepts a path to an existing file: the file is
+copied, and for shapefiles its sidecars (.shx, .dbf, .prj, etc.) are copied
+automatically.
+
+```python
+# From an object in memory
+project.add_data(gdf, "geojson", filename="boundaries")
+
+# From a file path (extension inferred)
+project.add_data("../source/map.shp")
+
+# Allowing overwrite
+project.add_data("../source/map.shp", overwrite=True)
+
+# Move instead of copy
+project.add_data("../source/map.shp", mode="move")
+
+# Store directly in data/vector/
+project.add_data("../source/map.shp", category="vector")
+```
+
+Parameters:
+
+- `data`: `GeoDataFrame`, `DataFrame`, open raster, raster array, or path
+  (`str` or `Path`) to a file
+- `file_extension`: target extension. Optional if `data` is a path (inferred
+  from the source file)
+- `filename`: base name of the file in the `data/` folder
+- `timestamp`: adds a time suffix to the name if enabled
+- `raster_meta`: raster metadata, required if the source is a NumPy array
+- `overwrite`: if `True`, overwrites an existing file. Default `False` (raises
+  `FileExistsError`)
+- `mode`: `"copy"` (default), `"move"` or `"link"`. Only applies to file paths
+- `category`: target subfolder in `data/` (`"vector"`, `"raster"`,
+  `"tabular"`). If `None`, writes at the root of `data/`
+
+### `organize_project()`
+
+Sorts the files of the `data/` folder into three subfolders by extension:
+
+- `vector/`
+- `raster/`
+- `tabular/`
+
+The method also updates the `vector_files`, `raster_files` and `tabular_files`
+lists.
+
+```python
+project.organize_project()
+```
+
+### `list_data(type_filter=None)`
+
+Lists the files in the project's `data/` folder.
+
+```python
+# Every file
+project.list_data()
+
+# Vector files only
+project.list_data(type_filter="vector")
+```
+
+Expected return: a list of dictionaries containing `name`, `extension`,
+`type`, `size`, `path` and `relative_path`.
+
+### `list_datasets(type_filter=None)`
+
+Lists the logical datasets: a shapefile and its sidecars count as one entry.
+
+```python
+# Every dataset
+project.list_datasets()
+
+# Rasters only
+project.list_datasets(type_filter="raster")
+```
+
+Expected return: a list of dictionaries containing `name`, `type`,
+`main_file`, `extension`, `sidecars`, `total_size`, `path`.
+
+### `load_data(name, layer=None)`
+
+Loads a file from the project's `data/` folder with `cartograpy.data.load`.
+The file is found by exact name or by base name (without extension).
+
+```python
+gdf = project.load_data("regions_civ.geojson")
+# or simply by base name
+gdf = project.load_data("regions_civ")
+```
+
+### `remove_data(name)`
+
+Deletes a file (and its shapefile or TAB sidecars) from the `data/` folder.
+
+```python
+project.remove_data("map.shp")  # also deletes .shx, .dbf, .prj, .cpg…
+```
+
+### `rename_data(old, new)`
+
+Renames a dataset (main file and its sidecars).
+
+```python
+project.rename_data("old_name.shp", "new_name")
+# Renames old_name.shp → new_name.shp, old_name.shx → new_name.shx, etc.
+
+# By base name (without extension)
+project.rename_data("cities", "towns")
+```
+
+### `get_path(name, folder="data")`
+
+Returns the absolute path of a file in the project. Looks in `data/` by
+default, or in `output/`.
+
+```python
+path = project.get_path("regions_civ.geojson")
+path = project.get_path("final_map.png", folder="output")
+```
+
+### `set_crs(crs)`
+
+Changes the project CRS.
+
+```python
+project.set_crs("EPSG:32630")  # UTM zone 30N
+```
+
+### `save_output(data, file_extension, filename="output", timestamp=False, raster_meta=None, overwrite=False)`
+
+Counterpart of `add_data` for the `output/` folder. Saves data directly in the
+output folder.
+
+```python
+project.save_output(gdf, "geojson", filename="final_map")
+project.save_output(gdf, "geojson", filename="final_map", overwrite=True)
+```
+
+### `save_manifest()` / `load_manifest()`
+
+The manifest (`project.json`) describes the project: CRS, dates, data
+inventory.
+
+```python
+# Save
+project.save_manifest()
+
+# Load
+manifest = project.load_manifest()
+print(manifest["crs"])
+print(manifest["datasets"])
+print(manifest["created_at"])
+```
+
+### `clean_output()`
+
+Deletes every file and subfolder of the `output/` folder.
+
+```python
+project.clean_output()
+```
+
+### `validate(deep=False)`
+
+Checks the project's integrity: existence of the folders, readability of the
+files, presence of the mandatory sidecars (.shx, .dbf) for each shapefile.
+
+With `deep=True`, it runs extra checks:
+
+- detection of orphan sidecars (with no main file)
+- ambiguous base names (same name with different primary extensions)
+- actual opening of the geospatial files to check that they can be read
+
+```python
+# Quick validation
+report = project.validate()
+
+# Deep validation
+report = project.validate(deep=True)
+
+# report["valid"] → True/False
+# report["warnings"] → list of warnings
+# report["errors"] → list of errors
+```
+
+### `infos()`
+
+Prints a summary of the project (paths, CRS, file inventory) and returns the
+same information as a dictionary.
+
+```python
+info = project.infos()
+# info["crs"], info["vector_files"], info["raster_files"],
+# info["tabular_files"], info["total_data_files"], info["output_files"], ...
+```
+
+## Helper function `init_project(path=None)`
+
+Shortcut to create a project with the default configuration and run `init()`
+immediately.
+
+```python
+from cartograpy.project import init_project
+
+init_project("./my_project")
+```
+
+## Constants
+
+### `VECTOR_EXTENSIONS`
+
+Extensions recognised as vector data for automatic sorting.
+
+### `RASTER_EXTENSIONS`
+
+Extensions recognised as raster data.
+
+### `TABULAR_EXTENSIONS`
+
+Extensions recognised as tabular data.
+
+### `SHAPEFILE_SIDECARS`
+
+Extensions of the companion files of a shapefile (.shx, .dbf, .prj, .cpg,
+.sbn, .sbx, .qix).
+
+### `TAB_SIDECARS`
+
+Extensions of the companion files of a MapInfo TAB file (.dat, .map, .id).
+
+## Complete example
+
+```python
+from cartograpy.project import Project
+
+project = Project(path="./my_project", crs="EPSG:4326")
+project.init()
+
+# Add a shapefile (with its sidecars)
+project.add_data("../source/gadm41_CIV.shp")
+
+# Add it into data/vector/
+project.add_data("../source/regions.geojson", category="vector")
+
+# List the files
+project.list_data()
+
+# List the logical datasets
+project.list_datasets()
+
+# Load the data
+gdf = project.load_data("gadm41_CIV")
+
+# Rename a dataset
+project.rename_data("gadm41_CIV", "civ_admin")
+
+# Save an output
+project.save_output(gdf, "geojson", filename="final_map")
+
+# Save the project manifest
+project.save_manifest()
+
+# Sort into subfolders
+project.organize_project()
+
+# Check integrity (deep validation)
+project.validate(deep=True)
+
+# Project information
+project.infos()
+```
+
+## Current limits
+
+- the project structure deliberately stays simple
+- automatic sorting depends only on extensions
+
+## See also
+
+- [Organise a project](/project/index.qmd)
+- [First project](/project/first-project.qmd)

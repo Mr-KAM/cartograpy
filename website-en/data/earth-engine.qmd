@@ -1,0 +1,61 @@
+---
+title: "Google Earth Engine"
+description: "Use Google Earth Engine from Python with cartograpy: Sentinel-2, Landsat 9 and Sentinel-1 composites, NDVI, zonal statistics and GeoTIFF export."
+---
+
+`Gee` simplifies common [Google Earth Engine](https://earthengine.google.com/)
+operations: get a cloud-free composite, compute an index, compute statistics
+and export the result as a GeoTIFF.
+
+| | |
+|---|---|
+| Data type | Raster: Earth Engine images and collections |
+| Coverage | Full Earth Engine catalogue |
+| Authentication | Google Earth Engine account and Google Cloud project |
+| Dependency | `gee` extra: `pip install "cartograpy[gee]"` (installs `earthengine-api` and `geemap`) |
+| Returned object | `ee.Image` or `ee.ImageCollection`, then GeoTIFF |
+
+::: {.callout-warning}
+Authenticate once with `ee.Authenticate()` before the first use. Then pass
+your Google Cloud project: `Gee(project="my-project")`. A service account is
+also possible with `service_account` and `key_file`.
+:::
+
+## Composite and index
+
+```python
+from cartograpy.data import Gee
+
+gee = Gee(project="my-project")
+area = (-5.45, 6.60, -5.10, 6.95)
+
+s2 = gee.get_sentinel2(area, start="2024-01-01", end="2024-03-01", cloud=0.2)
+ndvi = gee.compute_ndvi(s2)
+gee.zonal_stats(ndvi, area, scale=30, reducer="mean")
+```
+
+`get_landsat9()` and `get_sentinel1()` work the same way. With `mosaic=True`
+(default), the collection is reduced to a median image clipped to the area.
+
+## Export
+
+```python
+gee.download(ndvi, bbox=area, filename="ndvi.tif", scale=10)    # local file
+gee.export_to_drive(ndvi, bbox=area, description="ndvi_yakro")  # large volumes
+```
+
+`download()` suits small areas. Beyond a few tens of megabytes, exporting to
+Google Drive is more reliable.
+
+## Explore
+
+| Method | Use |
+|---|---|
+| `collection(id, bbox, start, end)` | Any collection of the catalogue |
+| `info()`, `count()`, `dates()` | Metadata, number of images, dates |
+| `show_map()`, `add_layer()`, `map()` | Interactive geemap map |
+
+## See also
+
+- [STAC catalogues](stac.qmd) to read imagery without an account
+- [`Gee` reference](../reference/data.qmd#gee)

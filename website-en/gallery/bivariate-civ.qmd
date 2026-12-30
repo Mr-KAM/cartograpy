@@ -1,0 +1,94 @@
+---
+title: "Bivariate choropleth: Côte d'Ivoire"
+description: "Population density crossed with life expectancy across the 14 districts: 3×3 palette, square legend, labels per feature with add_custom_labels()."
+image: /assets/bivariate-civ-example.png
+---
+
+![](/assets/bivariate-civ-example.png)
+
+The 14 districts of Côte d'Ivoire coloured by **two real variables at once**:
+population density in 2021 (horizontal axis of the legend) and life expectancy
+at birth in 2022 (vertical axis), crossed through a 3×3 palette (Joshua
+Stevens' method).
+
+The square legend reads diagonally: the dark top-right corner marks the
+districts where density **and** life expectancy are high (Abidjan, Comoé,
+Yamoussoukro), the light bottom-left corner those where both are low
+(Denguélé, Savanes, Woroba). Off-diagonal cells reveal contrasts: Zanzan,
+sparsely populated but with one of the highest life expectancies;
+Sassandra-Marahoué, fairly dense but with a low life expectancy.
+
+Techniques used:
+
+- `cp.load()` to read the GeoJSON: no `import geopandas` needed
+- `Map.add_bivariate()`: a wrapper of `plot_bivariate_choropleth()` that draws
+  on the map axis, with a square legend you can position
+- `palette="teal_orange"` among the built-in bivariate palettes (see also
+  `generate_bivariate_palette()` to cross two ramps of your choice)
+- `legend_position=(x, y, w, h)` (figure coordinates) to place **and size**
+  the square legend; `legend_fontsize` for its labels
+- `add_custom_labels(regions, "<{NAME_1}>\n{densite:.0f} hab/km²…")` to label
+  each district in one pass: bold name (`<...>` segment) + the two crossed
+  values, one label per feature at its `representative_point()`
+- `google_font()` + `add_custom_text(..., to="fig", font=...)` for a typeset
+  title, subtitle and source block, independent of the map framing
+- enriched GeoDataFrame available as `m.last_bivariate` (columns
+  `var1_class`, `var2_class`, `bi_class`, `bi_color`)
+
+```python
+import cartograpy as cp
+
+# --- Data: CIV districts + real indicators (with cp.load, no geopandas) ---
+regions = cp.load("gadm_CIV_ADM1_reel.geojson")
+regions = regions[["NAME_1", "densite", "esperance_vie_2022", "geometry"]]
+
+# --- Fonts ---
+font_title = cp.google_font("Bebas Neue")
+font_text = cp.google_font("Fira Sans", weight="light")
+font_bold = cp.google_font("Fira Sans", weight="medium")
+
+# --- Bivariate map ---
+m = cp.Map(figsize=(9, 9), dpi=150, basemap=False, title="", verbose=False)
+m.set_background_color("white")
+m.add_bivariate(
+    regions, "densite", "esperance_vie_2022",
+    var1_label="Densité (hab/km²)", var2_label="Espérance de vie (ans)",
+    palette="teal_orange", n_classes=3,
+    legend_position=(0.07, 0.13, 0.14, 0.14), legend_fontsize=7,
+    edgecolor="#555555", linewidth=0.5,
+)
+
+# --- Labels per district (bold name + the two crossed values) ---
+m.add_custom_labels(
+    regions,
+    "<{NAME_1}>\n{densite:.0f} hab/km²  ·  {esperance_vie_2022:.1f} ans",
+    fontsize=6.5, color="#1a1a1a", linespacing=1.35,
+    highlight_textprops=[{"font": font_bold, "fontsize": 8, "color": "#000000"}],
+)
+
+# --- Typography ---
+m.add_custom_text(
+    "Densité de population × espérance de vie", (0.5, 0.97), to="fig",
+    color="#1a1a1a", fontsize=26, font=font_title, ha="center", va="top",
+)
+m.add_custom_text(
+    "Districts de Côte d'Ivoire : 2021-2022", (0.5, 0.925), to="fig",
+    color="#555555", fontsize=13, font=font_text, ha="center", va="top",
+)
+m.add_custom_text(
+    "<Source :> Global Data Lab (Subnational HDI)   <Géométries :> GADM v4.1",
+    (0.5, 0.045), to="fig", color="#555555", fontsize=9, font=font_text,
+    ha="center", va="center",
+    highlight_textprops=[{"font": font_bold}, {"font": font_bold}],
+)
+m.add_custom_text(
+    "<By> : Anicet Cyrille KAMBOU", (0.5, 0.02), to="fig",
+    color="#555555", fontsize=8, font=font_text, ha="center", va="center",
+    highlight_textprops=[{"font": font_bold}],
+)
+
+m.save("bivariate-civ.png", dpi=150)
+
+# Bivariate class of each district (e.g. "3-3" = high density, high life expectancy):
+print(m.last_bivariate[["NAME_1", "densite", "esperance_vie_2022", "bi_class"]])
+```

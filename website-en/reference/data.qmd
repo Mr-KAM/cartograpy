@@ -1,0 +1,857 @@
+---
+title: "Reference: cartograpy.data"
+description: "Signatures and parameters of the functions and classes of cartograpy.data: load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI."
+---
+
+`cartograpy.data` gathers the loading and saving of geospatial files and the
+connectors to external sources: administrative boundaries (geoBoundaries,
+Natural Earth), geocoding (Nominatim, OSM), OpenStreetMap, rivers
+(HydroSHEDS), elevation models (SRTM), World Bank indicators, NASA POWER
+climate data, Google Earth Engine, STAC catalogues (Planetary Computer, AWS
+Earth Search, Digital Earth Africa, Copernicus Data Space) and global land
+cover. Most connectors make network calls and some require optional
+dependencies installed separately: each section below states the actual errors
+and pitfalls of the source code.
+
+## `io`: loading, saving and inspecting files
+
+Four standalone functions defined in `cartograpy/data/io.py`. They are the ones
+used internally by `Project.add_data`, `Project.load_data` and
+`Project.save_output`.
+
+### `load(filepath, layer=None)`
+
+```python
+load(filepath, layer=None)
+```
+
+- **`filepath`** (`str` or `Path`, required): path of the file to load. The extension determines the returned type.
+- **`layer`** (`str`, optional): for multi-layer files (GeoPackage, GPX), name of the layer to load (`"tracks"` by default for a GPX).
+- **Returns**: `geopandas.GeoDataFrame` for vectors (`shp`, `geojson`, `gpkg`, `kml`, `gpx`); `pandas.DataFrame` for `csv` and `parquet`; `rasterio.io.DatasetReader` for rasters (`tif`, `tiff`).
+- **Errors**: `ValueError` if the extension is not supported; `RuntimeError` if reading fails (KML, GPX, raster).
+
+```python
+from cartograpy.data import load
+
+regions = load("data/regions_civ.geojson")
+dem = load("data/elevation.tif")
+```
+
+::: {.callout-warning}
+For a raster, `load()` returns an **open** `DatasetReader`: remember to close
+it (`.close()`) or use a context manager (`with load(...) as src:`), otherwise
+the file stays locked.
+:::
+
+### `describe(filepath)`
+
+```python
+describe(filepath) -> dict
+```
+
+- **`filepath`** (`str` or `Path`, required): file to describe (vector, raster or tabular).
+- **Returns** (`dict`): `type` (`"vector"`, `"raster"` or `"tabular"`), `format`, `nb_layers`, `layers` (details per layer, band or table). The summary is also printed through `logging`.
+- **Errors**: `ValueError` if the format is not recognised.
+
+```python
+from cartograpy.data import describe
+
+info = describe("data/gadm41_CIV.gpkg")
+print(info["nb_layers"], info["layers"][0]["geometry_types"])
+```
+
+### `save(data, file_extension, filename="output", timestamp=False, raster_meta=None)`
+
+```python
+save(data, file_extension, filename="output", timestamp=False, raster_meta=None) -> str
+```
+
+- **`data`** (required): `GeoDataFrame` or `DataFrame` for vector or tabular data, rasterio `DatasetReader` or `numpy.ndarray` for rasters.
+- **`file_extension`** (`str`, required): `geojson`, `shp`, `gpkg`, `kml` (vector), `csv`, `parquet`, `geoparquet`, `xlsx`, `feather` (tabular), or `tif`/`tiff` (raster).
+- **`filename`** (`str`, default `"output"`): base name, without extension.
+- **`timestamp`** (`bool`, default `False`): adds a `_YYYYMMDD_HHMMSS` timestamp to the name.
+- **`raster_meta`** (`dict`, optional): required if `data` is an `ndarray`: must contain `crs`, `transform`, `width`, `height`, `dtype`, `count`.
+- **Returns** (`str`): path of the written file. The parent folder is created if needed.
+- **Errors**: `ValueError` if the format is unknown, if `filename` contains `".."` (path traversal protection), or if `raster_meta` is missing or incomplete; `TypeError` if the type of `data` does not match the requested format (e.g. a `DataFrame` without geometry to a vector format, an `ndarray` or `DatasetReader` to anything other than `tif`/`tiff`).
+
+```python
+from cartograpy.data import save
+
+save(regions, "geojson", filename="regions_civ")
+save(regions, "gpkg", filename="regions_civ", timestamp=True)
+```
+
+::: {.callout-note}
+A 2D `ndarray` (single band) is automatically promoted to 3D before writing:
+no need to reshape it by hand.
+:::
+
+### `list_geofiles(folder_path)`
+
+```python
+list_geofiles(folder_path) -> list[str]
+```
+
+- **`folder_path`** (`str`, required): folder to walk (recursively).
+- **Returns** (`list[str]`): paths of every file with a geospatial extension (`.shp`, `.geojson`, `.gpkg`, `.kml`, `.csv`, `.parquet`, `.gpx`, `.tif`, `.tiff`).
+
+```python
+from cartograpy.data import list_geofiles
+
+files = list_geofiles("data/")
+```
+
+## `GeoBoundaries` and `Bound`
+
+`GeoBoundaries` is the low-level client for the
+[geoboundaries.org](https://www.geoboundaries.org) API (ADM0–ADM5
+administrative boundaries) and for the Natural Earth continents. `Bound`
+inherits from it and adds the high-level helper methods (`get_country`,
+`get_admin`, `get_neighbors`, `get_area`…): it is the class to use in
+practice.
+
+```python
+from cartograpy.data import Bound
+
+b = Bound(cache_expire_seconds=604800)
+```
+
+- **`cache_expire_seconds`** (`int`, default `604800` = 1 week): caching duration of HTTP requests (`requests_cache.CachedSession`).
+
+::: {.callout-note}
+API responses are cached automatically, in the user cache folder
+(`~/.cache/cartograpy/`, `%LOCALAPPDATA%\cartograpy\` on Windows). Use
+`b.clear_cache()`, `b.set_cache_expire_time(seconds)` or `b.disable_cache()`
+to control this behaviour during development.
+:::
+
+### `get_country(name)`
+
+```python
+get_country(name: str | list[str]) -> gpd.GeoDataFrame
+```
+
+- **`name`** (`str` or `list[str]`, required): country name, ISO2 or ISO3 code, or a list. Examples: `"Côte d'Ivoire"`, `"CIV"`, `["SEN", "Mali"]`.
+- **Returns** (`GeoDataFrame`): simplified ADM0 (national) boundaries, one row per country for a list.
+- **Errors**: `KeyError` if a country is not found.
+
+```python
+from cartograpy.data import Bound
+
+b = Bound()
+civ = b.get_country("CIV")
+countries = b.get_country(["Côte d'Ivoire", "SEN", "Mali"])
+```
+
+::: {.callout-warning}
+The name is resolved through `get_iso3()`, which also searches by substring in
+the multilingual country names. If the keyword matches several countries with
+**different** ISO3 codes, `get_iso3()` returns a **list of tuples**
+`(name, iso3)` instead of a single string, which makes `get_country` and
+`get_admin` fail with `KeyError`. Prefer an unambiguous ISO2 or ISO3 code for
+partial-name searches.
+:::
+
+### `get_admin(territories, adm, simplified=True)`
+
+```python
+get_admin(territories: str | list[str], adm: str | int, simplified: bool = True) -> gpd.GeoDataFrame
+```
+
+- **`territories`**: territory or territories, same values as `get_country`.
+- **`adm`** (`str` or `int`, required): administrative level: `"ADM0"` to `"ADM5"`, an integer `0`–`5`, or `-1` for the finest level available for the country.
+- **`simplified`** (`bool`, default `True`): simplified (lighter) or full geometry.
+- **Returns** (`GeoDataFrame`): geometries of the requested level (delegates to `adm()` of `GeoBoundaries`).
+- **Errors**: `KeyError` if the territory is not found, or if the requested ADM level does not exist for this country.
+
+```python
+regions_civ = b.get_admin("CIV", adm=1)     # regions
+units_sen = b.get_admin("SEN", adm=-1)      # finest level available
+```
+
+::: {.callout-tip}
+`b.adminLevels()` returns a Markdown table mapping ADM0–ADM5 to common names
+(country, region, department, municipality…) when in doubt about the level to
+request.
+:::
+
+::: {.callout-note collapse="true"}
+## Other methods of `GeoBoundaries` and `Bound`
+
+| Method | Description |
+|---|---|
+| `is_valid_adm(iso3, adm)` | `bool`: whether the ADM level exists for this country. |
+| `available_levels(territory)` | ADM levels available for a country. |
+| `get_iso3(territory)` | ISO3 code; `list[tuple]` if several countries match (see the warning above), `None` if none. |
+| `list_countries()` | List of every recognised ISO3 code. |
+| `adminLevels()` | Markdown table of the ADM0–ADM5 levels. |
+| `metadata(territory, adm)` | `dict` of the raw metadata returned by the API for a territory and level. |
+| `adm(territories, adm, simplified=True)` | Underlying method of `get_admin` (identical). |
+| `continents(continents=None)` | Continent geometries (Natural Earth). `None` = all. Raises `ValueError` if a continent is not found, `TypeError` if the type of `continents` is invalid. |
+| `list_continents_names()` | French and English continent aliases (`dict`). |
+| `get_continent(name)` | `Bound` alias of `continents()`. |
+| `get_world(level="continent")` | Whole world by `"continent"` or `"country"` (Natural Earth). Raises `ValueError` if `level` is neither. |
+| `get_neighbors(territory)` | Neighbouring countries (shared border), target territory excluded. |
+| `get_countries_by_continent(continent, adm=0, simplified=True)` | Every country of a continent through geoBoundaries. Raises `ValueError` if the continent is not found. |
+| `get_bbox(territory)` | Tuple `(west, south, east, north)` in WGS-84. |
+| `get_centroid(territory)` | `GeoDataFrame` of centroids (`Point` geometry). |
+| `clip(gdf, territory, adm=0)` | Clips a `GeoDataFrame` to the boundaries of a territory. |
+| `contains(territory, point)` | `bool`: whether the point `(lat, lon)` is in the territory. |
+| `search_country(keyword)` | Fuzzy search: list of `(name, iso3)` containing the keyword. |
+| `get_area(territory, unit="km2")` | Area (`"km2"`, `"m2"` or `"ha"`). `float` for one territory, `GeoDataFrame` with an `area` column for a list. Raises `ValueError` if the unit is invalid. |
+| `sources()` | `DataFrame` (`name`, `url`, `description`) of the data sources used (geoBoundaries). |
+:::
+
+::: {.callout-note}
+`continents()`, `get_world("country")` and `get_neighbors()` download the
+Natural Earth 110m dataset (`ne_110m_admin_0_countries`) from a public S3
+bucket on the first call, then cache it in memory for the lifetime of the
+instance. An internet connection is needed on the first call of each of these
+methods.
+:::
+
+## `Geocoder`
+
+Geocodes and reverse-geocodes places through geopy and Nominatim
+(OpenStreetMap), with a few methods relying on `osmnx` for polygon outlines
+rather than points.
+
+```python
+from cartograpy.data import Geocoder
+
+geocoder = Geocoder(user_agent="my_cartograpy_app", delay=1.0)
+```
+
+- **`user_agent`** (`str`, default `"mon_geocoder_geopandas_cartograpy"`): application identifier required by Nominatim's usage policy.
+- **`delay`** (`float`, default `1.0`): delay in seconds between two requests.
+
+::: {.callout-warning}
+The public Nominatim service is rate-limited: keep `delay >= 1` second and give
+an explicit `user_agent` unique to your application, or the service may block
+you temporarily. The `bbox()`, `boundary()` and `within()` methods also
+require the optional `osmnx` package (explicit `ImportError` if missing).
+:::
+
+### `geocode(places)`
+
+```python
+geocode(places: str | list[str]) -> tuple[gpd.GeoDataFrame, list[str]]
+```
+
+- **`places`** (`str` or `list[str]`, required): place or places to geocode.
+- **Returns**: tuple `(GeoDataFrame, list)`: `GeoDataFrame` of the results found (columns `query`, `address`, `latitude`, `longitude`, `altitude`, `raw`, `geometry` in `EPSG:4326`), and list of the places not found.
+- **Errors**: none raised: timeouts, unavailable service or places not found are caught and return the place in the not-found list (details logged through `logging`).
+
+```python
+gdf, not_found = geocoder.geocode(["Abidjan", "Dakar", "Bamako"])
+print(not_found)  # e.g. ["Bamak"] if misspelled
+```
+
+::: {.callout-note collapse="true"}
+## Other methods of `Geocoder`
+
+| Method | Description |
+|---|---|
+| `reverse_geocode(coordinates)` | Reverse geocoding: `(lat, lon)` or list → addresses. Returns `(GeoDataFrame, not_found)`. |
+| `search(place, limit=5, country_codes=None, viewbox=None, bounded=False)` | Several candidates for a place (disambiguation). |
+| `geocode_in_country(places, country_codes)` | Geocoding restricted to one or several countries (ISO alpha-2 codes, e.g. `"ci"`). |
+| `geocode_in_bbox(places, bbox, bounded=True)` | Geocoding restricted to a bounding box `(west, south, east, north)`. |
+| `boundary(place)` | Polygon outline of a place through `osmnx`. Requires `osmnx`. |
+| `geocode_dataframe(df, column)` | Adds lat, lon and geometry to a pandas `DataFrame` from a column of place names. Raises `ValueError` if the column does not exist. |
+| `components(place)` | Address components (country, region, city, postcode…) as a `dict`. Empty dict if the place is not found. |
+| `distance(place_a, place_b, unit="km")` | Geodesic distance between two geocoded places (`"km"`, `"m"`, `"mi"`). Raises `ValueError` if a place is not found or the unit is invalid. |
+| `within(place, point)` | `bool`: whether the point `(lat, lon)` is in the polygon of the place. Requires `osmnx`. |
+| `bbox(place)` | Bounding box `(west, south, east, north)` of the place through `osmnx`. Requires `osmnx`. |
+| `sources()` | `DataFrame` (`name`, `url`, `description`) of the data sources used (Nominatim, OpenStreetMap). |
+:::
+
+## `OSM`
+
+Gets OpenStreetMap features (buildings, roads, POIs…) through `osmnx`,
+filtered by tags.
+
+```python
+from cartograpy.data import OSM
+
+osm = OSM()
+```
+
+::: {.callout-warning}
+`OSM()` requires the optional `osmnx` package: if it is missing, `ImportError`
+is raised at instantiation (`pip install cartograpy[osm]`).
+:::
+
+### `get_data(place, tags, data_type="all")`
+
+```python
+get_data(place: str | tuple | list | gpd.GeoDataFrame, tags: dict, data_type: str = "all") -> gpd.GeoDataFrame
+```
+
+- **`place`** (`str`, `tuple` or `list` of 4 values, or `GeoDataFrame`, required): area name (e.g. `"Abidjan, Côte d'Ivoire"`), bbox `(minx, miny, maxx, maxy)`, or polygon footprint (the union of the geometries is used).
+- **`tags`** (`dict`, required): OSM tags to filter, e.g. `{"amenity": "school"}`.
+- **`data_type`** (`str`, default `"all"`): `"points"`, `"polygons"`, `"lines"` or `"all"`.
+- **Returns** (`GeoDataFrame`): matching OSM features; an empty `GeoDataFrame()` if nothing is found **or** if the request fails.
+- **Errors**: `ValueError` if `place` is none of the three accepted types, or if `data_type` is not one of the four listed values.
+
+```python
+schools = osm.get_data("Abidjan, Côte d'Ivoire", {"amenity": "school"}, data_type="points")
+roads = osm.get_data((-4.05, 5.25, -3.95, 5.35), {"highway": True}, data_type="lines")
+```
+
+::: {.callout-note}
+Network or Overpass request errors are **not** propagated: they are caught,
+logged through `logging`, and the method returns an empty `GeoDataFrame`
+instead of raising. Check `.empty` on the result rather than wrapping the call
+in `try/except`.
+:::
+
+::: {.callout-note collapse="true"}
+## Choosing tags
+
+| Method | Description |
+|---|---|
+| `list_tags(category=None, show_examples=False)` | Common OSM tags by category (`building`, `highway`, `amenity`, `water`, `landuse`, `natural`, `leisure`, `shop`, `tourism`, `transport`, `barrier`). Raises `ValueError` if `category` is unknown. |
+| `search_tags(keyword)` | Searches a keyword in the categories, tags and values, returns a filtered `dict`. |
+| `get_common_tag()` | Ready-made tag combinations (`"restaurants"`, `"schools"`, `"rivers"`, `"parking"`…). |
+:::
+
+`osm.sources()` returns a `DataFrame` (`name`, `url`, `description`) listing
+the data source used (OpenStreetMap).
+
+## `Hydro`
+
+Downloads HydroSHEDS hydrographic data by continental region: the
+[HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers) network, the
+basins of the HydroSHEDS v1 archive, and the hierarchical
+[HydroBASINS](https://www.hydrosheds.org/products/hydrobasins) watersheds.
+
+```python
+from cartograpy.data import Hydro
+
+hydro = Hydro(output_dir="data/hydro")
+```
+
+- **`output_dir`** (`str`, default `"data/hydro"`): default destination folder (can be overridden when calling `download`, `rivers` or `basins`).
+
+### `download(region, output_dir="hydrorivers_data")`
+
+```python
+download(region: str, output_dir: str = "hydrorivers_data") -> gpd.GeoDataFrame
+```
+
+- **`region`** (`str`, required): HydroRIVERS region code among `"af"`, `"as"`, `"au"`, `"eu"`, `"na"`, `"sa"`.
+- **`output_dir`** (`str`, default `"hydrorivers_data"`): local folder where the downloaded zip is extracted.
+- **Returns** (`GeoDataFrame`): HydroRIVERS river network of the region.
+- **Errors**: `ValueError` if `region` is not a valid code; `RuntimeError` if the download fails; `FileNotFoundError` if the expected shapefile is missing after extraction.
+
+```python
+hydro = Hydro()
+africa_rivers = hydro.download("af")
+```
+
+::: {.callout-note}
+If `output_dir/region` already exists, the download is skipped: no automatic
+re-download even if the source data has changed. Delete the folder to force an
+update.
+:::
+
+### `rivers(region, resolution=15, output_dir="hydrorivers_data")`
+
+```python
+rivers(region: str, resolution: int = 15, output_dir: str = "hydrorivers_data") -> gpd.GeoDataFrame
+```
+
+- **`region`** (`str`, required): region code among `"af"`, `"as"`, `"au"`, `"eu"`, `"na"`, `"sa"`.
+- **`resolution`** (`int`, default `15`): resolution in arc-seconds, `15` or `30`.
+- **`output_dir`** (`str`, default `"hydrorivers_data"`): local folder where the downloaded zip is extracted.
+- **Returns** (`GeoDataFrame`): basins of the HydroSHEDS v1 archive for the requested region and resolution (also available as `hydro.basins_data`).
+- **Errors**: `ValueError` if `region` or `resolution` is invalid; `RuntimeError` if the download fails; `FileNotFoundError` if no `.shp` is found after extraction.
+
+```python
+hydro = Hydro()
+basins_af_15s = hydro.rivers("af", resolution=15)
+```
+
+::: {.callout-note}
+Despite its name, `rivers()` downloads **basins** (`bas_{resolution}s_shp/...`),
+not a linear river network: it is the HydroSHEDS source used by this method.
+For a river network, use `download()` (HydroRIVERS).
+:::
+
+### `basins(region, level="01", output_dir="hydrorivers_data")`
+
+```python
+basins(region: str, level: str = "01", output_dir: str = "hydrorivers_data") -> gpd.GeoDataFrame
+```
+
+- **`region`** (`str`, required): region code among `"af"`, `"as"`, `"au"`, `"eu"`, `"na"`, `"sa"`.
+- **`level`** (`str`, default `"01"`): HydroBASINS level, from `"01"` to `"12"` (also accepts an `int`, e.g. `1`).
+- **`output_dir`** (`str`, default `"hydrorivers_data"`): local folder where the downloaded zip is extracted.
+- **Returns** (`GeoDataFrame`): HydroBASINS watersheds of the requested level (also available as `hydro.hydrobasins_data`).
+- **Errors**: `ValueError` if `region` or `level` is invalid (outside `01`–`12`); `RuntimeError` if the download fails; `FileNotFoundError` if no `.shp` is found after extraction.
+
+```python
+hydro = Hydro()
+basins_af_lev1 = hydro.basins("af", level="01")
+```
+
+`hydro.describe_variables()` returns a text description (Markdown table) of
+the columns of the HydroRIVERS dataset (`HYRIV_ID`, `LENGTH_KM`, `DIS_AV_CMS`,
+`ORD_STRA`…), handy for display in a notebook.
+
+`hydro.sources()` returns a `DataFrame` (columns `name`, `url`, `description`)
+listing the data sources used by `download()`, `rivers()` and `basins()`.
+
+## `DEM`
+
+Downloads an SRTM elevation model (~30 m) without an API key through the Skadi
+tiles hosted on AWS, then mosaics and clips it to an extent.
+
+```python
+from cartograpy.data import DEM
+
+dem = DEM(work_dir="_dem_tiles", timeout=180, keep_intermediate=False)
+```
+
+- **`work_dir`** (`str` or `Path`, default `"_dem_tiles"`): working folder for the intermediate tiles.
+- **`timeout`** (`int`, default `180`): maximum HTTP delay per request, in seconds.
+- **`keep_intermediate`** (`bool`, default `False`): keeps the `.hgt.gz` and `.tif` tiles after assembly if `True`.
+- **`output_dir`** (optional): deprecated alias of `work_dir`: emits a `UserWarning` if both are given (and `output_dir` wins).
+
+::: {.callout-note}
+`DEMDownloadError` (a subclass of `RuntimeError`, importable with
+`from cartograpy.data import DEMDownloadError`) is the dedicated error of the
+module: download failure after 3 attempts, corrupt tile (unexpected
+decompressed size after `gzip`), or invalid clipping window for the requested
+bbox.
+:::
+
+### `download(bbox, out_tif, verbose=True, max_workers=4)`
+
+```python
+download(bbox: tuple | gpd.GeoDataFrame, out_tif: str | Path, verbose: bool = True, max_workers: int = 4) -> Path
+```
+
+- **`bbox`** (`tuple` `(west, south, east, north)` or `GeoDataFrame`, required): extent in EPSG:4326.
+- **`out_tif`** (`str` or `Path`, required): path of the final GeoTIFF (mosaic + clip).
+- **`verbose`** (`bool`, default `True`): shows a `tqdm` progress bar.
+- **`max_workers`** (`int`, default `4`): parallel download threads (`1` = sequential).
+- **Returns** (`Path`): path of the final SRTM GeoTIFF.
+- **Errors**: `ValueError` if the bbox is out of bounds (longitude outside `[-180, 180]`, latitude outside `[-90, 90]`, or `south >= north`); `DEMDownloadError` if a download fails, a tile is corrupt, or the clipping window is invalid.
+
+```python
+dem = DEM(work_dir="_dem_tiles")
+path = dem.download(bbox=(-8.6, 4.3, -2.5, 10.8), out_tif="srtm_civ.tif")  # CIV extent
+```
+
+::: {.callout-tip}
+A bbox crossing the antimeridian (`west > east`) is split in two and merged
+automatically: no need to handle it by hand. Ocean tiles missing on the server
+(HTTP 403/404) are replaced by nodata tiles instead of failing the download.
+:::
+
+::: {.callout-note collapse="true"}
+## Analysis and visualisation (static methods)
+
+| Method | Description |
+|---|---|
+| `DEM.info(tif_path)` | Metadata and statistics (min, max, mean, standard deviation) of a DEM GeoTIFF. |
+| `DEM.hillshade(tif_path, out_path=None, azimuth=315.0, altitude=45.0)` | Hillshade, `ndarray` 0–255. Saved as GeoTIFF if `out_path` is given. |
+| `DEM.slope(tif_path, out_path=None, degrees=True)` | Slope, in degrees (or radians if `degrees=False`). |
+| `DEM.aspect(tif_path, out_path=None)` | Aspect in degrees (0–360, 0 = north, clockwise). |
+| `DEM.plot(tif_path, cmap="terrain", title=None, figsize=(10, 8), hillshade_alpha=0.35, colorbar=True)` | Quick preview (elevation + overlaid hillshade). Requires `matplotlib`. |
+| `DEM.reproject(tif_path, out_path, dst_crs="EPSG:3857", resampling="bilinear")` | Reprojects the GeoTIFF. Raises `ValueError` if `resampling` is not `"nearest"`, `"bilinear"`, `"cubic"` or `"lanczos"`. |
+:::
+
+All these methods are static: `DEM.info(...)`, `DEM.hillshade(...)`, etc. work
+without creating a `DEM`.
+
+`dem.sources()` returns a `DataFrame` (`name`, `url`, `description`) listing
+the data source used (AWS Terrain Tiles / SRTM).
+
+## `WorldBank`
+
+Queries the World Bank API (development indicators) through the `wbdata`
+package.
+
+```python
+from cartograpy.data import WorldBank
+
+wb = WorldBank()
+```
+
+::: {.callout-warning}
+`WorldBank()` requires the optional `wbdata` package: if it is missing,
+`ImportError` is raised at instantiation (`pip install cartograpy[worldbank]`).
+:::
+
+### `get_data(indicators, country='all', **kwargs)`
+
+```python
+get_data(indicators, country="all", **kwargs) -> pandas.DataFrame
+```
+
+- **`indicators`** (required): World Bank indicator(s), as expected by `wbdata.get_dataframe`: typically a `dict` `{code: alias}`, e.g. `{"SP.POP.TOTL": "population"}`.
+- **`country`** (`str` or list, default `"all"`): ISO2 or ISO3 country code(s), or `"all"`.
+- **`**kwargs`**: passed as is to `wbdata.get_dataframe` (e.g. `date`, `freq`, `source`).
+- **Returns** (`DataFrame`): indexed by country and date, one column per indicator.
+
+```python
+wb = WorldBank()
+pop = wb.get_data({"SP.POP.TOTL": "population"}, country=["CIV", "SEN", "MLI"])
+```
+
+::: {.callout-note collapse="true"}
+## Other methods of `WorldBank`
+
+| Method | Description |
+|---|---|
+| `get_sources()` | List of the data sources available on the World Bank API. |
+| `get_indicators(source=1, query=None)` | Indicators available for a source (`1` = World Development Indicators by default). |
+| `get_countries(query)` | Search for countries recognised by the World Bank API. |
+| `sources()` | `DataFrame` (`name`, `url`, `description`): data source (World Bank Open Data). Not to be confused with `get_sources()`, which lists the internal catalogues of the API (WDI, Doing Business…). |
+:::
+
+::: {.callout-warning}
+The `query` parameter of `get_indicators()` is accepted but **not passed** to
+`wbdata`: only `source` is used internally
+(`self._wbdata.get_indicators(source=source)`). Filter the result in Python if
+you are looking for a specific indicator.
+:::
+
+## `Climate`
+
+Global weather and climate series through the
+[NASA POWER](https://power.larc.nasa.gov/) API: **no API key**. MERRA-2
+reanalyses and satellite products: temperature, precipitation, wind,
+radiation, humidity… at daily, hourly, monthly or climatological resolution.
+Responses are cached locally (`requests_cache`, 7 days by default).
+
+```python
+from cartograpy.data import Climate
+
+clim = Climate()  # cache_expire_seconds=604800, timeout=60
+
+# Daily series at a point (Abidjan)
+gdf_pt = clim.get_point(
+    -3.99, 5.35, "2023-01-01", "2023-12-31",
+    parameters=["T2M", "T2M_MIN", "T2M_MAX", "PRECTOTCORR"],
+    community="ag", temporal="daily",
+)
+# -> GeoDataFrame (EPSG:4326) indexed by date, one column per parameter + geometry
+
+# Grid of points over an extent, monthly
+gdf = clim.get_region(
+    (-6, 4, -2, 8), 2020, 2022,
+    parameters=["T2M", "PRECTOTCORR"], temporal="monthly",
+)
+# -> long GeoDataFrame: parameter, date, value, geometry (~0.5° grid)
+```
+
+| Method | Description |
+|---|---|
+| `get_point(longitude, latitude, start, end, parameters=None, community="ag", temporal="daily")` | Time series at a point → `geopandas.GeoDataFrame` (EPSG:4326) indexed by date, constant geometry. |
+| `get_region(bbox, start, end, parameters=None, community="ag", temporal="daily")` | Grid of points over `[xmin, ymin, xmax, ymax]` → `geopandas.GeoDataFrame` in long format. |
+| `sources()` | `DataFrame` (`name`, `url`, `description`): data source (NASA POWER). |
+
+- **`parameters`**: NASA POWER codes (see the [full list](https://power.larc.nasa.gov/parameters/)). `None` or `[]` → `Climate.DEFAULT_PARAMETERS` (`T2M`, `T2M_MIN`, `T2M_MAX`, `T2MDEW`, `PRECTOTCORR`, `WS2M`, `ALLSKY_SFC_SW_DWN`, `RH2M`).
+- **`start` / `end`**: `datetime.date`, `"YYYY-MM-DD"` or `"YYYYMMDD"` for `daily` and `hourly`; a year (`int` or `"YYYY"`) for `monthly` and `climatology`.
+- **`community`**: `"ag"` (agriculture, default), `"sb"` (sustainable buildings), `"re"` (renewable energy): changes the parameter set offered and some conventions.
+- **`temporal`**: `"daily"` (default), `"hourly"`, `"monthly"`, `"climatology"`.
+- Missing values from the API (`-999`) are replaced with `NaN`; in `monthly`, the "annual mean" row (month 13) is dropped.
+
+::: {.callout-note}
+The extent of `get_region` must stay moderate (the POWER API limits the region
+size); beyond that, split it into several calls. To map a grid, pivot:
+`gdf.pivot_table(index="geometry", columns="parameter", values="value")`.
+:::
+
+## `Gee`
+
+High-level interface to Google Earth Engine: Sentinel-2, Landsat 9,
+Sentinel-1, NDVI, local or Google Drive export, interactive `geemap` map.
+
+::: {.callout-note}
+`Gee` is re-exported at the package root (`from cartograpy import Gee`) like
+the other classes of `data`. Importing it does not pull `earthengine-api`: the
+`ee` package is only required when `Gee()` is created.
+:::
+
+```python
+from cartograpy.data import Gee
+
+gee = Gee(project="my-gcp-project")
+```
+
+- **`project`** (`str`, optional): ID of the Earth Engine GCP project; otherwise read from the `GEE_PROJECT` environment variable.
+- **`service_account`** / **`key_file`** (`str`, optional): non-interactive authentication with a service account (both must be given together).
+
+::: {.callout-warning}
+`Gee()` requires the optional `earthengine-api` (module `ee`) and `geemap`
+packages, installed by the `gee` extra (`pip install cartograpy[gee]`):
+explicit `ImportError` at instantiation if they are missing. Without
+authentication already cached locally, initialisation can trigger
+`ee.Authenticate()`, an **interactive** flow (opens a browser): avoid it in a
+non-interactive script or a CI pipeline.
+:::
+
+### `get_sentinel2(bbox, start, end, mosaic=True, clip=True, cloud=0.2, bands=None)`
+
+```python
+get_sentinel2(bbox, start: str, end: str, mosaic: bool = True, clip: bool = True, cloud: float = 0.2, bands: list[str] | None = None) -> ee.Image | ee.ImageCollection
+```
+
+- **`bbox`** (`[xmin, ymin, xmax, ymax]`, required): extent in WGS-84.
+- **`start`**, **`end`** (`str`, required): dates as `"YYYY-MM-DD"`.
+- **`mosaic`** (`bool`, default `True`): returns a median mosaic (`ee.Image`) rather than an `ee.ImageCollection`.
+- **`clip`** (`bool`, default `True`): clips the result to the bbox.
+- **`cloud`** (`float`, default `0.2`): `CLOUDY_PIXEL_PERCENTAGE` threshold (fraction, `0.2` = 20 %).
+- **`bands`** (`list[str]`, optional): bands to select (default: blue, green, red, NIR: `B2`, `B3`, `B4`, `B8`).
+- **Returns**: `ee.Image` if `mosaic=True`, otherwise `ee.ImageCollection`. A cloud mask (`QA60` band) is applied to each image automatically.
+
+```python
+gee = Gee(project="my-gcp-project")
+bbox_abidjan = [-4.10, 5.25, -3.85, 5.40]
+s2 = gee.get_sentinel2(bbox_abidjan, "2024-01-01", "2024-03-01", cloud=0.15)
+```
+
+### `download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True, reducer=None)`
+
+```python
+download(data, bbox=None, filename: str = "image.tif", scale: int = 10, crs: str = "EPSG:4326", bands: list[str] | None = None, output_dir: str = ".", mosaic_col: bool = True, reducer: str | None = None) -> Path
+```
+
+- **`data`** (`ee.Image` or `ee.ImageCollection`, required): what to export: a collection is reduced to a median (or mosaicked if `mosaic_col=False`) before export.
+- **`bbox`** (optional): export region: needed if `data` is not already clipped to an area.
+- **`reducer`** (optional): `"median"`, `"mean"`, `"min"`, `"max"`, `"mode"`, `"first"` or `"mosaic"`. For a class map, use `"mode"` or `"mosaic"`: the median invents codes.
+- **`filename`** (`str`, default `"image.tif"`): output file name.
+- **`scale`** (`int`, default `10`): resolution in metres (10 for S2, 30 for L9 or SRTM).
+- **`crs`** (`str`, default `"EPSG:4326"`), **`bands`** (optional), **`output_dir`** (`str`, default `"."`).
+- **Returns** (`Path`): path of the file downloaded locally (through `geemap.ee_export_image`).
+
+```python
+gee.download(s2, bbox=bbox_abidjan, filename="abidjan_s2.tif", scale=10)
+```
+
+::: {.callout-note}
+`download()` downloads locally through `geemap`: synchronous, limited by Earth
+Engine's direct export quotas. For larger volumes, use `export_to_drive()`,
+which starts an **asynchronous** task to Google Drive (to follow with
+`ee.batch.Task.list()`).
+:::
+
+::: {.callout-note collapse="true"}
+## Other methods of `Gee`
+
+| Method | Description |
+|---|---|
+| `get_landsat9(bbox, start, end, mosaic=True, clip=True, cloud=0.2, bands=None)` | Same as `get_sentinel2`, for Landsat 9 Collection 2 Tier 1 L2 (`CLOUD_COVER` filter). |
+| `get_sentinel1(bbox, start, end, mosaic=True, clip=True, polarization="VV", pass_direction="DESCENDING")` | Sentinel-1 GRD radar images (no cloud mask). |
+| `compute_ndvi(image, nir_band="B8", red_band="B4", name="NDVI")` | Adds an NDVI band to an image (Sentinel-2 bands by default). |
+| `compute_ndvi_l9(image, name="NDVI")` | NDVI for Landsat 9 (`SR_B5`/`SR_B4`). |
+| `collection(collection_id, bbox=None, start=None, end=None, properties=None)` | Accesses any GEE collection by its identifier, with optional filters. |
+| `info(data)` | Metadata (`dict`) of an image or collection (`getInfo()`). |
+| `count(col=None)` | Number of images of a collection (the last one used by default). Raises `ValueError` if no collection is available. |
+| `dates(col=None)` | Acquisition dates (`list[str]`) of a collection. Raises `ValueError` if no collection is available. |
+| `export_to_drive(data, bbox=None, description="gee_export", folder="GEE_exports", scale=10, crs="EPSG:4326", max_pixels=1e13)` | Starts an asynchronous export task to Google Drive. |
+| `map(center=None, zoom=8)` | Returns (or creates) an interactive `geemap.Map`. |
+| `add_layer(data, vis_params=None, name="Layer", bbox=None)` | Adds an image or collection to the interactive map. |
+| `show_map(data, bbox=None, vis_params=None, name="Layer")` | Shortcut: creates the map, adds the layer, returns it. |
+| `zonal_stats(image, bbox, scale=30, reducer="mean")` | Zonal statistics (`"mean"`, `"median"`, `"min"`, `"max"`, `"sum"`) over a bbox. |
+| `bbox_to_geometry(bbox)` | Converts `[xmin, ymin, xmax, ymax]` into `ee.Geometry.Rectangle`. |
+| `sources()` | `DataFrame` (`name`, `url`, `description`) of the GEE collections used (Sentinel-2, Landsat 9, MODIS NDVI, Sentinel-1), with a link to their page in the GEE catalogue. |
+:::
+
+## `STAC` and `STACResults`
+
+Queries STAC catalogues (SpatioTemporal Asset Catalog) and loads the imagery
+found. Relies on `pystac-client` (search and pagination of the STAC standard)
+and reads the bands directly with `rasterio` (never a full file download).
+
+```python
+from cartograpy.data import STAC
+
+stac = STAC("planetary-computer")
+```
+
+- **`catalog`** (`str`, default `"planetary-computer"`): name of a preset
+  catalogue (see `STAC.CATALOGS`) or a direct STAC root URL.
+  `"planetary-computer"` signs the asset hrefs automatically (required to read
+  Planetary Computer data) through the `planetary-computer` package.
+
+| Preset catalogue | URL |
+|---|---|
+| `"planetary-computer"` | Microsoft Planetary Computer (automatic signing) |
+| `"earth-search"` / `"aws-earth-search"` / `"element84"` | AWS Earth Search (Element 84) |
+| `"digital-earth-africa"` | Digital Earth Africa |
+| `"copernicus-dataspace"` | Copernicus Data Space Ecosystem |
+
+::: {.callout-warning}
+`STAC()` requires the optional `pystac-client` package (and
+`planetary-computer` for the catalogue of the same name), installed by the
+`stac` extra (`pip install cartograpy[stac]`): explicit `ImportError` at
+instantiation if they are missing.
+:::
+
+### `search(collection, bbox, start, end, cloud_cover=None, limit=100, **kwargs)`
+
+```python
+search(collection: str | list[str], bbox, start: str, end: str,
+       cloud_cover: float | None = None, limit: int = 100, **kwargs) -> STACResults
+```
+
+- **`collection`** (`str` or list, required): collection identifier(s) (e.g. `"sentinel-2-l2a"`).
+- **`bbox`** (`[xmin, ymin, xmax, ymax]`, required): extent in EPSG:4326.
+- **`start`**, **`end`** (`str`, required): `"YYYY-MM-DD"` bounds of the search.
+- **`cloud_cover`** (`float`, optional): maximum cloud cover (`eo:cloud_cover`), if the collection publishes this property.
+- **`limit`** (`int`, default `100`): maximum number of items retrieved.
+- **`**kwargs`**: passed to `pystac_client.Client.search` (e.g. `query` for extra filters, `sortby`).
+- **Returns** (`STACResults`): search results.
+
+```python
+images = stac.search(
+    collection="sentinel-2-l2a",
+    bbox=[-4.05, 5.28, -3.95, 5.38],
+    start="2025-01-01", end="2025-12-31",
+    cloud_cover=10,
+)
+```
+
+### Methods of `STACResults`
+
+| Method | Description |
+|---|---|
+| `best(sort_by="eo:cloud_cover")` | New `STACResults` containing only the item with the smallest value of `sort_by` (items without this property come last). |
+| `assets()` | `DataFrame` (`key`, `common_name`, `media_type`, `href`) of the assets available on the first item. |
+| `to_dataframe()` | Summary of the items found (`id`, `datetime`, `cloud_cover`, `collection`). |
+| `filter_year(year)` | Keeps the items of the requested year. A search over a year also returns the item of the previous year that ends on 1 January. |
+| `classes(band=None)` | Legend published with the items (land cover maps): `DataFrame` (`value`, `name`, `color`). |
+| `load(bands, bbox=None, mosaic=False, crs=None, resolution=None, resampling="nearest")` | Loads the requested bands as `RasterTools`, stacked in order. `bands` accepts exact asset keys (`"B04"`) or common names of the STAC `eo` extension (`"red"`, `"nir"`). Requires a single item (`.best()` first). `bbox` optionally restricts the read to a window (instead of the whole scene). `mosaic=True` combines every tile over `bbox`, including across UTM zones; `crs` and `resolution` (in the CRS unit) then define the grid. |
+
+```python
+best = images.best()
+best.assets()                       # available bands
+rt = best.load(["red", "nir"])      # -> RasterTools
+ndvi = rt.ndvi()                    # existing RasterTools method, reused
+```
+
+::: {.callout-note}
+`load()` does not mix different native resolutions: the bands must share the
+same grid (same transform and size). To combine bands of different
+resolutions (e.g. 10 m and 20 m), reproject or resample them first.
+:::
+
+`stac.sources()` returns a `DataFrame` (`name`, `url`, `description`) listing
+the 4 preset catalogues.
+
+## `LandCover` and `LandCoverChange`
+
+Land cover: download, statistics, maps and multi-temporal analysis. The
+[Land cover](/processing/land-cover.qmd) guide shows the full usage.
+
+### `LandCover(source="ghlc", level=1, lang="en", classes=None, colors=None)`
+
+| `source` | Product | Resolution | Years | Classes (`level=1` / `2`) |
+|---|---|---|---|---|
+| `"ghlc"` | GHLC v1.2 (OpenGeoHub) | 30 m (10 m in 2020) | 2020–2024 | 10 / 44, including cocoa, rubber, oil palm |
+| `"esri"` | Esri / Impact Observatory | 10 m | 2017–2025 | 9 |
+| `"worldcover"` | ESA WorldCover | 10 m | 2020, 2021 | 11 |
+| `"esa_cci"` | ESA CCI / C3S | 300 m | 1992–2020 | 10 / 37 |
+
+Each source has its official legend and colours. `lang="fr"` gives the names
+in French. `classes` and `colors` group classes at creation (see `group()`).
+
+An **area** is a country name or ISO code, a vector file, a `GeoDataFrame`, a
+shapely geometry (longitude/latitude) or `[west, south, east, north]`.
+
+| Method | Description |
+|---|---|
+| `sources()` | `DataFrame` of the products: years, resolution, licence, citation. |
+| `legend()` | Current classes: `value`, `name`, `color`, product `codes`. |
+| `group(mapping, colors=None, others="keep")` | Merges classes: `{"Perennial crops": ["Cocoa", "Rubber", 9]}`. `others="drop"` removes the other classes, any other text merges them under that name. |
+| `rename(mapping)` / `set_colors(mapping)` | Renames or recolours classes. |
+| `download(zone, year=None, path=None, resolution=None, crs=None)` | `RasterTools` clipped to the area; GeoTIFF with names and colours if `path`. |
+| `statistics(zone, year=None, output="dataframe", unit="km2", resolution=None)` | Area and share of each class. `output`: `"dataframe"`, `"pie"` or `"bar"`. |
+| `plot(zone, year=None, title=None, resolution=None, …)` | Map of the area (editable `Map`). |
+| `multitemporal(zone, years, resolution=None, progress=True, min_patch=None, temporal_filter=False)` | Analysis of 2 or 3 dates (`LandCoverChange`). `min_patch` (ha) ignores smaller change patches; `temporal_filter` (3 dates) ignores A → B → A round trips. |
+
+`group()`, `rename()` and `set_colors()` return a **new** object.
+
+### `LandCoverChange`
+
+| Method | Description |
+|---|---|
+| `areas(unit="km2")` | Area of each class at each date. |
+| `statistics(unit="km2")` | By class and period: `net_change`, `speed`, `change_rate`, `annual_rate`, `gain`, `loss`, `stable`. |
+| `summary(unit="km2")` | Total changed area and speed, all classes together. |
+| `transitions(start=None, end=None, output="dataframe", unit="km2", percent=False)` | Transition matrix (`"heatmap"` for a chart). |
+| `chart(kind="sankey", unit="km2", min_share=0)` | `"sankey"`, `"bar"`, `"line"`, `"gain_loss"` or `"rate"`. |
+| `plot(orientation="horizontal", path=None, …)` | Maps of the dates side by side or stacked, shared legend. |
+| `plot_changes(focus=None, pairs="consecutive", …)` | Change maps two by two; `focus="Forest and woodland"` shows the losses, gains and stable areas of one class. |
+| `periods` | The compared periods. |
+| `group()`, `rename()`, `set_colors()` | As for `LandCover`, without reading the data again. |
+
+## `ROI` and `LandCoverMap`: classifying an image
+
+Training areas and maps made from a satellite image (`classification` extra).
+Full usage: [Classify a satellite image](/processing/image-classification.qmd).
+
+### `ROI(image=None, bands=None, classes=None)`
+
+| Method | Description |
+|---|---|
+| `edit(image=None, bands=None, height=560, lang="fr")` | Interactive editor in a notebook. |
+| `gui(image=None, bands=None, lang="fr")` | Same editor in a tkinter window; returns the ROI when closed. |
+| `add_class(name, color=None, class_id=None)`, `remove_class()`, `rename_class()`, `set_color()` | Class management. |
+| `add(name, geometry, crs=4326)`, `remove(index)`, `undo()` | Area management (points or polygons). |
+| `classes` | `DataFrame` of the classes, with the number of points and polygons. |
+| `ROI.from_file(path, class_column=None, x=None, y=None, crs=None)` | Import: GeoPackage, GeoJSON, Shapefile, CSV. |
+| `ROI.from_gdf(gdf, class_column=None)` / `to_gdf(crs=4326)` | From and to a `GeoDataFrame`. |
+| `save(path, crs=4326)` | Export by extension. |
+
+The editors' interface is in French by default: pass `lang="en"` for English.
+
+### Create a map
+
+| `LandCover` method | Description |
+|---|---|
+| `from_image(image, roi, method="random_forest", bands=None, indices=(), band_names=None, texture=False, validation=0.3, buffer=None, class_column=None, max_pixels=5000, year=None, title=None, lang="en", random_state=0, **options)` | Supervised classification. `indices`: `ndvi`, `gndvi`, `ndre`, `ndwi`, `mndwi`, `ndmi`, `ndbi`, `nbr`. `options` go to the classifier (`n_estimators=500`). |
+| `from_raster(path, classes=None, colors=None, year=None)` | Opens an already classified raster (uint8, 0 = no data). |
+| `compare({2020: map1, 2024: map2}, min_patch=None, temporal_filter=False)` | Compares 2 or 3 maps (`LandCoverChange`). |
+
+Bands are numbered from 1.
+
+### `LandCoverMap`
+
+The methods of `LandCover`, with an optional area (the whole image by
+default), plus:
+
+| Method | Description |
+|---|---|
+| `accuracy(reference=None, output="dataframe", buffer=None)` | Per-class accuracy (producer's, user's, F1) or confusion matrix (`"matrix"`); overall accuracy and kappa in `.attrs`. |
+| `training` | ROI and pixels used for each class. |
+| `save(path)` | GeoTIFF with class names and colours. |
+| `model`, `features` | Trained classifier and its variables. |
+
+## Organisation
+
+`cartograpy.data` is a sub-package, one file per responsibility:
+
+| File | Content |
+|---|---|
+| `io.py` | `load`, `save`, `describe`, `list_geofiles` |
+| `boundaries.py` | `GeoBoundaries`, `Bound` |
+| `geocoding.py` | `Geocoder` |
+| `osm.py` | `OSM` |
+| `hydro.py` | `Hydro` |
+| `dem.py` | `DEM`, `DEMDownloadError` |
+| `worldbank.py` | `WorldBank` |
+| `climate.py` | `Climate` |
+| `gee.py` | `Gee` |
+| `stac.py` | `STAC`, `STACResults` |
+| `landcover.py`, `landcover_change.py`, `landcover_image.py` | `LandCover`, `LandCoverChange`, `LandCoverMap` |
+| `roi.py` | `ROI` |
+
+Everything can be imported from `cartograpy.data` directly
+(`from cartograpy.data import GeoBoundaries`): the split into files is an
+implementation detail, not an API to learn.

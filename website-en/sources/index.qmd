@@ -1,0 +1,177 @@
+---
+title: "Data sources"
+description: "The data providers used by cartograpy, their licences and coverage, what needs a network connection, and the optional dependencies."
+---
+
+cartograpy combines fully local processing (no network needed) and calls to
+external services. This page shows, for each feature, whether it needs the
+network and which Python dependency enables it.
+
+## At a glance
+
+| Source | Data | Class | Licence | Key or account |
+|---|---|---|---|---|
+| [Nominatim](https://nominatim.org/) | Geocoding | `Geocoder` | ODbL (OpenStreetMap data) | No |
+| [geoBoundaries](https://www.geoboundaries.org/) | Administrative boundaries | `GeoBoundaries`, `Bound` | Varies by country, mostly CC BY 4.0 | No |
+| [Natural Earth](https://www.naturalearthdata.com/) | Countries and continents | `Bound.get_world()`, `Bound.continents()` | Public domain | No |
+| [OpenStreetMap](https://www.openstreetmap.org/) | Roads, buildings, points of interest | `OSM` | ODbL | No |
+| [HydroSHEDS](https://www.hydrosheds.org/) | Rivers, watersheds | `Hydro` | HydroSHEDS licence (free, attribution) | No |
+| [World Bank](https://data.worldbank.org/) | Indicators by country | `WorldBank` | CC BY 4.0 | No |
+| [NASA POWER](https://power.larc.nasa.gov/) | Weather and climate | `Climate` | NASA data, free | No |
+| [SRTM, AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Elevation | `DEM` | Public domain (NASA) | No |
+| STAC catalogues | Satellite imagery and products | `STAC` | Depends on the collection | No |
+| [Google Earth Engine](https://earthengine.google.com/) | Imagery and products | `Gee` | Earth Engine terms and those of each dataset | Yes |
+| GHLC v1.2, Esri / Impact Observatory, ESA WorldCover | Land cover | `LandCover` | CC BY 4.0 | No |
+| ESA CCI Land Cover | Land cover | `LandCover` | ESA CCI licence (attribution) | No |
+
+Always check the licence of a dataset before publishing a map, and cite the
+source in the legend or the map footnote. The `sources()` method of each class
+gives the provider and its link.
+
+## Source details
+
+#### geoBoundaries
+
+Administrative boundaries (ADM0–ADM5) through the public `geoboundaries.org`
+API. Used by `GeoBoundaries` and `Bound`. Responses are cached locally
+(`requests_cache`, 7 days by default).
+
+#### Natural Earth
+
+Continent and country geometries (world level, low resolution) from an export
+downloaded from `naturalearth.s3.amazonaws.com`. Used by `Bound.continents()`
+and `Bound.get_world()`.
+
+#### OpenStreetMap
+
+OSM data (roads, POIs, buildings…) through Overpass, with `osmnx`. Used by the
+`OSM` class and by `Geocoder.bbox()` and `.search()`.
+
+#### Nominatim
+
+Geocoding and reverse geocoding (address ↔ coordinates) through `geopy`. Used
+by `Geocoder.geocode()`, `.reverse_geocode()` and `.search()`.
+
+#### HydroSHEDS
+
+River networks (HydroRIVERS) and watersheds (HydroBASINS) by continental
+region, downloaded from `data.hydrosheds.org`. Used by `Hydro`.
+
+#### SRTM (Skadi tiles)
+
+Digital elevation model (~30 m) downloaded tile by tile from an AWS S3 mirror,
+then mosaicked. Used by `DEM`.
+
+#### World Bank
+
+Socio-economic indicators by country, through `wbdata`. Used by `WorldBank`.
+
+#### NASA POWER
+
+Global weather and climate series (temperature, precipitation, wind,
+radiation, humidity), from daily to climatology, through the
+`power.larc.nasa.gov` REST API: **no API key**. Used by `Climate`. Responses
+are cached locally (`requests_cache`, 7 days by default).
+
+#### Google Earth Engine
+
+Satellite imagery and large-scale analysis. Used by `Gee`: it also requires a
+Google Earth Engine account and authentication (`ee.Authenticate()`), beyond
+installing the Python packages.
+
+#### STAC catalogues
+
+Search and loading of satellite imagery through the STAC standard
+(SpatioTemporal Asset Catalog): Microsoft Planetary Computer, AWS Earth
+Search, Digital Earth Africa, Copernicus Data Space. Used by `STAC`. Bands are
+read directly with `rasterio` (never a full file download).
+
+#### Land cover
+
+Four global products read by `LandCover`, without an account or key: GHLC v1.2
+(OpenGeoHub), Esri / Impact Observatory 10 m, ESA WorldCover and ESA CCI (the
+latter through Planetary Computer). Only the blocks covering the area are
+read.
+
+## What needs the network, and what does not
+
+| Feature | Network needed? |
+|---|---|
+| `load`, `save`, `describe`, `list_geofiles` | No: local files only |
+| `VectorTools`, `RasterTools`, `centroids`, `join`, `fusion`, `add_column`, `split_multipolygon`, `clip_gdf_by_*` | No |
+| `Project` (every method) | No |
+| `styling` (except Google Fonts, see below) | No |
+| `GeoBoundaries` / `Bound` | Yes (geoboundaries.org, Natural Earth): cached after the first call |
+| `OSM` | Yes (Overpass through osmnx) |
+| `Geocoder` | Yes (Nominatim and/or Overpass) |
+| `Hydro` | Yes (hydrosheds.org), then read locally once downloaded |
+| `DEM` | Yes (AWS S3), then read locally once downloaded |
+| `WorldBank` | Yes (World Bank API) |
+| `Climate` | Yes (NASA POWER API): cached after the first call |
+| `Gee` | Yes, plus prior Google Earth Engine authentication |
+| `STAC` | Yes (STAC catalogue and asset hrefs), except `sources()` |
+| `LandCover` | Yes (producers' files); grouping or renaming the classes of an analysis already computed reads nothing again |
+| `google_font()` (styling) | Yes (Google Fonts): `path_font()` and `local_font()` are local |
+| `Map.add_basemap()` | Yes (web tiles through `contextily`) |
+| `WebMap` (`engine="folium"`) | No to generate the map (tiles loaded by the browser), except `add_wms`, `add_cog` and `add_raster` on a remote URL (read during the Python call through `rio-tiler`) |
+| `WebMap` (`engine="lonboard"` or `"kepler.gl"`) | No: local rendering, except for a remote data source |
+
+::: {.callout-tip}
+`GeoBoundaries` uses `requests_cache`: once a request is made, the following
+identical calls (same territory, same ADM level) are served from the local
+cache without going back to the network, even offline. This cache (like that
+of `Climate`) is stored in the user cache folder (`~/.cache/cartograpy/` on
+Linux, `%LOCALAPPDATA%\cartograpy\` on Windows), not in the current folder.
+`clear_cache()` and `set_cache_expire_time()` adjust this behaviour.
+:::
+
+## Core dependencies
+
+All declared in `pyproject.toml`, installed automatically with
+`pip install cartograpy`:
+
+`cartopy`, `click`, `geojson`, `geopandas`, `geopy`, `matplotlib`,
+`matplotlib-map-utils`, `numpy`, `pandas`, `pillow`, `pyproj`, `rasterio`,
+`requests`, `requests-cache`, `scipy`, `shapely`, `tqdm`.
+
+Fonts, palettes and styles (`pyfonts`, `pypalettes`, `highlight-text`,
+`drawarrow`, `seaborn`, `scienceplots`, `mplcyberpunk`) are in the `styling`
+extra; hexagonal grids (`geohexgrid`) in the `hexgrid` extra; SVG arrows
+(`svglib`, `reportlab`, `rlPyCairo`) in the `export` extra.
+
+::: {.callout-warning}
+Several of these packages (`cartopy`, `rasterio`, `geopandas`, `shapely`,
+`pyproj`) rely on native system libraries (GDAL, GEOS, PROJ). On Windows in
+particular, prefer prebuilt wheels or a manager such as `conda` or `uv` rather
+than compiling from source.
+:::
+
+## Optional dependencies
+
+Some features check for a package at run time instead of requiring it when the
+module is imported; if the package is missing, an explicit error appears only
+when the feature is actually used.
+
+| Package | Feature | Declared in `pyproject.toml`? |
+|---|---|---|
+| `contextily` | `Map.add_basemap()` (tiled basemaps) | No |
+| `matplotlib-scalebar` | Alternative scale bar on `Map` and `SituationMap` | No |
+| `osmnx` | `OSM`, geocoding through OSM (`Geocoder`) | Yes, `osm` extra |
+| `wbdata` | `WorldBank` | Yes, `worldbank` extra |
+| `earthengine-api` (`ee`), `geemap` | `Gee` (every method) | Yes, `gee` extra |
+| `pystac-client`, `planetary-computer` | `STAC` | Yes, `stac` extra |
+| `plutovizu` | `LandCover` and `LandCoverChange` charts | Yes, `charts` extra |
+| `scikit-learn` | `LandCover.from_image()`, `RasterTools` classifications | Yes, `classification` extra |
+| `ipyleaflet`, `ipywidgets` | `ROI.edit()` (notebook) | Yes, `classification` extra |
+| `tkinter` | `ROI.gui()` (window) | No: shipped with Python (Linux: `python3-tk`) |
+| `pyfonts`, `pypalettes`, `highlight-text`, `drawarrow`, `seaborn`, `scienceplots`, `mplcyberpunk` | Fonts, palettes, styles, rich text, offset arrows | Yes, `styling` extra |
+| `geohexgrid` | Hexagonal grids | Yes, `hexgrid` extra |
+| `svglib`, `reportlab`, `rlPyCairo` | SVG north arrows, `read_image()` on `.svg` | Yes, `export` extra |
+| `folium` | `WebMap` with `engine="folium"` (default engine) | Yes, `webmap` extra |
+| `lonboard`, `pyarrow` | `WebMap` with `engine="lonboard"` (deck.gl GPU rendering) | Yes, `webmap` extra |
+| `keplergl` | `WebMap` with `engine="kepler.gl"` | Yes, `webmap` extra (Python < 3.13 only: no wheel published) |
+| `rio-tiler` | `WebMap.add_raster()` and `.add_cog()` | Yes, `webmap` extra |
+
+A module concerned imports without the package; the error, raised when the
+feature is used, names the extra to install (`pip install cartograpy[gee]`,
+etc.). `pip install cartograpy[all]` installs every extra.

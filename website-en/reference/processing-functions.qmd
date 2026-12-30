@@ -1,0 +1,196 @@
+---
+title: "Reference: processing functions"
+description: "Signatures of the helper functions of cartograpy.processing: centroids, joins, merging, clipping, multipolygons."
+---
+
+Ten standalone functions (no class to create) defined in
+`cartograpy/processing/vector.py`, next to `VectorTools` (see the
+[`VectorTools` reference](/reference/vector-tools.qmd)). They cover the most
+common vector operations: aggregation, joins, computed columns and
+`MultiPolygon` handling.
+
+## `centroids(geodf)`
+
+Replaces the geometry of a GeoDataFrame with the centroid of each feature.
+
+- **`geodf`** (`GeoDataFrame`, required): must contain a `geometry` column.
+- **`returns`** (`GeoDataFrame`): copy of `geodf` with `Point` geometries, same CRS.
+
+```python
+from cartograpy.processing import centroids
+
+centres = centroids(regions_gdf)
+```
+
+::: {.callout-warning}
+If the CRS is geographic (degrees, e.g. EPSG:4326), the centroid is computed
+without reprojection: geopandas emits a warning, and the result can be
+inaccurate for large polygons. Reproject to a metric CRS first if accuracy
+matters.
+:::
+
+## `join(from_tuple, to_tuple, columns_to_join=None, how="left", suffixes=("_from", "_to"))`
+
+Attribute (non-spatial) join between two GeoDataFrames, on a pair of columns.
+
+- **`from_tuple`** (`(GeoDataFrame, str)`, required): source GeoDataFrame and name of the join column on the source side.
+- **`to_tuple`** (`(GeoDataFrame, str)`, required): target GeoDataFrame and name of the join column on the target side.
+- **`columns_to_join`** (`list[str]`): subset of columns to bring from the target. Every column if `None`.
+- **`how`** (`str`, default `left`): pandas join type: `"left"`, `"right"`, `"inner"`, `"outer"`.
+
+```python
+from cartograpy.processing import join
+
+result = join(
+    (regions_gdf, "region_code"),
+    (population_df, "region_code"),
+    columns_to_join=["population", "density"],
+)
+```
+
+The CRS of the source GeoDataFrame is kept on the result.
+
+## `fusion(dataframes_list, reset_index=True, ignore_crs=True)`
+
+Stacks a list of `DataFrame` or `GeoDataFrame` objects vertically.
+
+- **`dataframes_list`** (`list`, required): list of DataFrames or GeoDataFrames to stack.
+- **`ignore_crs`** (`bool`, default `True`): if `False`, raises `ValueError` when the items have different CRS.
+
+```python
+from cartograpy.processing import fusion
+
+all_regions = fusion([regions_2021, regions_2022, regions_2023])
+```
+
+::: {.callout-note}
+If one of the items is a `GeoDataFrame`, the result takes the CRS of the
+**first** item of the list: check the order if your layers have different CRS
+and `ignore_crs=True`.
+:::
+
+## `add_column(df, column_name, expression, globals_dict=None)`
+
+Adds a computed column, from a function or a text expression.
+
+- **`expression`** (`callable | str`, required): callable: a `row -> value` function applied with `df.apply(..., axis=1)`. String: expression passed to `df.eval()` (faster on large volumes).
+- **`globals_dict`** (`dict`): extra variables available in the string expression. `random` and `np` are available by default.
+
+::: {.panel-tabset}
+## callable
+
+```python
+add_column(gdf, "area_ha", lambda row: row.geometry.area / 10_000)
+```
+
+## expression
+
+```python
+add_column(gdf, "density", "population / area_km2")
+```
+:::
+
+## `split_multipolygon(multipolygon, return_type="geodataframe")`
+
+Splits a `MultiPolygon` (Shapely object or WKT) into individual polygons.
+
+- **`multipolygon`** (`MultiPolygon | str | GeoDataFrame`, required): geometry to split, or its WKT representation.
+- **`return_type`** (`str`, default `geodataframe`): `"list"` (list of `Polygon`) or `"geodataframe"` (columns `polygon_id`, `area`, `geometry`).
+
+```python
+from cartograpy.processing import split_multipolygon
+
+polys = split_multipolygon(district.geometry.iloc[0])
+```
+
+::: {.callout-note}
+If the input is already a simple `Polygon`, the function returns it as is (in
+a list or a one-row GeoDataFrame) instead of raising an error. If the input is
+a GeoDataFrame, the function delegates to `split_multipolygon_from_gdf`.
+:::
+
+## `split_multipolygon_from_gdf(gdf, multipolygon_column="geometry", preserve_attributes=True)`
+
+"Whole GeoDataFrame" version of `split_multipolygon`: each `MultiPolygon` of
+the GeoDataFrame is exploded into several rows (one per polygon); simple
+`Polygon` geometries are kept as is.
+
+- **`preserve_attributes`** (`bool`, default `True`): if `True`, every column of the original row is duplicated for each resulting polygon.
+
+Always adds two columns: `original_index` (index of the original row) and
+`polygon_part` (rank of the polygon in the original `MultiPolygon`).
+
+```python
+from cartograpy.processing import split_multipolygon_from_gdf
+
+exploded = split_multipolygon_from_gdf(districts_gdf)
+```
+
+## `get_multipolygon_info(multipolygon)`
+
+Returns descriptive statistics on a `MultiPolygon` (or `Polygon`, or WKT).
+
+- **`returns`** (`dict`): `type`, `num_polygons`, `total_area`, `bounds`, `areas`, and for a real `MultiPolygon`: `largest_polygon_area`, `smallest_polygon_area`.
+
+```python
+from cartograpy.processing import get_multipolygon_info
+
+info = get_multipolygon_info(country.geometry.iloc[0])
+info["num_polygons"], info["largest_polygon_area"]
+```
+
+## `get_geometry_types(df)`
+
+Prints (through the logger) the distribution of geometry types (`Polygon`,
+`Point`, `LineString`…) of a GeoDataFrame, with the count and percentage of
+each.
+
+```python
+from cartograpy.processing import get_geometry_types
+
+get_geometry_types(gdf)
+# Polygon: 42 (95.5%)
+# MultiPolygon: 2 (4.5%)
+```
+
+::: {.callout-warning}
+This function has no usable return value (it logs and returns nothing): use it
+for interactive inspection, not in a pipeline that needs the result.
+:::
+
+## `clip_gdf_by_mask(gdf_source, gdf_emprise, buffer_distance=0, crs="EPSG:4326")`
+
+Clips `gdf_source` geometrically to the footprint (union of the geometries) of
+`gdf_emprise`.
+
+- **`buffer_distance`** (`float`, default `0`): buffer distance applied to the footprint before clipping (in the CRS unit of `gdf_source`).
+- **`crs`** (`str`, default `EPSG:4326`): CRS assigned by default if one of the GeoDataFrames has none.
+
+```python
+from cartograpy.processing import clip_gdf_by_mask
+
+roads_civ = clip_gdf_by_mask(roads_gdf, civ_border)
+roads_civ_buffer = clip_gdf_by_mask(roads_gdf, civ_border, buffer_distance=5000)
+```
+
+::: {.callout-note}
+Reprojects `gdf_emprise` into the CRS of `gdf_source` when they differ.
+Geometries left empty after clipping are removed from the result.
+:::
+
+## `clip_gdf_by_bbox(gdf_source, gdf_emprise, crs="EPSG:4326")`
+
+Same principle as `clip_gdf_by_mask`, but clips to the **bounding box** of the
+footprint rather than its exact geometry: faster, less precise (it keeps areas
+outside the real footprint if it is not rectangular).
+
+```python
+from cartograpy.processing import clip_gdf_by_bbox
+
+quick_preview = clip_gdf_by_bbox(large_vector_layer, area_of_interest)
+```
+
+::: {.callout-tip}
+Useful for a first quick clip on a very large dataset, before applying
+`clip_gdf_by_mask` (precise) to the already reduced result.
+:::

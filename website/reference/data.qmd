@@ -18,8 +18,8 @@ load(filepath, layer=None)
 ```
 
 - **`filepath`** (`str` ou `Path`, requis) : chemin du fichier à charger. L'extension détermine le type de retour.
-- **`layer`** (`str`, optionnel) : pour les fichiers multi-couches (GPX), nom de la couche à charger (`"tracks"` par défaut).
-- **Retour** : `geopandas.GeoDataFrame` pour les vecteurs (`shp`, `geojson`, `gpkg`, `kml`, `gpx`, `csv`, `parquet`) ; `rasterio.io.DatasetReader` pour les rasters (`tif`, `tiff`).
+- **`layer`** (`str`, optionnel) : pour les fichiers multi-couches (GeoPackage, GPX), nom de la couche à charger (`"tracks"` par défaut pour un GPX).
+- **Retour** : `geopandas.GeoDataFrame` pour les vecteurs (`shp`, `geojson`, `gpkg`, `kml`, `gpx`) ; `pandas.DataFrame` pour `csv` et `parquet` ; `rasterio.io.DatasetReader` pour les rasters (`tif`, `tiff`).
 - **Erreurs** : `ValueError` si l'extension n'est pas supportée ; `RuntimeError` en cas d'échec de lecture (KML, GPX, raster).
 
 ```python
@@ -155,6 +155,7 @@ communes_sen = b.get_admin("SEN", adm=-1)   # plus petit niveau disponible
 | Méthode | Description |
 |---|---|
 | `is_valid_adm(iso3, adm)` | `bool` : le niveau ADM existe-t-il pour ce pays. |
+| `available_levels(territory)` | Niveaux ADM disponibles pour un pays. |
 | `get_iso3(territory)` | Code ISO3 ; `list[tuple]` si plusieurs pays correspondent (voir avertissement ci-dessus), `None` si aucun. |
 | `list_countries()` | Liste de tous les codes ISO3 reconnus. |
 | `adminLevels()` | Table Markdown des niveaux ADM0–ADM5. |
@@ -714,6 +715,7 @@ Une **zone** est un nom de pays ou code ISO, un fichier vectoriel, un
 | `chart(kind="sankey", unit="km2", min_share=0)` | `"sankey"`, `"bar"`, `"line"`, `"gain_loss"` ou `"rate"`. |
 | `plot(orientation="horizontal", path=None, …)` | Cartes des dates côte à côte ou l'une sous l'autre, légende commune. |
 | `plot_changes(focus=None, pairs="consecutive", …)` | Cartes des changements 2 à 2 ; `focus="Forêts et boisements"` montre pertes, gains et stabilité d'une classe. |
+| `periods` | Les périodes comparées. |
 | `group()`, `rename()`, `set_colors()` | Comme `LandCover`, sans relire les données. |
 
 ## `ROI` et `LandCoverMap` : classer une image

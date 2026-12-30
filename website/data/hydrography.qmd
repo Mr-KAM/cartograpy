@@ -45,7 +45,8 @@ bassins = hydro.basins(region="af", level="05")
 ```
 
 `level` va de `"01"` (grands bassins) à `"12"` (sous-bassins très fins).
-`rivers(region, resolution=15)` donne la version à 15 ou 30 secondes d'arc.
+Malgré son nom, `rivers(region, resolution=15)` renvoie les bassins de
+l'archive HydroSHEDS v1, à 15 ou 30 secondes d'arc, et non des cours d'eau.
 
 ## Voir aussi
 

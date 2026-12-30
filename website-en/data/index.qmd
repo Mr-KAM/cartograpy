@@ -1,0 +1,90 @@
+---
+title: "Data: overview"
+description: "The geographic data cartograpy downloads or reads (vector, tabular, raster) and the file formats it supports, by data category."
+---
+
+Everything about data acquisition lives in the `cartograpy.data` module. Each
+source returns a standard Python object (`GeoDataFrame`, `DataFrame`,
+`RasterTools` or a GeoTIFF file) that you can then process with the
+[Processing](../processing/vector.qmd) tools or map with
+[Map](../maps/static-maps.qmd).
+
+## Available data types
+
+### Vector data
+
+| Data | Geometry | Source | Class | Returned object |
+|---|---|---|---|---|
+| Addresses, places, place outlines | Points, polygons | Nominatim (OpenStreetMap) | [`Geocoder`](geocoding.qmd) | `GeoDataFrame` |
+| Administrative boundaries (countries, ADM1–ADM5, continents) | Polygons | geoBoundaries, Natural Earth | [`GeoBoundaries`, `Bound`](boundaries.qmd) | `GeoDataFrame` |
+| Buildings, roads, schools, shops… | Points, lines, polygons | OpenStreetMap (Overpass) | [`OSM`](openstreetmap.qmd) | `GeoDataFrame` |
+| Rivers and watersheds | Lines, polygons | HydroRIVERS, HydroBASINS | [`Hydro`](hydrography.qmd) | `GeoDataFrame` |
+
+### Tabular data
+
+| Data | Source | Class | Returned object |
+|---|---|---|---|
+| Socio-economic indicators by country and year | World Bank | [`WorldBank`](world-bank.qmd) | `DataFrame` |
+| Weather and climate series (temperature, rainfall…) at a point or on a grid | NASA POWER | [`Climate`](climate.qmd) | `GeoDataFrame` of dated points |
+
+World Bank tables are joined to country boundaries through the ISO3 code (see
+[World Bank](world-bank.qmd)).
+
+### Raster data
+
+| Data | Resolution | Source | Class | Returned object |
+|---|---|---|---|---|
+| Elevation (digital elevation model) | ~30 m | SRTM (AWS tiles) | [`DEM`](elevation.qmd) | GeoTIFF file |
+| Satellite imagery (Sentinel-2, Landsat…) and other collections | Varies | STAC catalogues (Planetary Computer, Earth Search) | [`STAC`](stac.qmd) | `RasterTools` |
+| Satellite imagery and derived products | Varies | Google Earth Engine | [`Gee`](earth-engine.qmd) | `ee.Image`, then GeoTIFF |
+| Global land cover (GHLC, Esri, ESA WorldCover, ESA CCI) | 10 to 300 m | Public archives | [`LandCover`](../processing/land-cover.qmd) | Classified raster, statistics |
+
+Land cover is described in the Processing section, because the module does
+much more than download it: statistics, change analysis and image
+classification.
+
+## File formats
+
+`load()` and `save()` pick the right reader or writer from the file
+extension. Details are on the [Read and write files](local-files.qmd) page.
+
+| Category | Read with `load()` | Write with `save()` | Python object |
+|---|---|---|---|
+| Vector | `shp`, `geojson`, `gpkg` (layer choice), `kml`, `gpx` (layer choice) | `shp`, `geojson`, `gpkg`, `kml` | `GeoDataFrame` |
+| Tabular | `csv`, `parquet` | `csv`, `parquet`, `xlsx`, `feather` (geometry dropped); `geoparquet` (geometry kept) | `DataFrame` |
+| Raster | `tif`, `tiff` | `tif`, `tiff` (from an open raster or a NumPy array with its metadata) | `rasterio` `DatasetReader` |
+
+The processing and mapping tools have their own outputs:
+
+| Object | Export formats |
+|---|---|
+| `VectorTools` | GeoPackage, Shapefile, GeoJSON, CSV |
+| `RasterTools` | GeoTIFF, cloud-optimised GeoTIFF (COG), ASCII grid, PNG image |
+| `LandCover` | GeoTIFF with class names, colour table and provenance |
+| `Map`, `Layout` | PNG, JPEG, SVG, PDF |
+| `WebMap` | HTML |
+
+## Provenance and cache
+
+Every table returned by an online source keeps a record of its origin:
+provider, request, parameters, access date, licence and cartograpy version.
+`Map.save(..., metadata=True)` writes this information, with the dependency
+versions and the coordinate reference system of every layer, to a file next to
+the map. A map thus stays reproducible and citable.
+
+Responses from online services are cached on disk: a second identical call
+does not go back to the network. The sources that support it expose a
+`sources()` method describing the provider, the licence and the coverage.
+
+## Reading order
+
+1. [Read and write files](local-files.qmd): your own data.
+2. Vector sources: [Geocoding](geocoding.qmd),
+   [Administrative boundaries](boundaries.qmd), [OpenStreetMap](openstreetmap.qmd),
+   [Rivers and watersheds](hydrography.qmd).
+3. Tabular sources: [World Bank](world-bank.qmd), [Climate](climate.qmd).
+4. Raster sources: [Elevation](elevation.qmd),
+   [STAC catalogues](stac.qmd), [Google Earth Engine](earth-engine.qmd).
+
+The [Sources](../sources/index.qmd) page summarises the providers, their
+licences and what needs a network connection.

@@ -1,0 +1,274 @@
+---
+title: "Reference: VectorTools"
+description: "Every method of the VectorTools class, by family."
+---
+
+`VectorTools` wraps a `GeoDataFrame` and exposes its operations as chainable
+methods. It lives in `cartograpy/processing/vector.py` and is created as
+follows:
+
+```python
+from cartograpy.processing import VectorTools
+
+vt = VectorTools(gdf)  # raises TypeError if gdf is not a GeoDataFrame
+```
+
+::: {.callout-note}
+Each method returns a **new** `VectorTools` instance (the internal
+`GeoDataFrame` is never modified in place): methods can therefore be chained.
+Get the final result with `.gdf`:
+
+```python
+result = (
+  vt.fix_invalid()
+    .remove_empty()
+    .reproject_layer("EPSG:32630")
+    .buffer(500)
+    .gdf
+)
+```
+
+Exceptions to this rule, which return a value directly rather than a
+`VectorTools`: the check methods (`validity`, `duplicates`, `check_adjacency`,
+`find_touching_features`, `build_contiguity_matrix`), the analysis methods
+that return a `dict`, a `DataFrame` or an external object
+(`nearest_neighbor_analysis`, `distance_matrix`, `morans_i`, `gearys_c`,
+`spatial_autocorrelation_report`, `landscape_metrics`, `fragmentation_index`,
+`edge_density`, `patch_connectivity`, `coverage_analysis`, `gravity_model`,
+`idw_interpolation`, `kriging`, `tin_surface`, `spatial_diff`,
+`evolution_stats`, `spatial_weights`, `build_network`, `shortest_path`,
+`service_area`, `network_distance`, `isochrone`), and the export methods
+(`to_gpkg`, `to_shp`, `to_geojson`, `to_csv`), which return the written path.
+:::
+
+Some methods load an optional dependency when called and raise an explicit
+error if it is missing: `networkx` (network and accessibility),
+`scikit-learn` (`spatial_clustering`), `libpysal` and `esda` (spatial
+statistics), `pykrige` (`kriging`).
+
+::: {.callout-tip}
+## Geographic vs projected CRS: the classic trap
+
+On a layer in `EPSG:4326` (degrees), a plain buffer of 1000 means 1000
+**degrees**, not 1000 metres. `buffer()`, `area()` and `distance_to_nearest()`
+detect this case: if the CRS is geographic, they temporarily reproject to the
+estimated UTM zone (`estimate_utm()`) before computing, then return to the
+original CRS.
+
+```python
+vt = VectorTools(gdf)          # gdf in EPSG:4326
+vt.crs_info()                  # {"epsg": 4326, "is_geographic": True, ...}
+
+vt.buffer(1000, unit="m")      # a real 1000 m buffer (auto_project=True by default)
+vt.area(unit="ha").gdf["area"] # area in hectares, not square degrees
+vt.distance_to_nearest(roads, unit="km")
+```
+
+`auto_project=False` restores the historical behaviour (direct computation in
+the units of the current CRS), useful if the layer is already in a suitable
+projected CRS.
+:::
+
+::: {.callout-note collapse="true"}
+## Geometric quality and validation
+
+| Method | Description |
+|---|---|
+| `validity()` | Boolean Series: validity of each geometry. |
+| `fix_invalid()` | Fixes invalid geometries (`shapely.make_valid`). |
+| `remove_empty()` | Removes empty or null geometries. |
+| `duplicates()` | Returns the duplicated features (every occurrence). |
+| `drop_duplicates(subset=None)` | Removes duplicates. |
+| `snap_geometries(tolerance)` | Snaps geometries to each other within a tolerance. |
+| `remove_slivers(min_area)` | Removes polygons below `min_area`. |
+| `eliminate_small_polygons(min_area)` | Merges polygons below `min_area` into their largest neighbour (instead of removing them). |
+| `close_gaps(min_area)` | Merges small holes (< `min_area`) into the nearest neighbouring polygon. |
+| `resolve_overlaps()` | Resolves overlaps by subtracting from the smaller of the two polygons. |
+| `enforce_topology_rules()` | Shortcut: `fix_invalid()` then `remove_empty()`. |
+:::
+
+::: {.callout-note collapse="true"}
+## Projection and attribute schema
+
+| Method | Description |
+|---|---|
+| `get_crs()` | Returns the current CRS. |
+| `set_crs(crs, allow_override=False)` | Assigns a CRS without reprojecting. |
+| `reproject_layer(target_crs)` | Reprojects the layer (`to_crs`). |
+| `crs_info()` | `dict` (`epsg`, `name`, `is_geographic`, `unit`): whether the current CRS is in degrees or in a metric unit. |
+| `estimate_utm()` | UTM CRS estimated from the centroid of the layer extent (delegates to `GeoDataFrame.estimate_utm_crs()`). |
+| `to_local_crs()` | Reprojects to the estimated UTM CRS (`estimate_utm()` + `reproject_layer()`). |
+| `rename_fields(mapping)` | Renames columns (`{old: new}`). |
+| `select_fields(columns)` | Keeps only the listed columns (+ geometry). |
+| `drop_fields(columns)` | Removes the listed columns. |
+| `cast_field_types(type_mapping)` | Converts types (`{"col": float, ...}`). |
+| `fill_missing_values(value=None, method=None, columns=None)` | Fills missing values (`value`, `"ffill"` or `"bfill"`). |
+| `normalize_text_fields(columns=None)` | Normalises text fields (`strip` + Title Case). |
+:::
+
+::: {.callout-note collapse="true"}
+## Selection, filtering and clipping
+
+| Method | Description |
+|---|---|
+| `filter_by_attribute(column, values)` | Filters by attribute values (scalar or list). |
+| `filter_by_expression(expression)` | Filters with a pandas expression (`df.query`). |
+| `filter_by_location(mask_gdf, predicate="intersects")` | Keeps the features that satisfy a spatial predicate with a mask. |
+| `select_by_bbox(bbox)` | Selects within a bbox `(xmin, ymin, xmax, ymax)`. |
+| `clip(mask)` | Clips with a mask (`GeoDataFrame`, `VectorTools` or geometry). |
+| `extract_by_mask(mask)` | Alias of `clip()`. |
+| `crop_to_extent(bbox)` | Clips to a bbox. |
+:::
+
+::: {.callout-note collapse="true"}
+## Geometric transformations
+
+| Method | Description |
+|---|---|
+| `multipart_to_singlepart()` | Explodes multi-geometries (`explode`). |
+| `singlepart_to_multipart(by)` | Groups by field into multi-geometries (`dissolve`). |
+| `explode_geometries()` | Alias of `multipart_to_singlepart()`. |
+| `convert_geometry_type(target_type)` | Converts to `"point"`, `"line"` or `"polygon"`. |
+| `line_to_polygon()` | Converts closed lines into polygons (`polygonize`). |
+| `polygon_to_line()` | Converts polygons into outline lines (`boundary`). |
+| `buffer(distance, unit="m", auto_project=True)` | Buffer around each geometry. If the CRS is geographic (degrees) and `auto_project=True` (default), temporarily reprojects to the estimated UTM zone so that `distance` is read in `unit` (`"m"` or `"km"`) rather than degrees, then returns to the original CRS. `auto_project=False` restores the old behaviour (buffer in the raw units of the CRS). |
+| `centroid()` | Replaces geometries with their centroid. |
+| `convex_hull()` | Replaces geometries with their convex hull. |
+| `minimum_bounding_box()` | Replaces geometries with their bounding rectangle (`envelope`). |
+| `simplify_geometry(tolerance, preserve_topology=True)` | Simplifies geometries. |
+| `densify_geometry(max_segment_length)` | Densifies geometries (`segmentize`). |
+| `smooth_geometry(iterations=3)` | Smooths geometries (Chaikin's algorithm). |
+:::
+
+::: {.callout-note collapse="true"}
+## Measures and indicators
+
+| Method | Description |
+|---|---|
+| `area(column_name="area", unit="m2", auto_project=True)` | Adds an area column. If the CRS is geographic and `auto_project=True` (default), the area is computed after a temporary reprojection to the estimated UTM zone, in `unit` (`"m2"`, `"ha"` or `"km2"`) rather than square degrees. `auto_project=False` restores the old behaviour. |
+| `perimeter(column_name="perimeter")` | Adds a perimeter column. |
+| `length(column_name="length")` | Adds a length column (for lines). |
+| `compactness(column_name="compactness")` | Compactness index `4πA / P²`. |
+| `shape_index(column_name="shape_index")` | Shape index `P / √A`. |
+:::
+
+::: {.callout-note collapse="true"}
+## Topological analysis
+
+| Method | Description |
+|---|---|
+| `check_adjacency()` | Binary adjacency matrix (`touches`). |
+| `find_touching_features()` | List of `(i, j)` pairs of touching features. |
+| `detect_overlaps()` | GeoDataFrame of overlaps between features (area, geometry). |
+| `detect_gaps()` | GeoDataFrame of gaps between polygons. |
+| `build_contiguity_matrix(method="queen")` | Contiguity matrix (`"queen"` or `"rook"`). |
+:::
+
+::: {.callout-note collapse="true"}
+## Overlay, joins and spatial aggregation
+
+| Method | Description |
+|---|---|
+| `intersection(other)` | `intersection` overlay with another layer. |
+| `union(other)` | `union` overlay. |
+| `difference(other)` | `difference` overlay. |
+| `symmetric_difference(other)` | `symmetric_difference` overlay. |
+| `identity(other)` | `identity` overlay (keeps all of `self` + attributes of `other`). |
+| `spatial_join(other, how="inner", predicate="intersects")` | Spatial join (`sjoin`). |
+| `join_by_nearest(other, max_distance=None)` | Nearest-neighbour join (`sjoin_nearest`). |
+| `point_in_polygon_join(polygons)` | Points-in-polygons join (`predicate="within"`). |
+| `dissolve(by, aggfunc="first")` | Merges geometries by field. |
+| `aggregate_by_field(by, aggfunc)` | Equivalent of `dissolve()` with an explicit aggregation function. |
+| `group_and_summarize(by, summary)` | Groups + summarises (`summary = {"col": "sum", ...}`), also merging the geometries. |
+:::
+
+::: {.callout-note collapse="true"}
+## Proximity, network and density
+
+Some methods require `networkx` or `scikit-learn` (deferred import, explicit
+error if missing).
+
+| Method | Description |
+|---|---|
+| `distance_to_nearest(other, column_name="dist_nearest", unit="m", auto_project=True)` | Distance from each feature to the nearest item of another layer. If the CRS is geographic and `auto_project=True` (default), computed after a temporary reprojection to the estimated UTM zone, in `unit` (`"m"` or `"km"`) rather than degrees. |
+| `nearest_neighbor_analysis()` | Clark-Evans R index (dict: observed and expected distances, R index). |
+| `within_distance(other, distance)` | Keeps the features within `distance` of another layer. |
+| `distance_matrix(other=None, label_field=None, method="centroid")` | Distance matrix (`"centroid"` or `"boundary"`). |
+| `build_network()` | Builds a `networkx` graph from lines. |
+| `shortest_path(source, target)` | Shortest path between two points, snapped to the network nodes. Requires `networkx`. |
+| `service_area(source, max_cost)` | Service area (convex hull of the reachable nodes). Requires `networkx`. |
+| `network_distance(source, target)` | Cost of the shortest path between two points. |
+| `point_density(radius, column_name="density")` | Point density within a given radius. |
+| `kernel_density_from_points(bandwidth, resolution=100)` | Kernel density estimate (dict: numpy grid). |
+| `spatial_clustering(eps, min_samples=5, column_name="cluster")` | DBSCAN clustering. Requires `scikit-learn`. |
+| `hotspot_analysis(column=None, k=8)` | Local z-scores over a k-NN neighbourhood, `z_score` and `hotspot` columns. |
+:::
+
+::: {.callout-note collapse="true"}
+## Spatial statistics and autocorrelation
+
+Require `libpysal` (`spatial_weights`) and `esda` (the indices themselves).
+
+| Method | Description |
+|---|---|
+| `spatial_weights(method="queen", k=4, distance=None)` | Spatial weights matrix (`"queen"`, `"rook"`, `"knn"`, `"distance"`). |
+| `morans_i(column, method="queen", **kwargs)` | Global spatial autocorrelation (Moran's I). |
+| `local_morans(column, method="queen", significance=0.05, **kwargs)` | LISA: local indicators (`lisa_I`, `lisa_p`, `lisa_q`, `lisa_cluster`). |
+| `gearys_c(column, method="queen", **kwargs)` | Geary's C index. |
+| `spatial_autocorrelation_report(column, method="queen", **kwargs)` | Combined Moran + Geary + LISA report. |
+:::
+
+::: {.callout-note collapse="true"}
+## Change, fragmentation and landscape
+
+| Method | Description |
+|---|---|
+| `spatial_diff(other, key_column)` | Compares two states of a layer: added, removed and modified features. |
+| `track_changes(other, key_column, geom_tolerance=0.0)` | Geometric tracking GeoDataFrame (`change_type`, area changes, Hausdorff distance). |
+| `temporal_filter(date_column, start=None, end=None)` | Filters by time range. |
+| `evolution_stats(other, key_column, measure_cols)` | Absolute and % change of numeric columns between two states. |
+| `landscape_metrics(class_column)` | Landscape metrics by class (number of patches, areas, Shannon diversity). |
+| `fragmentation_index(class_column)` | Fragmentation index by class (`1 − largest patch / total area`). |
+| `patch_connectivity(max_distance, class_column=None)` | Connectivity graph between patches within `max_distance`. Requires `networkx`. |
+| `edge_density(class_column)` | Edge density (total perimeter / total area) by class. |
+| `isolation_index(class_column=None)` | Distance to the nearest patch of the same class. |
+:::
+
+::: {.callout-note collapse="true"}
+## Accessibility and spatial models
+
+| Method | Description |
+|---|---|
+| `isochrone(source, time_breaks, speed)` | Isochrone zones on the network around a source point. Requires `networkx`. |
+| `coverage_analysis(facilities, population_col, radius)` | Share of the population covered by facilities within a radius. |
+| `voronoi_allocation(facilities=None)` | Voronoi (Thiessen) polygons for spatial allocation. |
+| `gravity_model(destinations, weight_col, beta=1.0)` | Gravity model of spatial interaction. |
+| `market_area(centers, demand_col, friction=2.0)` | Market areas (Huff model). |
+:::
+
+::: {.callout-note collapse="true"}
+## Interpolation and surfaces
+
+| Method | Description |
+|---|---|
+| `idw_interpolation(value_col, resolution=100, power=2)` | Inverse distance weighting interpolation. |
+| `thiessen_polygons()` | Alias of `voronoi_allocation(facilities=None)`. |
+| `kriging(value_col, variogram_model="linear", resolution=100)` | Ordinary kriging. Requires `pykrige`. |
+| `tin_surface(value_col)` | Delaunay triangulation → TIN surface. |
+| `contour_lines(value_col, levels=10, resolution=100)` | Contour lines from interpolated points. |
+:::
+
+::: {.callout-note collapse="true"}
+## Reclassification, scoring and export
+
+| Method | Description |
+|---|---|
+| `reclassify_attributes(column, mapping)` | Reclassifies the values of a column with a dictionary. |
+| `create_indicator_fields(rules)` | Creates indicator columns (`{"name": expression_or_callable}`). |
+| `calculate_scores(weights, score_column="score")` | Normalised (min-max) weighted score over several columns. |
+| `rank_features(column, ascending=True, rank_column="rank")` | Ranks features on a column. |
+| `to_gpkg(path, layer=None)` | Exports to GeoPackage, returns the path. |
+| `to_shp(path)` | Exports to Shapefile, returns the path. |
+| `to_geojson(path)` | Exports to GeoJSON, returns the path. |
+| `to_csv(path, include_geometry=True)` | Exports to CSV (geometry as WKT if requested), returns the path. |
+:::

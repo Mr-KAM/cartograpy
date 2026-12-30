@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The data providers used by cartograpy, their licences and coverage, what needs a network connection, and the optional dependencies.">
+
+<title>Data sources – cartograpy</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../gallery/index.html" rel="next">
+<link href="../cli/index.html" rel="prev">
+<link href="../assets/logo-small.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-a331d0b9949f3d3898632c47968f98f8.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f73dbb7307418def7ade2aa6b0e8701c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<meta property="og:title" content="Data sources – cartograpy">
+<meta property="og:description" content="The data providers used by cartograpy, their licences and coverage, what needs a network connection, and the optional dependencies.">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:site_name" content="cartograpy">
+<meta name="twitter:title" content="Data sources – cartograpy">
+<meta name="twitter:description" content="The data providers used by cartograpy, their licences and coverage, what needs a network connection, and the optional dependencies.">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/sources/">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/sources/index.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/sources/index.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/sources/index.html">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/logo-small.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/logo-small.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">cartograpy</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../get-started/installation.html" aria-current="page"> 
+<span class="menu-text">Get started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../project/index.html"> 
+<span class="menu-text">Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../gallery/index.html"> 
+<span class="menu-text">Gallery</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../reference/api-overview.html"> 
+<span class="menu-text">API reference</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about/citing.html"> 
+<span class="menu-text">Cite</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/sources/index.html"> 
+<span class="menu-text">Français</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sources/index.html">6. Sources</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Get started</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../get-started/installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../get-started/quickstart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quickstart</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">1. Project</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organise a project</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/first-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">First project</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">2. Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data: overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/local-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Read and write files</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Vector sources</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/geocoding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Geocoding: addresses and places to coordinates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Administrative boundaries: countries, regions, continents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/openstreetmap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OpenStreetMap: buildings, roads and points of interest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/hydrography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rivers and watersheds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Tabular sources</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/world-bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">World Bank: indicators by country</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/climate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Climate: NASA POWER weather series</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Raster sources</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/elevation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elevation: SRTM digital elevation model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/stac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Satellite imagery from STAC catalogues</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/earth-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Google Earth Engine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">3. Processing</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/vector.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vector processing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Raster</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/raster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Raster processing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/land-cover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Land cover: maps and change</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/image-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classify a satellite image</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">4. Maps</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../maps/static-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Static maps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../maps/thematic-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Thematic maps: choropleth, bivariate, hexagonal grid</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../maps/web-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interactive web maps</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Command line</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sources/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">6. Sources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Gallery</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/civ-districts-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Districts of Côte d’Ivoire: reference map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/cote-divoire-densite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Population density: Côte d’Ivoire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/bivariate-civ.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bivariate choropleth: Côte d’Ivoire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/relief-man-tonkpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypsometric relief: Man region</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/hexbin-farm-density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Farm density: hexagonal grid</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/emploi-agricole-femmes-afrique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Women’s agricultural employment: Africa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/co2-europe-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CO₂ emissions in Europe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/etats-unis-mosaique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mosaic map: United States</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">API reference</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/api-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">API reference: overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference: cartograpy.data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/processing-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference: processing functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/vector-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference: VectorTools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/raster-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference: RasterTools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference: cartograpy.mapper</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/styling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference: cartograpy.styling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference: Project</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
+ <span class="menu-text">Concepts</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../concepts/architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Package architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../concepts/crs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coordinate reference systems and projections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false">
+ <span class="menu-text">About</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/citing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citing cartograpy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Changelog</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link active" data-scroll-target="#at-a-glance">At a glance</a></li>
+  <li><a href="#source-details" id="toc-source-details" class="nav-link" data-scroll-target="#source-details">Source details</a></li>
+  <li><a href="#what-needs-the-network-and-what-does-not" id="toc-what-needs-the-network-and-what-does-not" class="nav-link" data-scroll-target="#what-needs-the-network-and-what-does-not">What needs the network, and what does not</a></li>
+  <li><a href="#core-dependencies" id="toc-core-dependencies" class="nav-link" data-scroll-target="#core-dependencies">Core dependencies</a></li>
+  <li><a href="#optional-dependencies" id="toc-optional-dependencies" class="nav-link" data-scroll-target="#optional-dependencies">Optional dependencies</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/sources/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data sources</h1>
+</div>
+
+<div>
+  <div class="description">
+    The data providers used by cartograpy, their licences and coverage, what needs a network connection, and the optional dependencies.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>cartograpy combines fully local processing (no network needed) and calls to external services. This page shows, for each feature, whether it needs the network and which Python dependency enables it.</p>
+<section id="at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="at-a-glance">At a glance</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Data</th>
+<th>Class</th>
+<th>Licence</th>
+<th>Key or account</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://nominatim.org/">Nominatim</a></td>
+<td>Geocoding</td>
+<td><code>Geocoder</code></td>
+<td>ODbL (OpenStreetMap data)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.geoboundaries.org/">geoBoundaries</a></td>
+<td>Administrative boundaries</td>
+<td><code>GeoBoundaries</code>, <code>Bound</code></td>
+<td>Varies by country, mostly CC BY 4.0</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.naturalearthdata.com/">Natural Earth</a></td>
+<td>Countries and continents</td>
+<td><code>Bound.get_world()</code>, <code>Bound.continents()</code></td>
+<td>Public domain</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.openstreetmap.org/">OpenStreetMap</a></td>
+<td>Roads, buildings, points of interest</td>
+<td><code>OSM</code></td>
+<td>ODbL</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.hydrosheds.org/">HydroSHEDS</a></td>
+<td>Rivers, watersheds</td>
+<td><code>Hydro</code></td>
+<td>HydroSHEDS licence (free, attribution)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://data.worldbank.org/">World Bank</a></td>
+<td>Indicators by country</td>
+<td><code>WorldBank</code></td>
+<td>CC BY 4.0</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="https://power.larc.nasa.gov/">NASA POWER</a></td>
+<td>Weather and climate</td>
+<td><code>Climate</code></td>
+<td>NASA data, free</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://registry.opendata.aws/terrain-tiles/">SRTM, AWS Terrain Tiles</a></td>
+<td>Elevation</td>
+<td><code>DEM</code></td>
+<td>Public domain (NASA)</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>STAC catalogues</td>
+<td>Satellite imagery and products</td>
+<td><code>STAC</code></td>
+<td>Depends on the collection</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="https://earthengine.google.com/">Google Earth Engine</a></td>
+<td>Imagery and products</td>
+<td><code>Gee</code></td>
+<td>Earth Engine terms and those of each dataset</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>GHLC v1.2, Esri / Impact Observatory, ESA WorldCover</td>
+<td>Land cover</td>
+<td><code>LandCover</code></td>
+<td>CC BY 4.0</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>ESA CCI Land Cover</td>
+<td>Land cover</td>
+<td><code>LandCover</code></td>
+<td>ESA CCI licence (attribution)</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Always check the licence of a dataset before publishing a map, and cite the source in the legend or the map footnote. The <code>sources()</code> method of each class gives the provider and its link.</p>
+</section>
+<section id="source-details" class="level2">
+<h2 class="anchored" data-anchor-id="source-details">Source details</h2>
+<section id="geoboundaries" class="level4">
+<h4 class="anchored" data-anchor-id="geoboundaries">geoBoundaries</h4>
+<p>Administrative boundaries (ADM0–ADM5) through the public <code>geoboundaries.org</code> API. Used by <code>GeoBoundaries</code> and <code>Bound</code>. Responses are cached locally (<code>requests_cache</code>, 7 days by default).</p>
+</section>
+<section id="natural-earth" class="level4">
+<h4 class="anchored" data-anchor-id="natural-earth">Natural Earth</h4>
+<p>Continent and country geometries (world level, low resolution) from an export downloaded from <code>naturalearth.s3.amazonaws.com</code>. Used by <code>Bound.continents()</code> and <code>Bound.get_world()</code>.</p>
+</section>
+<section id="openstreetmap" class="level4">
+<h4 class="anchored" data-anchor-id="openstreetmap">OpenStreetMap</h4>
+<p>OSM data (roads, POIs, buildings…) through Overpass, with <code>osmnx</code>. Used by the <code>OSM</code> class and by <code>Geocoder.bbox()</code> and <code>.search()</code>.</p>
+</section>
+<section id="nominatim" class="level4">
+<h4 class="anchored" data-anchor-id="nominatim">Nominatim</h4>
+<p>Geocoding and reverse geocoding (address ↔︎ coordinates) through <code>geopy</code>. Used by <code>Geocoder.geocode()</code>, <code>.reverse_geocode()</code> and <code>.search()</code>.</p>
+</section>
+<section id="hydrosheds" class="level4">
+<h4 class="anchored" data-anchor-id="hydrosheds">HydroSHEDS</h4>
+<p>River networks (HydroRIVERS) and watersheds (HydroBASINS) by continental region, downloaded from <code>data.hydrosheds.org</code>. Used by <code>Hydro</code>.</p>
+</section>
+<section id="srtm-skadi-tiles" class="level4">
+<h4 class="anchored" data-anchor-id="srtm-skadi-tiles">SRTM (Skadi tiles)</h4>
+<p>Digital elevation model (~30 m) downloaded tile by tile from an AWS S3 mirror, then mosaicked. Used by <code>DEM</code>.</p>
+</section>
+<section id="world-bank" class="level4">
+<h4 class="anchored" data-anchor-id="world-bank">World Bank</h4>
+<p>Socio-economic indicators by country, through <code>wbdata</code>. Used by <code>WorldBank</code>.</p>
+</section>
+<section id="nasa-power" class="level4">
+<h4 class="anchored" data-anchor-id="nasa-power">NASA POWER</h4>
+<p>Global weather and climate series (temperature, precipitation, wind, radiation, humidity), from daily to climatology, through the <code>power.larc.nasa.gov</code> REST API: <strong>no API key</strong>. Used by <code>Climate</code>. Responses are cached locally (<code>requests_cache</code>, 7 days by default).</p>
+</section>
+<section id="google-earth-engine" class="level4">
+<h4 class="anchored" data-anchor-id="google-earth-engine">Google Earth Engine</h4>
+<p>Satellite imagery and large-scale analysis. Used by <code>Gee</code>: it also requires a Google Earth Engine account and authentication (<code>ee.Authenticate()</code>), beyond installing the Python packages.</p>
+</section>
+<section id="stac-catalogues" class="level4">
+<h4 class="anchored" data-anchor-id="stac-catalogues">STAC catalogues</h4>
+<p>Search and loading of satellite imagery through the STAC standard (SpatioTemporal Asset Catalog): Microsoft Planetary Computer, AWS Earth Search, Digital Earth Africa, Copernicus Data Space. Used by <code>STAC</code>. Bands are read directly with <code>rasterio</code> (never a full file download).</p>
+</section>
+<section id="land-cover" class="level4">
+<h4 class="anchored" data-anchor-id="land-cover">Land cover</h4>
+<p>Four global products read by <code>LandCover</code>, without an account or key: GHLC v1.2 (OpenGeoHub), Esri / Impact Observatory 10 m, ESA WorldCover and ESA CCI (the latter through Planetary Computer). Only the blocks covering the area are read.</p>
+</section>
+</section>
+<section id="what-needs-the-network-and-what-does-not" class="level2">
+<h2 class="anchored" data-anchor-id="what-needs-the-network-and-what-does-not">What needs the network, and what does not</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Network needed?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>load</code>, <code>save</code>, <code>describe</code>, <code>list_geofiles</code></td>
+<td>No: local files only</td>
+</tr>
+<tr class="even">
+<td><code>VectorTools</code>, <code>RasterTools</code>, <code>centroids</code>, <code>join</code>, <code>fusion</code>, <code>add_column</code>, <code>split_multipolygon</code>, <code>clip_gdf_by_*</code></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><code>Project</code> (every method)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><code>styling</code> (except Google Fonts, see below)</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><code>GeoBoundaries</code> / <code>Bound</code></td>
+<td>Yes (geoboundaries.org, Natural Earth): cached after the first call</td>
+</tr>
+<tr class="even">
+<td><code>OSM</code></td>
+<td>Yes (Overpass through osmnx)</td>
+</tr>
+<tr class="odd">
+<td><code>Geocoder</code></td>
+<td>Yes (Nominatim and/or Overpass)</td>
+</tr>
+<tr class="even">
+<td><code>Hydro</code></td>
+<td>Yes (hydrosheds.org), then read locally once downloaded</td>
+</tr>
+<tr class="odd">
+<td><code>DEM</code></td>
+<td>Yes (AWS S3), then read locally once downloaded</td>
+</tr>
+<tr class="even">
+<td><code>WorldBank</code></td>
+<td>Yes (World Bank API)</td>
+</tr>
+<tr class="odd">
+<td><code>Climate</code></td>
+<td>Yes (NASA POWER API): cached after the first call</td>
+</tr>
+<tr class="even">
+<td><code>Gee</code></td>
+<td>Yes, plus prior Google Earth Engine authentication</td>
+</tr>
+<tr class="odd">
+<td><code>STAC</code></td>
+<td>Yes (STAC catalogue and asset hrefs), except <code>sources()</code></td>
+</tr>
+<tr class="even">
+<td><code>LandCover</code></td>
+<td>Yes (producers’ files); grouping or renaming the classes of an analysis already computed reads nothing again</td>
+</tr>
+<tr class="odd">
+<td><code>google_font()</code> (styling)</td>
+<td>Yes (Google Fonts): <code>path_font()</code> and <code>local_font()</code> are local</td>
+</tr>
+<tr class="even">
+<td><code>Map.add_basemap()</code></td>
+<td>Yes (web tiles through <code>contextily</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>WebMap</code> (<code>engine="folium"</code>)</td>
+<td>No to generate the map (tiles loaded by the browser), except <code>add_wms</code>, <code>add_cog</code> and <code>add_raster</code> on a remote URL (read during the Python call through <code>rio-tiler</code>)</td>
+</tr>
+<tr class="even">
+<td><code>WebMap</code> (<code>engine="lonboard"</code> or <code>"kepler.gl"</code>)</td>
+<td>No: local rendering, except for a remote data source</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>GeoBoundaries</code> uses <code>requests_cache</code>: once a request is made, the following identical calls (same territory, same ADM level) are served from the local cache without going back to the network, even offline. This cache (like that of <code>Climate</code>) is stored in the user cache folder (<code>~/.cache/cartograpy/</code> on Linux, <code>%LOCALAPPDATA%\cartograpy\</code> on Windows), not in the current folder. <code>clear_cache()</code> and <code>set_cache_expire_time()</code> adjust this behaviour.</p>
+</div>
+</div>
+</section>
+<section id="core-dependencies" class="level2">
+<h2 class="anchored" data-anchor-id="core-dependencies">Core dependencies</h2>
+<p>All declared in <code>pyproject.toml</code>, installed automatically with <code>pip install cartograpy</code>:</p>
+<p><code>cartopy</code>, <code>click</code>, <code>geojson</code>, <code>geopandas</code>, <code>geopy</code>, <code>matplotlib</code>, <code>matplotlib-map-utils</code>, <code>numpy</code>, <code>pandas</code>, <code>pillow</code>, <code>pyproj</code>, <code>rasterio</code>, <code>requests</code>, <code>requests-cache</code>, <code>scipy</code>, <code>shapely</code>, <code>tqdm</code>.</p>
+<p>Fonts, palettes and styles (<code>pyfonts</code>, <code>pypalettes</code>, <code>highlight-text</code>, <code>drawarrow</code>, <code>seaborn</code>, <code>scienceplots</code>, <code>mplcyberpunk</code>) are in the <code>styling</code> extra; hexagonal grids (<code>geohexgrid</code>) in the <code>hexgrid</code> extra; SVG arrows (<code>svglib</code>, <code>reportlab</code>, <code>rlPyCairo</code>) in the <code>export</code> extra.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Several of these packages (<code>cartopy</code>, <code>rasterio</code>, <code>geopandas</code>, <code>shapely</code>, <code>pyproj</code>) rely on native system libraries (GDAL, GEOS, PROJ). On Windows in particular, prefer prebuilt wheels or a manager such as <code>conda</code> or <code>uv</code> rather than compiling from source.</p>
+</div>
+</div>
+</section>
+<section id="optional-dependencies" class="level2">
+<h2 class="anchored" data-anchor-id="optional-dependencies">Optional dependencies</h2>
+<p>Some features check for a package at run time instead of requiring it when the module is imported; if the package is missing, an explicit error appears only when the feature is actually used.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Package</th>
+<th>Feature</th>
+<th>Declared in <code>pyproject.toml</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>contextily</code></td>
+<td><code>Map.add_basemap()</code> (tiled basemaps)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><code>matplotlib-scalebar</code></td>
+<td>Alternative scale bar on <code>Map</code> and <code>SituationMap</code></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><code>osmnx</code></td>
+<td><code>OSM</code>, geocoding through OSM (<code>Geocoder</code>)</td>
+<td>Yes, <code>osm</code> extra</td>
+</tr>
+<tr class="even">
+<td><code>wbdata</code></td>
+<td><code>WorldBank</code></td>
+<td>Yes, <code>worldbank</code> extra</td>
+</tr>
+<tr class="odd">
+<td><code>earthengine-api</code> (<code>ee</code>), <code>geemap</code></td>
+<td><code>Gee</code> (every method)</td>
+<td>Yes, <code>gee</code> extra</td>
+</tr>
+<tr class="even">
+<td><code>pystac-client</code>, <code>planetary-computer</code></td>
+<td><code>STAC</code></td>
+<td>Yes, <code>stac</code> extra</td>
+</tr>
+<tr class="odd">
+<td><code>plutovizu</code></td>
+<td><code>LandCover</code> and <code>LandCoverChange</code> charts</td>
+<td>Yes, <code>charts</code> extra</td>
+</tr>
+<tr class="even">
+<td><code>scikit-learn</code></td>
+<td><code>LandCover.from_image()</code>, <code>RasterTools</code> classifications</td>
+<td>Yes, <code>classification</code> extra</td>
+</tr>
+<tr class="odd">
+<td><code>ipyleaflet</code>, <code>ipywidgets</code></td>
+<td><code>ROI.edit()</code> (notebook)</td>
+<td>Yes, <code>classification</code> extra</td>
+</tr>
+<tr class="even">
+<td><code>tkinter</code></td>
+<td><code>ROI.gui()</code> (window)</td>
+<td>No: shipped with Python (Linux: <code>python3-tk</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>pyfonts</code>, <code>pypalettes</code>, <code>highlight-text</code>, <code>drawarrow</code>, <code>seaborn</code>, <code>scienceplots</code>, <code>mplcyberpunk</code></td>
+<td>Fonts, palettes, styles, rich text, offset arrows</td>
+<td>Yes, <code>styling</code> extra</td>
+</tr>
+<tr class="even">
+<td><code>geohexgrid</code></td>
+<td>Hexagonal grids</td>
+<td>Yes, <code>hexgrid</code> extra</td>
+</tr>
+<tr class="odd">
+<td><code>svglib</code>, <code>reportlab</code>, <code>rlPyCairo</code></td>
+<td>SVG north arrows, <code>read_image()</code> on <code>.svg</code></td>
+<td>Yes, <code>export</code> extra</td>
+</tr>
+<tr class="even">
+<td><code>folium</code></td>
+<td><code>WebMap</code> with <code>engine="folium"</code> (default engine)</td>
+<td>Yes, <code>webmap</code> extra</td>
+</tr>
+<tr class="odd">
+<td><code>lonboard</code>, <code>pyarrow</code></td>
+<td><code>WebMap</code> with <code>engine="lonboard"</code> (deck.gl GPU rendering)</td>
+<td>Yes, <code>webmap</code> extra</td>
+</tr>
+<tr class="even">
+<td><code>keplergl</code></td>
+<td><code>WebMap</code> with <code>engine="kepler.gl"</code></td>
+<td>Yes, <code>webmap</code> extra (Python &lt; 3.13 only: no wheel published)</td>
+</tr>
+<tr class="odd">
+<td><code>rio-tiler</code></td>
+<td><code>WebMap.add_raster()</code> and <code>.add_cog()</code></td>
+<td>Yes, <code>webmap</code> extra</td>
+</tr>
+</tbody>
+</table>
+<p>A module concerned imports without the package; the error, raised when the feature is used, names the extra to install (<code>pip install cartograpy[gee]</code>, etc.). <code>pip install cartograpy[all]</code> installs every extra.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mr-kam\.github\.io\/cartograpy\/en\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../cli/index.html" class="pagination-link" aria-label="5. Command line">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5. Command line</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../gallery/index.html" class="pagination-link" aria-label="Map gallery">
+        <span class="nav-page-text">Map gallery</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>cartograpy, MIT licence</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/sources/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://pypi.org/project/cartograpy/">
+<p>PyPI</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

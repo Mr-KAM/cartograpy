@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/reference/mapper.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/reference/mapper.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/reference/mapper.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/reference/mapper.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/reference/mapper.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -1223,7 +1230,7 @@ Avertissement
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>show(legend<span class="op">=</span><span class="va">True</span>, auto_extent<span class="op">=</span><span class="va">True</span>, tight_layout<span class="op">=</span><span class="va">True</span>, smart_centering<span class="op">=</span><span class="va">True</span>, title<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Affiche la carte avec tous les layers ajoutés.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>save(filename, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>, legend<span class="op">=</span><span class="va">True</span>, auto_extent<span class="op">=</span><span class="va">True</span>, tight_layout<span class="op">=</span><span class="va">True</span>, smart_centering<span class="op">=</span><span class="va">True</span>, title<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Sauvegarde la carte dans un fichier.</p>
+<p>Sauvegarde la carte dans un fichier. Avec <code>metadata=True</code>, écrit aussi un fichier <code>&lt;nom&gt;.json</code> avec la provenance des données, les versions des dépendances et le CRS de chaque couche.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>to_image(<span class="bu">format</span><span class="op">=</span><span class="st">'png'</span>, dpi<span class="op">=</span><span class="dv">300</span>, legend<span class="op">=</span><span class="va">True</span>, auto_extent<span class="op">=</span><span class="va">True</span>, tight_layout<span class="op">=</span><span class="va">True</span>, smart_centering<span class="op">=</span><span class="va">True</span>, title<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Exporte la carte en objet <code>PIL.Image</code> (en mémoire, sans fichier).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>to_bytes(<span class="bu">format</span><span class="op">=</span><span class="st">'png'</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>, legend<span class="op">=</span><span class="va">True</span>, auto_extent<span class="op">=</span><span class="va">True</span>, tight_layout<span class="op">=</span><span class="va">True</span>, smart_centering<span class="op">=</span><span class="va">True</span>, title<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1496,7 +1503,7 @@ Note
 </section>
 <section id="grille-hexagonale-hexgrid.py" class="level2">
 <h2 class="anchored" data-anchor-id="grille-hexagonale-hexgrid.py">Grille hexagonale (<code>hexgrid.py</code>)</h2>
-<p>Trois fonctions pour produire une carte hexbin : générer une grille régulière sur la zone d’étude, y agréger des données ponctuelles ou polygonales, tracer le résultat. Nécessite le paquet <code>geohexgrid</code> (dépendance cœur). Le GeoDataFrame agrégé est standard et réutilisable tel quel avec <code>plot_bivariate_choropleth</code> (ou <code>Map.add_bivariate</code>) pour une carte hexagonale bivariée.</p>
+<p>Trois fonctions pour produire une carte hexbin : générer une grille régulière sur la zone d’étude, y agréger des données ponctuelles ou polygonales, tracer le résultat. Nécessite le paquet <code>geohexgrid</code> (extra <code>hexgrid</code>). Le GeoDataFrame agrégé est standard et réutilisable tel quel avec <code>plot_bivariate_choropleth</code> (ou <code>Map.add_bivariate</code>) pour une carte hexagonale bivariée.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb112"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>make_hex_grid(source, hex_size, crs<span class="op">=</span><span class="va">None</span>, trim_mode<span class="op">=</span><span class="st">"intersect"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Génère une grille d’hexagones réguliers (sommet plat) couvrant une zone. <code>source</code> : un <code>GeoDataFrame</code> (son étendue et son CRS sont repris ; les hexagones hors zone sont écartés selon <code>trim_mode</code> : <code>"intersect"</code> par défaut, ou <code>"clip"</code>) <strong>ou</strong> un tuple de bornes <code>(minx, miny, maxx, maxy)</code> : dans ce cas <code>crs</code> est requis. <code>hex_size</code> : circumradius de l’hexagone dans l’unité du CRS (utiliser un CRS projeté en mètres). Retourne un <code>GeoDataFrame</code> <code>cell_id</code>, <code>geometry</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb113"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>aggregate_to_hex(source_gdf, hex_grid, value_cols, agg_funcs<span class="op">=</span><span class="va">None</span>,</span>
