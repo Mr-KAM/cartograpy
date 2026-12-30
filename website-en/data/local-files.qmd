@@ -1,0 +1,139 @@
+---
+title: "Read and write files"
+description: "Read and write Shapefile, GeoJSON, GeoPackage, KML, GPX, CSV, Parquet and GeoTIFF files in Python with load, save, describe and list_geofiles."
+---
+
+This page covers the basic operations of `cartograpy.data`: reading,
+describing, writing and finding geospatial files, without `Project`.
+
+## Load a file
+
+`load()` infers the returned type from the extension:
+
+```python
+from cartograpy.data import load
+
+gdf = load("data/regions.geojson")       # GeoDataFrame
+gdf = load("data/boundaries.gpkg")       # GeoDataFrame
+df  = load("data/population.csv")        # pandas DataFrame
+raster = load("data/elevation.tif")      # rasterio.io.DatasetReader
+```
+
+::: {.callout-note}
+Read formats: `shp`, `geojson`, `gpkg`, `kml`, `gpx` (return a
+`GeoDataFrame`), `csv`, `parquet` (return a `DataFrame`), `tif`, `tiff`
+(return an open raster).
+:::
+
+### Special case: GPX
+
+GPX files have several layers (`tracks`, `waypoints`, `routes`): choose the
+one you need:
+
+```python
+waypoints = load("data/hike.gpx", layer="waypoints")
+tracks = load("data/hike.gpx", layer="tracks")  # default layer
+```
+
+### Special case: raster
+
+`load()` returns an **open** `rasterio.io.DatasetReader`: close it explicitly
+or use a context manager:
+
+```python
+with load("data/elevation.tif") as src:
+    array = src.read(1)
+    print(src.crs, src.bounds)
+```
+
+## Inspect a file without loading it
+
+`describe()` prints a summary (layers, columns, CRS, extent) and returns the
+same information as a dictionary:
+
+```python
+from cartograpy.data import describe
+
+info = describe("data/gadm41_CIV.gpkg")
+```
+
+```
+============================================================
+  Fichier : data/gadm41_CIV.gpkg
+  Type    : vector
+  Format  : gpkg
+  Couches  : 2
+  ------------------------------------------------------
+  Couche : ADM0
+    Entites   : 1
+    Geometrie : MultiPolygon
+    Colonnes  : 3 -> ['shapeName', 'shapeISO', 'shapeGroup']
+    CRS       : EPSG:4326
+    Emprise   : [-8.6001, 4.3436, -2.4934, 10.7404]
+============================================================
+```
+
+## Save data
+
+`save()` handles vector, tabular and raster data.
+
+::: {.panel-tabset}
+## Vector / tabular
+
+```python
+from cartograpy.data import save
+
+save(gdf, "geojson", filename="regions_civ")
+save(gdf, "shp", filename="regions_civ")
+save(df, "csv", filename="population")            # geometry dropped if present
+save(gdf, "geoparquet", filename="regions_civ")    # geoparquet keeps the geometry
+```
+
+## Raster (DatasetReader)
+
+```python
+with load("data/elevation.tif") as src:
+    save(src, "tif", filename="elevation_copy")
+```
+
+## Raster (ndarray + metadata)
+
+```python
+save(
+    array,             # 2D or 3D ndarray
+    "tif",
+    filename="result",
+    raster_meta={
+        "crs": src.crs, "transform": src.transform,
+        "width": src.width, "height": src.height,
+        "dtype": array.dtype, "count": 1,
+    },
+)
+```
+:::
+
+::: {.callout-warning}
+`save()` silently overwrites an existing file. To keep every version, pass
+`timestamp=True`: the date and time are added to the file name.
+`Project.add_data()`, by contrast, raises `FileExistsError` unless
+`overwrite=True`.
+:::
+
+## Find geospatial files in a folder
+
+```python
+from cartograpy.data import list_geofiles
+
+list_geofiles("data/")
+# ['data/vector/regions.geojson', 'data/raster/dem.tif', ...]
+```
+
+Walks the folder recursively and keeps every file with a recognised geospatial
+extension (`.shp`, `.geojson`, `.gpkg`, `.kml`, `.csv`, `.parquet`, `.gpx`,
+`.tif`, `.tiff`).
+
+## Going further
+
+- [First project](/project/first-project.qmd): use `Project` so that loading
+  and saving stay relative to a working folder instead of hard-coded paths
+- [`cartograpy.data` reference](/reference/data.qmd): full signatures

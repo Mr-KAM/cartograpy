@@ -443,7 +443,9 @@ Affiche la carte avec tous les layers ajoutés.
 ```python
 save(filename, dpi=300, bbox_inches='tight', legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)
 ```
-Sauvegarde la carte dans un fichier.
+Sauvegarde la carte dans un fichier. Avec `metadata=True`, écrit aussi un
+fichier `<nom>.json` avec la provenance des données, les versions des
+dépendances et le CRS de chaque couche.
 
 ```python
 to_image(format='png', dpi=300, legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)
@@ -856,7 +858,7 @@ l'axe cartopy de `Map` (sur `Map2D`, les données sont laissées dans leur CRS).
 
 Trois fonctions pour produire une carte hexbin : générer une grille régulière
 sur la zone d'étude, y agréger des données ponctuelles ou polygonales, tracer le
-résultat. Nécessite le paquet `geohexgrid` (dépendance cœur). Le GeoDataFrame
+résultat. Nécessite le paquet `geohexgrid` (extra `hexgrid`). Le GeoDataFrame
 agrégé est standard et réutilisable tel quel avec `plot_bivariate_choropleth`
 (ou `Map.add_bivariate`) pour une carte hexagonale bivariée.
 

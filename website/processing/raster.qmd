@@ -137,7 +137,7 @@ spatiale · Clipping, crop et mask · Nettoyage et normalisation · Calcul raste
 indices spectraux · Statistiques et focales · Terrain, hydrologie et classification
 · Détection de changement · Analyses multicritères · Vectorisation et exports.
 
-Liste complète des méthodes par famille : [Reference RasterTools](/reference/raster-tools.qmd).
+Liste complète des méthodes par famille : [Référence de `RasterTools`](/reference/raster-tools.qmd).
 
 ::: {.callout-warning}
 `unsupervised_classification`, `supervised_classification`, `train_classifier` et
@@ -150,5 +150,5 @@ Pour une carte complète (validation, légende, statistiques), voir
 
 - [CRS et projections](/concepts/crs.qmd) : pourquoi harmoniser
   CRS/résolution avant toute analyse combinée
-- [Reference RasterTools](/reference/raster-tools.qmd) : référence complète des 82
+- [Référence de `RasterTools`](/reference/raster-tools.qmd) : référence complète des 82
   méthodes

@@ -130,8 +130,8 @@ wm.split(left=occupation_2015, right=occupation_2025,
 wm.time_slider(detections_gdf, time_column="date")
 ```
 
-`time_slider` attend une ligne par (entité, date) : voir [Reference
-mapper](/reference/mapper.qmd) pour le détail des paramètres.
+`time_slider` attend une ligne par (entité, date) : voir la [référence de
+`cartograpy.mapper`](/reference/mapper.qmd) pour le détail des paramètres.
 
 ## Toutes les méthodes se chaînent
 
@@ -170,4 +170,4 @@ d'entités), simplifiez la géométrie avant `add_layer`
 ## Aller plus loin
 
 - [Cartes statiques](/maps/static-maps.qmd) : l'équivalent pour l'export image/PDF
-- [Reference mapper](/reference/mapper.qmd) : signatures complètes
+- [Référence de `cartograpy.mapper`](/reference/mapper.qmd) : signatures complètes

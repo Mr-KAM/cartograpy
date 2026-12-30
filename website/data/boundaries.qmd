@@ -50,7 +50,7 @@ b.get_admin("CIV", adm=-1)  # le plus petit niveau disponible pour ce pays
 ::: {.callout-warning}
 Tous les pays n'ont pas tous les niveaux disponibles dans geoBoundaries : `adm=-1`
 évite de deviner, ou testez avec `b.is_valid_adm("CIV", "ADM3")` avant d'appeler
-`get_admin`.
+`get_admin`. `b.available_levels("CIV")` liste les niveaux disponibles pour un pays.
 :::
 
 ## Continents et le monde entier
@@ -129,5 +129,5 @@ b.adminLevels()             # tableau explicatif des niveaux ADM
   reprojette automatiquement
 - [Traitement vectoriel](/processing/vector.qmd) : `clip_gdf_by_mask` pour
   découper avec plus d'options qu'un simple `Bound.clip`
-- [Reference data](/reference/data.qmd) : signatures complètes de `GeoBoundaries` et
-  `Bound`
+- [Référence de `cartograpy.data`](/reference/data.qmd) : signatures complètes de
+  `GeoBoundaries` et `Bound`

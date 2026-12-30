@@ -1,0 +1,85 @@
+---
+title: "Geocoding: addresses and places to coordinates"
+description: "Turn place names and addresses into geographic points in Python, and back, with the Geocoder class of cartograpy (Nominatim, no key needed)."
+---
+
+`Geocoder` converts place names or addresses into coordinates (geocoding) and
+coordinates into addresses (reverse geocoding). It queries
+[Nominatim](https://nominatim.org/), the OpenStreetMap search service: no key
+is needed, but a network connection is.
+
+| | |
+|---|---|
+| Data type | Vector: points (and place outlines) |
+| Coverage | Worldwide |
+| Authentication | None |
+| Returned object | `GeoDataFrame` in EPSG:4326 |
+
+## Geocode a place or a list of places
+
+```python
+from cartograpy.data import Geocoder
+
+geocoder = Geocoder()
+
+gdf, not_found = geocoder.geocode("Yamoussoukro, Côte d'Ivoire")
+gdf, not_found = geocoder.geocode(["Abidjan", "Dakar", "Bamako"])
+```
+
+`geocode()` returns a `GeoDataFrame` (columns `query`, `address`, `latitude`,
+`longitude`, `geometry`…) and the list of what was not found, instead of
+raising an error. A batch of addresses is therefore processed to the end,
+despite individual failures.
+
+## Geocode a column of a table
+
+```python
+import pandas as pd
+
+sites = pd.DataFrame({"site": ["Bouaké", "Korhogo", "San-Pédro"]})
+sites_geo = geocoder.geocode_dataframe(sites, column="site")
+```
+
+Rows that are not found keep their values, with empty coordinates.
+
+## Restrict the search to a country or an area
+
+The same name often exists in several countries. Restricting the search avoids
+confusion:
+
+```python
+gdf, _ = geocoder.geocode_in_country(["Man", "Daloa"], country_codes="ci")
+gdf, _ = geocoder.geocode_in_bbox("Cathedral", bbox=(-4.1, 5.2, -3.9, 5.4))
+candidates = geocoder.search("Pharmacy", limit=5, country_codes="ci")
+```
+
+## Reverse geocoding
+
+```python
+addresses, _ = geocoder.reverse_geocode((5.3453, -4.0244))   # (latitude, longitude)
+```
+
+## Other tools
+
+| Method | Result |
+|---|---|
+| `bbox(place)` | Extent `(west, south, east, north)` of a place, usable by the other sources |
+| `boundary(place)` | Polygon outline of the place (city, region, country) as a `GeoDataFrame` |
+| `components(place)` | Address components: country, region, city, postcode, street |
+| `distance(place_a, place_b, unit="km")` | Geodesic distance between two places |
+| `within(place, point)` | Whether a point lies inside a place's outline |
+| `sources()` | Provider, licence and link of the source |
+
+`bbox()` is often the starting point: the extent can be passed as is to
+[`OSM`](openstreetmap.qmd), [`DEM`](elevation.qmd) or [`STAC`](stac.qmd).
+
+::: {.callout-note}
+Nominatim limits the number of requests. `Geocoder` waits `delay=1.0` second
+between two requests; increase this delay for large volumes, for example
+`Geocoder(delay=2.0)`.
+:::
+
+## See also
+
+- [Administrative boundaries](boundaries.qmd) for the official outlines of countries and regions
+- [`Geocoder` reference](../reference/data.qmd#geocoder)

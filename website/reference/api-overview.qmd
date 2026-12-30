@@ -28,7 +28,7 @@ cp.__version__   # ex. "3.2.0"
 
 ## Objets majeurs
 
-- `Map`, `Map2D`, `WebMap`, `SituationMap`, `Layout`
+- `Map`, `Map2D`, `WebMap`, `SituationMap`, `ChainSituationMap`, `Layout`
 - `GeoBoundaries`, `Bound`, `Geocoder`, `OSM`, `Hydro`, `DEM`, `DEMDownloadError`, `WorldBank`, `Climate`, `Gee`, `STAC`, `STACResults`, `LandCover`, `LandCoverChange`, `LandCoverMap`, `ROI`
 - `VectorTools`, `RasterTools`
 - `Project`
@@ -48,10 +48,18 @@ Gee` fonctionne au même titre que `from cartograpy.data import Gee`.
 
 ## Ligne de commande
 
-`pip install cartograpy` installe aussi une commande `cartograpy` (`init`, `fetch
-boundary`/`fetch dem`, `inspect`, `convert`, `map`, `doctor`) pour les tâches
-courantes sans écrire de script Python. Voir [Reference CLI](/cli/index.qmd).
+`pip install cartograpy` installe aussi une commande `cartograpy` (`init`,
+`fetch`, `roi`, `inspect`, `convert`, `map`, `doctor`) pour les tâches courantes
+sans écrire de script Python. Voir [Ligne de commande](/cli/index.qmd).
 
-## Recommandation
+## Pages de référence
 
-Chaque page de référence doit lister les signatures, paramètres, retours, erreurs courantes et exemples courts.
+| Page | Contenu |
+|---|---|
+| [`cartograpy.data`](data.qmd) | Lecture et écriture de fichiers, toutes les sources de données, `LandCover`, `ROI` |
+| [Fonctions de traitement](processing-functions.qmd) | `centroids`, `join`, `fusion`, `add_column`, découpes, multipolygones |
+| [`VectorTools`](vector-tools.qmd) | Toutes les méthodes vectorielles, par famille |
+| [`RasterTools`](raster-tools.qmd) | Toutes les méthodes raster, par famille |
+| [`cartograpy.mapper`](mapper.qmd) | `Map`, `Layout`, `SituationMap`, `WebMap`, cartes thématiques |
+| [`cartograpy.styling`](styling.qmd) | Polices, palettes, styles |
+| [`Project`](project.qmd) | Organisation de projet |

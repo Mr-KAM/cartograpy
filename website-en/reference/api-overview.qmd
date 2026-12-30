@@ -1,0 +1,64 @@
+---
+title: "API reference: overview"
+description: "Every public object and function of cartograpy, grouped by module."
+---
+
+The public exports are gathered in `cartograpy.__init__`.
+
+## Version
+
+`cartograpy.__version__` gives the installed version (read from the package
+metadata, like `numpy.__version__` or `pandas.__version__`):
+
+```python
+import cartograpy as cp
+cp.__version__   # e.g. "3.2.0"
+```
+
+## Public modules
+
+- `data`
+- `processing`
+- `mapper`
+- `styling`
+- `project`
+- `iso_code`
+
+## Main objects
+
+- `Map`, `Map2D`, `WebMap`, `SituationMap`, `ChainSituationMap`, `Layout`
+- `GeoBoundaries`, `Bound`, `Geocoder`, `OSM`, `Hydro`, `DEM`, `DEMDownloadError`, `WorldBank`, `Climate`, `Gee`, `STAC`, `STACResults`, `LandCover`, `LandCoverChange`, `LandCoverMap`, `ROI`
+- `VectorTools`, `RasterTools`
+- `Project`
+
+## Mapping functions
+
+- `read_image`, `plot_choropleth`
+- Bivariate choropleth: `plot_bivariate_choropleth`, `plot_bivariate_legend`,
+  `assign_bivariate_classes`, `classify_variable`, `get_bivariate_palette`,
+  `generate_bivariate_palette`, `list_bivariate_palettes`,
+  `preview_bivariate_palette`, `BIVARIATE_PALETTES`
+- Hexagonal grid: `make_hex_grid`, `aggregate_to_hex`, `plot_hexgrid_choropleth`
+
+The whole public surface of `cartograpy.data` (including `Geocoder`,
+`DEMDownloadError`, `Gee`, `STAC`, `describe`) is re-exported at the package
+root: `from cartograpy import Gee` works as well as
+`from cartograpy.data import Gee`.
+
+## Command line
+
+`pip install cartograpy` also installs a `cartograpy` command (`init`,
+`fetch`, `roi`, `inspect`, `convert`, `map`, `doctor`) for common tasks without
+writing a Python script. See [Command line](/cli/index.qmd).
+
+## Reference pages
+
+| Page | Content |
+|---|---|
+| [`cartograpy.data`](data.qmd) | Reading and writing files, every data source, `LandCover`, `ROI` |
+| [Processing functions](processing-functions.qmd) | `centroids`, `join`, `fusion`, `add_column`, clipping, multipolygons |
+| [`VectorTools`](vector-tools.qmd) | Every vector method, by family |
+| [`RasterTools`](raster-tools.qmd) | Every raster method, by family |
+| [`cartograpy.mapper`](mapper.qmd) | `Map`, `Layout`, `SituationMap`, `WebMap`, thematic maps |
+| [`cartograpy.styling`](styling.qmd) | Fonts, palettes, styles |
+| [`Project`](project.qmd) | Project organisation |

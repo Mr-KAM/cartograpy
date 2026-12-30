@@ -187,9 +187,9 @@ set_style("ieee", source="scienceplots")
 :::
 
 ::: {.callout-note}
-`seaborn`, `mplcyberpunk` et `scienceplots` sont désormais tous des dépendances
-cœur de cartograpy (`pyproject.toml`) : aucune installation séparée n'est
-nécessaire.
+`seaborn`, `mplcyberpunk` et `scienceplots` font partie de l'extra `styling` :
+`pip install "cartograpy[styling]"`, comme `pyfonts` et `pypalettes` utilisés
+par les fonctions de polices et de palettes.
 :::
 
 ### `list_all_styles()`

@@ -135,16 +135,14 @@ sous Windows), pas dans le dossier courant.
 Toutes déclarées dans `pyproject.toml`, installées automatiquement avec
 `pip install cartograpy` :
 
-`cartopy`, `click`, `drawarrow`, `geopandas`, `geojson`, `geopy`,
-`highlight-text`, `matplotlib`, `numpy`, `pandas`, `pillow`, `pypalettes`,
-`pyproj`, `rasterio`, `reportlab`, `rlPyCairo`, `requests`, `requests-cache`,
-`scipy`, `seaborn`, `shapely`, `svglib`, `tqdm`, `matplotlib-map-utils`,
-`pyfonts`, `scienceplots`, `mplcyberpunk`, `geohexgrid`.
+`cartopy`, `click`, `geojson`, `geopandas`, `geopy`, `matplotlib`,
+`matplotlib-map-utils`, `numpy`, `pandas`, `pillow`, `pyproj`, `rasterio`,
+`requests`, `requests-cache`, `scipy`, `shapely`, `tqdm`.
 
-`scienceplots` et `mplcyberpunk` alimentent `styling.set_style()` /
-`list_all_styles()` ; `geohexgrid` alimente les grilles hexagonales de
-`cartograpy.mapper` (`make_hex_grid`, `aggregate_to_hex`,
-`plot_hexgrid_choropleth`).
+Les polices, palettes et styles (`pyfonts`, `pypalettes`, `highlight-text`,
+`drawarrow`, `seaborn`, `scienceplots`, `mplcyberpunk`) sont dans l'extra
+`styling` ; les grilles hexagonales (`geohexgrid`) dans l'extra `hexgrid` ; les
+flèches SVG (`svglib`, `reportlab`, `rlPyCairo`) dans l'extra `export`.
 
 ::: {.callout-warning}
 Plusieurs de ces paquets (`cartopy`, `rasterio`, `geopandas`, `shapely`,
@@ -171,6 +169,9 @@ n'apparaît qu'au moment où la fonctionnalité est réellement utilisée.
 | `scikit-learn` | `LandCover.from_image()`, classifications de `RasterTools` | Oui, extra `classification` |
 | `ipyleaflet`, `ipywidgets` | `ROI.edit()` (notebook) | Oui, extra `classification` |
 | `tkinter` | `ROI.gui()` (fenêtre) | Non : fourni avec Python (Linux : `python3-tk`) |
+| `pyfonts`, `pypalettes`, `highlight-text`, `drawarrow`, `seaborn`, `scienceplots`, `mplcyberpunk` | Polices, palettes, styles, texte enrichi, flèches déportées | Oui, extra `styling` |
+| `geohexgrid` | Grilles hexagonales | Oui, extra `hexgrid` |
+| `svglib`, `reportlab`, `rlPyCairo` | Flèches du Nord SVG, `read_image()` sur `.svg` | Oui, extra `export` |
 | `folium` | `WebMap` avec `engine="folium"` (moteur par défaut) | Oui, extra `webmap` |
 | `lonboard`, `pyarrow` | `WebMap` avec `engine="lonboard"` (rendu GPU deck.gl) | Oui, extra `webmap` |
 | `keplergl` | `WebMap` avec `engine="kepler.gl"` | Oui, extra `webmap` (Python < 3.13 uniquement : pas de wheel publié) |

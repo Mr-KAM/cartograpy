@@ -1,0 +1,209 @@
+---
+title: "Reference: cartograpy.styling"
+description: "Signatures of the font, palette and plot style functions."
+---
+
+`cartograpy.styling` gathers three independent families of tools: font
+loading, colour palettes and colormaps, and global plot styles (matplotlib,
+seaborn, mplcyberpunk, SciencePlots).
+
+::: {.callout-note}
+All these functions are pure utilities: they do not depend on any `Map`
+object, but their results (`FontProperties`, colormap) are designed to be
+passed directly to the methods of `Map` (`font=...`, `cmap=...`).
+:::
+
+## Fonts
+
+### `google_font(family, weight=None, italic=None)`
+
+Loads a font from Google Fonts (through `pyfonts`).
+
+- **`family`** (`str`, required): font family name, e.g. `"Roboto"`, `"Open Sans"`, `"Cascadia Mono"`.
+- **`weight`** (`int | str`): font weight, e.g. `400`, `700`, `"bold"`, `"light"`, `"regular"`.
+- **`italic`** (`bool`): use the italic variant.
+
+- **`returns`** (`matplotlib.font_manager.FontProperties`): object usable with the `font=` parameter of matplotlib or `Map`.
+
+```python
+from cartograpy.styling import google_font
+
+font = google_font("Roboto", weight="bold")
+ax.text(0.5, 0.5, "Hello", font=font, fontsize=20)
+```
+
+### `path_font(font_url)`
+
+Loads a font from a URL (`.ttf` or `.otf` file, for example on GitHub: add
+`?raw=true` to the URL).
+
+```python
+font = path_font(
+    "https://github.com/google/fonts/blob/main/ofl/amaranth/Amaranth-Bold.ttf?raw=true"
+)
+```
+
+### `local_font(font_path)`
+
+Loads a font from a local file.
+
+```python
+font = local_font("C:/Fonts/MyFont.ttf")
+```
+
+### `get_fonts(pattern=None, sort=True)`
+
+Lists the fonts installed on the system (through `matplotlib.font_manager`).
+
+- **`pattern`** (`str`): keeps font names containing this pattern (case-insensitive).
+- **`sort`** (`bool`, default `True`): sort the results alphabetically.
+
+```python
+get_fonts(pattern="Arial")
+# ['Arial', 'Arial Black', 'Arial Narrow', ...]
+```
+
+## Palettes and colormaps
+
+cartograpy ships 16 custom palettes (`p1` to `p16`, in the `color_palettes`
+dictionary) in addition to the standard seaborn and matplotlib palettes.
+
+::: {.callout-note collapse="true"}
+## Shipped custom palettes (p1–p16)
+
+Each entry has a name (`nom`), an indicative number of likes (`likes`) and a
+list of hexadecimal colours (`couleurs`). The names are in French: `Dégradé
+Pastel`, `Océan et Chaleur`, `Tons Terreux`, `Coucher de Soleil Marine`,
+`Sauge et Crème`, `Vert Forêt`, `Marine et Or`, `Dégradé Bleu`, `Mélange
+Vibrant`, `Sombre Minimaliste`, `Bordeaux et Marine`, `Corail et Sarcelle`,
+`Bleu Océan`, `Contraste Moderne`, `Sauge Chaleureux`, `Beige Neutre`.
+:::
+
+### `get_available_palettes(include_custom=True, include_seaborn=True, include_matplotlib=True)`
+
+Gets every available palette, grouped by category.
+
+- **`returns`** (`Dict[str, List[str]]`): keys `custom`, `seaborn_qualitative`, `seaborn_sequential`, `seaborn_diverging`, `matplotlib_sequential`, `matplotlib_diverging`, `matplotlib_cyclic`, `matplotlib_qualitative`.
+
+```python
+palettes = get_available_palettes()
+palettes["custom"]              # ['p1', 'p2', ..., 'p16']
+palettes["seaborn_sequential"]  # ['Blues', 'BuGn', ..., 'rocket', 'mako']
+```
+
+### `custom_palettes()`
+
+Returns the 16 custom palettes converted to matplotlib colormaps
+(`{name: colormap}`).
+
+### `to_cmap(colors, cmap_type="continuous")`
+
+Converts a list of colours into a matplotlib colormap through `pypalettes`.
+
+- **`colors`** (`list`, required): list of colours (hex or names).
+- **`cmap_type`** (`str`, default `continuous`): `"continuous"` or `"discrete"`.
+
+```python
+cmap = to_cmap(["#4A90E2", "#17A2B8", "#1E3A8A"], cmap_type="continuous")
+```
+
+### `load_cmap(cmap)`
+
+Loads a colormap by name through `pypalettes.load_cmap`.
+
+### `create_palette(colors, mode="continuous")` / `palette(name, mode="continuous")`
+
+Convenience aliases around `to_cmap` and `load_cmap`: `create_palette` builds a
+colormap from a list of colours, `palette` loads one by name.
+
+### `show_palette(palette, n_colors=8, custom_palettes=None, ax=None)`
+
+Shows a preview of a palette as a colour bar.
+
+- **`palette`** (`str | list | Colormap`, required): palette name (custom, seaborn or matplotlib), list of colours, or colormap object.
+- **`n_colors`** (`int`, default `8`): number of colours to show.
+- **`ax`** (`matplotlib.axes.Axes`): existing axes to reuse; a new one is created if `None`.
+
+```python
+show_palette("p9")          # custom palette
+show_palette("viridis")     # matplotlib colormap
+show_palette(["#FF0000", "#00FF00", "#0000FF"])  # list of colours
+```
+
+### `preview_multiple_palettes(palette_names, n_colors=8, custom_palettes=...)`
+
+Shows several palettes stacked vertically (a grid of `show_palette`).
+
+```python
+preview_multiple_palettes(["p1", "p2", "p3"])
+```
+
+### `show_palette_details(nom_palette)` / `palettes_by_popularity(min_likes=0)` / `palettes_with_color(couleur_recherchee)`
+
+Introspection helpers for the custom palettes: show the details of a palette,
+sort palettes by popularity (`likes`), or find the palettes containing a given
+colour.
+
+```python
+palettes_by_popularity(min_likes=50_000)   # most "popular" palettes first
+palettes_with_color("#FFD700")             # palettes containing this golden yellow
+```
+
+## Styles
+
+### `set_style(style_name, source="matplotlib")`
+
+Applies a global plot style.
+
+- **`style_name`** (`str`, required): name of the style to apply.
+- **`source`** (`str`, default `matplotlib`): `"matplotlib"`, `"seaborn"`, `"mplcyberpunk"` or `"SciencePlots"`.
+
+::: {.panel-tabset}
+## matplotlib
+
+```python
+set_style("ggplot")
+```
+
+## seaborn
+
+```python
+set_style("whitegrid", source="seaborn")
+```
+
+## mplcyberpunk
+
+```python
+set_style("cyberpunk", source="mplcyberpunk")
+```
+
+## SciencePlots
+
+```python
+set_style("ieee", source="scienceplots")
+```
+:::
+
+::: {.callout-note}
+`seaborn`, `mplcyberpunk` and `scienceplots` belong to the `styling` extra:
+`pip install "cartograpy[styling]"`, like `pyfonts` and `pypalettes`, used by
+the font and palette functions.
+:::
+
+### `list_all_styles()`
+
+Lists every available style, grouped by source (`matplotlib`, `seaborn`,
+`mplcyberpunk`, `SciencePlots`; each source returns an empty list if the
+matching package is not installed instead of raising an error).
+
+::: {.callout-note}
+The `mplcyberpunk` styles are listed by reading
+`mplcyberpunk.cyberpunk_stylesheets` directly: they appear even before a first
+`plt.style.use("cyberpunk")` (matplotlib registers these stylesheets lazily, so
+`plt.style.available` cannot be relied on to detect them).
+:::
+
+```python
+styles = list_all_styles()
+styles["matplotlib"]  # every installed matplotlib style
+```

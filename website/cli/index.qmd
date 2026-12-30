@@ -27,8 +27,8 @@ cartograpy init mon_projet
 
 ## `cartograpy fetch`
 
-Sous-commandes de téléchargement, en s'appuyant sur les classes de
-[Reference data](/reference/data.qmd).
+Sous-commandes de téléchargement, qui s'appuient sur les classes de
+`cartograpy.data` (voir sa [référence](/reference/data.qmd)).
 
 ### `fetch boundary`
 
@@ -137,7 +137,7 @@ emprise (`LandCover`). Un `.tif` contient la carte (noms et couleurs des classes
 inclus), un `.csv` la superficie de chaque classe. `--source` : `ghlc`, `esri`,
 `worldcover` ou `esa_cci` ; `--level 2` pour les classes détaillées.
 
-## `roi`
+## `cartograpy roi`
 
 ```bash
 cartograpy roi sentinel2.tif --bands 4,3,2 -o roi.gpkg
@@ -154,7 +154,7 @@ cartograpy inspect frontieres.gpkg
 ```
 
 Affiche les métadonnées d'un fichier géospatial (type, format, couches, CRS,
-emprise...) via `describe()`. Voir [Reference data](/reference/data.qmd#describe).
+emprise...) via `describe()`. Voir [Référence de `cartograpy.data`](/reference/data.qmd#describefilepath).
 
 ## `cartograpy convert`
 
@@ -175,7 +175,7 @@ cartograpy map landcover.tif -o landcover.png --title "Occupation du sol"
 
 Rendu rapide en une commande : `Map()` + `add_layer()` (+ `column` pour une
 choroplèthe) + `save()`. Pour un contrôle fin (projection, légende, mise en page),
-utilisez directement `Map` en Python — voir [Reference mapper](/reference/mapper.qmd).
+utilisez directement `Map` en Python — voir [Référence de `cartograpy.mapper`](/reference/mapper.qmd).
 
 - `--column` : colonne pour une carte choroplèthe (vecteur uniquement).
 - `--title` : titre de la carte.

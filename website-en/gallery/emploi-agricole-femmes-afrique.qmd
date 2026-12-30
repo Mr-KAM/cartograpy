@@ -1,0 +1,136 @@
+---
+title: "Women's agricultural employment: Africa"
+description: "Continental choropleth from World Bank data: ISO3 join, decile legend, value label per country."
+image: /assets/emploi-agricole-femmes-afrique-example.png
+---
+
+![](/assets/emploi-agricole-femmes-afrique-example.png)
+
+Share of employed women working in agriculture (World Bank indicator
+`SL.AGR.EMPL.FE.ZS`, 2025), for every African country. The values are
+retrieved with `WorldBank`, joined to Natural Earth boundaries by ISO3 code,
+then mapped with a sequential palette and a decile legend.
+
+The example shows the chain **online data → join → editorial map**:
+`cartograpy.data` for the indicator and the geometries, `cartograpy.mapper`
+for the whole rendering (choropleth, legend, labels, north arrow, scale bar
+and off-map logo).
+
+Techniques used:
+
+- `WorldBank.get_data()` for the indicator, `Bound.get_world("country")` for
+  the boundaries, `merge` on `iso3`
+- `add_polygons_choropleth(..., show_colorbar=False)`: continuous colouring
+  without a colour bar (replaced by the decile legend)
+- `add_swatch_legend()` with bounds computed by `np.quantile`
+- `add_custom_text(..., to="ax")` for the value label of each country, with
+  the name in bold inline (`<...>` + `highlight_textprops`)
+- `add_north_arrow(to="fig")`, `add_scale_bar(to="fig")` and `add_image()` in
+  figure coordinates, independent of the map framing
+
+```python
+import numpy as np
+import wbdata
+import cartograpy as cp
+from cartograpy.data import WorldBank, Bound
+from cartograpy.styling import load_cmap
+
+my_cmap = "atomic_clock"
+cmap = load_cmap(my_cmap)
+
+font_title = cp.google_font("Bebas Neue")
+font_text = cp.google_font("Fira Sans", weight="light")
+font_bold = cp.google_font("Fira Sans", weight="medium")
+text_color = "black"
+
+wb = WorldBank()
+bound = Bound()
+
+INDICATOR = "SL.AGR.EMPL.FE.ZS"  # Employment in agriculture, female (% of female employment)
+
+# --- 1. World Bank indicator (2025) ---
+df = wb.get_data({INDICATOR: "valeur"}, country="all", date="2025").reset_index()
+
+# --- 2. Country name -> ISO3 (regional aggregates removed) ---
+name_to_iso3 = {
+    c["name"]: c["id"]
+    for c in wbdata.get_countries()
+    if c["region"]["value"] != "Aggregates"
+}
+df["iso3"] = df["country"].map(name_to_iso3)
+df = df.dropna(subset=["iso3", "valeur"])
+
+# --- 3. Boundaries of Africa + merge ---
+world = bound.get_world("country")          # name, iso3, continent, geometry
+africa = world[world["continent"] == "Africa"]
+gdf = africa.merge(df[["iso3", "valeur"]], on="iso3", how="inner")
+
+# --- 4. Map ---
+m = cp.Map(figsize=(10, 10), title="", dpi=600, basemap=False)
+m.add_polygons_choropleth(
+    gdf, column_to_plot="valeur", cmap=my_cmap, show_colorbar=False,
+)
+
+# Decile legend
+n_bins = 10
+bin_edges = np.quantile(gdf["valeur"], np.linspace(0, 1, n_bins + 1))
+items = [
+    (f"{bin_edges[i]:.0f} - {bin_edges[i + 1]:.0f} %", cmap(i / (n_bins - 1)))
+    for i in range(n_bins)
+]
+m.add_swatch_legend(
+    items, xy=(-5, -1),
+    rect_width=2, rect_height=3, y_step=3,
+    fontsize=12, color=text_color, edge_color="black", linewidth=0.6,
+    font=font_text,
+)
+
+# Value label per country (Natural Earth names)
+gdf["centroid"] = gdf.geometry.centroid
+countries_to_annotate = [
+    "Algeria", "Libya", "Tunisia", "Morocco", "Egypt",
+    "Nigeria", "Ghana", "Senegal", "Mali", "Niger", "Burkina Faso",
+    "Cameroon", "Chad", "Dem. Rep. Congo", "Congo", "Gabon", "Central African Rep.",
+    "Ethiopia", "Kenya", "Tanzania", "Uganda", "Somalia", "S. Sudan", "Sudan",
+    "South Africa", "Zambia", "Zimbabwe", "Mozambique", "Namibia", "Botswana", "Angola",
+    "Madagascar", "Malawi",
+]
+abbreviations = {"Dem. Rep. Congo": "RD Congo", "Central African Rep.": "RCA"}
+adjustments = {"Madagascar": (-3, 0), "Congo": (0, -1.5)}
+
+data_by_country = gdf.set_index("name")
+for country in countries_to_annotate:
+    if country not in data_by_country.index:
+        continue
+    row = data_by_country.loc[country]
+    dx, dy = adjustments.get(country, (0, 0))
+    x, y = row["centroid"].x + dx, row["centroid"].y + dy
+    label = abbreviations.get(country, country)
+    m.add_custom_text(
+        f"<{label.upper()}>: {row['valeur']:.1f}", (x, y), to="ax",
+        fontsize=9, color=text_color, ha="center", va="center", font=font_text,
+        highlight_textprops=[{"font": font_bold}],
+    )
+
+# Title, source, signature, off-map furniture
+m.add_custom_text(
+    "Emploi des femmes dans l'agriculture par pays en Afrique (2025)",
+    (0.5, 0.95), to="fig", fontsize=20, fontweight="bold", ha="center", font=font_title,
+)
+m.add_custom_text(
+    "<Source:> Organisation internationale du travail, Indicateurs clés du marché du travail.",
+    (0.5, 0.92), to="fig", fontsize=10, ha="center", font=font_text,
+    highlight_textprops=[{"font": font_bold}],
+)
+m.add_custom_text(
+    "<By> : Anicet Cyrille KAMBOU", (0.8, 0.1), to="fig",
+    color="black", fontsize=9, font=font_text, ha="center", va="center",
+    highlight_textprops=[{"font": font_bold}],
+)
+m.add_image("assets/img/logo.png", (0.722, 0.09), zoom=0.05)
+m.hide_gridline()
+m.add_north_arrow(to="fig", shadow=False, scale=0.3, label=" ", position=(0.8, 0.86))
+m.add_scale_bar(style="ticks", to="fig", position=(0.1, 0.08))
+
+m.save("emploi-agricole-femmes-afrique.png", dpi=600)
+```

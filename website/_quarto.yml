@@ -38,6 +38,8 @@ website:
       - text: Citer
         href: about/citing.qmd
     right:
+      - text: English
+        href: https://mr-kam.github.io/cartograpy/en/
       - icon: github
         href: https://github.com/Mr-KAM/cartograpy
         aria-label: GitHub

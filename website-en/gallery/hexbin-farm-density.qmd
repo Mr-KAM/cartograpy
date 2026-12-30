@@ -1,0 +1,75 @@
+---
+title: "Farm density: hexagonal grid"
+description: "Hexbin map: 2,000 farms aggregated into a regular hexagonal grid, count per cell."
+image: /assets/hexbin-farms-example.png
+---
+
+![](/assets/hexbin-farms-example.png)
+
+More than 2,000 farm plots of the Western Cape region (QGIS training dataset,
+`farms_33S.shp`, in UTM 33S, hence in metres) reduced to their representative
+point, then aggregated into a grid of regular hexagons with a 3 km radius.
+Each hexagon is coloured by the **number of farms** it contains (`n_points`),
+with empty cells hidden.
+
+It is the classic use case of the *hexbin*: revealing a spatial density from
+a raw scatter of points, without the shape and size bias of administrative
+units.
+
+Techniques used:
+
+- `make_hex_grid()` to generate the grid (radius in metres, projected CRS)
+- `aggregate_to_hex()` to count the points per cell and average a variable
+  (`surface_ha`) on the way
+- `plot_hexgrid_choropleth(..., min_count=1)` to draw only the non-empty
+  cells, with a colour bar
+- the `Map.add_hexgrid()` variant to chain the three steps on an already
+  styled `Map` (north arrow, scale bar…)
+
+```python
+import geopandas as gpd
+import cartograpy as cp
+from cartograpy.mapper import make_hex_grid, aggregate_to_hex, plot_hexgrid_choropleth
+
+# --- Data: farm polygons -> points ---
+farms = gpd.read_file(
+    "data/QGIS-Training-Data/exercise_data/projected_data/farms_33S.shp"
+)[["geometry"]].copy()
+farms["surface_ha"] = farms.geometry.area / 10_000
+farms["geometry"] = farms.geometry.representative_point()
+
+# --- Hexagonal grid + aggregation ---
+grid = make_hex_grid(farms, hex_size=3000)                     # 3 km hexagons
+hexd = aggregate_to_hex(
+    farms, grid,
+    value_cols=["surface_ha"], agg_funcs={"surface_ha": "mean"},
+)
+
+# --- Plot: count per hexagon ---
+fig, ax = plot_hexgrid_choropleth(
+    hexd, "n_points",
+    cmap="magma", min_count=1,
+    edgecolor="white", linewidth=0.4,
+    colorbar_label="Exploitations par hexagone (3 km)",
+    title="Densité d'exploitations agricoles : Western Cape",
+    figsize=(9, 7),
+)
+fig.savefig("hexbin-farms.png", dpi=150, bbox_inches="tight")
+```
+
+### `Map` version (a single method)
+
+`Map.add_hexgrid()` does the generation, the aggregation and the plot in one call,
+on a map you can decorate like any other:
+
+```python
+m = cp.Map(figsize=(9, 7), basemap=False, title="", verbose=False)
+m.add_hexgrid(
+    farms, "n_points", hex_size=3000,
+    value_cols=["surface_ha"], min_count=1,
+    cmap="magma", colorbar_label="Exploitations / hexagone",
+)
+m.add_north_arrow()
+m.add_scale_bar()
+m.save("hexbin-farms-map.png", dpi=150)
+```

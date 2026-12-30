@@ -1,0 +1,60 @@
+---
+title: "OpenStreetMap: buildings, roads and points of interest"
+description: "Download OpenStreetMap data (roads, buildings, schools, shops) as a GeoDataFrame in Python, by place name, bounding box or study area, with the OSM class of cartograpy."
+---
+
+`OSM` downloads the [OpenStreetMap](https://www.openstreetmap.org/) features
+matching *tags*: `{"amenity": "school"}` for schools, `{"highway": True}` for
+all roads, and so on.
+
+| | |
+|---|---|
+| Data type | Vector: points, lines, polygons |
+| Coverage | Worldwide |
+| Authentication | None |
+| Dependency | `osm` extra: `pip install "cartograpy[osm]"` |
+| Returned object | `GeoDataFrame` in EPSG:4326 |
+
+## Download features
+
+The area can be a place name, a bounding box or a `GeoDataFrame`:
+
+```python
+from cartograpy.data import OSM
+
+osm = OSM()
+
+schools = osm.get_data("Abidjan, Côte d'Ivoire", tags={"amenity": "school"})
+
+roads = osm.get_data((-4.1, 5.2, -3.9, 5.4), tags={"highway": True},
+                     data_type="lines")
+
+shops = osm.get_data(district_gdf, tags={"shop": True}, data_type="points")
+```
+
+`data_type` filters the result by geometry: `"points"`, `"lines"`,
+`"polygons"` or `"all"` (default).
+
+## Find the right tag
+
+```python
+osm.list_tags()                        # categories: building, highway, amenity…
+osm.list_tags("amenity")               # tags of one category
+osm.search_tags("hospital")            # keyword search
+osm.get_common_tag()["restaurants"]    # {"amenity": "restaurant"}
+```
+
+`get_common_tag()` offers about twenty ready-made queries: schools, hospitals,
+pharmacies, main roads, rivers, stations…
+
+::: {.callout-tip}
+Over a large area, a very general query (all the buildings of a country, for
+example) can be slow or refused by the Overpass server. Split the area or make
+the tags more specific.
+:::
+
+## See also
+
+- [Rivers and watersheds](hydrography.qmd) for a consistent river network at continental scale
+- [Vector processing](../processing/vector.qmd) to clip, measure or aggregate the features
+- [`OSM` reference](../reference/data.qmd#osm)

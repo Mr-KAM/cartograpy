@@ -1,0 +1,183 @@
+---
+title: "Organise a project"
+description: "Structure a mapping project in Python with Project: folder layout, shared coordinate reference system, adding and validating data, manifest."
+---
+
+The `Project` class standardises a mapping working folder with a simple,
+predictable structure.
+
+## When to use Project
+
+Use `Project` if you want to:
+
+- keep input data and outputs in one place
+- quickly save layers to `data/`
+- keep a consistent structure across several notebooks or scripts
+- sort files by type automatically
+- check a dataset's integrity before sharing it (missing sidecars, unreadable
+  files)
+
+## Created structure
+
+At a minimum, `Project.init()` creates two folders:
+
+- `data/`
+- `output/`
+
+After `organize_project()`, the content of `data/` can be split into:
+
+- `data/vector/`
+- `data/raster/`
+- `data/tabular/`
+
+## Starting example
+
+```python
+from cartograpy.project import Project
+
+project = Project(
+    path="./my_project",
+    data_dir="data",
+    output_dir="output",
+    crs="EPSG:4326",
+)
+
+project.init()
+```
+
+## Add data to the project
+
+::: {.panel-tabset}
+## From an object in memory
+
+```python
+from cartograpy.data import load
+
+regions = load("../data/vector/gadm41_CIV.gpkg")
+project.add_data(regions, "geojson", filename="regions_civ")
+```
+Uses `cartograpy.data.save` internally.
+
+## From an existing file
+
+```python
+# Copies the file and its sidecars (shapefile: .shx, .dbf, .prj…)
+project.add_data("../source/gadm41_CIV.shp")
+
+# Stored directly in data/vector/
+project.add_data("../source/regions.geojson", category="vector")
+
+# Move instead of copy
+project.add_data("../source/map.shp", mode="move")
+```
+:::
+
+## Explore the project
+
+```python
+project.list_data()                      # every file, one per line
+project.list_data(type_filter="vector")  # vector files only
+
+project.list_datasets()                  # a shapefile and its sidecars = 1 entry
+
+project.infos()
+# 📋 Projet : /absolute/path/my_project
+#    🌐 CRS : EPSG:4326
+#    📁 data/   : ✅ (12 fichier(s))
+#       ├── vectoriel : 8
+#       ├── raster    : 2
+#       ├── tabulaire : 2
+#       └── autre     : 0
+#    📁 output/ : ✅ (3 fichier(s))
+```
+
+The console messages of `Project` are currently in French.
+
+## Load, rename or delete a dataset
+
+`Project` resolves a name by exact match or by base name (without extension),
+ignoring sidecars to avoid ambiguity:
+
+```python
+gdf = project.load_data("regions_civ")            # or "regions_civ.geojson"
+
+project.rename_data("regions_civ", "civ_admin")   # renames the sidecars too
+project.remove_data("civ_admin.geojson")          # deletes the file and its sidecars
+
+path = project.get_path("final_map.png", folder="output")
+```
+
+## Sort files automatically
+
+```python
+project.organize_project()
+```
+
+Looks at the extensions in `data/` and moves the files to `vector/`, `raster/`
+and `tabular/`. It also updates `project.vector_files`, `project.raster_files`
+and `project.tabular_files`.
+
+## Validate the project
+
+```python
+report = project.validate(deep=True)
+# report["valid"], report["warnings"], report["errors"]
+```
+
+With `deep=True`, it detects orphan sidecars and ambiguous base names, and
+tries to open every geospatial file to check that it can be read.
+
+## Project manifest
+
+```python
+project.save_manifest()             # writes project.json (CRS, dates, inventory)
+manifest = project.load_manifest()
+manifest["datasets"]
+```
+
+## Choose a project CRS
+
+```python
+crs_list = Project.available_crs(name_contains="WGS")
+crs_list[:3]
+
+project.set_crs("EPSG:32630")  # changes the reference, reprojects no file
+```
+
+The chosen CRS is stored as a `pyproj.CRS` object in `project.crs`.
+
+## Recommended workflow
+
+1. **Create the project folder**
+
+   `Project(...).init()`
+1. **Load or download the data**
+
+   with the classes of `cartograpy.data` (`Bound`, `OSM`, `DEM`…)
+1. **Save the useful datasets**
+
+   `project.add_data(...)`
+1. **Sort the data folder**
+
+   `project.organize_project()`
+1. **Validate before sharing**
+
+   `project.validate(deep=True)`
+1. **Make the maps and export**
+
+   `project.save_output(...)`, then `project.save_manifest()`
+
+## Current limits
+
+- automatic sorting (`organize_project`, `list_data`) relies only on file
+  extensions, not on the file content
+- only `data_dir` and `output_dir` can be customised: there are no
+  sub-categories beyond `vector/raster/tabular`
+- `set_crs()` changes the project's reference metadata; it does not reproject
+  files already in `data/`
+
+## Related pages
+
+- [First project](/project/first-project.qmd)
+- [Project reference](/reference/project.qmd)
+- [Read and write files](/data/local-files.qmd)

@@ -1,0 +1,88 @@
+---
+title: "cartograpy"
+subtitle: "Geographic data, land cover and publication-ready maps, in Python"
+description: "cartograpy is a Python package to download geographic data (boundaries, OpenStreetMap, elevation, climate, satellite imagery), process it, analyse land cover and produce publication-ready maps in a few lines."
+page-layout: full
+toc: false
+---
+
+cartograpy connects the whole path of a map in one interface: download the
+data, process it, analyse land cover and produce a map ready to publish,
+anywhere in the world. It builds on GeoPandas, Rasterio, Matplotlib and
+Cartopy, and returns their usual objects.
+
+```bash
+pip install cartograpy
+```
+
+```python
+import cartograpy as cp
+
+regions = cp.Bound().get_admin("CIV", adm=1)       # administrative boundaries
+
+m = cp.Map(figsize=(8, 8), basemap=False)
+m.add_polygons(regions, facecolor="#A8D5BA", edgecolor="#245C45")
+m.add_north_arrow()
+m.add_scale_bar()
+m.save("civ.png", dpi=300, metadata=True)          # map + provenance file
+```
+
+![The districts of Côte d'Ivoire, a map made with cartograpy](assets/civ-districts-example.png){width=60% fig-align="center"}
+
+## The cartograpy workflow
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [1. Project](project/index.qmd)
+An organised working folder, a shared coordinate reference system, a data
+manifest.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [2. Data](data/index.qmd)
+Local files, geocoding, administrative boundaries, OpenStreetMap, rivers,
+World Bank, climate, elevation, satellite imagery.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [3. Processing](processing/vector.qmd)
+Vector and raster, global land cover, change analysis and classification of
+your own images.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [4. Maps](maps/static-maps.qmd)
+Static maps with north arrow, scale bar and locator map, thematic maps,
+multi-panel layouts, web maps.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [5. Command line](cli/index.qmd)
+Create a project, download data and make a quick map from the terminal.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [6. Sources](sources/index.qmd)
+The data providers, their licences, and what needs a network connection.
+:::
+
+:::
+
+## Getting started
+
+1. [Installation](get-started/installation.qmd): Python 3.11 or later, and the
+   extras you need.
+2. [Quickstart](get-started/quickstart.qmd): a first map in fewer than ten
+   lines.
+3. [First project](project/first-project.qmd): organise your data and
+   outputs with `Project`.
+
+Browse the [Gallery](gallery/index.qmd) too: every map comes with its full
+script.
+
+## Citing cartograpy
+
+If cartograpy helps your scientific work, please cite it: see
+[Citing cartograpy](about/citing.qmd). The code is on
+[GitHub](https://github.com/Mr-KAM/cartograpy), under the MIT licence.

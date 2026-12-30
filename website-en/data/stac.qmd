@@ -1,0 +1,67 @@
+---
+title: "Satellite imagery from STAC catalogues"
+description: "Search and read Sentinel-2, Landsat and other collections from STAC catalogues (Microsoft Planetary Computer, Earth Search) in Python, without downloading whole scenes."
+---
+
+`STAC` searches images in [STAC](https://stacspec.org/) catalogues and reads
+only the bands and the area you need, without downloading the whole scene.
+
+| | |
+|---|---|
+| Data type | Raster: satellite image bands, derived products |
+| Collections | Sentinel-2, Landsat, Sentinel-1, elevation, land cover… depending on the catalogue |
+| Authentication | None for the preset catalogues |
+| Dependency | `stac` extra: `pip install "cartograpy[stac]"` |
+| Returned object | `STACResults`, then `RasterTools` |
+
+Preset catalogues: `planetary-computer` (Microsoft, default), `earth-search`
+(Element 84 on AWS), `digital-earth-africa`, `copernicus-dataspace`. The URL of
+any other STAC catalogue is accepted too.
+
+## Search images
+
+```python
+from cartograpy.data import STAC
+
+stac = STAC("planetary-computer")
+
+images = stac.search(
+    collection="sentinel-2-l2a",
+    bbox=(-5.42, 6.68, -5.13, 6.95),
+    start="2023-12-01", end="2023-12-31",
+    cloud_cover=10,
+)
+images.to_dataframe()        # one row per image: date, clouds, identifier
+```
+
+## Choose and read an image
+
+```python
+best = images.best()         # the least cloudy image
+best.assets()                # available bands
+
+rt = best.load(["red", "nir"])        # RasterTools, stacked bands
+ndvi = rt.ndvi()
+```
+
+`load()` accepts the exact band names (`"B04"`) or their common names
+(`"red"`, `"nir"`). With `mosaic=True`, several images are combined to cover
+an area larger than one scene. `crs` and `resolution` reproject on the fly.
+
+| `STACResults` method | Use |
+|---|---|
+| `to_dataframe()` | Table of the images found |
+| `best(sort_by="eo:cloud_cover")` | Best image by a criterion |
+| `filter_year(year)` | Images of one year |
+| `assets()` | Available bands |
+| `classes(band)` | Legend of a classified product (land cover, for example) |
+| `load(bands, bbox, mosaic, crs, resolution)` | Read as `RasterTools` |
+
+The image of the [Sentinel-2 classification](../processing/image-classification.qmd)
+was obtained this way.
+
+## See also
+
+- [Google Earth Engine](earth-engine.qmd) to compute server-side over long time series
+- [Raster processing](../processing/raster.qmd)
+- [`STAC` reference](../reference/data.qmd#stac-and-stacresults)

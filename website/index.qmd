@@ -78,8 +78,8 @@ Les fournisseurs de données, leurs licences, et ce qui demande une connexion.
    extras selon vos besoins.
 2. [Démarrage rapide](get-started/quickstart.qmd) : une première carte en
    moins de dix lignes.
-3. [Premier projet](project/first-project.qmd) : un projet complet, des
-   données à la carte.
+3. [Premier projet](project/first-project.qmd) : organiser ses données et
+   ses sorties avec `Project`.
 
 Parcourez aussi la [Galerie](gallery/index.qmd) : chaque carte est livrée avec
 son script complet.

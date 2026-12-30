@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/data/boundaries.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/data/boundaries.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/data/boundaries.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/data/boundaries.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/data/boundaries.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -902,7 +909,7 @@ Avertissement
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Tous les pays n’ont pas tous les niveaux disponibles dans geoBoundaries : <code>adm=-1</code> évite de deviner, ou testez avec <code>b.is_valid_adm("CIV", "ADM3")</code> avant d’appeler <code>get_admin</code>.</p>
+<p>Tous les pays n’ont pas tous les niveaux disponibles dans geoBoundaries : <code>adm=-1</code> évite de deviner, ou testez avec <code>b.is_valid_adm("CIV", "ADM3")</code> avant d’appeler <code>get_admin</code>. <code>b.available_levels("CIV")</code> liste les niveaux disponibles pour un pays.</p>
 </div>
 </div>
 </section>
@@ -981,7 +988,7 @@ Note
 <ul>
 <li><a href="../concepts/crs.html">CRS et projections</a> : pourquoi <code>get_area()</code> reprojette automatiquement</li>
 <li><a href="../processing/vector.html">Traitement vectoriel</a> : <code>clip_gdf_by_mask</code> pour découper avec plus d’options qu’un simple <code>Bound.clip</code></li>
-<li><a href="../reference/data.html">Reference data</a> : signatures complètes de <code>GeoBoundaries</code> et <code>Bound</code></li>
+<li><a href="../reference/data.html">Référence de <code>cartograpy.data</code></a> : signatures complètes de <code>GeoBoundaries</code> et <code>Bound</code></li>
 </ul>
 
 

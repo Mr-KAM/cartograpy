@@ -1,0 +1,124 @@
+---
+title: "Land cover: maps and change"
+description: "Download global land cover maps (GHLC, Esri, ESA WorldCover, ESA CCI) in Python, compute class areas and analyse change between two or three dates."
+---
+
+`LandCover` reads four global land cover maps, without an account or a key, and
+only over the requested area. Charts need the `charts` extra
+(`pip install 'cartograpy[charts]'`).
+
+## Choose the source
+
+| Need | Source |
+|---|---|
+| Cocoa, rubber, oil palm, recent change (2020–2024) | `"ghlc"` (30 m) |
+| 10 m detail, most recent year (2017–2025) | `"esri"` |
+| A detailed map of 2020 or 2021 | `"worldcover"` (10 m) |
+| Long period (1992–2020) | `"esa_cci"` (300 m) |
+
+```python
+import cartograpy as cp
+
+cp.LandCover.sources()          # years, resolution, licence, citation to use
+lc = cp.LandCover("ghlc", lang="en")
+lc.legend()                     # official classes and colours
+```
+
+## Download, measure, map
+
+```python
+yakro = [-5.45, 6.60, -5.10, 6.95]     # or "CIV", "area.gpkg", a GeoDataFrame…
+
+lc.download(yakro, 2024, path="yakro_2024.tif")   # QGIS shows the right colours
+lc.statistics(yakro, 2024, unit="ha")             # DataFrame: class, area, percent
+lc.statistics(yakro, 2024, output="pie").save("shares.png")
+lc.statistics(yakro, 2024, output="bar").save("areas.png")
+
+m = lc.plot(yakro, 2024, percent=True)            # a Map, still editable
+m.add_text("Yamoussoukro", (-5.28, 6.82))
+m.save("map.png")
+```
+
+Areas are computed from the product's pixels, using their real area on the
+ground. For a country, `resolution=300` gives an approximate value in a few
+seconds.
+
+## Group or rename classes
+
+```python
+detail = cp.LandCover("ghlc", level=2, lang="en")
+
+practical = detail.group(
+    {"Forest": list(range(13, 27)),                                  # by value
+     "Perennial crops": ["Coffee", "Cocoa", "Rubber", "Oil palm"]},  # by name
+    colors={"Forest": "#1b7837", "Perennial crops": "#a6611a"},
+    others="Other",
+)
+practical = practical.rename({"Other": "Other land cover"}).set_colors({"Other land cover": "#dddddd"})
+```
+
+`others="keep"` (default) keeps the other classes, `others="drop"` removes
+them from statistics and maps.
+
+## Compare 2 or 3 dates
+
+```python
+evo = lc.multitemporal(yakro, [2020, 2022, 2024])
+
+evo.plot("horizontal", path="three_dates.png")      # or "vertical"
+evo.plot_changes(path="changes.png")                # 2020-2022 and 2022-2024
+evo.plot_changes(focus="Forest and woodland", pairs="overall")   # losses, gains, stable
+evo.statistics(unit="ha")                           # speed and rate of change
+evo.transitions(2020, 2024)                         # transition matrix
+evo.chart("sankey").save("sankey.png")              # "bar", "line", "gain_loss", "rate"
+```
+
+### Reduce false changes
+
+A classification error at one date appears as a change. Two optional filters
+remove the most common cases, in tables, charts and maps:
+
+```python
+evo = lc.multitemporal(yakro, [2020, 2022, 2024], min_patch=0.5, temporal_filter=True)
+evo.areas().attrs["filtered"]    # corrected area
+```
+
+- `min_patch=0.5`: a change patch smaller than 0.5 ha keeps its previous class.
+- `temporal_filter=True` (3 dates): a pixel that changes and then returns to
+  its first class is considered unchanged.
+
+Group classes before the analysis: the filters compare the current classes.
+They can also erase small real changes (small cocoa plots): state their values
+when you publish figures. On maps, they apply at the displayed resolution.
+
+### Indicators
+
+With S1 and S2 the areas at the two dates and t the number of years:
+
+| Column | Formula |
+|---|---|
+| `net_change` | S2 − S1 |
+| `speed` | (S2 − S1) / t, per year |
+| `change_rate` | 100 × (S2 − S1) / S1, in % |
+| `annual_rate` | 100 × ln(S2 / S1) / t, in % per year |
+| `gain`, `loss`, `stable` | areas gained, lost and unchanged; `net_change = gain − loss` |
+
+::: {.callout-warning}
+## Before interpreting
+
+- A difference between two maps mixes real change and classification errors,
+  even after filtering. Check important changes on imagery or in the field.
+- The 2020 and 2021 versions of WorldCover come from different algorithms:
+  comparing them raises a warning.
+- Pixels without a class at one of the dates (clouds, map edge) are excluded
+  from the comparison; their area is in `evo.areas().attrs["excluded"]`.
+- Sources do not share the same definitions: do not compare one year of a
+  product with a year of another.
+:::
+
+The complete example is in `examples/land_cover.py`.
+
+## See also
+
+- [Classify a satellite image](image-classification.qmd) when no global product fits
+- [`LandCover` reference](../reference/data.qmd#landcover-and-landcoverchange)

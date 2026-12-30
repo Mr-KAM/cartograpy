@@ -1,0 +1,10 @@
+---
+title: "Changelog"
+description: "What is new, fixed or changed in each version of cartograpy."
+---
+
+This changelog reproduces the
+[CHANGELOG.md](https://github.com/Mr-KAM/cartograpy/blob/master/CHANGELOG.md)
+file of the repository.
+
+{{< include ../../CHANGELOG.md >}}

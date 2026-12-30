@@ -27,7 +27,7 @@ add_column(gdf, "densite", "population / surface_km2")
 routes_civ = clip_gdf_by_mask(routes_gdf, frontiere_civ)
 ```
 
-Détail complet de chacune : [Reference processing functions](/reference/processing-functions.qmd).
+Détail complet de chacune : [Référence des fonctions de traitement](/reference/processing-functions.qmd).
 
 ## VectorTools : l'API chaînable
 
@@ -54,7 +54,7 @@ result = (
 ::: {.callout-note}
 Quelques méthodes sortent de ce pattern et renvoient directement une valeur
 (`dict`, `DataFrame`, chemin de fichier) plutôt qu'un `VectorTools` : la liste
-exacte est dans [Reference VectorTools](/reference/vector-tools.qmd).
+exacte est dans [Référence de `VectorTools`](/reference/vector-tools.qmd).
 :::
 
 ## Par tâche
@@ -166,7 +166,7 @@ et densité · Statistiques spatiales et autocorrélation · Changement, fragmen
 et paysage · Accessibilité et modèles spatiaux · Interpolation et surfaces ·
 Reclassement, scoring et export.
 
-Liste complète des méthodes par famille : [Reference VectorTools](/reference/vector-tools.qmd).
+Liste complète des méthodes par famille : [Référence de `VectorTools`](/reference/vector-tools.qmd).
 
 ::: {.callout-warning}
 Certaines familles avancées (réseau/accessibilité, clustering, statistiques

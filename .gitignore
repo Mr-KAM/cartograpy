@@ -120,3 +120,7 @@ benchmarks/output/
 # Quarto website build
 website/_site/
 website/.quarto/
+website-en/_site/
+website-en/.quarto/
+website-en/assets/
+website-en/style.scss

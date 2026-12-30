@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/data/local-files.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/data/local-files.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/data/local-files.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/data/local-files.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/data/local-files.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -829,7 +836,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Ce guide couvre les opérations de base de <code>cartograpy.data</code> : lire, décrire, écrire et découvrir des fichiers géospatiaux, sans passer par <code>Project</code>.</p>
+<p>Cette page couvre les opérations de base de <code>cartograpy.data</code> : lire, décrire, écrire et découvrir des fichiers géospatiaux, sans passer par <code>Project</code>.</p>
 <section id="charger-un-fichier" class="level2">
 <h2 class="anchored" data-anchor-id="charger-un-fichier">Charger un fichier</h2>
 <p><code>load()</code> déduit automatiquement le type de retour depuis l’extension :</p>
@@ -849,7 +856,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Formats vectoriels supportés : <code>shp</code>, <code>geojson</code>, <code>gpkg</code>, <code>kml</code>, <code>gpx</code>, <code>csv</code>, <code>parquet</code>. Formats raster : <code>tif</code>, <code>tiff</code>.</p>
+<p>Formats lus : <code>shp</code>, <code>geojson</code>, <code>gpkg</code>, <code>kml</code>, <code>gpx</code> (renvoient un <code>GeoDataFrame</code>), <code>csv</code>, <code>parquet</code> (renvoient un <code>DataFrame</code>), <code>tif</code>, <code>tiff</code> (renvoient un raster ouvert).</p>
 </div>
 </div>
 <section id="cas-particulier-gpx" class="level3">
@@ -928,7 +935,7 @@ Avertissement
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>save()</code> refuse d’écraser un fichier existant que si vous ne passez pas <code>timestamp=True</code> : mais elle ne vérifie pas non plus l’existence préalable : contrairement à <code>Project.add_data()</code> (qui lève <code>FileExistsError</code> sans <code>overwrite=True</code>), un appel direct à <code>save()</code> écrase silencieusement. Passez par <code>Project</code> si vous voulez cette protection.</p>
+<p><code>save()</code> écrase sans prévenir un fichier qui existe déjà. Pour garder chaque version, passez <code>timestamp=True</code> : la date et l’heure sont ajoutées au nom du fichier. <code>Project.add_data()</code>, lui, lève <code>FileExistsError</code> sauf avec <code>overwrite=True</code>.</p>
 </div>
 </div>
 </section>
@@ -944,7 +951,7 @@ Avertissement
 <h2 class="anchored" data-anchor-id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><a href="../project/first-project.html">Premier projet</a> : passer par <code>Project</code> pour que chargement/sauvegarde restent relatifs à un dossier de travail plutôt qu’à des chemins en dur</li>
-<li><a href="../reference/data.html">Reference data</a> : signatures complètes</li>
+<li><a href="../reference/data.html">Référence de <code>cartograpy.data</code></a> : signatures complètes</li>
 </ul>
 
 

@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/concepts/crs.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/concepts/crs.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/concepts/crs.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/concepts/crs.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/concepts/crs.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -840,7 +847,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="pourquoi-ça-casse-silencieusement" class="level2">
 <h2 class="anchored" data-anchor-id="pourquoi-ça-casse-silencieusement">Pourquoi ça casse silencieusement</h2>
-<p>Un <code>GeoDataFrame</code> en <code>EPSG:4326</code> a des géométries en degrés. Appeler <code>.area</code> ou <code>.length</code> dessus renvoie un nombre : geopandas ne lève pas d’erreur : mais ce nombre est en degrés carrés ou en degrés, pas en m² ou en mètres. C’est le piège le plus courant.</p>
+<p>Un <code>GeoDataFrame</code> en <code>EPSG:4326</code> a des géométries en degrés. Appeler <code>.area</code> ou <code>.length</code> dessus renvoie un nombre sans erreur (geopandas émet au mieux un avertissement), mais ce nombre est en degrés carrés ou en degrés, pas en m² ou en mètres. C’est le piège le plus courant.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -851,7 +858,7 @@ Avertissement
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>cartograpy.processing.centroids()</code> émet un avertissement geopandas (<code>UserWarning: Geometry is in a geographic CRS...</code>) si vous calculez un centroïde sans reprojection préalable : le résultat reste utilisable pour un usage visuel, mais peut être imprécis pour de grands polygones (le vrai centre de masse dévie du calcul planaire near les pôles ou sur de grandes étendues est-ouest).</p>
+<p><code>cartograpy.processing.centroids()</code> émet un avertissement geopandas (<code>UserWarning: Geometry is in a geographic CRS...</code>) si vous calculez un centroïde sans reprojection préalable : le résultat reste utilisable pour un usage visuel, mais peut être imprécis pour de grands polygones (le vrai centre de masse s’écarte du calcul planaire près des pôles ou sur de grandes étendues est-ouest).</p>
 </div>
 </div>
 </section>
@@ -897,7 +904,7 @@ Astuce
 <p>Pas de CRS universel : une UTM correcte pour la Côte d’Ivoire (<code>EPSG:32630</code>) fausse les calculs pour l’Europe du Nord. Pour des comparaisons de surface à l’échelle mondiale ou multi-pays (comme le fait <code>Bound.get_area</code>), préférez une projection équivalente-surface globale telle que Mollweide (<code>ESRI:54009</code>) plutôt qu’une UTM locale.</p>
 </div>
 </div>
-<p><code>Project.available_crs(name_contains="UTM")</code> (voir <a href="../reference/project.html">Reference project</a>) permet de retrouver le code EPSG d’une zone UTM sans le chercher manuellement :</p>
+<p><code>Project.available_crs(name_contains="UTM")</code> (voir <a href="../reference/project.html">Référence de <code>Project</code></a>) permet de retrouver le code EPSG d’une zone UTM sans le chercher manuellement :</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.project <span class="im">import</span> Project</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Project.available_crs(name_contains<span class="op">=</span><span class="st">"UTM zone 30N"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>

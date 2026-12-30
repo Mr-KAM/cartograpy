@@ -1,0 +1,121 @@
+---
+title: "Coordinate reference systems and projections"
+description: "Handle coordinate reference systems and projections in Python: degrees or metres, automatic UTM reprojection, choosing a projection with cartograpy."
+---
+
+Most mapping errors (wrong areas, offsets between layers, inconsistent
+distances) come from misaligned coordinate reference systems (CRS). This page
+explains how cartograpy handles CRS and when to step in yourself.
+
+## Geographic vs projected
+
+#### Geographic CRS
+
+Coordinates in degrees (latitude/longitude), e.g. `EPSG:4326` (WGS 84). It is
+the default CRS of `Project` and of most online sources (geoBoundaries,
+OpenStreetMap, Natural Earth). Convenient for data exchange, **unsuitable for
+computing areas or distances**.
+
+#### Projected CRS
+
+Coordinates in linear units (usually metres), e.g. `EPSG:32630` (UTM zone 30N)
+or `ESRI:54009` (Mollweide, global equal-area). Needed as soon as you compute
+an area or a length, or apply a buffer with a real distance.
+
+## Why it breaks silently
+
+A `GeoDataFrame` in `EPSG:4326` has geometries in degrees. Calling `.area` or
+`.length` on it returns a number without error (geopandas at most issues a
+warning), but that number is in square degrees or degrees, not in m² or metres.
+It is the most common trap.
+
+::: {.callout-warning}
+`cartograpy.processing.centroids()` emits a geopandas warning
+(`UserWarning: Geometry is in a geographic CRS...`) if you compute a centroid
+without reprojecting first: the result remains usable for display, but can be
+inaccurate for large polygons (the true centre of mass moves away from the
+planar computation near the poles or over wide east-west extents).
+:::
+
+## How cartograpy handles it internally
+
+`Bound.get_area()` (in `cartograpy.data`) reprojects to `ESRI:54009`
+(Mollweide, a global equal-area projection) before computing the area, to
+avoid this trap:
+
+```python
+from cartograpy.data import Bound
+
+b = Bound()
+b.get_area("CIV")            # km² by default, computed in Mollweide internally
+b.get_area("CIV", unit="ha")
+```
+
+`VectorTools.buffer()`, `.area()` and `.distance_to_nearest()` reproject to the
+estimated UTM zone when the layer is in degrees (see
+[Vector processing](/processing/vector.qmd)).
+
+`clip_gdf_by_mask` and `clip_gdf_by_bbox` (in `cartograpy.processing`)
+reproject the clipping extent into the CRS of the source layer when they
+differ: you do not need to harmonise the CRS yourself before clipping:
+
+```python
+from cartograpy.processing import clip_gdf_by_mask
+
+# roads_gdf in EPSG:32630, civ_border in EPSG:4326: it still works
+roads_civ = clip_gdf_by_mask(roads_gdf, civ_border)
+```
+
+## When to reproject yourself
+
+1. **Computing areas or distances**
+
+   Reproject to a metric CRS suited to your study area before `.area`,
+   `.length` or a `buffer()` with a real distance.
+
+   ```python
+   gdf_proj = gdf.to_crs("EPSG:32630")  # UTM zone 30N, suited to West Africa
+   area_m2 = gdf_proj.geometry.area
+   ```
+1. **Overlaying vector and raster layers**
+
+   Intersections, clipping and zonal statistics assume geometries in the same
+   CRS as the raster: reproject the vector layer (or the raster, with
+   `RasterTools`) before any combined analysis.
+1. **Display**
+
+   For display only (`Map`, `WebMap`), the geographic CRS is fine: `Map`
+   handles the map projection (`ccrs.PlateCarree()`, etc.) independently of the
+   storage CRS of the data.
+
+## Choosing a projected CRS
+
+::: {.callout-tip}
+There is no universal CRS: a UTM zone correct for Côte d'Ivoire (`EPSG:32630`)
+distorts computations for Northern Europe. For area comparisons at world or
+multi-country scale (as `Bound.get_area` does), prefer a global equal-area
+projection such as Mollweide (`ESRI:54009`) rather than a local UTM zone.
+:::
+
+`Project.available_crs(name_contains="UTM")` (see the
+[Project reference](/reference/project.qmd)) finds the EPSG code of a UTM zone
+without looking it up by hand:
+
+```python
+from cartograpy.project import Project
+
+Project.available_crs(name_contains="UTM zone 30N")
+```
+
+## `Project` and the CRS
+
+`Project` carries a reference CRS (`EPSG:4326` by default), stored as a
+`pyproj.CRS` object in `project.crs`, but it does not reproject the data you
+load or save: it is project metadata, not a transformation applied in cascade.
+
+```python
+from cartograpy.project import Project
+
+project = Project(crs="EPSG:32630")
+project.set_crs("EPSG:4326")  # changes the reference, modifies no existing file
+```

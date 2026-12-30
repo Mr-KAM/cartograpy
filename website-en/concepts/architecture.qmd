@@ -1,0 +1,75 @@
+---
+title: "Package architecture"
+description: "How cartograpy is organised: data source adapters, processing tools and map composition, on top of GeoPandas, Rasterio and Cartopy."
+---
+
+The package follows a logical flow:
+
+1. acquiring or reading data
+2. preparation and transformation
+3. map rendering
+4. export and project organisation
+
+## Main modules
+
+- `data`
+- `processing`
+- `mapper`
+- `styling`
+- `project`
+
+These five names remain the only public entry points
+(`from cartograpy.data import ...`, `from cartograpy.mapper import ...`, etc.)
+and do not change when their internal implementation evolves.
+
+## Internal organisation
+
+`data`, `processing` and `mapper` are each a sub-package (a folder), not a
+single file: a split that became necessary once each one exceeded several
+thousand lines and mixed several independent responsibilities:
+
+- `cartograpy/data/`: one file per data source: `io.py` (generic reading and
+  writing), `boundaries.py` (`GeoBoundaries`, `Bound`), `geocoding.py`
+  (`Geocoder`), `osm.py` (`OSM`), `hydro.py` (`Hydro`), `dem.py` (`DEM`),
+  `worldbank.py` (`WorldBank`), `climate.py` (`Climate`, NASA POWER), `gee.py`
+  (`Gee`), `stac.py` (`STAC`, `STACResults`: STAC catalogues), `landcover.py`
+  (`LandCover`) and `landcover_change.py` (`LandCoverChange`): land cover,
+  `landcover_image.py` (`LandCoverMap`) and `roi.py` (`ROI`): image
+  classification, plus `_optional.py` and `_types.py` for internally shared
+  code.
+- `cartograpy/provenance.py`: records data provenance and writes the metadata
+  next to maps (`Map.save(metadata=True)`); `cartograpy/cli.py`: the
+  [command line](/cli/index.qmd).
+- `cartograpy/processing/`: `vector.py` (vector functions + `VectorTools`) and
+  `raster.py` (`RasterTools`).
+- `cartograpy/mapper/`: `helpers.py` (`read_image`, `plot_choropleth`),
+  `map.py` (`Map`), `map2d.py` (`Map2D`), `webmap.py` (`WebMap`: Folium,
+  lonboard and kepler.gl engines), `situation.py` (`SituationMap`),
+  `situation_chain.py` (`ChainSituationMap`), `bivariate.py` (bivariate
+  choropleths), `hexgrid.py` (hexagonal grids, through `geohexgrid`),
+  `layout.py` (`Layout`: multi-panel plates), plus `_optional_deps.py` for the
+  optional plotting dependencies (`contextily`, `matplotlib-scalebar`,
+  `matplotlib-map-utils`) shared by `Map` and `SituationMap`.
+
+`Map` (in `mapper/map.py`) deliberately remains a single large class: splitting
+it into thematic mixins is a separate piece of work, not done yet.
+
+## Messages and logging
+
+Methods that print a status (`Project.init()`, `Project.infos()`,
+`Bound.get_country()`, etc.) go through the standard `logging` module rather
+than `print()`. By default, these messages stay visible: no configuration
+needed. To silence them:
+
+```python
+import logging
+logging.getLogger("cartograpy").setLevel(logging.ERROR)
+```
+
+## Which level to use
+
+- A simple function (`load`, `centroids`, `clip_gdf_by_mask`…) for a one-off
+  operation.
+- `VectorTools` or `RasterTools` to chain several operations on a layer.
+- `Project` as soon as the work involves several datasets, scripts or outputs
+  to keep in order.

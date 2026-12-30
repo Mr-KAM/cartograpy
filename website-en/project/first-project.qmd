@@ -1,0 +1,95 @@
+---
+title: "First project"
+description: "Create a first project with Project: working folders, adding data, loading, saving, organising and validating."
+---
+
+The `Project` class creates a simple structure to store the data and map
+outputs of a project, instead of hard-coding file paths in your scripts.
+
+## Initialise a project
+
+```python
+from cartograpy.project import Project
+
+project = Project(
+    path="./my_project",
+    data_dir="data",
+    output_dir="output",
+    crs="EPSG:4326",
+)
+project.init()
+```
+
+```
+✅ Projet initialisé dans : /absolute/path/my_project
+   📁 /absolute/path/my_project/data
+   📁 /absolute/path/my_project/output
+```
+
+::: {.callout-tip}
+Equivalent shortcut for a project with the default configuration:
+`from cartograpy.project import init_project; init_project("./my_project")`.
+:::
+
+## Add data
+
+::: {.panel-tabset}
+## From an existing file
+
+```python
+# Copies the file (and the .shx/.dbf/.prj sidecars of a shapefile)
+# into data/, with the extension detected automatically
+project.add_data("../source/gadm41_CIV.shp")
+
+# Stored directly in data/vector/
+project.add_data("../source/regions.geojson", category="vector")
+```
+
+## From an object in memory
+
+```python
+project.add_data(gdf, "geojson", filename="boundaries")
+```
+:::
+
+## Explore the project
+
+```python
+project.list_data()                        # every file, one per line
+project.list_datasets()                    # a shapefile and its sidecars = 1 entry
+project.infos()                            # summary: CRS, number of files per type
+```
+
+## Load and save
+
+```python
+# Search by exact name or by base name (without extension)
+gdf = project.load_data("gadm41_CIV")
+
+# ... processing ...
+
+project.save_output(gdf, "geojson", filename="final_map")
+```
+
+## Organise and validate
+
+```python
+project.organize_project()   # sorts data/ into vector/, raster/, tabular/
+project.validate(deep=True)  # missing or orphan sidecars, actual readability
+project.save_manifest()      # writes project.json (CRS, inventory, dates)
+```
+
+## Main capabilities
+
+- create the project folders (`init()`)
+- list the available CRS (`Project.available_crs()`)
+- save data to `data/` or `output/` (`add_data()`, `save_output()`)
+- load, rename or delete a dataset by name (`load_data()`, `rename_data()`,
+  `remove_data()`)
+- sort files by family (`organize_project()`)
+- validate the project's integrity (`validate()`)
+
+## Related pages
+
+- [Project reference](/reference/project.qmd): full reference of the class
+- [Organise a project](/project/index.qmd): detailed guide

@@ -1,0 +1,559 @@
+---
+title: "Static maps"
+description: "Make publication-ready maps in Python with Map: layers, north arrow, scale bar, legend, locator map, multi-panel layouts, fonts and palettes."
+---
+
+`Map` (in `cartograpy.mapper`) handles static map production with Matplotlib
+and Cartopy: vector and raster layers, choropleths, legend, scale bar, north
+arrow, grid, export. It is the richest class of the package (70 public
+methods).
+
+```{mermaid}
+graph LR
+    A[Create a Map object]
+    B[Add layers<br><i>vector, raster, choropleth</i>]
+    C[Decorate<br><i>text, north arrow, legend, logo</i>]
+    D[Frame<br><i>set_extent, zoom_to_layer</i>]
+    E[Show / export<br><i>show, save</i>]
+
+    A --> B --> C --> D --> E
+```
+
+## Create a map
+
+```python
+from cartograpy.mapper import Map
+
+m = Map(title="Côte d'Ivoire")
+```
+
+```python
+m.set_paper("A4", orientation="landscape")   # preset paper size
+m.list_paper_formats()                       # available sizes with dimensions
+m.set_background_color("white")
+```
+
+## Add layers
+
+::: {.panel-tabset}
+### From a GeoDataFrame
+
+```python
+m.add_polygons(regions_gdf, facecolor="lightyellow", edgecolor="black")
+m.add_lines(roads_gdf, color="blue", linewidth=1.5)
+m.add_points(cities_gdf, color="red", size=40, column="population", cmap="viridis")
+```
+
+### From raw coordinates
+
+```python
+m.add_point((5.35, -4.0), label="Abidjan", color="red")
+m.add_line([(5.3, -4.0), (5.4, -3.9)], color="blue")
+m.add_polygon([(5.3, -4.0), (5.4, -4.0), (5.4, -3.9)], color="green")
+```
+
+### Raster
+
+```python
+m.add_raster(raster_path="data/elevation.tif", cmap="terrain", alpha=0.8)
+```
+
+### Web basemap
+
+```python
+m.add_basemap(source="OpenStreetMap")   # requires contextily
+```
+:::
+
+### Choropleths
+
+```python
+m.add_polygons_choropleth(regions_gdf, column_to_plot="density", cmap="YlOrRd", show_labels=True)
+m.add_points_choropleth(cities_gdf, column_to_plot="population", point_size_column="population")
+```
+
+::: {.callout-note}
+`add_polygons_cloropleth` and `add_points_cloropleth` (with the historical
+typo) still exist as deprecated aliases: prefer `add_polygons_choropleth` and
+`add_points_choropleth`. See also [Thematic maps](thematic-maps.qmd).
+:::
+
+### Borders, coastlines and natural features (Cartopy)
+
+```python
+m.add_natural_features(features=["coastline", "borders"], border_color="gray")
+```
+
+## Decorate the map
+
+```python
+m.add_title("Population density by region")
+m.add_gridlines(draw_labels=True)
+m.add_labels(regions_gdf, label_column="name", fontsize=9)
+m.add_annotation("Study area", xy=(5.35, -4.0), arrow=True)
+```
+
+### Rich text and off-map arrow
+
+```python
+# <highlighted> segments (different font), through highlight_text
+m.add_custom_text("<Abidjan>: 5.4M inhabitants", (5.35, -4.0), to="ax",
+                  highlight_textprops=[{"color": "red"}])
+
+# off-map title or subtitle, in figure coordinates (0-1)
+m.add_custom_text("Population density", (0.5, 0.92), to="fig", fontsize=20)
+
+# off-map arrow (drawarrow), to point at a feature too small to label
+m.add_fig_arrow(tail_position=(0.3, 0.7), head_position=(0.4, 0.5), radius=0.3)
+```
+
+### Logo and background image
+
+```python
+# logo at the bottom left, in figure coordinates (0-1) by default
+m.add_image("logo.png", (0.10, 0.10), zoom=0.05)
+
+# photo or illustration placed on the map (geographic coordinates)
+m.add_image("photo.jpg", (5.35, -4.0), to="ax", zoom=0.3)
+
+# background image over the map extent, without distortion (zoom > 0)
+m.add_background_image("texture.jpg", alpha=0.6, zoom=1)
+```
+
+### North arrow and scale bar
+
+```python
+m.get_north_arrows()          # lists the SVG arrows shipped with the package
+m.add_north_arrow(arrow=1, location="upper right")
+m.add_scale_bar()
+```
+
+### Legend and colour bar
+
+```python
+m.add_colorbar(cmap="viridis", vmin=0, vmax=1000, label="Population")
+
+# class legend placed in geographic coordinates,
+# rather than in an axis corner with custom_legend()
+items = [("0-10", "yellow"), ("10-50", "orange"), ("50+", "red")]
+m.add_swatch_legend(items, xy=(-5, 5))
+```
+
+## Framing
+
+```python
+m.set_extent((-8.6, 4.3, -2.5, 10.7))    # (west, south, east, north)
+m.zoom_to_layer(label="Regions")
+m.center_on_bounds(regions_gdf.total_bounds)
+```
+
+## Rendering and export
+
+```python
+m.show()
+m.save("final_map.png", dpi=300)
+```
+
+Full reference of the 70 methods of `Map`, grouped by theme:
+[`cartograpy.mapper` reference](/reference/mapper.qmd).
+
+## Multi-panel layouts (Layout)
+
+To assemble several `Map` objects into one publication plate (title, shared
+legend, source, credits, panel letters `(a)`, `(b)`…), use `Layout` rather
+than combining images by hand:
+
+```python
+from cartograpy import Layout
+
+layout = Layout("A4", orientation="landscape", template="scientific")
+layout.add_map(location_map, caption="Study area")
+layout.add_map(ndvi_map, caption="NDVI")
+layout.add_map(land_cover_map, caption="Land cover")
+layout.add_map(change_map, caption="Change 2020-2024")
+layout.add_title("Land cover monitoring")
+layout.add_legend()
+layout.add_source("Sentinel-2, ESA")
+layout.add_credits("Map: A. Kambou, 2026")
+layout.export("plate.pdf")
+```
+
+Seven ready-made templates (`template=`): `"scientific"`, `"journal"`,
+`"thesis"`, `"atlas"`, `"report"`, `"poster"`, `"minimal"`. For a single-panel
+plate, the shortcut `m.layout("scientific")` avoids creating a `Layout`
+explicitly. Full details: [Layout methods](/reference/mapper.qmd#layout-methods).
+
+## Styles, palettes and fonts
+
+`cartograpy.styling` complements `mapper` for the visual quality of outputs:
+fonts, colour palettes and colormaps, and global plot styles.
+
+### Fonts
+
+::: {.panel-tabset}
+#### Google Fonts
+
+```python
+from cartograpy.styling import google_font
+
+font = google_font("Roboto", weight="bold")
+m.add_title("Title", font=font)  # or any matplotlib `font=` parameter
+```
+
+#### Local file or URL
+
+```python
+from cartograpy.styling import local_font, path_font
+
+font = local_font("C:/Fonts/MyFont.ttf")
+font = path_font("https://github.com/.../Amaranth-Bold.ttf?raw=true")
+```
+:::
+
+```python
+from cartograpy.styling import get_fonts
+
+get_fonts(pattern="Arial")   # fonts installed on the system, filtered
+```
+
+### Colour palettes
+
+cartograpy ships 16 custom palettes (`p1`–`p16`), in addition to the standard
+seaborn and matplotlib palettes.
+
+```python
+from cartograpy.styling import get_available_palettes, show_palette
+
+palettes = get_available_palettes()
+palettes["custom"]  # ['p1', 'p2', ..., 'p16']
+
+show_palette("p9")          # preview a custom palette
+show_palette("viridis")     # preview a matplotlib colormap
+```
+
+#### Compare several palettes
+
+```python
+from cartograpy.styling import preview_multiple_palettes
+
+preview_multiple_palettes(["p1", "p9", "p12"])
+```
+
+#### Find a palette by popularity or by colour
+
+```python
+from cartograpy.styling import palettes_by_popularity, palettes_with_color
+
+palettes_by_popularity(min_likes=50_000)
+palettes_with_color("#FFD700")
+```
+
+#### Use a palette as a colormap
+
+```python
+from cartograpy.styling import to_cmap, custom_palettes
+
+cmap = to_cmap(["#4A90E2", "#17A2B8", "#1E3A8A"])         # from a list of colours
+cmaps = custom_palettes()                                  # all of p1-p16 as colormaps
+
+m.add_polygons_choropleth(regions_gdf, column_to_plot="density", cmap=cmaps["p9"])
+```
+
+::: {.callout-tip}
+A discrete palette (qualitative, categories) and a continuous palette
+(sequential, numeric values) are not chosen for the same data: use
+`to_cmap(colors, cmap_type="discrete")` for categories and `"continuous"`
+(default) for continuous values.
+:::
+
+### Global plot styles
+
+```python
+from cartograpy.styling import set_style, list_all_styles
+
+list_all_styles()               # everything available, by source
+
+set_style("ggplot")                              # matplotlib
+set_style("whitegrid", source="seaborn")          # seaborn
+set_style("cyberpunk", source="mplcyberpunk")     # mplcyberpunk
+set_style("ieee", source="scienceplots")          # SciencePlots
+```
+
+::: {.callout-warning}
+`set_style` applies globally (through `matplotlib.pyplot.style.use`): call it
+before creating your `Map` objects, not after, so that the style applies to the
+whole figure.
+:::
+
+### Style example
+
+```python
+from cartograpy.styling import set_style, google_font, to_cmap
+from cartograpy.mapper import Map
+
+set_style("whitegrid", source="seaborn")
+title_font = google_font("Roboto", weight="bold")
+
+m = Map(title="Population density")
+m.add_polygons_choropleth(
+    regions_gdf, column_to_plot="density",
+    cmap=to_cmap(["#4A5D23", "#FFF8DC", "#D2691E"]),
+)
+m.set_title("Population density", font=title_font)
+m.show()
+```
+
+## Complete example
+
+A classic editorial map (CO₂ emissions per capita in Europe, inspired by an
+example of [The Python Graph Gallery](https://python-graph-gallery.com/)),
+built entirely with `Map`, without an external plotting dependency. Each
+section below matches a block of the script and the mapping need it covers.
+
+```{mermaid}
+graph TD
+    A[1. Data<br><i>cp.load, merge, query, centroids</i>]
+    A --> B[2. Fonts & base map<br><i>google_font, add_polygons_choropleth</i>]
+    B --> C[3. Country annotations<br><i>add_custom_text to='ax'</i>]
+    B --> D[4. Luxembourg<br><i>add_fig_arrow + add_custom_text to='fig'</i>]
+    B --> E[5. Class legend<br><i>add_swatch_legend</i>]
+    B --> F[6. Title, subtitle, logo<br><i>add_custom_text to='fig' + add_image</i>]
+    C --> G[Export<br><i>m.save</i>]
+    D --> G
+    E --> G
+    F --> G
+```
+
+### 1. Data
+
+Nothing specific to cartograpy here: `cp.load()` detects the extension and
+calls `gpd.read_file` or `pd.read_csv` internally, so it works on a local path
+as well as on a direct URL. The rest (merge, `.query()`, centroids in a
+projected CRS) is standard pandas and geopandas.
+
+```python
+import pandas as pd
+import cartograpy as cp
+
+world = cp.load(
+    "https://raw.githubusercontent.com/holtzy/the-python-graph-gallery/"
+    "master/static/data/europe.geojson"
+)
+df = cp.load(
+    "https://raw.githubusercontent.com/holtzy/the-python-graph-gallery/"
+    "master/static/data/co2PerCapita.csv"
+)
+
+df["Year"] = pd.to_numeric(df["Year"], errors="coerce")
+df["Total"] = pd.to_numeric(df["Total"], errors="coerce")
+
+data = world.merge(df, how="left", left_on="name", right_on="Country")
+data = data.query(
+    'continent == "Europe" and name not in ["Russia", "Iceland"] and Year == 2021'
+)
+data = data[["name", "Total", "geometry"]].dropna(subset=["Total", "geometry"]).copy()
+
+# Centroids computed in a metric CRS (EPSG:3035) then reprojected to 4326:
+# cp.centroids() does not reproject, hence the manual computation here for
+# correct label positions despite the distortion of PlateCarree.
+proj = data.to_crs(epsg=3035)
+data["centroid"] = proj.geometry.centroid.to_crs(data.crs)
+```
+
+### 2. Fonts and base map
+
+`google_font()` downloads or loads a Google Fonts font and returns a
+`FontProperties` object, reusable wherever `Map` accepts a `font` parameter.
+`basemap=False` turns off the automatic coastlines and borders, since the
+`data` GeoDataFrame already provides every outline needed.
+
+```python
+my_cmap = "Acanthostracion_polygonius"
+font_title = cp.google_font("Bebas Neue")
+font_text = cp.google_font("Fira Sans", weight="light")
+font_bold = cp.google_font("Fira Sans", weight="medium")
+
+text_color = "black"
+background_color = "white"
+
+m = cp.Map(figsize=(10, 10), dpi=400, basemap=False, title="")
+m.set_background_color(background_color)
+m.add_polygons_choropleth(
+    data,
+    column_to_plot="Total",
+    cmap=my_cmap,
+    edge_color="black",
+    linewidth=0.5,
+    show_labels=True,
+    show_colorbar=False,
+)
+m.set_extent([-11, 40, 30, 75])
+m.hide_gridline()
+```
+
+### 3. Country annotations
+
+`add_custom_text(..., to="ax")` places text in geographic coordinates, with
+`<highlighted>` segments (here, the country name in bold through
+`highlight_textprops`). `adjustments` shifts each label to avoid overlaps on
+small countries; the text turns white below 6 t to stay readable on the dark
+shades of the palette.
+
+```python
+adjustments = {
+    "France": (10, 3), "Italy": (-2.4, 2.5), "Finland": (0, -2),
+    "Belarus": (0, -0.4), "Ireland": (0, -1), "Germany": (-0.2, 0),
+    "Poland": (0, 0.2), "Sweden": (-1.2, -2.8),
+    "United Kingdom": (1, -1.5), "Norway": (-4, -5.5),
+}
+countries_to_annotate = [
+    "France", "Italy", "Romania", "Poland", "Finland", "Ukraine",
+    "Spain", "Germany", "Sweden", "United Kingdom", "Belarus", "Norway",
+]
+
+data_by_country = data.set_index("name")
+
+for country in countries_to_annotate:
+    if country not in data_by_country.index:
+        continue
+    row = data_by_country.loc[country]
+    dx, dy = adjustments.get(country, (0, 0))
+    x, y = row["centroid"].x + dx, row["centroid"].y + dy
+    rate = row["Total"]
+    label = "UK" if country == "United Kingdom" else country
+
+    m.add_custom_text(
+        f"<{label.upper()}>: {rate:.2f}", (x, y), to="ax",
+        fontsize=9, color="white" if rate < 6 else text_color,
+        ha="center", va="center",
+        highlight_textprops=[{"font": font_bold}],
+    )
+```
+
+### 4. Special case: Luxembourg
+
+Too small to hold a label on its polygon: `add_fig_arrow()` (an arrow in
+figure coordinates 0-1, independent of the map zoom) combined with
+`add_custom_text(..., to="fig")` puts the label beside the map, with an arrow
+pointing at the country.
+
+```python
+lux = data[data["name"] == "Luxembourg"]
+if not lux.empty:
+    lux_value = lux.iloc[0]["Total"]
+
+    # figure position of the arrow computed from the country centroid
+    # (transData -> transFigure) rather than a fixed value: it stays correct
+    # if the extent or the figure size changes
+    m.fig.canvas.draw()
+    lux_point = lux.iloc[0]["centroid"]
+    head_x, head_y = m.ax.transData.transform((lux_point.x, lux_point.y))
+    head_position = tuple(m.fig.transFigure.inverted().transform((head_x, head_y)))
+
+    m.add_fig_arrow(
+        tail_position=(0.32, 0.70),
+        head_position=(head_position[0] - 0.01, head_position[1] + 0.01),
+        radius=0.3,
+        width=0.5, head_width=4, head_length=8, color="black",
+    )
+    m.add_custom_text(
+        f"<LUXEMBOURG>: {lux_value:.2f}", (0.32, 0.71), to="fig",
+        highlight_textprops=[{"font": font_bold}],
+        color=text_color, fontsize=9, font=font_text,
+        ha="center", va="center",
+    )
+```
+
+### 5. Class legend
+
+A legend with manual bins (rather than a continuous colour bar):
+`add_swatch_legend()` draws one colour rectangle per class at a given
+geographic position, with the exact label you want (`"0-2 t"`, etc.): more
+control than an automatic mapclassify scheme, with no extra dependency.
+
+```python
+value_ranges = [0, 2, 4, 6, 8, 10, 12, 15]
+labels = ["0-2 t", "2-4 t", "4-6 t", "6-8 t", "8-10 t", "10-12 t", "12+ t"]
+cmap_obj = cp.load_cmap(my_cmap)
+
+items = [
+    (lab, cmap_obj((value_ranges[i] + value_ranges[i + 1]) / 2 / value_ranges[-1]))
+    for i, lab in enumerate(labels)
+]
+m.add_swatch_legend(
+    items, xy=(35, 70),
+    rect_width=2, rect_height=1.5, y_step=1.5,
+    fontsize=9, color=text_color,
+    edge_color="black", linewidth=0.6,
+    font=font_text,
+)
+```
+
+### 6. Title, subtitle and logo
+
+Three figure-relative text blocks for the title, the source and the
+signature, plus the package logo as a watermark with `add_image()`
+(`to="fig"` by default): every off-map element is placed independently of the
+map's zoom and extent.
+
+```python
+m.add_custom_text(
+    "CO₂ emissions per capita in Europe (2021)", (0.5, 0.87), to="fig",
+    color=text_color, fontsize=25, font=font_title,
+    ha="center", va="top",
+)
+m.add_custom_text(
+    "<Unit>: tonnes | <Source>: zenodo.org", (0.5, 0.2), to="fig",
+    color=text_color, fontsize=12, font=font_text,
+    ha="center", va="top",
+    highlight_textprops=[{"font": font_bold}, {"font": font_bold}],
+)
+m.add_custom_text(
+    "<By>: Anicet Cyrille KAMBOU", (0.48, 0.15), to="fig",
+    color=text_color, fontsize=9, font=font_text,
+    ha="center", va="center",
+    highlight_textprops=[{"font": font_bold}],
+)
+
+m.add_image("logo.png", (0.44, 0.14), zoom=0.035)
+
+# EXPORT
+m.save("web-map-with-custom-legend.png", dpi=600)
+```
+
+### Result
+
+![](/assets/co2-europe-example.png)
+
+## Variants
+
+#### [Map2D](/reference/mapper.qmd)
+
+Inherits from `Map`, without a map projection (plain matplotlib axes): for
+diagrams or plans where a geographic projection is not needed.
+
+#### [SituationMap](/reference/mapper.qmd)
+
+Main map plus a locator inset showing where the study area lies in a wider
+context.
+
+#### [plot_choropleth()](/reference/mapper.qmd)
+
+Standalone function for a quick choropleth, without a `Map` instance.
+
+```python
+from cartograpy.mapper import SituationMap
+
+sm = SituationMap(title="Côte d'Ivoire")
+sm.add_main_layer(regions_gdf, facecolor="khaki")
+sm.set_inset_box_from_gdf(regions_gdf)
+sm.show()
+```
+
+## Going further
+
+- [Thematic maps](/maps/thematic-maps.qmd): choropleth, bivariate map,
+  hexagonal grid
+- [Web maps](/maps/web-maps.qmd): the interactive equivalent with `WebMap`
+- [`cartograpy.mapper` reference](/reference/mapper.qmd) and
+  [`cartograpy.styling` reference](/reference/styling.qmd)

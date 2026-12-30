@@ -1,0 +1,153 @@
+---
+title: "Raster processing"
+description: "Process rasters in Python with RasterTools: reprojection, clipping, spectral indices, zonal statistics, terrain, change detection and export."
+---
+
+`RasterTools` (in `cartograpy.processing`) wraps a raster and exposes 82
+chainable methods: validation, spatial harmonisation, index computation,
+terrain and hydrology, classification, change detection and export.
+
+## Create an instance
+
+```python
+from cartograpy.processing import RasterTools
+
+rt = RasterTools("data/elevation.tif")        # from a file
+rt = RasterTools((array, profile))            # from an ndarray + rasterio profile
+rt = RasterTools("sentinel.tif", lazy=True)   # large raster: pixels loaded on demand
+```
+
+::: {.callout-note}
+As with `VectorTools`, each transformation method returns a **new** instance:
+the original raster is never modified, and calls are chained.
+:::
+
+::: {.callout-note collapse="true"}
+## Large raster: clip without loading it all (`lazy=True`)
+
+```python
+rt = RasterTools("sentinel.tif", lazy=True)     # reads the metadata only
+study_area = rt.clip_raster(aoi_gdf)             # reads only the useful window
+ndvi = study_area.ndvi()
+```
+
+`clip_raster()`, `mask_raster()` and `crop_raster()` read directly from the
+file through a rasterio window: on a Sentinel scene of several hundred MB,
+only the area of interest is actually loaded into memory.
+:::
+
+## By task
+
+::: {.callout-note collapse="true"}
+## Inspect and validate before processing
+
+```python
+rt.get_raster_info()          # driver, dtype, size, CRS, resolution, extent
+rt.validate_raster()          # True/False
+rt.check_nodata()             # % of NoData pixels
+rt.check_alignment(other_rt)  # compatible with another raster?
+```
+:::
+::: {.callout-note collapse="true"}
+## Harmonise CRS, resolution and grid
+
+```python
+result = (
+    rt.reproject_raster("EPSG:32630")
+      .resample_raster(10)          # 10 m
+      .align_rasters(reference_raster)
+)
+result.export_geotiff("harmonised.tif")
+```
+:::
+::: {.callout-note collapse="true"}
+## Clip to a study area
+
+```python
+from cartograpy.data import Bound
+
+civ = Bound().get_admin("CIV", adm=0)
+rt_civ = rt.clip_raster(civ, crop=True)
+```
+:::
+::: {.callout-note collapse="true"}
+## Compute a spectral index
+
+```python
+ndvi = rt.ndvi(red_band=2, nir_band=3)
+ndvi.export_geotiff("ndvi.tif")
+
+# or a free expression
+index = rt.raster_calculator("(B4 - B3) / (B4 + B3)")
+```
+:::
+::: {.callout-note collapse="true"}
+## Zonal statistics by region
+
+```python
+stats = rt.zonal_statistics(regions_gdf, stats=["mean", "min", "max"])
+```
+:::
+::: {.callout-note collapse="true"}
+## Terrain analysis from an elevation model
+
+```python
+slope = rt.compute_slope(degrees=True)
+hillshade = rt.compute_hillshade(azimuth=315, altitude=45)
+tri = rt.compute_tri()   # terrain ruggedness
+```
+:::
+::: {.callout-note collapse="true"}
+## Classification
+
+```python
+# unsupervised (requires scikit-learn)
+classes = rt.unsupervised_classification(n_classes=5, method="kmeans")
+
+# supervised
+clf = rt.train_classifier(samples_gdf, label_column="class", method="random_forest")
+class_map = rt.predict_raster_classes(clf)
+rt.accuracy_assessment(class_map, test_samples, label_column="class")
+```
+:::
+::: {.callout-note collapse="true"}
+## Change detection
+
+```python
+diff = rt_2024.change_detection(rt_2020)
+trend = rt.time_series_analysis([rt_2021, rt_2022, rt_2023], stat="trend")
+```
+:::
+::: {.callout-note collapse="true"}
+## Vectorise and export
+
+```python
+polygons = class_map.polygonize_raster()
+rt.export_cog("result_cog.tif")             # Cloud Optimized GeoTIFF
+rt.export_png_map("preview.png", colormap="viridis")
+```
+:::
+
+## All method families
+
+Initialisation and introspection · Validation and quality control · Spatial
+harmonisation · Clipping, cropping and masking · Cleaning and normalisation ·
+Raster calculation and spectral indices · Statistics and focal operations ·
+Terrain, hydrology and classification · Change detection · Multi-criteria
+analysis · Vectorisation and export.
+
+Full list of methods by family: [RasterTools reference](/reference/raster-tools.qmd).
+
+::: {.callout-warning}
+`unsupervised_classification`, `supervised_classification`, `train_classifier`
+and `predict_raster_classes` require `scikit-learn`
+(`pip install 'cartograpy[classification]'`). For a complete map (validation,
+legend, statistics), see [Classify a satellite image](image-classification.qmd).
+:::
+
+## Going further
+
+- [Coordinate reference systems](/concepts/crs.qmd): why harmonise CRS and
+  resolution before any combined analysis
+- [RasterTools reference](/reference/raster-tools.qmd): full reference of the
+  82 methods

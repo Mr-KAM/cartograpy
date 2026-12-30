@@ -329,5 +329,5 @@ project.infos()
 
 ## Voir aussi
 
-- `Guides > Organisation de projet`
-- `Prise en main > Premier projet`
+- [Organiser un projet](/project/index.qmd)
+- [Premier projet](/project/first-project.qmd)

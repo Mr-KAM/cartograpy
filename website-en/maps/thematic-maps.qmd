@@ -1,0 +1,88 @@
+---
+title: "Thematic maps: choropleth, bivariate, hexagonal grid"
+description: "Make a choropleth map, a bivariate map or a hexagonal grid map in Python with cartograpy, with suitable legend, classes and palettes."
+---
+
+A thematic map shows a value per area or per place. cartograpy offers three
+families. Each one exists as a method of [`Map`](static-maps.qmd), to benefit
+from all the map furniture (north arrow, scale bar, titles), and as a
+standalone function for a quick plot.
+
+| Map | When to use it | `Map` method | Standalone function |
+|---|---|---|---|
+| Choropleth | One variable per area (density, rate, share) | `add_polygons_choropleth()` | `plot_choropleth()` |
+| Proportional symbols | One or two variables per point | `add_points_choropleth()` | |
+| Bivariate | Cross two variables per area | `add_bivariate()` | `plot_bivariate_choropleth()` |
+| Hexagonal grid | Many points, whose density you want | `add_hexgrid()` | `plot_hexgrid_choropleth()` |
+
+## Choropleth
+
+```python
+import cartograpy as cp
+
+regions = cp.load("regions.geojson")
+
+m = cp.Map(figsize=(8, 8), basemap=False)
+m.add_polygons_choropleth(regions, "density", label_column="name",
+                          cmap="YlOrRd", title="Inhabitants per km²")
+m.add_north_arrow()
+m.add_scale_bar()
+m.save("density.png", dpi=300)
+```
+
+Map relative values (density, percentage) rather than raw counts: otherwise a
+large region looks more important than it is. For points,
+`add_points_choropleth()` colours each point and can vary its size with a
+second column (`point_size_column`).
+
+Examples: [Population density in Côte d'Ivoire](../gallery/cote-divoire-densite.qmd),
+[CO₂ emissions in Europe](../gallery/co2-europe-emissions.qmd).
+
+## Bivariate map
+
+A bivariate map crosses two variables, each cut into classes (3 by default);
+the legend is a grid of colours.
+
+```python
+m = cp.Map(figsize=(9, 9), basemap=False)
+m.add_bivariate(
+    regions, "density", "life_expectancy",
+    var1_label="Density (inh./km²)", var2_label="Life expectancy (years)",
+    palette="teal_orange", n_classes=3,
+)
+m.save("bivariate.png", dpi=300)
+
+m.last_bivariate[["name", "bi_class"]]   # class of each area, for example "3-1"
+```
+
+Available palettes: `cp.list_bivariate_palettes()` (`blue_pink`,
+`teal_orange`, `green_purple`). Classes use quantiles by default;
+`classify_variable()` gives the same classes outside a map.
+
+Example: [Bivariate choropleth of Côte d'Ivoire](../gallery/bivariate-civ.qmd).
+
+## Hexagonal grid
+
+When points are too many to be readable, they are counted in hexagons of equal
+size. The data must be in a projected CRS, because the hexagon size is
+expressed in its unit (metres, usually).
+
+```python
+m = cp.Map(figsize=(9, 7), basemap=False)
+m.add_hexgrid(farms, "n_points", hex_size=3000,     # 3 km hexagons
+              min_count=1, cmap="magma",
+              colorbar_label="Farms per hexagon")
+m.save("hexagons.png", dpi=300)
+```
+
+`add_hexgrid()` chains three functions that can also be called one by one:
+`make_hex_grid()` creates the grid, `aggregate_to_hex()` counts the points and
+aggregates other columns (mean, sum…), `plot_hexgrid_choropleth()` draws the
+result.
+
+Example: [Farm density on a hexagonal grid](../gallery/hexbin-farm-density.qmd).
+
+## See also
+
+- [Static maps](static-maps.qmd), section "Styles, palettes and fonts", to choose colours
+- [`cartograpy.mapper` reference](../reference/mapper.qmd)

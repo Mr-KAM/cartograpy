@@ -124,6 +124,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/processing/vector.html">
+<link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/processing/vector.html">
+<link rel="alternate" hreflang="en" href="https://mr-kam.github.io/cartograpy/en/processing/vector.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-kam.github.io/cartograpy/processing/vector.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -331,6 +334,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mr-kam.github.io/cartograpy/en/processing/vector.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -839,7 +846,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>add_column(gdf, <span class="st">"densite"</span>, <span class="st">"population / surface_km2"</span>)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>routes_civ <span class="op">=</span> clip_gdf_by_mask(routes_gdf, frontiere_civ)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Détail complet de chacune : <a href="../reference/processing-functions.html">Reference processing functions</a>.</p>
+<p>Détail complet de chacune : <a href="../reference/processing-functions.html">Référence des fonctions de traitement</a>.</p>
 </section>
 <section id="vectortools-lapi-chaînable" class="level2">
 <h2 class="anchored" data-anchor-id="vectortools-lapi-chaînable">VectorTools : l’API chaînable</h2>
@@ -867,7 +874,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Quelques méthodes sortent de ce pattern et renvoient directement une valeur (<code>dict</code>, <code>DataFrame</code>, chemin de fichier) plutôt qu’un <code>VectorTools</code> : la liste exacte est dans <a href="../reference/vector-tools.html">Reference VectorTools</a>.</p>
+<p>Quelques méthodes sortent de ce pattern et renvoient directement une valeur (<code>dict</code>, <code>DataFrame</code>, chemin de fichier) plutôt qu’un <code>VectorTools</code> : la liste exacte est dans <a href="../reference/vector-tools.html">Référence de <code>VectorTools</code></a>.</p>
 </div>
 </div>
 </section>
@@ -1041,7 +1048,7 @@ Note
 <section id="toutes-les-familles-de-méthodes" class="level2">
 <h2 class="anchored" data-anchor-id="toutes-les-familles-de-méthodes">Toutes les familles de méthodes</h2>
 <p>Qualité et validation géométrique · Projection et schéma attributaire · Sélection, filtrage et découpage · Transformations géométriques · Mesures et indicateurs · Analyse topologique · Overlay, jointures et agrégation spatiale · Proximité, réseau et densité · Statistiques spatiales et autocorrélation · Changement, fragmentation et paysage · Accessibilité et modèles spatiaux · Interpolation et surfaces · Reclassement, scoring et export.</p>
-<p>Liste complète des méthodes par famille : <a href="../reference/vector-tools.html">Reference VectorTools</a>.</p>
+<p>Liste complète des méthodes par famille : <a href="../reference/vector-tools.html">Référence de <code>VectorTools</code></a>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

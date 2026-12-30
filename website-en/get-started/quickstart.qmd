@@ -1,0 +1,82 @@
+---
+title: "Quickstart"
+description: "A first map in Python in fewer than ten lines with cartograpy: download administrative boundaries, map them and export the map."
+---
+
+cartograpy is organised around a few simple building blocks:
+
+- [`data`](/reference/data.qmd) to load or download data
+- [`processing`](/reference/vector-tools.qmd) to transform layers
+- [`mapper`](/reference/mapper.qmd) to create static or web maps
+- [`styling`](/reference/styling.qmd) for palettes and fonts
+- [`project`](/reference/project.qmd) to organise a mapping project
+
+## Minimal example
+
+A static map of a country, without downloading any file yourself:
+
+```python
+from cartograpy.data import Bound
+from cartograpy.mapper import Map
+
+bound = Bound()
+civ = bound.get_admin("CIV", adm=0)  # national boundaries, from geoBoundaries
+
+m = Map(title="Côte d'Ivoire")
+m.add_polygons(civ, facecolor="lightyellow", edgecolor="black")
+m.add_north_arrow()
+m.add_scale_bar()
+m.show()
+```
+
+::: {.callout-note}
+`"CIV"` is an ISO3 code: any country works the same way
+(`bound.get_admin("SEN", adm=0)`, `bound.get_admin("France", adm=1)`…). See
+[Administrative boundaries](/data/boundaries.qmd).
+:::
+
+## A slightly fuller example
+
+Load local data, clip it, colour it by a column, export:
+
+```python
+from cartograpy.data import load
+from cartograpy.processing import clip_gdf_by_mask
+from cartograpy.mapper import Map
+from cartograpy.data import Bound
+
+# 1. Load a local layer
+regions = load("data/regions.geojson")
+
+# 2. Clip it to an extent
+civ = Bound().get_admin("CIV", adm=0)
+regions_civ = clip_gdf_by_mask(regions, civ)
+
+# 3. Map it as a choropleth
+m = Map(title="Population density")
+m.add_polygons_choropleth(regions_civ, column_to_plot="density", cmap="viridis")
+m.add_north_arrow()
+m.add_scale_bar()
+
+# 4. Export
+m.save("density_map.png", dpi=300)
+```
+
+## Next steps
+
+1. **Set up a project**
+
+   [First project](/project/first-project.qmd): organise `data/` and
+   `output/` with `Project` instead of hard-coded paths.
+1. **Load your own data**
+
+   [Read and write files](/data/local-files.qmd): all supported formats
+   (`shp`, `geojson`, `gpkg`, `kml`, `gpx`, `csv`, `parquet`, `tif`).
+1. **Make a first static map**
+
+   [Static maps](/maps/static-maps.qmd): layers, legend, scale bar, north
+   arrow, export.
+1. **Explore the vector and raster tools**
+
+   [Vector processing](/processing/vector.qmd) and
+   [Raster processing](/processing/raster.qmd).

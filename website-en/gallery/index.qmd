@@ -1,0 +1,16 @@
+---
+title: "Map gallery"
+description: "Maps made in Python with cartograpy: choropleths, bivariate map, relief, hexagonal grid, reference map, each with its full script."
+listing:
+  contents: .
+  type: grid
+  grid-columns: 2
+  image-height: "240px"
+  fields: [image, title, description]
+  sort: "title"
+page-layout: full
+---
+
+A selection of maps made with `cartograpy`. Each map below leads to a
+dedicated page with the full code and the explanations to reproduce it. The
+text in the maps themselves is in French, as in the original figures.

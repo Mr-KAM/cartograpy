@@ -1,0 +1,52 @@
+---
+title: "Elevation: SRTM digital elevation model"
+description: "Download a 30 m SRTM digital elevation model for any area in Python, without a key, then compute hillshade, slope and aspect with the DEM class of cartograpy."
+---
+
+`DEM` downloads the SRTM elevation tiles (about 30 m) covering an extent,
+mosaics them and clips the mosaic to the requested extent. The tiles come from
+a public mirror on AWS.
+
+| | |
+|---|---|
+| Data type | Raster: elevation in metres |
+| Resolution | ~30 m |
+| Coverage | Between 60° N and 56° S |
+| Authentication | None |
+| Returned object | Path of the created GeoTIFF file |
+
+## Download the elevation of an area
+
+```python
+from cartograpy.data import DEM
+
+dem = DEM()
+path = dem.download(bbox=(-8.6, 4.3, -2.5, 10.7), out_tif="civ_srtm.tif")
+```
+
+`bbox` is `(west, south, east, north)` or a `GeoDataFrame`, whose extent is
+then used. An extent crossing the antimeridian is split automatically. The
+download is parallel (`max_workers=4`). If it fails, `DEMDownloadError` is
+raised.
+
+## Derive the terrain
+
+Static methods work directly on the file:
+
+```python
+DEM.info("civ_srtm.tif")                       # CRS, resolution, extent, statistics
+hillshade = DEM.hillshade("civ_srtm.tif")      # hillshade (azimuth 315°, altitude 45°)
+slope = DEM.slope("civ_srtm.tif", degrees=True)
+aspect = DEM.aspect("civ_srtm.tif")
+DEM.plot("civ_srtm.tif")                       # quick preview with hillshade
+DEM.reproject("civ_srtm.tif", "civ_utm.tif", dst_crs="EPSG:32630")
+```
+
+For further analysis (clipping to a boundary, zonal statistics,
+reclassification), load the file into [`RasterTools`](../processing/raster.qmd).
+
+The gallery shows a complete map: [Relief of the Man region](../gallery/relief-man-tonkpi.qmd).
+
+## See also
+
+- [`DEM` reference](../reference/data.qmd#dem)

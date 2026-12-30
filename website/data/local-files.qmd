@@ -5,7 +5,7 @@ title: "Lire et écrire des fichiers"
 description: "Lire et écrire des fichiers Shapefile, GeoJSON, GeoPackage, KML, GPX, CSV, Parquet et GeoTIFF en Python avec load, save, describe et list_geofiles."
 ---
 
-Ce guide couvre les opérations de base de `cartograpy.data` : lire, décrire, écrire
+Cette page couvre les opérations de base de `cartograpy.data` : lire, décrire, écrire
 et découvrir des fichiers géospatiaux, sans passer par `Project`.
 
 ## Charger un fichier
@@ -22,8 +22,9 @@ raster = load("data/elevation.tif")      # rasterio.io.DatasetReader
 ```
 
 ::: {.callout-note}
-Formats vectoriels supportés : `shp`, `geojson`, `gpkg`, `kml`, `gpx`, `csv`,
-`parquet`. Formats raster : `tif`, `tiff`.
+Formats lus : `shp`, `geojson`, `gpkg`, `kml`, `gpx` (renvoient un
+`GeoDataFrame`), `csv`, `parquet` (renvoient un `DataFrame`), `tif`, `tiff`
+(renvoient un raster ouvert).
 :::
 
 ### Cas particulier : GPX
@@ -114,11 +115,10 @@ save(
 :::
 
 ::: {.callout-warning}
-`save()` refuse d'écraser un fichier existant que si vous ne passez pas
-`timestamp=True` : mais elle ne vérifie pas non plus l'existence préalable :
-contrairement à `Project.add_data()` (qui lève `FileExistsError` sans
-`overwrite=True`), un appel direct à `save()` écrase silencieusement. Passez par
-`Project` si vous voulez cette protection.
+`save()` écrase sans prévenir un fichier qui existe déjà. Pour garder chaque
+version, passez `timestamp=True` : la date et l'heure sont ajoutées au nom du
+fichier. `Project.add_data()`, lui, lève `FileExistsError` sauf avec
+`overwrite=True`.
 :::
 
 ## Découvrir des fichiers géospatiaux dans un dossier
@@ -139,4 +139,4 @@ géospatiale reconnue (`.shp`, `.geojson`, `.gpkg`, `.kml`, `.csv`, `.parquet`,
 - [Premier projet](/project/first-project.qmd) : passer par `Project` pour que
   chargement/sauvegarde restent relatifs à un dossier de travail plutôt qu'à des
   chemins en dur
-- [Reference data](/reference/data.qmd) : signatures complètes
+- [Référence de `cartograpy.data`](/reference/data.qmd) : signatures complètes

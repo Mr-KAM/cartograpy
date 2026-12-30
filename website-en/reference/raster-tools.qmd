@@ -1,0 +1,507 @@
+---
+title: "Reference: RasterTools"
+description: "Every method of the RasterTools class, by family."
+---
+
+`RasterTools` wraps a raster (through rasterio) and provides chainable methods
+for preprocessing, analysis and export. Each method that transforms the data
+returns a **new** `RasterTools` instance (the original raster is not
+modified), so calls can be chained.
+
+```python
+from cartograpy.processing import RasterTools
+
+# From a file
+rt = RasterTools("path/to/raster.tif")
+
+# From a tuple (ndarray, rasterio profile)
+rt = RasterTools((data, profile))
+
+rt2 = (rt
+    .reproject_raster("EPSG:32630")
+    .resample_raster(10)
+    .clip_raster(geodf))
+rt2.export_geotiff("result.tif")
+```
+
+::: {.callout-note}
+82 public methods, grouped below by family. Each entry shows the signature and
+a one-line summary: see the method's docstring in
+`cartograpy/processing/raster.py` for the parameter details.
+:::
+
+::: {.callout-tip}
+## `lazy=True`: avoid loading a large raster into memory
+
+By default, `RasterTools(path)` reads the whole raster immediately
+(`src.read()`). With `lazy=True`, only the metadata (`profile`) is read at
+construction; pixels are loaded on the first access to `.data`.
+
+`clip_raster()` (and therefore `mask_raster()` and `crop_raster()`) reads
+directly from the source file through a rasterio window rather than
+materialising `.data` first: clipping a large raster to a small area of
+interest **never** loads the full raster into memory.
+
+```python
+rt = RasterTools("sentinel.tif", lazy=True)
+study_area = rt.clip_raster(aoi_gdf)   # rt.data is never loaded
+ndvi = study_area.ndvi()               # works on the small clip
+```
+
+`repr(rt)` shows whether the pixels are loaded (`data=loaded` or
+`data=not loaded (lazy)`) without forcing the read.
+:::
+
+::: {.callout-note collapse="true"}
+## Initialisation and introspection
+
+```python
+get_raster_info()
+```
+Returns the essential raster metadata (driver, dtype, size, CRS, transform, nodata, resolution, extent).
+:::
+
+::: {.callout-note collapse="true"}
+## Validation and quality control
+
+```python
+check_raster_metadata()
+```
+Checks the critical metadata and reports anomalies (missing CRS, undefined nodata, non-square pixels, empty raster).
+
+```python
+validate_raster()
+```
+Returns `True` if the raster has no critical problem (based on `check_raster_metadata`).
+
+```python
+check_nodata()
+```
+Analyses the NoData values of the raster (number of pixels concerned, percentage).
+
+```python
+check_band_count()
+```
+Returns the number of bands.
+
+```python
+check_resolution()
+```
+Returns the resolution `(pixel_x, pixel_y)`.
+
+```python
+check_alignment(other)
+```
+Checks compatibility (CRS, resolution, grid alignment) with another raster.
+:::
+
+::: {.callout-note collapse="true"}
+## Spatial harmonisation
+
+```python
+set_crs(crs)
+```
+Assigns a CRS to the raster without reprojecting the data.
+
+```python
+reproject_raster(target_crs, resampling="nearest")
+```
+Reprojects the raster to another CRS.
+
+```python
+resample_raster(target_resolution, resampling="nearest")
+```
+Resamples the raster to a target resolution (in the CRS units).
+
+```python
+align_rasters(reference)
+```
+Aligns this raster to the grid (CRS, resolution, origin) of a reference raster.
+
+```python
+snap_raster_grid(reference)
+```
+Alias of `align_rasters`.
+
+```python
+band_stacking(others)
+```
+Stacks the bands of several rasters (same grid) into a single multi-band raster.
+
+```python
+mosaic_rasters(others, method="first")
+```
+Mosaics several rasters (`method`: `'first'`, `'last'`, `'min'`, `'max'`, `'mean'`).
+:::
+
+::: {.callout-note collapse="true"}
+## Clipping, cropping and masking
+
+```python
+clip_raster(geodf, crop=True, all_touched=False)
+```
+Clips the raster to a `GeoDataFrame` or a shapely geometry.
+
+```python
+crop_raster(bbox)
+```
+Crops the raster to an extent `(xmin, ymin, xmax, ymax)`.
+
+```python
+mask_raster(geodf, invert=False)
+```
+Masks (sets to NoData) the pixels outside the `GeoDataFrame`, without cropping the extent.
+
+```python
+extract_by_extent(bbox)
+```
+Alias of `crop_raster`.
+:::
+
+::: {.callout-note collapse="true"}
+## Cleaning and normalisation
+
+```python
+replace_nodata(old_nodata, new_nodata)
+```
+Replaces one NoData value with another.
+
+```python
+fill_nodata(max_search_distance=100, smoothing_iterations=0)
+```
+Interpolates NoData pixels from neighbouring valid pixels.
+
+```python
+scale_raster_values(factor=1.0, offset=0.0)
+```
+Applies a linear transformation `pixel = pixel * factor + offset`.
+
+```python
+convert_dtype(target_dtype)
+```
+Converts the data type of the raster.
+
+```python
+normalize_raster(band_index=None, vmin=0.0, vmax=1.0)
+```
+Normalises the values of one or all bands between `vmin` and `vmax` (min-max scaling).
+
+```python
+cloud_masking(cloud_band_index, cloud_values, replace_with=None)
+```
+Masks cloudy pixels from a quality (QA) mask band.
+
+```python
+shadow_masking(nir_band, threshold=0.1, replace_with=None)
+```
+Masks shadows with a threshold on the near-infrared band.
+
+```python
+band_selection(band_indices)
+```
+Selects a subset of bands.
+
+```python
+remove_small_patches(min_size, band_index=0, connectivity=1)
+```
+Removes connected patches smaller than `min_size` pixels.
+
+```python
+majority_filter(size=3, band_index=0)
+```
+Majority filter: replaces each pixel with the most frequent value in its neighbourhood.
+
+```python
+sieve_raster(threshold, band_index=0, connectivity=4)
+```
+Sieve filter (`rasterio.features.sieve`): removes pixel groups below `threshold`.
+
+```python
+smooth_classes(size=3, band_index=0)
+```
+Alias of `majority_filter`, to smooth a classification.
+:::
+
+::: {.callout-note collapse="true"}
+## Raster calculation and spectral indices
+
+```python
+raster_calculator(expression, band_vars=None)
+```
+Applies a free NumPy expression to the bands (e.g. `"(B4 - B3) / (B4 + B3)"`).
+
+```python
+apply_formula(expression, band_vars=None)
+```
+Alias of `raster_calculator`.
+
+```python
+band_math(expression, band_vars=None)
+```
+Alias of `raster_calculator`.
+
+```python
+ndvi(red_band=0, nir_band=1)
+```
+Computes the NDVI `(NIR - Red) / (NIR + Red)`.
+
+```python
+ndwi(green_band=0, nir_band=1)
+```
+Computes the NDWI `(Green - NIR) / (Green + NIR)`.
+
+```python
+ndbi(swir_band=0, nir_band=1)
+```
+Computes the NDBI `(SWIR - NIR) / (SWIR + NIR)`.
+
+```python
+spectral_index(band_a, band_b)
+```
+Generic normalised spectral index `(A - B) / (A + B)`.
+
+```python
+reclassify_raster(rules, band_index=0)
+```
+Reclassifies a band with rules (list of `(min, max, new_value)` or dict `{old: new}`).
+
+```python
+remap_values(mapping, band_index=0)
+```
+Remaps values with a dictionary `{old: new}` (delegates to `reclassify_raster`).
+
+```python
+threshold_raster(threshold, band_index=0, above=1, below=0)
+```
+Binarises a band around a threshold.
+:::
+
+::: {.callout-note collapse="true"}
+## Statistics and focal operations
+
+```python
+raster_statistics(band_index=0)
+```
+Descriptive statistics of a band (min, max, mean, std, median, valid pixels).
+
+```python
+band_statistics()
+```
+`raster_statistics` applied to each band of the raster.
+
+```python
+histogram_raster(band_index=0, bins=256)
+```
+Histogram of a band.
+
+```python
+zonal_statistics(geodf, stats=None, band_index=0)
+```
+Zonal statistics per polygon (`'min'`, `'max'`, `'mean'`, `'std'`, `'median'`, `'sum'`, `'count'`).
+
+```python
+focal_mean(size=3, band_index=0)
+```
+Focal mean filter (moving average).
+
+```python
+focal_median(size=3, band_index=0)
+```
+Focal median filter.
+
+```python
+focal_max(size=3, band_index=0)
+```
+Focal maximum filter.
+
+```python
+focal_min(size=3, band_index=0)
+```
+Focal minimum filter.
+
+```python
+moving_window_analysis(func, size=3, band_index=0)
+```
+Applies a custom function over a moving window.
+:::
+
+::: {.callout-note collapse="true"}
+## Terrain, hydrology and classification
+
+```python
+compute_slope(band_index=0, degrees=True)
+```
+Computes the slope from an elevation model.
+
+```python
+compute_aspect(band_index=0, degrees=True)
+```
+Computes the aspect from an elevation model.
+
+```python
+compute_hillshade(band_index=0, azimuth=315, altitude=45)
+```
+Computes the hillshade.
+
+```python
+compute_curvature(band_index=0)
+```
+Computes the terrain curvature.
+
+```python
+compute_tpi(size=3, band_index=0)
+```
+Topographic Position Index (elevation minus local mean).
+
+```python
+compute_tri(size=3, band_index=0)
+```
+Terrain Ruggedness Index (mean of the absolute differences with neighbours).
+
+```python
+flow_direction(band_index=0)
+```
+D8 flow direction from an elevation model.
+
+```python
+flow_accumulation(band_index=0)
+```
+Flow accumulation, derived from `flow_direction`.
+
+```python
+watershed_analysis(band_index=0, threshold=100)
+```
+Simplified watershed delineation from flow accumulation.
+
+```python
+unsupervised_classification(n_classes=5, band_indices=None, method="kmeans")
+```
+Unsupervised classification (KMeans or MiniBatchKMeans, requires `scikit-learn`).
+
+```python
+supervised_classification(training_data, label_column, band_indices=None, method="random_forest", **kwargs)
+```
+Supervised classification from training samples, points or polygons (`'random_forest'`, `'svm'`, `'gradient_boosting'`, `classification` extra). Samples are reprojected if needed. With text classes, the codes are 1, 2, 3… and `result.classes` gives the names. See also [`LandCover.from_image()`](data.qmd).
+
+```python
+train_classifier(training_data, label_column, band_indices=None, method="random_forest", **kwargs)
+```
+Trains a classifier and returns it, without applying it to the raster.
+
+```python
+predict_raster_classes(classifier, band_indices=None)
+```
+Applies an already trained classifier to the whole raster.
+
+```python
+accuracy_assessment(classified, reference_data, label_column, band_index=0)
+```
+Assesses the accuracy of a classification (overall accuracy, kappa, confusion matrix, per-class accuracy).
+:::
+
+::: {.callout-note collapse="true"}
+## Change detection
+
+```python
+change_detection(other, band_index=0)
+```
+Difference between this raster and another.
+
+```python
+raster_difference(other, band_index=0)
+```
+Alias of `change_detection`.
+
+```python
+post_classification_comparison(other, band_index=0, base=None)
+```
+Compares two classified rasters on the same grid (transition code `class_t1 * base + class_t2`). `base` is 100, or 1000 if a code exceeds 99; it is stored in `result.transition_base`. A pixel without data at one of the dates is `-1`.
+
+```python
+time_series_analysis(others, band_index=0, stat="mean")
+```
+Time series analysis on a raster stack (`'mean'`, `'std'`, `'min'`, `'max'`, `'trend'`).
+:::
+
+::: {.callout-note collapse="true"}
+## Multi-criteria analysis
+
+```python
+weighted_overlay(others, weights)
+```
+Weighted overlay of several criterion rasters.
+
+```python
+suitability_analysis(criteria_rasters, weights, thresholds=None)
+```
+Multi-criteria suitability analysis with normalisation and optional threshold filtering.
+
+```python
+normalize_criteria(band_index=0, method="minmax")
+```
+Normalises a criterion (`'minmax'` or `'zscore'`) before multi-criteria analysis.
+
+```python
+combine_weighted_layers(others, weights)
+```
+Alias of `weighted_overlay`.
+:::
+
+::: {.callout-note collapse="true"}
+## Vectorisation and export
+
+```python
+polygonize_raster(band_index=0)
+```
+Converts a classified band into a `GeoDataFrame` of polygons.
+
+```python
+raster_to_points(band_index=0, skip_nodata=True)
+```
+Converts each pixel into a point (`GeoDataFrame`).
+
+```python
+contours_from_raster(band_index=0, levels=10)
+```
+Extracts contour lines (`GeoDataFrame` of lines).
+
+```python
+apply_colormap(colormap="viridis", band_index=0)
+```
+Applies a matplotlib colormap and returns an RGB raster (3 bands, `uint8`).
+
+```python
+stretch_contrast(band_index=0, percentile_low=2, percentile_high=98)
+```
+Percentile contrast stretch.
+
+```python
+build_pyramids(factors=None)
+```
+Builds pyramids (overviews) on the file on disk for fast display. Default: `[2, 4, 8, 16]`.
+
+```python
+create_overview(factor=4, resampling="average")
+```
+Creates a reduced-resolution raster (overview). `resampling`: `"average"` by default; `"mode"` for a class raster (majority class).
+
+```python
+export_geotiff(path, compress="lzw")
+```
+Exports to GeoTIFF.
+
+```python
+export_cog(path)
+```
+Exports to Cloud Optimized GeoTIFF (tiled + overviews).
+
+```python
+export_ascii_grid(path, band_index=0)
+```
+Exports to ASCII Grid (`.asc`).
+
+```python
+export_png_map(path, colormap="viridis", band_index=0, dpi=150)
+```
+Exports a colourised PNG image with a colour bar.
+:::
