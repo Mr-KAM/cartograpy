@@ -1,0 +1,10 @@
+---
+title: "Journal des versions"
+description: "Les nouveautés, corrections et changements de chaque version de cartograpy."
+---
+
+Ce journal reprend le fichier
+[CHANGELOG.md](https://github.com/Mr-KAM/cartograpy/blob/master/CHANGELOG.md)
+du dépôt. Il est rédigé en anglais.
+
+{{< include ../../CHANGELOG.md >}}

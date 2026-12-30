@@ -1,0 +1,43 @@
+name: Documentation
+
+on:
+  push:
+    branches: [master]
+    paths: ["website/**", "CHANGELOG.md", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["website/**", "CHANGELOG.md", ".github/workflows/docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Render the website
+        run: quarto render website
+      - name: Keep the icon library served under /svg
+        run: cp -r docs/svg website/_site/svg
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/_site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,60 @@
+---
+title: "OpenStreetMap : bâtiments, routes et points d'intérêt"
+description: "Télécharger des données OpenStreetMap (routes, bâtiments, écoles, commerces) en GeoDataFrame avec Python, par nom de lieu, emprise ou zone d'étude, avec la classe OSM de cartograpy."
+---
+
+`OSM` télécharge les objets d'[OpenStreetMap](https://www.openstreetmap.org/)
+correspondant à des *tags* (étiquettes) : `{"amenity": "school"}` pour les
+écoles, `{"highway": True}` pour toutes les routes, etc.
+
+| | |
+|---|---|
+| Type de données | Vecteur : points, lignes, polygones |
+| Couverture | Monde entier |
+| Authentification | Aucune |
+| Dépendance | extra `osm` : `pip install "cartograpy[osm]"` |
+| Objet renvoyé | `GeoDataFrame` en EPSG:4326 |
+
+## Télécharger des objets
+
+La zone peut être un nom de lieu, une emprise ou un `GeoDataFrame` :
+
+```python
+from cartograpy.data import OSM
+
+osm = OSM()
+
+ecoles = osm.get_data("Abidjan, Côte d'Ivoire", tags={"amenity": "school"})
+
+routes = osm.get_data((-4.1, 5.2, -3.9, 5.4), tags={"highway": True},
+                      data_type="lines")
+
+commerces = osm.get_data(commune_gdf, tags={"shop": True}, data_type="points")
+```
+
+`data_type` filtre le résultat par géométrie : `"points"`, `"lines"`,
+`"polygons"` ou `"all"` (par défaut).
+
+## Trouver le bon tag
+
+```python
+osm.list_tags()                        # catégories : building, highway, amenity…
+osm.list_tags("amenity")               # tags d'une catégorie
+osm.search_tags("hospital")            # recherche par mot-clé
+osm.get_common_tag()["restaurants"]    # {"amenity": "restaurant"}
+```
+
+`get_common_tag()` propose une vingtaine de requêtes prêtes à l'emploi : écoles,
+hôpitaux, pharmacies, routes principales, rivières, gares…
+
+::: {.callout-tip}
+Sur une grande zone, une requête très générale (tous les bâtiments d'un pays,
+par exemple) peut être lente ou refusée par le serveur Overpass. Découpez la
+zone ou précisez les tags.
+:::
+
+## Voir aussi
+
+- [Hydrographie](hydrography.qmd) pour un réseau de cours d'eau homogène à l'échelle d'un continent
+- [Traitement vectoriel](../processing/vector.qmd) pour découper, mesurer ou agréger les objets
+- [Référence de `OSM`](../reference/data.qmd#osm)

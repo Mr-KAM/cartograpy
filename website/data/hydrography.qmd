@@ -1,0 +1,54 @@
+---
+title: "Hydrographie : cours d'eau et bassins versants"
+description: "Télécharger les cours d'eau (HydroRIVERS) et les bassins versants (HydroBASINS) d'un continent en GeoDataFrame avec Python, grâce à la classe Hydro de cartograpy."
+---
+
+`Hydro` télécharge les jeux de données [HydroSHEDS](https://www.hydrosheds.org/)
+pour un continent : le réseau de cours d'eau HydroRIVERS et les bassins
+versants HydroBASINS. Les fichiers sont mis en cache localement après le premier
+téléchargement.
+
+| | |
+|---|---|
+| Type de données | Vecteur : lignes (cours d'eau), polygones (bassins) |
+| Couverture | Monde entier, par continent |
+| Authentification | Aucune |
+| Objet renvoyé | `GeoDataFrame` |
+
+Codes de région : `af` (Afrique), `as` (Asie), `au` (Australie et Océanie),
+`eu` (Europe), `na` (Amérique du Nord), `sa` (Amérique du Sud).
+
+## Cours d'eau
+
+```python
+from cartograpy.data import Hydro
+
+hydro = Hydro()
+rivieres = hydro.download(region="af")       # HydroRIVERS
+print(hydro.describe_variables())            # signification des colonnes
+```
+
+Le réseau d'un continent est volumineux. Découpez-le ensuite à votre zone
+d'étude :
+
+```python
+from cartograpy.data import Bound
+
+civ = Bound().get_country("CIV")
+rivieres_civ = rivieres.clip(civ)
+```
+
+## Bassins versants
+
+```python
+bassins = hydro.basins(region="af", level="05")
+```
+
+`level` va de `"01"` (grands bassins) à `"12"` (sous-bassins très fins).
+`rivers(region, resolution=15)` donne la version à 15 ou 30 secondes d'arc.
+
+## Voir aussi
+
+- [OpenStreetMap](openstreetmap.qmd) pour des cours d'eau plus détaillés à l'échelle locale
+- [Relief](elevation.qmd) pour dériver le terrain d'un bassin
+- [Référence de `Hydro`](../reference/data.qmd#hydro)

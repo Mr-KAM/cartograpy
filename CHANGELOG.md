@@ -8,6 +8,26 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 
 ## [Unreleased]
 
+### Changed
+- Documentation website reorganized along the cartograpy workflow: project, data
+  (overview of data types and formats, local files, then one page per source, vector
+  sources first, then tabular and raster), processing (vector, raster, land cover),
+  maps (static maps with styling, thematic maps, web maps), command line and sources.
+  Quarto sources moved to `website/`; short URLs at the site root, with redirects from
+  the old `/site/docs/...` addresses.
+- Search engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards,
+  SEO titles and descriptions, PyPI keywords and a more specific package description.
+- The documentation is built and deployed by a GitHub Actions workflow (`docs.yml`).
+
+### Removed
+- The "known gaps" documentation page and the Google Translate widget.
+
+### Fixed
+- Documentation examples that did not match the API: `DEM.download()` requires
+  `out_tif`; `Gee.get_sentinel2()` takes `start` and `end`; `Gee.zonal_stats()` takes a
+  bounding box; World Bank data are joined to boundaries through country names converted
+  to ISO3.
+
 ## [3.2.0] - 2026-12-22
 
 ### Added

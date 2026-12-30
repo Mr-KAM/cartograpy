@@ -1,0 +1,89 @@
+---
+title: "Cartes thématiques : choroplèthe, bivariée, hexagonale"
+description: "Faire une carte choroplèthe, une carte bivariée ou une carte en grille hexagonale en Python avec cartograpy, avec légende, classes et palettes adaptées."
+---
+
+Une carte thématique représente une valeur par zone ou par lieu. cartograpy en
+propose trois familles. Chacune existe comme méthode de [`Map`](static-maps.qmd),
+pour profiter de tout l'habillage (flèche du Nord, échelle, titres), et comme
+fonction autonome pour un tracé rapide.
+
+| Carte | Quand l'utiliser | Méthode de `Map` | Fonction autonome |
+|---|---|---|---|
+| Choroplèthe | Une variable par zone (densité, taux, part) | `add_polygons_choropleth()` | `plot_choropleth()` |
+| Symboles proportionnels | Une ou deux variables par point | `add_points_choropleth()` | |
+| Bivariée | Croiser deux variables par zone | `add_bivariate()` | `plot_bivariate_choropleth()` |
+| Grille hexagonale | Beaucoup de points, dont on veut la densité | `add_hexgrid()` | `plot_hexgrid_choropleth()` |
+
+## Choroplèthe
+
+```python
+import cartograpy as cp
+
+regions = cp.load("regions.geojson")
+
+m = cp.Map(figsize=(8, 8), basemap=False)
+m.add_polygons_choropleth(regions, "densite", label_column="nom",
+                          cmap="YlOrRd", title="Habitants par km²")
+m.add_north_arrow()
+m.add_scale_bar()
+m.save("densite.png", dpi=300)
+```
+
+Représentez des valeurs relatives (densité, pourcentage) plutôt que des
+effectifs bruts : une grande région paraît sinon plus importante qu'elle ne
+l'est. Pour des points, `add_points_choropleth()` colore chaque point et peut
+faire varier sa taille selon une seconde colonne (`point_size_column`).
+
+Exemples : [Densité de population en Côte d'Ivoire](../gallery/cote-divoire-densite.qmd),
+[Émissions de CO₂ en Europe](../gallery/co2-europe-emissions.qmd).
+
+## Carte bivariée
+
+Une carte bivariée croise deux variables découpées chacune en classes (3 par
+défaut) ; la légende est une grille de couleurs.
+
+```python
+m = cp.Map(figsize=(9, 9), basemap=False)
+m.add_bivariate(
+    regions, "densite", "esperance_vie",
+    var1_label="Densité (hab/km²)", var2_label="Espérance de vie (ans)",
+    palette="teal_orange", n_classes=3,
+)
+m.save("bivariee.png", dpi=300)
+
+m.last_bivariate[["nom", "bi_class"]]   # classe de chaque zone, par exemple "3-1"
+```
+
+Palettes disponibles : `cp.list_bivariate_palettes()` (`blue_pink`,
+`teal_orange`, `green_purple`). Les classes se calculent par quantiles par
+défaut ; `classify_variable()` donne les mêmes classes hors carte.
+
+Exemple : [Choroplèthe bivariée de la Côte d'Ivoire](../gallery/bivariate-civ.qmd).
+
+## Grille hexagonale
+
+Quand les points sont trop nombreux pour être lisibles, on les compte dans des
+hexagones de taille égale. Les données doivent être dans un système projeté,
+car la taille des hexagones s'exprime dans son unité (en mètres, le plus
+souvent).
+
+```python
+m = cp.Map(figsize=(9, 7), basemap=False)
+m.add_hexgrid(exploitations, "n_points", hex_size=3000,     # hexagones de 3 km
+              min_count=1, cmap="magma",
+              colorbar_label="Exploitations par hexagone")
+m.save("hexagones.png", dpi=300)
+```
+
+`add_hexgrid()` enchaîne trois fonctions que l'on peut aussi appeler une à une :
+`make_hex_grid()` crée la grille, `aggregate_to_hex()` compte les points et
+agrège d'autres colonnes (moyenne, somme…), `plot_hexgrid_choropleth()` trace
+le résultat.
+
+Exemple : [Densité d'exploitations en grille hexagonale](../gallery/hexbin-farm-density.qmd).
+
+## Voir aussi
+
+- [Cartes statiques](static-maps.qmd), section « Styles, palettes et polices », pour choisir les couleurs
+- [Référence de `cartograpy.mapper`](../reference/mapper.qmd)

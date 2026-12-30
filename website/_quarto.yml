@@ -1,0 +1,131 @@
+project:
+  type: website
+  output-dir: _site
+
+lang: fr
+
+website:
+  title: "cartograpy"
+  description: "Package Python pour télécharger des données géographiques, les traiter, analyser l'occupation du sol et produire des cartes de qualité publication."
+  site-url: "https://mr-kam.github.io/cartograpy/"
+  repo-url: "https://github.com/Mr-KAM/cartograpy"
+  repo-actions: [edit, issue]
+  image: "https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png"
+  favicon: "assets/logo-small.png"
+  open-graph: true
+  twitter-card: true
+  page-navigation: true
+  page-footer:
+    left: "cartograpy, licence MIT"
+    right:
+      - text: "GitHub"
+        href: https://github.com/Mr-KAM/cartograpy
+      - text: "PyPI"
+        href: https://pypi.org/project/cartograpy/
+  navbar:
+    background: light
+    logo: assets/logo-small.png
+    search: true
+    left:
+      - text: Prise en main
+        href: get-started/installation.qmd
+      - text: Guide
+        href: project/index.qmd
+      - text: Galerie
+        href: gallery/index.qmd
+      - text: Référence API
+        href: reference/api-overview.qmd
+      - text: Citer
+        href: about/citing.qmd
+    right:
+      - icon: github
+        href: https://github.com/Mr-KAM/cartograpy
+        aria-label: GitHub
+  sidebar:
+    style: floating
+    collapse-level: 1
+    contents:
+      - text: Accueil
+        href: index.qmd
+      - section: "Prise en main"
+        contents:
+          - get-started/installation.qmd
+          - get-started/quickstart.qmd
+      - section: "1. Projet"
+        contents:
+          - project/index.qmd
+          - project/first-project.qmd
+      - section: "2. Données"
+        contents:
+          - data/index.qmd
+          - data/local-files.qmd
+          - section: "Sources vectorielles"
+            contents:
+              - data/geocoding.qmd
+              - data/boundaries.qmd
+              - data/openstreetmap.qmd
+              - data/hydrography.qmd
+          - section: "Sources tabulaires"
+            contents:
+              - data/world-bank.qmd
+              - data/climate.qmd
+          - section: "Sources raster"
+            contents:
+              - data/elevation.qmd
+              - data/stac.qmd
+              - data/earth-engine.qmd
+      - section: "3. Traitement"
+        contents:
+          - processing/vector.qmd
+          - section: "Raster"
+            contents:
+              - processing/raster.qmd
+              - processing/land-cover.qmd
+              - processing/image-classification.qmd
+      - section: "4. Cartes"
+        contents:
+          - maps/static-maps.qmd
+          - maps/thematic-maps.qmd
+          - maps/web-maps.qmd
+      - text: "5. Ligne de commande"
+        href: cli/index.qmd
+      - text: "6. Sources"
+        href: sources/index.qmd
+      - section: "Galerie"
+        contents:
+          - gallery/index.qmd
+          - gallery/civ-districts-reference.qmd
+          - gallery/cote-divoire-densite.qmd
+          - gallery/bivariate-civ.qmd
+          - gallery/relief-man-tonkpi.qmd
+          - gallery/hexbin-farm-density.qmd
+          - gallery/emploi-agricole-femmes-afrique.qmd
+          - gallery/co2-europe-emissions.qmd
+          - gallery/etats-unis-mosaique.qmd
+      - section: "Référence API"
+        contents:
+          - reference/api-overview.qmd
+          - reference/data.qmd
+          - reference/processing-functions.qmd
+          - reference/vector-tools.qmd
+          - reference/raster-tools.qmd
+          - reference/mapper.qmd
+          - reference/styling.qmd
+          - reference/project.qmd
+      - section: "Concepts"
+        contents:
+          - concepts/architecture.qmd
+          - concepts/crs.qmd
+      - section: "À propos"
+        contents:
+          - about/citing.qmd
+          - about/changelog.qmd
+
+format:
+  html:
+    theme:
+      light: [cosmo, style.scss]
+      dark: [darkly, style.scss]
+    toc: true
+    number-sections: false
+    canonical-url: true

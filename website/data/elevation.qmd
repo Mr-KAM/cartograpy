@@ -1,0 +1,53 @@
+---
+title: "Relief : modèle numérique de terrain SRTM"
+description: "Télécharger un modèle numérique de terrain SRTM à 30 m pour n'importe quelle zone avec Python, sans clé, puis calculer ombrage, pentes et orientation avec la classe DEM de cartograpy."
+---
+
+`DEM` télécharge les tuiles d'altitude SRTM (environ 30 m) qui couvrent une
+emprise, les assemble et découpe la mosaïque à l'emprise demandée. Les tuiles
+viennent d'un miroir public sur AWS.
+
+| | |
+|---|---|
+| Type de données | Raster : altitude en mètres |
+| Résolution | ~30 m |
+| Couverture | Entre 60° N et 56° S |
+| Authentification | Aucune |
+| Objet renvoyé | Chemin du fichier GeoTIFF créé |
+
+## Télécharger le relief d'une zone
+
+```python
+from cartograpy.data import DEM
+
+dem = DEM()
+chemin = dem.download(bbox=(-8.6, 4.3, -2.5, 10.7), out_tif="civ_srtm.tif")
+```
+
+`bbox` est `(ouest, sud, est, nord)` ou un `GeoDataFrame`, dont l'emprise est
+alors utilisée. Une emprise qui traverse l'antiméridien est découpée
+automatiquement. Le téléchargement est parallélisé (`max_workers=4`). En cas
+d'échec, `DEMDownloadError` est levée.
+
+## Dériver le terrain
+
+Des méthodes statiques travaillent directement sur le fichier :
+
+```python
+DEM.info("civ_srtm.tif")                       # système de coordonnées, résolution, emprise, statistiques
+ombrage = DEM.hillshade("civ_srtm.tif")        # ombrage (azimut 315°, hauteur 45°)
+pente = DEM.slope("civ_srtm.tif", degrees=True)
+orientation = DEM.aspect("civ_srtm.tif")
+DEM.plot("civ_srtm.tif")                       # aperçu rapide avec ombrage
+DEM.reproject("civ_srtm.tif", "civ_utm.tif", dst_crs="EPSG:32630")
+```
+
+Pour des analyses plus poussées (découpe à une limite, statistiques par zone,
+reclassification), chargez le fichier dans
+[`RasterTools`](../processing/raster.qmd).
+
+La galerie montre une carte complète : [Relief de la région de Man](../gallery/relief-man-tonkpi.qmd).
+
+## Voir aussi
+
+- [Référence de `DEM`](../reference/data.qmd#dem)

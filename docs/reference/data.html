@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Signatures et paramètres des fonctions et classes de cartograpy.data : load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI.">
+
+<title>Référence : cartograpy.data – cartograpy</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../reference/processing-functions.html" rel="next">
+<link href="../reference/api-overview.html" rel="prev">
+<link href="../assets/logo-small.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-a331d0b9949f3d3898632c47968f98f8.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f73dbb7307418def7ade2aa6b0e8701c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<meta property="og:title" content="Référence : cartograpy.data – cartograpy">
+<meta property="og:description" content="Signatures et paramètres des fonctions et classes de cartograpy.data : load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI.">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:site_name" content="cartograpy">
+<meta name="twitter:title" content="Référence : cartograpy.data – cartograpy">
+<meta name="twitter:description" content="Signatures et paramètres des fonctions et classes de cartograpy.data : load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI.">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mr-kam.github.io/cartograpy/reference/data.html">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/logo-small.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/logo-small.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">cartograpy</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../get-started/installation.html" aria-current="page"> 
+<span class="menu-text">Prise en main</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../project/index.html"> 
+<span class="menu-text">Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../gallery/index.html"> 
+<span class="menu-text">Galerie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../reference/api-overview.html"> 
+<span class="menu-text">Référence API</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about/citing.html"> 
+<span class="menu-text">Citer</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/api-overview.html">Référence API</a></li><li class="breadcrumb-item"><a href="../reference/data.html">Référence : cartograpy.data</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Prise en main</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../get-started/installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../get-started/quickstart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Démarrage rapide</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">1. Projet</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organiser un projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/first-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Premier projet</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">2. Données</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Données : vue d’ensemble</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/local-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire et écrire des fichiers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Sources vectorielles</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/geocoding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Géocodage : adresses et lieux en coordonnées</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Limites administratives : pays, régions, continents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/openstreetmap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OpenStreetMap : bâtiments, routes et points d’intérêt</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/hydrography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hydrographie : cours d’eau et bassins versants</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Sources tabulaires</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/world-bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Banque mondiale : indicateurs par pays</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/climate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Climat : séries météo NASA POWER</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Sources raster</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/elevation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relief : modèle numérique de terrain SRTM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/stac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Images satellite par catalogue STAC</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../data/earth-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Google Earth Engine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">3. Traitement</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/vector.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traitement vectoriel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Raster</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/raster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traitement raster</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/land-cover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Occupation du sol : cartes et changements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../processing/image-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classer une image satellite</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">4. Cartes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../maps/static-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartes statiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../maps/thematic-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartes thématiques : choroplèthe, bivariée, hexagonale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../maps/web-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartes web interactives</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Ligne de commande</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Sources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Galerie</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galerie de cartes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/civ-districts-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Districts de Côte d’Ivoire : carte de référence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/cote-divoire-densite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Densité de population : Côte d’Ivoire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/bivariate-civ.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Choroplèthe bivariée : Côte d’Ivoire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/relief-man-tonkpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relief hypsométrique : région de Man</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/hexbin-farm-density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Densité d’exploitations : grille hexagonale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/emploi-agricole-femmes-afrique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emploi agricole des femmes : Afrique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/co2-europe-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Émissions de CO₂ en Europe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/etats-unis-mosaique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Carte mosaïque : États-Unis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true">
+ <span class="menu-text">Référence API</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/api-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence API : vue d’ensemble</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Référence : cartograpy.data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/processing-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : fonctions de traitement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/vector-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : VectorTools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/raster-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : RasterTools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : cartograpy.mapper</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/styling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : cartograpy.styling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : Project</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
+ <span class="menu-text">Concepts</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../concepts/architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Architecture du package</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../concepts/crs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de coordonnées et projections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false">
+ <span class="menu-text">À propos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/citing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citer cartograpy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Journal des versions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#io-chargement-sauvegarde-et-inspection-de-fichiers" id="toc-io-chargement-sauvegarde-et-inspection-de-fichiers" class="nav-link active" data-scroll-target="#io-chargement-sauvegarde-et-inspection-de-fichiers"><code>io</code> : chargement, sauvegarde et inspection de fichiers</a>
+  <ul class="collapse">
+  <li><a href="#loadfilepath-layernone" id="toc-loadfilepath-layernone" class="nav-link" data-scroll-target="#loadfilepath-layernone"><code>load(filepath, layer=None)</code></a></li>
+  <li><a href="#describefilepath" id="toc-describefilepath" class="nav-link" data-scroll-target="#describefilepath"><code>describe(filepath)</code></a></li>
+  <li><a href="#savedata-file_extension-filenameoutput-timestampfalse-raster_metanone" id="toc-savedata-file_extension-filenameoutput-timestampfalse-raster_metanone" class="nav-link" data-scroll-target="#savedata-file_extension-filenameoutput-timestampfalse-raster_metanone"><code>save(data, file_extension, filename="output", timestamp=False, raster_meta=None)</code></a></li>
+  <li><a href="#list_geofilesfolder_path" id="toc-list_geofilesfolder_path" class="nav-link" data-scroll-target="#list_geofilesfolder_path"><code>list_geofiles(folder_path)</code></a></li>
+  </ul></li>
+  <li><a href="#geoboundaries-et-bound" id="toc-geoboundaries-et-bound" class="nav-link" data-scroll-target="#geoboundaries-et-bound"><code>GeoBoundaries</code> et <code>Bound</code></a>
+  <ul class="collapse">
+  <li><a href="#get_countryname" id="toc-get_countryname" class="nav-link" data-scroll-target="#get_countryname"><code>get_country(name)</code></a></li>
+  <li><a href="#get_adminterritories-adm-simplifiedtrue" id="toc-get_adminterritories-adm-simplifiedtrue" class="nav-link" data-scroll-target="#get_adminterritories-adm-simplifiedtrue"><code>get_admin(territories, adm, simplified=True)</code></a></li>
+  </ul></li>
+  <li><a href="#geocoder" id="toc-geocoder" class="nav-link" data-scroll-target="#geocoder"><code>Geocoder</code></a>
+  <ul class="collapse">
+  <li><a href="#geocodeplaces" id="toc-geocodeplaces" class="nav-link" data-scroll-target="#geocodeplaces"><code>geocode(places)</code></a></li>
+  </ul></li>
+  <li><a href="#osm" id="toc-osm" class="nav-link" data-scroll-target="#osm"><code>OSM</code></a>
+  <ul class="collapse">
+  <li><a href="#get_dataplace-tags-data_typeall" id="toc-get_dataplace-tags-data_typeall" class="nav-link" data-scroll-target="#get_dataplace-tags-data_typeall"><code>get_data(place, tags, data_type="all")</code></a></li>
+  </ul></li>
+  <li><a href="#hydro" id="toc-hydro" class="nav-link" data-scroll-target="#hydro"><code>Hydro</code></a>
+  <ul class="collapse">
+  <li><a href="#downloadregion-output_dirhydrorivers_data" id="toc-downloadregion-output_dirhydrorivers_data" class="nav-link" data-scroll-target="#downloadregion-output_dirhydrorivers_data"><code>download(region, output_dir="hydrorivers_data")</code></a></li>
+  <li><a href="#riversregion-resolution15-output_dirhydrorivers_data" id="toc-riversregion-resolution15-output_dirhydrorivers_data" class="nav-link" data-scroll-target="#riversregion-resolution15-output_dirhydrorivers_data"><code>rivers(region, resolution=15, output_dir="hydrorivers_data")</code></a></li>
+  <li><a href="#basinsregion-level01-output_dirhydrorivers_data" id="toc-basinsregion-level01-output_dirhydrorivers_data" class="nav-link" data-scroll-target="#basinsregion-level01-output_dirhydrorivers_data"><code>basins(region, level="01", output_dir="hydrorivers_data")</code></a></li>
+  </ul></li>
+  <li><a href="#dem" id="toc-dem" class="nav-link" data-scroll-target="#dem"><code>DEM</code></a>
+  <ul class="collapse">
+  <li><a href="#downloadbbox-out_tif-verbosetrue-max_workers4" id="toc-downloadbbox-out_tif-verbosetrue-max_workers4" class="nav-link" data-scroll-target="#downloadbbox-out_tif-verbosetrue-max_workers4"><code>download(bbox, out_tif, verbose=True, max_workers=4)</code></a></li>
+  </ul></li>
+  <li><a href="#worldbank" id="toc-worldbank" class="nav-link" data-scroll-target="#worldbank"><code>WorldBank</code></a>
+  <ul class="collapse">
+  <li><a href="#get_dataindicators-countryall-kwargs" id="toc-get_dataindicators-countryall-kwargs" class="nav-link" data-scroll-target="#get_dataindicators-countryall-kwargs"><code>get_data(indicators, country='all', **kwargs)</code></a></li>
+  </ul></li>
+  <li><a href="#climate" id="toc-climate" class="nav-link" data-scroll-target="#climate"><code>Climate</code></a></li>
+  <li><a href="#gee" id="toc-gee" class="nav-link" data-scroll-target="#gee"><code>Gee</code></a>
+  <ul class="collapse">
+  <li><a href="#get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone" id="toc-get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone" class="nav-link" data-scroll-target="#get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone"><code>get_sentinel2(bbox, start, end, mosaic=True, clip=True, cloud=0.2, bands=None)</code></a></li>
+  <li><a href="#downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone" id="toc-downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone" class="nav-link" data-scroll-target="#downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone"><code>download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True, reducer=None)</code></a></li>
+  </ul></li>
+  <li><a href="#stac-et-stacresults" id="toc-stac-et-stacresults" class="nav-link" data-scroll-target="#stac-et-stacresults"><code>STAC</code> et <code>STACResults</code></a>
+  <ul class="collapse">
+  <li><a href="#searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs" id="toc-searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs" class="nav-link" data-scroll-target="#searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs"><code>search(collection, bbox, start, end, cloud_cover=None, limit=100, **kwargs)</code></a></li>
+  <li><a href="#méthodes-de-stacresults" id="toc-méthodes-de-stacresults" class="nav-link" data-scroll-target="#méthodes-de-stacresults">Méthodes de <code>STACResults</code></a></li>
+  </ul></li>
+  <li><a href="#landcover-et-landcoverchange" id="toc-landcover-et-landcoverchange" class="nav-link" data-scroll-target="#landcover-et-landcoverchange"><code>LandCover</code> et <code>LandCoverChange</code></a>
+  <ul class="collapse">
+  <li><a href="#landcoversourceghlc-level1-langen-classesnone-colorsnone" id="toc-landcoversourceghlc-level1-langen-classesnone-colorsnone" class="nav-link" data-scroll-target="#landcoversourceghlc-level1-langen-classesnone-colorsnone"><code>LandCover(source="ghlc", level=1, lang="en", classes=None, colors=None)</code></a></li>
+  <li><a href="#landcoverchange" id="toc-landcoverchange" class="nav-link" data-scroll-target="#landcoverchange"><code>LandCoverChange</code></a></li>
+  </ul></li>
+  <li><a href="#roi-et-landcovermap-classer-une-image" id="toc-roi-et-landcovermap-classer-une-image" class="nav-link" data-scroll-target="#roi-et-landcovermap-classer-une-image"><code>ROI</code> et <code>LandCoverMap</code> : classer une image</a>
+  <ul class="collapse">
+  <li><a href="#roiimagenone-bandsnone-classesnone" id="toc-roiimagenone-bandsnone-classesnone" class="nav-link" data-scroll-target="#roiimagenone-bandsnone-classesnone"><code>ROI(image=None, bands=None, classes=None)</code></a></li>
+  <li><a href="#créer-une-carte" id="toc-créer-une-carte" class="nav-link" data-scroll-target="#créer-une-carte">Créer une carte</a></li>
+  <li><a href="#landcovermap" id="toc-landcovermap" class="nav-link" data-scroll-target="#landcovermap"><code>LandCoverMap</code></a></li>
+  </ul></li>
+  <li><a href="#organisation" id="toc-organisation" class="nav-link" data-scroll-target="#organisation">Organisation</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/reference/data.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/api-overview.html">Référence API</a></li><li class="breadcrumb-item"><a href="../reference/data.html">Référence : cartograpy.data</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Référence : cartograpy.data</h1>
+</div>
+
+<div>
+  <div class="description">
+    Signatures et paramètres des fonctions et classes de cartograpy.data : load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><code>cartograpy.data</code> regroupe le chargement/sauvegarde de fichiers géospatiaux et les connecteurs vers des sources externes : frontières administratives (GeoBoundaries/Natural Earth), géocodage (Nominatim/OSM), OpenStreetMap, réseau hydrographique (HydroRIVERS), modèles numériques de terrain (SRTM), indicateurs Banque mondiale, Google Earth Engine et catalogues STAC (Planetary Computer, AWS Earth Search, Digital Earth Africa, Copernicus Data Space). La plupart des connecteurs font des appels réseau et certains nécessitent des dépendances optionnelles installées séparément : chaque section ci-dessous précise les erreurs et pièges réels du code source.</p>
+<section id="io-chargement-sauvegarde-et-inspection-de-fichiers" class="level2">
+<h2 class="anchored" data-anchor-id="io-chargement-sauvegarde-et-inspection-de-fichiers"><code>io</code> : chargement, sauvegarde et inspection de fichiers</h2>
+<p>Quatre fonctions autonomes définies dans <code>cartograpy/data/io.py</code>. Ce sont elles que <code>Project.add_data</code>, <code>Project.load_data</code> et <code>Project.save_output</code> utilisent en interne.</p>
+<section id="loadfilepath-layernone" class="level3">
+<h3 class="anchored" data-anchor-id="loadfilepath-layernone"><code>load(filepath, layer=None)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>load(filepath, layer<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>filepath</code></strong> (<code>str</code> ou <code>Path</code>, requis) : chemin du fichier à charger. L’extension détermine le type de retour.</li>
+<li><strong><code>layer</code></strong> (<code>str</code>, optionnel) : pour les fichiers multi-couches (GPX), nom de la couche à charger (<code>"tracks"</code> par défaut).</li>
+<li><strong>Retour</strong> : <code>geopandas.GeoDataFrame</code> pour les vecteurs (<code>shp</code>, <code>geojson</code>, <code>gpkg</code>, <code>kml</code>, <code>gpx</code>, <code>csv</code>, <code>parquet</code>) ; <code>rasterio.io.DatasetReader</code> pour les rasters (<code>tif</code>, <code>tiff</code>).</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si l’extension n’est pas supportée ; <code>RuntimeError</code> en cas d’échec de lecture (KML, GPX, raster).</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> load</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>regions <span class="op">=</span> load(<span class="st">"data/regions_civ.geojson"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>mnt <span class="op">=</span> load(<span class="st">"data/elevation.tif"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour un raster, <code>load()</code> renvoie un <code>DatasetReader</code> <strong>ouvert</strong> : pensez à le fermer (<code>.close()</code>) ou à utiliser un context manager (<code>with load(...) as src:</code>), sinon le fichier reste verrouillé.</p>
+</div>
+</div>
+</section>
+<section id="describefilepath" class="level3">
+<h3 class="anchored" data-anchor-id="describefilepath"><code>describe(filepath)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>describe(filepath) <span class="op">-&gt;</span> <span class="bu">dict</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>filepath</code></strong> (<code>str</code> ou <code>Path</code>, requis) : fichier à décrire (vecteur, raster ou tabulaire).</li>
+<li><strong>Retour</strong> (<code>dict</code>) : <code>type</code> (<code>"vector"</code>, <code>"raster"</code> ou <code>"tabular"</code>), <code>format</code>, <code>nb_layers</code>, <code>layers</code> (détail par couche/bande/table). Le résumé est aussi affiché via <code>logging</code>.</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si le format n’est pas reconnu.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> describe</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>info <span class="op">=</span> describe(<span class="st">"data/gadm41_CIV.gpkg"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(info[<span class="st">"nb_layers"</span>], info[<span class="st">"layers"</span>][<span class="dv">0</span>][<span class="st">"geometry_types"</span>])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="savedata-file_extension-filenameoutput-timestampfalse-raster_metanone" class="level3">
+<h3 class="anchored" data-anchor-id="savedata-file_extension-filenameoutput-timestampfalse-raster_metanone"><code>save(data, file_extension, filename="output", timestamp=False, raster_meta=None)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>save(data, file_extension, filename<span class="op">=</span><span class="st">"output"</span>, timestamp<span class="op">=</span><span class="va">False</span>, raster_meta<span class="op">=</span><span class="va">None</span>) <span class="op">-&gt;</span> <span class="bu">str</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>data</code></strong> (requis) : <code>GeoDataFrame</code>/<code>DataFrame</code> pour du vectoriel/tabulaire, <code>DatasetReader</code> rasterio ou <code>numpy.ndarray</code> pour du raster.</li>
+<li><strong><code>file_extension</code></strong> (<code>str</code>, requis) : <code>geojson</code>, <code>shp</code>, <code>gpkg</code>, <code>kml</code> (vecteur), <code>csv</code>, <code>parquet</code>, <code>geoparquet</code>, <code>xlsx</code>, <code>feather</code> (tabulaire), ou <code>tif</code>/<code>tiff</code> (raster).</li>
+<li><strong><code>filename</code></strong> (<code>str</code>, défaut <code>"output"</code>) : nom de base, sans extension.</li>
+<li><strong><code>timestamp</code></strong> (<code>bool</code>, défaut <code>False</code>) : ajoute un horodatage <code>_AAAAMMJJ_HHMMSS</code> au nom.</li>
+<li><strong><code>raster_meta</code></strong> (<code>dict</code>, optionnel) : requis si <code>data</code> est un <code>ndarray</code> : doit contenir <code>crs</code>, <code>transform</code>, <code>width</code>, <code>height</code>, <code>dtype</code>, <code>count</code>.</li>
+<li><strong>Retour</strong> (<code>str</code>) : chemin absolu du fichier écrit. Le dossier parent est créé automatiquement si besoin.</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si le format est inconnu, si <code>filename</code> contient <code>".."</code> (anti path-traversal), ou si <code>raster_meta</code> est manquant/incomplet ; <code>TypeError</code> si le type de <code>data</code> ne correspond pas au format demandé (ex. <code>DataFrame</code> sans géométrie vers un format vectoriel, <code>ndarray</code>/<code>DatasetReader</code> vers autre chose que <code>tif</code>/<code>tiff</code>).</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> save</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>save(regions, <span class="st">"geojson"</span>, filename<span class="op">=</span><span class="st">"regions_civ"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>save(regions, <span class="st">"gpkg"</span>, filename<span class="op">=</span><span class="st">"regions_civ"</span>, timestamp<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un <code>ndarray</code> 2D (une seule bande) est automatiquement promu en 3D avant écriture : inutile de le remodeler à la main.</p>
+</div>
+</div>
+</section>
+<section id="list_geofilesfolder_path" class="level3">
+<h3 class="anchored" data-anchor-id="list_geofilesfolder_path"><code>list_geofiles(folder_path)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>list_geofiles(folder_path) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">str</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>folder_path</code></strong> (<code>str</code>, requis) : dossier à parcourir (récursivement).</li>
+<li><strong>Retour</strong> (<code>list[str]</code>) : chemins de tous les fichiers dont l’extension est géospatiale (<code>.shp</code>, <code>.geojson</code>, <code>.gpkg</code>, <code>.kml</code>, <code>.csv</code>, <code>.parquet</code>, <code>.gpx</code>, <code>.tif</code>, <code>.tiff</code>).</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> list_geofiles</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>fichiers <span class="op">=</span> list_geofiles(<span class="st">"data/"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="geoboundaries-et-bound" class="level2">
+<h2 class="anchored" data-anchor-id="geoboundaries-et-bound"><code>GeoBoundaries</code> et <code>Bound</code></h2>
+<p><code>GeoBoundaries</code> est le client bas niveau pour l’API <a href="https://www.geoboundaries.org">geoboundaries.org</a> (frontières administratives ADM0–ADM5) et pour les continents Natural Earth. <code>Bound</code> en hérite et ajoute les méthodes utilitaires de haut niveau (<code>get_country</code>, <code>get_admin</code>, <code>get_neighbors</code>, <code>get_area</code>…) : c’est la classe à utiliser en pratique.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Bound</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> Bound(cache_expire_seconds<span class="op">=</span><span class="dv">604800</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>cache_expire_seconds</code></strong> (<code>int</code>, défaut <code>604800</code> = 1 semaine) : durée de mise en cache des requêtes HTTP (<code>requests_cache.CachedSession</code>).</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les réponses de l’API sont mises en cache automatiquement, dans le dossier de cache utilisateur (<code>~/.cache/cartograpy/</code>, <code>%LOCALAPPDATA%\cartograpy\</code> sous Windows). Utilisez <code>b.clear_cache()</code>, <code>b.set_cache_expire_time(seconds)</code> ou <code>b.disable_cache()</code> pour contrôler ce comportement pendant le développement.</p>
+</div>
+</div>
+<section id="get_countryname" class="level3">
+<h3 class="anchored" data-anchor-id="get_countryname"><code>get_country(name)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>get_country(name: <span class="bu">str</span> <span class="op">|</span> <span class="bu">list</span>[<span class="bu">str</span>]) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>name</code></strong> (<code>str</code> ou <code>list[str]</code>, requis) : nom de pays, code ISO2/ISO3, ou liste. Exemples : <code>"Côte d'Ivoire"</code>, <code>"CIV"</code>, <code>["SEN", "Mali"]</code>.</li>
+<li><strong>Retour</strong> (<code>GeoDataFrame</code>) : frontières ADM0 (nationales) simplifiées : une ligne par pays si liste.</li>
+<li><strong>Erreurs</strong> : <code>KeyError</code> si un pays n’est pas trouvé.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Bound</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> Bound()</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>civ <span class="op">=</span> b.get_country(<span class="st">"CIV"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>pays <span class="op">=</span> b.get_country([<span class="st">"Côte d'Ivoire"</span>, <span class="st">"SEN"</span>, <span class="st">"Mali"</span>])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La résolution du nom passe par <code>get_iso3()</code>, qui recherche aussi par sous-chaîne dans les noms de pays multilingues. Si le mot-clé correspond à plusieurs pays avec des codes ISO3 <strong>différents</strong>, <code>get_iso3()</code> renvoie une <strong>liste de tuples</strong> <code>(nom, iso3)</code> au lieu d’une chaîne unique, ce qui fait échouer la résolution en <code>KeyError</code> côté <code>get_country</code>/<code>get_admin</code>. Préférez un code ISO2/ISO3 non ambigu pour les recherches par nom partiel.</p>
+</div>
+</div>
+</section>
+<section id="get_adminterritories-adm-simplifiedtrue" class="level3">
+<h3 class="anchored" data-anchor-id="get_adminterritories-adm-simplifiedtrue"><code>get_admin(territories, adm, simplified=True)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>get_admin(territories: <span class="bu">str</span> <span class="op">|</span> <span class="bu">list</span>[<span class="bu">str</span>], adm: <span class="bu">str</span> <span class="op">|</span> <span class="bu">int</span>, simplified: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>territories</code></strong> : territoire(s), mêmes valeurs acceptées que <code>get_country</code>.</li>
+<li><strong><code>adm</code></strong> (<code>str</code> ou <code>int</code>, requis) : niveau administratif : <code>"ADM0"</code> à <code>"ADM5"</code>, un entier <code>0</code>–<code>5</code>, ou <code>-1</code> pour le plus petit niveau disponible pour le pays.</li>
+<li><strong><code>simplified</code></strong> (<code>bool</code>, défaut <code>True</code>) : géométrie simplifiée (plus légère) ou complète.</li>
+<li><strong>Retour</strong> (<code>GeoDataFrame</code>) : géométries du niveau demandé (délègue à <code>adm()</code> de <code>GeoBoundaries</code>).</li>
+<li><strong>Erreurs</strong> : <code>KeyError</code> si le territoire n’est pas trouvé, ou si le niveau ADM demandé n’existe pas pour ce pays.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>regions_civ <span class="op">=</span> b.get_admin(<span class="st">"CIV"</span>, adm<span class="op">=</span><span class="dv">1</span>)     <span class="co"># régions</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>communes_sen <span class="op">=</span> b.get_admin(<span class="st">"SEN"</span>, adm<span class="op">=-</span><span class="dv">1</span>)   <span class="co"># plus petit niveau disponible</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Astuce
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>b.adminLevels()</code> retourne une table Markdown de correspondance ADM0–ADM5 → nom usuel (pays, région, département, commune…) en cas de doute sur le niveau à demander.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autres méthodes de <code>GeoBoundaries</code> et <code>Bound</code>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>is_valid_adm(iso3, adm)</code></td>
+<td><code>bool</code> : le niveau ADM existe-t-il pour ce pays.</td>
+</tr>
+<tr class="even">
+<td><code>get_iso3(territory)</code></td>
+<td>Code ISO3 ; <code>list[tuple]</code> si plusieurs pays correspondent (voir avertissement ci-dessus), <code>None</code> si aucun.</td>
+</tr>
+<tr class="odd">
+<td><code>list_countries()</code></td>
+<td>Liste de tous les codes ISO3 reconnus.</td>
+</tr>
+<tr class="even">
+<td><code>adminLevels()</code></td>
+<td>Table Markdown des niveaux ADM0–ADM5.</td>
+</tr>
+<tr class="odd">
+<td><code>metadata(territory, adm)</code></td>
+<td><code>dict</code> des métadonnées brutes renvoyées par l’API pour un territoire/niveau.</td>
+</tr>
+<tr class="even">
+<td><code>adm(territories, adm, simplified=True)</code></td>
+<td>Méthode sous-jacente de <code>get_admin</code> (identique).</td>
+</tr>
+<tr class="odd">
+<td><code>continents(continents=None)</code></td>
+<td>Géométries de continents (Natural Earth). <code>None</code> = tous. Lève <code>ValueError</code> si un continent est introuvable, <code>TypeError</code> si le type de <code>continents</code> est invalide.</td>
+</tr>
+<tr class="even">
+<td><code>list_continents_names()</code></td>
+<td>Alias FR/EN de continents reconnus (<code>dict</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>get_continent(name)</code></td>
+<td>Alias <code>Bound</code> de <code>continents()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>get_world(level="continent")</code></td>
+<td>Monde entier par <code>"continent"</code> ou <code>"country"</code> (Natural Earth). Lève <code>ValueError</code> si <code>level</code> n’est ni l’un ni l’autre.</td>
+</tr>
+<tr class="odd">
+<td><code>get_neighbors(territory)</code></td>
+<td>Pays voisins (frontière commune), territoire(s) cible exclu(s).</td>
+</tr>
+<tr class="even">
+<td><code>get_countries_by_continent(continent, adm=0, simplified=True)</code></td>
+<td>Tous les pays d’un continent via GeoBoundaries. Lève <code>ValueError</code> si le continent est introuvable.</td>
+</tr>
+<tr class="odd">
+<td><code>get_bbox(territory)</code></td>
+<td>Tuple <code>(west, south, east, north)</code> en WGS-84.</td>
+</tr>
+<tr class="even">
+<td><code>get_centroid(territory)</code></td>
+<td><code>GeoDataFrame</code> des centroïdes (géométrie <code>Point</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>clip(gdf, territory, adm=0)</code></td>
+<td>Découpe un <code>GeoDataFrame</code> selon les frontières d’un territoire.</td>
+</tr>
+<tr class="even">
+<td><code>contains(territory, point)</code></td>
+<td><code>bool</code> : le point <code>(lat, lon)</code> est-il dans le territoire.</td>
+</tr>
+<tr class="odd">
+<td><code>search_country(keyword)</code></td>
+<td>Recherche floue : liste de <code>(nom, iso3)</code> contenant le mot-clé.</td>
+</tr>
+<tr class="even">
+<td><code>get_area(territory, unit="km2")</code></td>
+<td>Superficie (<code>"km2"</code>, <code>"m2"</code> ou <code>"ha"</code>). <code>float</code> pour un seul territoire, <code>GeoDataFrame</code> avec colonne <code>area</code> pour une liste. Lève <code>ValueError</code> si l’unité est invalide.</td>
+</tr>
+<tr class="odd">
+<td><code>sources()</code></td>
+<td><code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) des sources de données utilisées (geoBoundaries).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>continents()</code>, <code>get_world("country")</code> et <code>get_neighbors()</code> téléchargent le jeu Natural Earth 110m (<code>ne_110m_admin_0_countries</code>) depuis un bucket S3 public au premier appel, puis le mettent en cache en mémoire pour la durée de vie de l’instance. Une connexion internet est nécessaire au premier appel de chacune de ces méthodes.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="geocoder" class="level2">
+<h2 class="anchored" data-anchor-id="geocoder"><code>Geocoder</code></h2>
+<p>Géocode et géocode inversement des lieux via geopy/Nominatim (OpenStreetMap), avec quelques méthodes qui s’appuient sur <code>osmnx</code> pour des contours polygonaux plutôt que des points.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Geocoder</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>geocoder <span class="op">=</span> Geocoder(user_agent<span class="op">=</span><span class="st">"mon_app_cartograpy"</span>, delay<span class="op">=</span><span class="fl">1.0</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>user_agent</code></strong> (<code>str</code>, défaut <code>"mon_geocoder_geopandas_cartograpy"</code>) : identifiant d’application requis par la politique d’usage de Nominatim.</li>
+<li><strong><code>delay</code></strong> (<code>float</code>, défaut <code>1.0</code>) : délai en secondes entre deux requêtes.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le service Nominatim public est limité en débit : gardez <code>delay &gt;= 1</code> seconde et fournissez un <code>user_agent</code> explicite et unique à votre application, sous peine de blocage temporaire par le service. Les méthodes <code>bbox()</code>, <code>boundary()</code> et <code>within()</code> nécessitent en plus le paquet optionnel <code>osmnx</code> (<code>ImportError</code> explicite s’il est absent).</p>
+</div>
+</div>
+<section id="geocodeplaces" class="level3">
+<h3 class="anchored" data-anchor-id="geocodeplaces"><code>geocode(places)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>geocode(places: <span class="bu">str</span> <span class="op">|</span> <span class="bu">list</span>[<span class="bu">str</span>]) <span class="op">-&gt;</span> <span class="bu">tuple</span>[gpd.GeoDataFrame, <span class="bu">list</span>[<span class="bu">str</span>]]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>places</code></strong> (<code>str</code> ou <code>list[str]</code>, requis) : localité(s) à géocoder.</li>
+<li><strong>Retour</strong> : tuple <code>(GeoDataFrame, list)</code> : <code>GeoDataFrame</code> des résultats trouvés (colonnes <code>query</code>, <code>address</code>, <code>latitude</code>, <code>longitude</code>, <code>altitude</code>, <code>raw</code>, <code>geometry</code> en <code>EPSG:4326</code>), et liste des localités non trouvées.</li>
+<li><strong>Erreurs</strong> : n’en lève pas : timeout, service indisponible ou lieu introuvable sont capturés et renvoient la localité dans la liste des non-trouvées (le détail est journalisé via <code>logging</code>).</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>gdf, introuvables <span class="op">=</span> geocoder.geocode([<span class="st">"Abidjan"</span>, <span class="st">"Dakar"</span>, <span class="st">"Bamako"</span>])</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(introuvables)  <span class="co"># ex. ["Bamak"] si mal orthographié</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autres méthodes de <code>Geocoder</code>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>reverse_geocode(coordinates)</code></td>
+<td>Géocodage inverse : <code>(lat, lon)</code> ou liste → adresses. Retourne <code>(GeoDataFrame, non_trouvés)</code>.</td>
+</tr>
+<tr class="even">
+<td><code>search(place, limit=5, country_codes=None, viewbox=None, bounded=False)</code></td>
+<td>Plusieurs candidats pour un lieu (désambiguïsation).</td>
+</tr>
+<tr class="odd">
+<td><code>geocode_in_country(places, country_codes)</code></td>
+<td>Géocodage contraint à un ou plusieurs pays (codes ISO alpha-2, ex. <code>"ci"</code>).</td>
+</tr>
+<tr class="even">
+<td><code>geocode_in_bbox(places, bbox, bounded=True)</code></td>
+<td>Géocodage contraint à une bounding box <code>(west, south, east, north)</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>boundary(place)</code></td>
+<td>Contour polygonal d’un lieu via <code>osmnx</code>. Requiert <code>osmnx</code>.</td>
+</tr>
+<tr class="even">
+<td><code>geocode_dataframe(df, column)</code></td>
+<td>Enrichit un <code>DataFrame</code> pandas avec lat/lon/geometry depuis une colonne de noms de lieux. Lève <code>ValueError</code> si la colonne n’existe pas.</td>
+</tr>
+<tr class="odd">
+<td><code>components(place)</code></td>
+<td>Composants d’adresse (pays, région, ville, code postal…) sous forme de <code>dict</code>. Dict vide si le lieu est introuvable.</td>
+</tr>
+<tr class="even">
+<td><code>distance(place_a, place_b, unit="km")</code></td>
+<td>Distance géodésique entre deux lieux géocodés (<code>"km"</code>, <code>"m"</code>, <code>"mi"</code>). Lève <code>ValueError</code> si un lieu est introuvable ou l’unité invalide.</td>
+</tr>
+<tr class="odd">
+<td><code>within(place, point)</code></td>
+<td><code>bool</code> : le point <code>(lat, lon)</code> est-il dans le polygone du lieu. Requiert <code>osmnx</code>.</td>
+</tr>
+<tr class="even">
+<td><code>bbox(place)</code></td>
+<td>Bounding box <code>(west, south, east, north)</code> du lieu via <code>osmnx</code>. Requiert <code>osmnx</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>sources()</code></td>
+<td><code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) des sources de données utilisées (Nominatim, OpenStreetMap).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="osm" class="level2">
+<h2 class="anchored" data-anchor-id="osm"><code>OSM</code></h2>
+<p>Récupère des entités OpenStreetMap (bâtiments, routes, POI…) via <code>osmnx</code>, filtrées par tags.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> OSM</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>osm <span class="op">=</span> OSM()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>OSM()</code> nécessite le paquet optionnel <code>osmnx</code> : son absence lève <code>ImportError</code> dès l’instanciation (<code>pip install cartograpy[osm]</code>).</p>
+</div>
+</div>
+<section id="get_dataplace-tags-data_typeall" class="level3">
+<h3 class="anchored" data-anchor-id="get_dataplace-tags-data_typeall"><code>get_data(place, tags, data_type="all")</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>get_data(place: <span class="bu">str</span> <span class="op">|</span> <span class="bu">tuple</span> <span class="op">|</span> <span class="bu">list</span> <span class="op">|</span> gpd.GeoDataFrame, tags: <span class="bu">dict</span>, data_type: <span class="bu">str</span> <span class="op">=</span> <span class="st">"all"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>place</code></strong> (<code>str</code>, <code>tuple</code>/<code>list</code> de 4 valeurs, ou <code>GeoDataFrame</code>, requis) : nom de zone (ex. <code>"Abidjan, Côte d'Ivoire"</code>), bbox <code>(minx, miny, maxx, maxy)</code>, ou emprise polygonale (l’union des géométries est utilisée).</li>
+<li><strong><code>tags</code></strong> (<code>dict</code>, requis) : tags OSM à filtrer, ex. <code>{"amenity": "school"}</code>.</li>
+<li><strong><code>data_type</code></strong> (<code>str</code>, défaut <code>"all"</code>) : <code>"points"</code>, <code>"polygons"</code>, <code>"lines"</code> ou <code>"all"</code>.</li>
+<li><strong>Retour</strong> (<code>GeoDataFrame</code>) : entités OSM correspondantes ; <code>GeoDataFrame()</code> vide si rien n’est trouvé <strong>ou</strong> en cas d’erreur lors de la requête.</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si <code>place</code> n’est aucun des trois types acceptés, ou si <code>data_type</code> n’est pas une des quatre valeurs listées.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>ecoles <span class="op">=</span> osm.get_data(<span class="st">"Abidjan, Côte d'Ivoire"</span>, {<span class="st">"amenity"</span>: <span class="st">"school"</span>}, data_type<span class="op">=</span><span class="st">"points"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>routes <span class="op">=</span> osm.get_data((<span class="op">-</span><span class="fl">4.05</span>, <span class="fl">5.25</span>, <span class="op">-</span><span class="fl">3.95</span>, <span class="fl">5.35</span>), {<span class="st">"highway"</span>: <span class="va">True</span>}, data_type<span class="op">=</span><span class="st">"lines"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les erreurs réseau ou de requête Overpass ne sont <strong>pas</strong> propagées : elles sont interceptées, journalisées via <code>logging</code>, et la méthode renvoie un <code>GeoDataFrame</code> vide plutôt que de lever une exception. Vérifiez <code>.empty</code> sur le résultat plutôt que d’entourer l’appel d’un <code>try/except</code>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Aide au choix des tags
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>list_tags(category=None, show_examples=False)</code></td>
+<td>Tags OSM courants par catégorie (<code>building</code>, <code>highway</code>, <code>amenity</code>, <code>water</code>, <code>landuse</code>, <code>natural</code>, <code>leisure</code>, <code>shop</code>, <code>tourism</code>, <code>transport</code>, <code>barrier</code>). Lève <code>ValueError</code> si <code>category</code> est inconnue.</td>
+</tr>
+<tr class="even">
+<td><code>search_tags(keyword)</code></td>
+<td>Recherche un mot-clé dans les catégories/tags/valeurs, retourne un <code>dict</code> filtré.</td>
+</tr>
+<tr class="odd">
+<td><code>get_common_tag()</code></td>
+<td>Combinaisons de tags prêtes à l’emploi (<code>"restaurants"</code>, <code>"schools"</code>, <code>"rivers"</code>, <code>"parking"</code>…).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p><code>osm.sources()</code> retourne un <code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) listant la source de données utilisée (OpenStreetMap).</p>
+</section>
+</section>
+<section id="hydro" class="level2">
+<h2 class="anchored" data-anchor-id="hydro"><code>Hydro</code></h2>
+<p>Télécharge des données hydrographiques HydroSHEDS par grande région continentale : réseau <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a>, bassins de l’archive HydroSHEDS v1, et bassins versants hiérarchiques <a href="https://www.hydrosheds.org/products/hydrobasins">HydroBASINS</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Hydro</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>hydro <span class="op">=</span> Hydro(output_dir<span class="op">=</span><span class="st">"data/hydro"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>output_dir</code></strong> (<code>str</code>, défaut <code>"data/hydro"</code>) : dossier de destination par défaut (peut être redéfini à l’appel de <code>download</code>/<code>rivers</code>/<code>basins</code>).</li>
+</ul>
+<section id="downloadregion-output_dirhydrorivers_data" class="level3">
+<h3 class="anchored" data-anchor-id="downloadregion-output_dirhydrorivers_data"><code>download(region, output_dir="hydrorivers_data")</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>download(region: <span class="bu">str</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"hydrorivers_data"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>region</code></strong> (<code>str</code>, requis) : code de région HydroRIVERS parmi <code>"af"</code>, <code>"as"</code>, <code>"au"</code>, <code>"eu"</code>, <code>"na"</code>, <code>"sa"</code>.</li>
+<li><strong><code>output_dir</code></strong> (<code>str</code>, défaut <code>"hydrorivers_data"</code>) : dossier local d’extraction du zip téléchargé.</li>
+<li><strong>Retour</strong> (<code>GeoDataFrame</code>) : réseau hydrographique HydroRIVERS de la région.</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si <code>region</code> n’est pas un des codes valides ; <code>RuntimeError</code> si le téléchargement échoue ; <code>FileNotFoundError</code> si le shapefile attendu est absent après extraction.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>hydro <span class="op">=</span> Hydro()</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>rivieres_afrique <span class="op">=</span> hydro.download(<span class="st">"af"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si <code>output_dir/region</code> existe déjà, le téléchargement est sauté : pas de re-téléchargement automatique même si les données ont changé côté source. Supprimez le dossier pour forcer une mise à jour.</p>
+</div>
+</div>
+</section>
+<section id="riversregion-resolution15-output_dirhydrorivers_data" class="level3">
+<h3 class="anchored" data-anchor-id="riversregion-resolution15-output_dirhydrorivers_data"><code>rivers(region, resolution=15, output_dir="hydrorivers_data")</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>rivers(region: <span class="bu">str</span>, resolution: <span class="bu">int</span> <span class="op">=</span> <span class="dv">15</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"hydrorivers_data"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>region</code></strong> (<code>str</code>, requis) : code de région parmi <code>"af"</code>, <code>"as"</code>, <code>"au"</code>, <code>"eu"</code>, <code>"na"</code>, <code>"sa"</code>.</li>
+<li><strong><code>resolution</code></strong> (<code>int</code>, défaut <code>15</code>) : résolution en secondes d’arc, <code>15</code> ou <code>30</code>.</li>
+<li><strong><code>output_dir</code></strong> (<code>str</code>, défaut <code>"hydrorivers_data"</code>) : dossier local d’extraction du zip téléchargé.</li>
+<li><strong>Retour</strong> (<code>GeoDataFrame</code>) : bassins de l’archive HydroSHEDS v1 pour la région/résolution demandée (résultat aussi accessible via <code>hydro.basins_data</code>).</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si <code>region</code> ou <code>resolution</code> est invalide ; <code>RuntimeError</code> si le téléchargement échoue ; <code>FileNotFoundError</code> si aucun <code>.shp</code> n’est trouvé après extraction.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>hydro <span class="op">=</span> Hydro()</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>bassins_af_15s <span class="op">=</span> hydro.rivers(<span class="st">"af"</span>, resolution<span class="op">=</span><span class="dv">15</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Malgré son nom, <code>rivers()</code> télécharge des <strong>bassins</strong> (<code>bas_{resolution}s_shp/...</code>), pas un réseau linéaire de rivières — c’est la source HydroSHEDS demandée pour cette méthode. Pour un réseau de rivières, utilisez <code>download()</code> (HydroRIVERS).</p>
+</div>
+</div>
+</section>
+<section id="basinsregion-level01-output_dirhydrorivers_data" class="level3">
+<h3 class="anchored" data-anchor-id="basinsregion-level01-output_dirhydrorivers_data"><code>basins(region, level="01", output_dir="hydrorivers_data")</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>basins(region: <span class="bu">str</span>, level: <span class="bu">str</span> <span class="op">=</span> <span class="st">"01"</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"hydrorivers_data"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>region</code></strong> (<code>str</code>, requis) : code de région parmi <code>"af"</code>, <code>"as"</code>, <code>"au"</code>, <code>"eu"</code>, <code>"na"</code>, <code>"sa"</code>.</li>
+<li><strong><code>level</code></strong> (<code>str</code>, défaut <code>"01"</code>) : niveau HydroBASINS, de <code>"01"</code> à <code>"12"</code> (accepte aussi un <code>int</code>, ex. <code>1</code>).</li>
+<li><strong><code>output_dir</code></strong> (<code>str</code>, défaut <code>"hydrorivers_data"</code>) : dossier local d’extraction du zip téléchargé.</li>
+<li><strong>Retour</strong> (<code>GeoDataFrame</code>) : bassins versants HydroBASINS du niveau demandé (résultat aussi accessible via <code>hydro.hydrobasins_data</code>).</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si <code>region</code> ou <code>level</code> est invalide (hors <code>01</code>–<code>12</code>) ; <code>RuntimeError</code> si le téléchargement échoue ; <code>FileNotFoundError</code> si aucun <code>.shp</code> n’est trouvé après extraction.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>hydro <span class="op">=</span> Hydro()</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>bassins_af_lev1 <span class="op">=</span> hydro.basins(<span class="st">"af"</span>, level<span class="op">=</span><span class="st">"01"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>hydro.describe_variables()</code> retourne une description texte (table Markdown) des colonnes du jeu de données HydroRIVERS (<code>HYRIV_ID</code>, <code>LENGTH_KM</code>, <code>DIS_AV_CMS</code>, <code>ORD_STRA</code>…), pratique pour l’affichage dans un notebook.</p>
+<p><code>hydro.sources()</code> retourne un <code>DataFrame</code> (colonnes <code>name</code>, <code>url</code>, <code>description</code>) listant les sources de données utilisées par <code>download()</code>, <code>rivers()</code> et <code>basins()</code>.</p>
+</section>
+</section>
+<section id="dem" class="level2">
+<h2 class="anchored" data-anchor-id="dem"><code>DEM</code></h2>
+<p>Télécharge un modèle numérique de terrain SRTM (~30 m) sans clé API via les tuiles Skadi hébergées sur AWS, puis mosaïque et découpe selon une emprise.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> DEM</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> DEM(work_dir<span class="op">=</span><span class="st">"_dem_tiles"</span>, timeout<span class="op">=</span><span class="dv">180</span>, keep_intermediate<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>work_dir</code></strong> (<code>str</code>/<code>Path</code>, défaut <code>"_dem_tiles"</code>) : dossier de travail pour les tuiles intermédiaires.</li>
+<li><strong><code>timeout</code></strong> (<code>int</code>, défaut <code>180</code>) : délai HTTP maximal par requête, en secondes.</li>
+<li><strong><code>keep_intermediate</code></strong> (<code>bool</code>, défaut <code>False</code>) : conserve les tuiles <code>.hgt.gz</code>/<code>.tif</code> après assemblage si <code>True</code>.</li>
+<li><strong><code>output_dir</code></strong> (optionnel) : alias déprécié de <code>work_dir</code> : émet un <code>UserWarning</code> si les deux sont fournis (et <code>output_dir</code> l’emporte).</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>DEMDownloadError</code> (sous-classe de <code>RuntimeError</code>, importable via <code>from cartograpy.data import DEMDownloadError</code>) est l’erreur dédiée du module : échec de téléchargement après 3 tentatives, tuile corrompue (taille décompressée inattendue après <code>gzip</code>), ou fenêtre de découpe invalide pour la bbox demandée.</p>
+</div>
+</div>
+<section id="downloadbbox-out_tif-verbosetrue-max_workers4" class="level3">
+<h3 class="anchored" data-anchor-id="downloadbbox-out_tif-verbosetrue-max_workers4"><code>download(bbox, out_tif, verbose=True, max_workers=4)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>download(bbox: <span class="bu">tuple</span> <span class="op">|</span> gpd.GeoDataFrame, out_tif: <span class="bu">str</span> <span class="op">|</span> Path, verbose: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, max_workers: <span class="bu">int</span> <span class="op">=</span> <span class="dv">4</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>bbox</code></strong> (<code>tuple</code> <code>(west, south, east, north)</code> ou <code>GeoDataFrame</code>, requis) : emprise en EPSG:4326.</li>
+<li><strong><code>out_tif</code></strong> (<code>str</code>/<code>Path</code>, requis) : chemin du GeoTIFF final (mosaïque + découpe).</li>
+<li><strong><code>verbose</code></strong> (<code>bool</code>, défaut <code>True</code>) : affiche une barre de progression <code>tqdm</code>.</li>
+<li><strong><code>max_workers</code></strong> (<code>int</code>, défaut <code>4</code>) : threads de téléchargement parallèle (<code>1</code> = séquentiel).</li>
+<li><strong>Retour</strong> (<code>Path</code>) : chemin du GeoTIFF SRTM final.</li>
+<li><strong>Erreurs</strong> : <code>ValueError</code> si la bbox est hors limites (longitude hors <code>[-180, 180]</code>, latitude hors <code>[-90, 90]</code>, ou <code>south &gt;= north</code>) ; <code>DEMDownloadError</code> en cas d’échec de téléchargement, de tuile corrompue, ou de fenêtre de découpe invalide.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> DEM(work_dir<span class="op">=</span><span class="st">"_dem_tiles"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> dem.download(bbox<span class="op">=</span>(<span class="op">-</span><span class="fl">8.6</span>, <span class="fl">4.3</span>, <span class="op">-</span><span class="fl">2.5</span>, <span class="fl">10.8</span>), out_tif<span class="op">=</span><span class="st">"srtm_civ.tif"</span>)  <span class="co"># emprise CIV</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Astuce
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une bbox traversant l’antiméridien (<code>west &gt; east</code>) est automatiquement découpée en deux et fusionnée : inutile de la gérer manuellement. Les tuiles océaniques manquantes côté serveur (HTTP 403/404) sont remplacées par des tuiles nodata plutôt que de faire échouer le téléchargement.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Analyse et visualisation (méthodes statiques)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DEM.info(tif_path)</code></td>
+<td>Métadonnées et statistiques (min/max/moyenne/écart-type) d’un GeoTIFF MNT.</td>
+</tr>
+<tr class="even">
+<td><code>DEM.hillshade(tif_path, out_path=None, azimuth=315.0, altitude=45.0)</code></td>
+<td>Ombrage (hillshade), <code>ndarray</code> 0–255. Sauvegarde en GeoTIFF si <code>out_path</code> fourni.</td>
+</tr>
+<tr class="odd">
+<td><code>DEM.slope(tif_path, out_path=None, degrees=True)</code></td>
+<td>Pente, en degrés (ou radians si <code>degrees=False</code>).</td>
+</tr>
+<tr class="even">
+<td><code>DEM.aspect(tif_path, out_path=None)</code></td>
+<td>Orientation en degrés (0–360, 0 = nord, sens horaire).</td>
+</tr>
+<tr class="odd">
+<td><code>DEM.plot(tif_path, cmap="terrain", title=None, figsize=(10, 8), hillshade_alpha=0.35, colorbar=True)</code></td>
+<td>Aperçu rapide (altitude + ombrage superposé). Nécessite <code>matplotlib</code>.</td>
+</tr>
+<tr class="even">
+<td><code>DEM.reproject(tif_path, out_path, dst_crs="EPSG:3857", resampling="bilinear")</code></td>
+<td>Reprojette le GeoTIFF. Lève <code>ValueError</code> si <code>resampling</code> n’est pas <code>"nearest"</code>, <code>"bilinear"</code>, <code>"cubic"</code> ou <code>"lanczos"</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Toutes ces méthodes sont statiques : <code>DEM.info(...)</code>, <code>DEM.hillshade(...)</code>, etc. fonctionnent sans instancier <code>DEM</code>.</p>
+<p><code>dem.sources()</code> retourne un <code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) listant la source de données utilisée (AWS Terrain Tiles / SRTM).</p>
+</section>
+</section>
+<section id="worldbank" class="level2">
+<h2 class="anchored" data-anchor-id="worldbank"><code>WorldBank</code></h2>
+<p>Interroge l’API Banque mondiale (indicateurs de développement) via le paquet <code>wbdata</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> WorldBank</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>wb <span class="op">=</span> WorldBank()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>WorldBank()</code> nécessite le paquet optionnel <code>wbdata</code> : son absence lève <code>ImportError</code> dès l’instanciation (<code>pip install cartograpy[worldbank]</code>).</p>
+</div>
+</div>
+<section id="get_dataindicators-countryall-kwargs" class="level3">
+<h3 class="anchored" data-anchor-id="get_dataindicators-countryall-kwargs"><code>get_data(indicators, country='all', **kwargs)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>get_data(indicators, country<span class="op">=</span><span class="st">"all"</span>, <span class="op">**</span>kwargs) <span class="op">-&gt;</span> pandas.DataFrame</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>indicators</code></strong> (requis) : indicateur(s) Banque mondiale, tel qu’attendu par <code>wbdata.get_dataframe</code> : typiquement un <code>dict</code> <code>{code: alias}</code>, ex. <code>{"SP.POP.TOTL": "population"}</code>.</li>
+<li><strong><code>country</code></strong> (<code>str</code> ou liste, défaut <code>"all"</code>) : code(s) pays ISO2/ISO3, ou <code>"all"</code>.</li>
+<li><strong><code>**kwargs</code></strong> : transmis tels quels à <code>wbdata.get_dataframe</code> (ex. <code>date</code>, <code>freq</code>, <code>source</code>).</li>
+<li><strong>Retour</strong> (<code>DataFrame</code>) : indexé par pays/date, une colonne par indicateur.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>wb <span class="op">=</span> WorldBank()</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>pop <span class="op">=</span> wb.get_data({<span class="st">"SP.POP.TOTL"</span>: <span class="st">"population"</span>}, country<span class="op">=</span>[<span class="st">"CIV"</span>, <span class="st">"SEN"</span>, <span class="st">"MLI"</span>])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autres méthodes de <code>WorldBank</code>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>get_sources()</code></td>
+<td>Liste des sources de données disponibles sur l’API Banque mondiale.</td>
+</tr>
+<tr class="even">
+<td><code>get_indicators(source=1, query=None)</code></td>
+<td>Indicateurs disponibles pour une source (<code>1</code> = World Development Indicators par défaut).</td>
+</tr>
+<tr class="odd">
+<td><code>get_countries(query)</code></td>
+<td>Recherche de pays reconnus par l’API Banque mondiale.</td>
+</tr>
+<tr class="even">
+<td><code>sources()</code></td>
+<td><code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) : source de données (World Bank Open Data). À ne pas confondre avec <code>get_sources()</code>, qui liste les catalogues internes de l’API (WDI, Doing Business…).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le paramètre <code>query</code> de <code>get_indicators()</code> est accepté mais <strong>n’est pas transmis</strong> à <code>wbdata</code> : seul <code>source</code> est utilisé en interne (<code>self._wbdata.get_indicators(source=source)</code>). Filtrez le résultat côté Python si vous cherchez un indicateur précis.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="climate" class="level2">
+<h2 class="anchored" data-anchor-id="climate"><code>Climate</code></h2>
+<dl>
+<dt>Séries météo/climat globales via l’API <a href="https://power.larc.nasa.gov/">NASA POWER</a></dt>
+<dd>
+<strong>sans clé API</strong>. Ré-analyses MERRA-2 + produits satellite : température, précipitations, vent, rayonnement, humidité… en résolution journalière, horaire, mensuelle ou climatologique. Réponses mises en cache localement (<code>requests_cache</code>, 7 jours par défaut).
+</dd>
+</dl>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Climate</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>clim <span class="op">=</span> Climate()  <span class="co"># cache_expire_seconds=604800, timeout=60</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Série journalière en un point (Abidjan)</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>gdf_pt <span class="op">=</span> clim.get_point(</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span><span class="fl">3.99</span>, <span class="fl">5.35</span>, <span class="st">"2023-01-01"</span>, <span class="st">"2023-12-31"</span>,</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    parameters<span class="op">=</span>[<span class="st">"T2M"</span>, <span class="st">"T2M_MIN"</span>, <span class="st">"T2M_MAX"</span>, <span class="st">"PRECTOTCORR"</span>],</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    community<span class="op">=</span><span class="st">"ag"</span>, temporal<span class="op">=</span><span class="st">"daily"</span>,</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; GeoDataFrame (EPSG:4326) indexé par date, une colonne par paramètre + geometry</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Grille de points sur une emprise, en mensuel</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>gdf <span class="op">=</span> clim.get_region(</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>    (<span class="op">-</span><span class="dv">6</span>, <span class="dv">4</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">8</span>), <span class="dv">2020</span>, <span class="dv">2022</span>,</span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>    parameters<span class="op">=</span>[<span class="st">"T2M"</span>, <span class="st">"PRECTOTCORR"</span>], temporal<span class="op">=</span><span class="st">"monthly"</span>,</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; GeoDataFrame long : parameter, date, value, geometry (grille ~0.5°)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>get_point(longitude, latitude, start, end, parameters=None, community="ag", temporal="daily")</code></td>
+<td>Série temporelle en un point → <code>geopandas.GeoDataFrame</code> (EPSG:4326) indexé par date, géométrie constante.</td>
+</tr>
+<tr class="even">
+<td><code>get_region(bbox, start, end, parameters=None, community="ag", temporal="daily")</code></td>
+<td>Grille de points sur <code>[xmin, ymin, xmax, ymax]</code> → <code>geopandas.GeoDataFrame</code> au format long.</td>
+</tr>
+<tr class="odd">
+<td><code>sources()</code></td>
+<td><code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) : source de données (NASA POWER).</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>parameters</code></strong> : codes NASA POWER (voir la <a href="https://power.larc.nasa.gov/parameters/">liste complète</a>). <code>None</code> ou <code>[]</code> → <code>Climate.DEFAULT_PARAMETERS</code> (<code>T2M</code>, <code>T2M_MIN</code>, <code>T2M_MAX</code>, <code>T2MDEW</code>, <code>PRECTOTCORR</code>, <code>WS2M</code>, <code>ALLSKY_SFC_SW_DWN</code>, <code>RH2M</code>).</li>
+<li><strong><code>start</code>/<code>end</code></strong> : <code>datetime.date</code>, <code>"YYYY-MM-DD"</code> / <code>"YYYYMMDD"</code> pour <code>daily</code>/<code>hourly</code> ; une année (<code>int</code> ou <code>"YYYY"</code>) pour <code>monthly</code>/<code>climatology</code>.</li>
+<li><strong><code>community</code></strong> : <code>"ag"</code> (agro, défaut), <code>"sb"</code> (bâtiment durable), <code>"re"</code> (énergies renouvelables) : change le jeu de paramètres proposé et certaines conventions.</li>
+<li><strong><code>temporal</code></strong> : <code>"daily"</code> (défaut), <code>"hourly"</code>, <code>"monthly"</code>, <code>"climatology"</code>.</li>
+<li>Les valeurs manquantes de l’API (<code>-999</code>) sont remplacées par <code>NaN</code> ; en <code>monthly</code>, la ligne « moyenne annuelle » (mois 13) est écartée.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’emprise de <code>get_region</code> doit rester modérée (l’API POWER limite la taille de la région) ; au-delà, découpez en plusieurs appels. Pour cartographier une grille, pivoter : <code>gdf.pivot_table(index="geometry", columns="parameter", values="value")</code>.</p>
+</div>
+</div>
+</section>
+<section id="gee" class="level2">
+<h2 class="anchored" data-anchor-id="gee"><code>Gee</code></h2>
+<p>Interface haut niveau pour Google Earth Engine : Sentinel-2, Landsat-9, Sentinel-1, NDVI, export local ou vers Google Drive, carte interactive <code>geemap</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Gee</code> est réexportée à la racine du package (<code>from cartograpy import Gee</code>) comme les autres classes de <code>data</code>. L’import ne tire pas <code>earthengine-api</code> : le paquet <code>ee</code> n’est requis qu’à l’instanciation de <code>Gee()</code>.</p>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Gee</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>gee <span class="op">=</span> Gee(project<span class="op">=</span><span class="st">"mon-projet-gcp"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>project</code></strong> (<code>str</code>, optionnel) : ID du projet GCP Earth Engine ; sinon lu depuis la variable d’environnement <code>GEE_PROJECT</code>.</li>
+<li><strong><code>service_account</code></strong> / <strong><code>key_file</code></strong> (<code>str</code>, optionnels) : authentification non interactive par compte de service (les deux doivent être fournis ensemble).</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Gee()</code> nécessite les paquets optionnels <code>earthengine-api</code> (module <code>ee</code>) et <code>geemap</code>, installés par l’extra <code>gee</code> (<code>pip install cartograpy[gee]</code>) : <code>ImportError</code> explicite dès l’instanciation s’ils sont absents. Sans authentification déjà en cache localement, l’initialisation peut déclencher <code>ee.Authenticate()</code>, un flux <strong>interactif</strong> (ouverture de navigateur) : à éviter dans un script non interactif ou un pipeline CI.</p>
+</div>
+</div>
+<section id="get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone" class="level3">
+<h3 class="anchored" data-anchor-id="get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone"><code>get_sentinel2(bbox, start, end, mosaic=True, clip=True, cloud=0.2, bands=None)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>get_sentinel2(bbox, start: <span class="bu">str</span>, end: <span class="bu">str</span>, mosaic: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, clip: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, cloud: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.2</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> ee.Image <span class="op">|</span> ee.ImageCollection</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>bbox</code></strong> (<code>[xmin, ymin, xmax, ymax]</code>, requis) : emprise en WGS-84.</li>
+<li><strong><code>start</code></strong>, <strong><code>end</code></strong> (<code>str</code>, requis) : dates au format <code>"YYYY-MM-DD"</code>.</li>
+<li><strong><code>mosaic</code></strong> (<code>bool</code>, défaut <code>True</code>) : renvoie une mosaïque médiane (<code>ee.Image</code>) plutôt qu’une <code>ee.ImageCollection</code>.</li>
+<li><strong><code>clip</code></strong> (<code>bool</code>, défaut <code>True</code>) : découpe le résultat sur la bbox.</li>
+<li><strong><code>cloud</code></strong> (<code>float</code>, défaut <code>0.2</code>) : seuil <code>CLOUDY_PIXEL_PERCENTAGE</code> (fraction, <code>0.2</code> = 20 %).</li>
+<li><strong><code>bands</code></strong> (<code>list[str]</code>, optionnel) : bandes à sélectionner (défaut : Blue/Green/Red/NIR : <code>B2</code>, <code>B3</code>, <code>B4</code>, <code>B8</code>).</li>
+<li><strong>Retour</strong> : <code>ee.Image</code> si <code>mosaic=True</code>, sinon <code>ee.ImageCollection</code>. Un masque de nuages (bande <code>QA60</code>) est appliqué automatiquement à chaque image.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>gee <span class="op">=</span> Gee(project<span class="op">=</span><span class="st">"mon-projet-gcp"</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>bbox_abidjan <span class="op">=</span> [<span class="op">-</span><span class="fl">4.10</span>, <span class="fl">5.25</span>, <span class="op">-</span><span class="fl">3.85</span>, <span class="fl">5.40</span>]</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> gee.get_sentinel2(bbox_abidjan, <span class="st">"2024-01-01"</span>, <span class="st">"2024-03-01"</span>, cloud<span class="op">=</span><span class="fl">0.15</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone" class="level3">
+<h3 class="anchored" data-anchor-id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone"><code>download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True, reducer=None)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>download(data, bbox<span class="op">=</span><span class="va">None</span>, filename: <span class="bu">str</span> <span class="op">=</span> <span class="st">"image.tif"</span>, scale: <span class="bu">int</span> <span class="op">=</span> <span class="dv">10</span>, crs: <span class="bu">str</span> <span class="op">=</span> <span class="st">"EPSG:4326"</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"."</span>, mosaic_col: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, reducer: <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>data</code></strong> (<code>ee.Image</code> ou <code>ee.ImageCollection</code>, requis) : à exporter : une collection est réduite en médiane (ou mosaïquée si <code>mosaic_col=False</code>) avant export.</li>
+<li><strong><code>bbox</code></strong> (optionnel) : région d’export : nécessaire si <code>data</code> n’est pas déjà découpée sur une zone.</li>
+<li><strong><code>reducer</code></strong> (optionnel) : <code>"median"</code>, <code>"mean"</code>, <code>"min"</code>, <code>"max"</code>, <code>"mode"</code>, <code>"first"</code> ou <code>"mosaic"</code>. Pour une carte de classes, prenez <code>"mode"</code> ou <code>"mosaic"</code> : la médiane invente des codes.</li>
+<li><strong><code>filename</code></strong> (<code>str</code>, défaut <code>"image.tif"</code>) : nom du fichier de sortie.</li>
+<li><strong><code>scale</code></strong> (<code>int</code>, défaut <code>10</code>) : résolution en mètres (10 pour S2, 30 pour L9/SRTM).</li>
+<li><strong><code>crs</code></strong> (<code>str</code>, défaut <code>"EPSG:4326"</code>), <strong><code>bands</code></strong> (optionnel), <strong><code>output_dir</code></strong> (<code>str</code>, défaut <code>"."</code>).</li>
+<li><strong>Retour</strong> (<code>Path</code>) : chemin du fichier téléchargé localement (via <code>geemap.ee_export_image</code>).</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>gee.download(s2, bbox<span class="op">=</span>bbox_abidjan, filename<span class="op">=</span><span class="st">"abidjan_s2.tif"</span>, scale<span class="op">=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>download()</code> télécharge en local via <code>geemap</code> : synchrone, limité par les quotas d’export direct d’Earth Engine. Pour de plus gros volumes, utilisez <code>export_to_drive()</code>, qui lance une tâche <strong>asynchrone</strong> vers Google Drive (à suivre avec <code>ee.batch.Task.list()</code>).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Autres méthodes de <code>Gee</code>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>get_landsat9(bbox, start, end, mosaic=True, clip=True, cloud=0.2, bands=None)</code></td>
+<td>Identique à <code>get_sentinel2</code>, pour Landsat-9 Collection 2 Tier 1 L2 (filtre <code>CLOUD_COVER</code>).</td>
+</tr>
+<tr class="even">
+<td><code>get_sentinel1(bbox, start, end, mosaic=True, clip=True, polarization="VV", pass_direction="DESCENDING")</code></td>
+<td>Images radar Sentinel-1 GRD (pas de masque nuage).</td>
+</tr>
+<tr class="odd">
+<td><code>compute_ndvi(image, nir_band="B8", red_band="B4", name="NDVI")</code></td>
+<td>Ajoute une bande NDVI à une image (bandes Sentinel-2 par défaut).</td>
+</tr>
+<tr class="even">
+<td><code>compute_ndvi_l9(image, name="NDVI")</code></td>
+<td>NDVI pour Landsat-9 (<code>SR_B5</code>/<code>SR_B4</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>collection(collection_id, bbox=None, start=None, end=None, properties=None)</code></td>
+<td>Accède à n’importe quelle collection GEE par son identifiant, avec filtres optionnels.</td>
+</tr>
+<tr class="even">
+<td><code>info(data)</code></td>
+<td>Métadonnées (<code>dict</code>) d’une image ou collection (<code>getInfo()</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>count(col=None)</code></td>
+<td>Nombre d’images d’une collection (la dernière utilisée par défaut). Lève <code>ValueError</code> si aucune collection n’est disponible.</td>
+</tr>
+<tr class="even">
+<td><code>dates(col=None)</code></td>
+<td>Dates d’acquisition (<code>list[str]</code>) d’une collection. Lève <code>ValueError</code> si aucune collection n’est disponible.</td>
+</tr>
+<tr class="odd">
+<td><code>export_to_drive(data, bbox=None, description="gee_export", folder="GEE_exports", scale=10, crs="EPSG:4326", max_pixels=1e13)</code></td>
+<td>Lance une tâche d’export asynchrone vers Google Drive.</td>
+</tr>
+<tr class="even">
+<td><code>map(center=None, zoom=8)</code></td>
+<td>Retourne (ou crée) une carte interactive <code>geemap.Map</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>add_layer(data, vis_params=None, name="Layer", bbox=None)</code></td>
+<td>Ajoute une image/collection à la carte interactive.</td>
+</tr>
+<tr class="even">
+<td><code>show_map(data, bbox=None, vis_params=None, name="Layer")</code></td>
+<td>Raccourci : crée la carte, ajoute la couche, la retourne.</td>
+</tr>
+<tr class="odd">
+<td><code>zonal_stats(image, bbox, scale=30, reducer="mean")</code></td>
+<td>Statistiques zonales (<code>"mean"</code>, <code>"median"</code>, <code>"min"</code>, <code>"max"</code>, <code>"sum"</code>) sur une bbox.</td>
+</tr>
+<tr class="even">
+<td><code>bbox_to_geometry(bbox)</code></td>
+<td>Convertit <code>[xmin, ymin, xmax, ymax]</code> en <code>ee.Geometry.Rectangle</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>sources()</code></td>
+<td><code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) des collections GEE utilisées (Sentinel-2, Landsat 9, MODIS NDVI, Sentinel-1), avec lien vers leur fiche dans le catalogue GEE.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="stac-et-stacresults" class="level2">
+<h2 class="anchored" data-anchor-id="stac-et-stacresults"><code>STAC</code> et <code>STACResults</code></h2>
+<p>Interroge des catalogues STAC (SpatioTemporal Asset Catalog) et charge l’imagerie trouvée. S’appuie sur <code>pystac-client</code> (mécanique de recherche/pagination du standard STAC) et lit les bandes directement via <code>rasterio</code> (jamais de téléchargement complet du fichier).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> STAC</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>stac <span class="op">=</span> STAC(<span class="st">"planetary-computer"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>catalog</code></strong> (<code>str</code>, défaut <code>"planetary-computer"</code>) : nom d’un catalogue prédéfini (voir <code>STAC.CATALOGS</code>) ou une URL racine STAC directe. <code>"planetary-computer"</code> signe automatiquement les hrefs des assets (requis pour lire les données Planetary Computer) via le paquet <code>planetary-computer</code>.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Catalogue prédéfini</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"planetary-computer"</code></td>
+<td>Microsoft Planetary Computer (signature automatique)</td>
+</tr>
+<tr class="even">
+<td><code>"earth-search"</code> / <code>"aws-earth-search"</code> / <code>"element84"</code></td>
+<td>AWS Earth Search (Element 84)</td>
+</tr>
+<tr class="odd">
+<td><code>"digital-earth-africa"</code></td>
+<td>Digital Earth Africa</td>
+</tr>
+<tr class="even">
+<td><code>"copernicus-dataspace"</code></td>
+<td>Copernicus Data Space Ecosystem</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>STAC()</code> nécessite le paquet optionnel <code>pystac-client</code> (et <code>planetary-computer</code> pour le catalogue du même nom), installés par l’extra <code>stac</code> (<code>pip install cartograpy[stac]</code>) : <code>ImportError</code> explicite dès l’instanciation s’ils sont absents.</p>
+</div>
+</div>
+<section id="searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs" class="level3">
+<h3 class="anchored" data-anchor-id="searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs"><code>search(collection, bbox, start, end, cloud_cover=None, limit=100, **kwargs)</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>search(collection: <span class="bu">str</span> <span class="op">|</span> <span class="bu">list</span>[<span class="bu">str</span>], bbox, start: <span class="bu">str</span>, end: <span class="bu">str</span>,</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>       cloud_cover: <span class="bu">float</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, limit: <span class="bu">int</span> <span class="op">=</span> <span class="dv">100</span>, <span class="op">**</span>kwargs) <span class="op">-&gt;</span> STACResults</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>collection</code></strong> (<code>str</code> ou liste, requis) : identifiant(s) de collection (ex. <code>"sentinel-2-l2a"</code>).</li>
+<li><strong><code>bbox</code></strong> (<code>[xmin, ymin, xmax, ymax]</code>, requis) : emprise en EPSG:4326.</li>
+<li><strong><code>start</code></strong>, <strong><code>end</code></strong> (<code>str</code>, requis) : bornes <code>"YYYY-MM-DD"</code> de la recherche.</li>
+<li><strong><code>cloud_cover</code></strong> (<code>float</code>, optionnel) : couverture nuageuse maximale (<code>eo:cloud_cover</code>), si la collection publie cette propriété.</li>
+<li><strong><code>limit</code></strong> (<code>int</code>, défaut <code>100</code>) : nombre maximal d’éléments récupérés.</li>
+<li><strong><code>**kwargs</code></strong> : transmis à <code>pystac_client.Client.search</code> (ex. <code>query</code> pour des filtres additionnels, <code>sortby</code>).</li>
+<li><strong>Retour</strong> (<code>STACResults</code>) : résultats de la recherche.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> stac.search(</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    collection<span class="op">=</span><span class="st">"sentinel-2-l2a"</span>,</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    bbox<span class="op">=</span>[<span class="op">-</span><span class="fl">4.05</span>, <span class="fl">5.28</span>, <span class="op">-</span><span class="fl">3.95</span>, <span class="fl">5.38</span>],</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="st">"2025-01-01"</span>, end<span class="op">=</span><span class="st">"2025-12-31"</span>,</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    cloud_cover<span class="op">=</span><span class="dv">10</span>,</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="méthodes-de-stacresults" class="level3">
+<h3 class="anchored" data-anchor-id="méthodes-de-stacresults">Méthodes de <code>STACResults</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>best(sort_by="eo:cloud_cover")</code></td>
+<td>Nouveau <code>STACResults</code> ne contenant que l’élément avec la plus petite valeur de <code>sort_by</code> (les éléments sans cette propriété sont classés derniers).</td>
+</tr>
+<tr class="even">
+<td><code>assets()</code></td>
+<td><code>DataFrame</code> (<code>key</code>, <code>common_name</code>, <code>media_type</code>, <code>href</code>) des assets disponibles sur le premier élément.</td>
+</tr>
+<tr class="odd">
+<td><code>to_dataframe()</code></td>
+<td>Résumé des éléments trouvés (<code>id</code>, <code>datetime</code>, <code>cloud_cover</code>, <code>collection</code>).</td>
+</tr>
+<tr class="even">
+<td><code>filter_year(year)</code></td>
+<td>Garde les éléments de l’année demandée. Une recherche sur une année renvoie aussi l’élément de l’année précédente, qui se termine le 1er janvier.</td>
+</tr>
+<tr class="odd">
+<td><code>classes(band=None)</code></td>
+<td>Légende publiée avec les éléments (cartes d’occupation du sol) : <code>DataFrame</code> (<code>value</code>, <code>name</code>, <code>color</code>).</td>
+</tr>
+<tr class="even">
+<td><code>load(bands, bbox=None, mosaic=False, crs=None, resolution=None, resampling="nearest")</code></td>
+<td>Charge les bandes demandées en <code>RasterTools</code>, empilées dans l’ordre. <code>bands</code> accepte des clés d’asset exactes (<code>"B04"</code>) ou des noms communs de l’extension STAC <code>eo</code> (<code>"red"</code>, <code>"nir"</code>). Nécessite un seul élément (<code>.best()</code> d’abord). <code>bbox</code> restreint optionnellement la lecture à une fenêtre (au lieu de la scène entière). <code>mosaic=True</code> assemble toutes les tuiles sur <code>bbox</code>, y compris dans des zones UTM différentes ; <code>crs</code> et <code>resolution</code> (dans l’unité du CRS) définissent alors la grille.</td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> images.best()</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>best.assets()                       <span class="co"># bandes disponibles</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>rt <span class="op">=</span> best.load([<span class="st">"red"</span>, <span class="st">"nir"</span>])      <span class="co"># -&gt; RasterTools</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>ndvi <span class="op">=</span> rt.ndvi()                    <span class="co"># méthode RasterTools existante, réutilisée</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>load()</code> ne mélange pas de résolutions natives différentes : les bandes doivent partager la même grille (même transform/dimensions). Pour combiner des bandes de résolutions différentes (ex. 10 m et 20 m), reprojetez/rééchantillonnez au préalable.</p>
+</div>
+</div>
+<p><code>stac.sources()</code> retourne un <code>DataFrame</code> (<code>name</code>, <code>url</code>, <code>description</code>) listant les 4 catalogues prédéfinis.</p>
+</section>
+</section>
+<section id="landcover-et-landcoverchange" class="level2">
+<h2 class="anchored" data-anchor-id="landcover-et-landcoverchange"><code>LandCover</code> et <code>LandCoverChange</code></h2>
+<p>Occupation du sol : téléchargement, statistiques, cartes et analyse multitemporelle. Le guide <a href="../processing/land-cover.html">Occupation du sol</a> montre l’usage complet.</p>
+<section id="landcoversourceghlc-level1-langen-classesnone-colorsnone" class="level3">
+<h3 class="anchored" data-anchor-id="landcoversourceghlc-level1-langen-classesnone-colorsnone"><code>LandCover(source="ghlc", level=1, lang="en", classes=None, colors=None)</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>source</code></th>
+<th>Produit</th>
+<th>Résolution</th>
+<th>Années</th>
+<th>Classes (<code>level=1</code> / <code>2</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"ghlc"</code></td>
+<td>GHLC v1.2 (OpenGeoHub)</td>
+<td>30 m (10 m en 2020)</td>
+<td>2020–2024</td>
+<td>10 / 44, dont cacao, hévéa, palmier</td>
+</tr>
+<tr class="even">
+<td><code>"esri"</code></td>
+<td>Esri / Impact Observatory</td>
+<td>10 m</td>
+<td>2017–2025</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td><code>"worldcover"</code></td>
+<td>ESA WorldCover</td>
+<td>10 m</td>
+<td>2020, 2021</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td><code>"esa_cci"</code></td>
+<td>ESA CCI / C3S</td>
+<td>300 m</td>
+<td>1992–2020</td>
+<td>10 / 37</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque source a sa légende et ses couleurs officielles. <code>lang="fr"</code> donne les noms en français. <code>classes</code> et <code>colors</code> regroupent dès la création (voir <code>group()</code>).</p>
+<p>Une <strong>zone</strong> est un nom de pays ou code ISO, un fichier vectoriel, un <code>GeoDataFrame</code>, une géométrie shapely (longitude/latitude) ou <code>[ouest, sud, est, nord]</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sources()</code></td>
+<td><code>DataFrame</code> des produits : années, résolution, licence, citation.</td>
+</tr>
+<tr class="even">
+<td><code>legend()</code></td>
+<td>Classes courantes : <code>value</code>, <code>name</code>, <code>color</code>, <code>codes</code> du produit.</td>
+</tr>
+<tr class="odd">
+<td><code>group(mapping, colors=None, others="keep")</code></td>
+<td>Réunit des classes : <code>{"Cultures pérennes": ["Cacao", "Hévéa", 9]}</code>. <code>others="drop"</code> écarte les autres classes, un autre texte les réunit sous ce nom.</td>
+</tr>
+<tr class="even">
+<td><code>rename(mapping)</code> / <code>set_colors(mapping)</code></td>
+<td>Renomme ou recolore des classes.</td>
+</tr>
+<tr class="odd">
+<td><code>download(zone, year=None, path=None, resolution=None, crs=None)</code></td>
+<td><code>RasterTools</code> découpé à la zone ; GeoTIFF avec noms et couleurs si <code>path</code>.</td>
+</tr>
+<tr class="even">
+<td><code>statistics(zone, year=None, output="dataframe", unit="km2", resolution=None)</code></td>
+<td>Superficie et part de chaque classe. <code>output</code> : <code>"dataframe"</code>, <code>"pie"</code> ou <code>"bar"</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>plot(zone, year=None, title=None, resolution=None, …)</code></td>
+<td>Carte de la zone (<code>Map</code> modifiable).</td>
+</tr>
+<tr class="even">
+<td><code>multitemporal(zone, years, resolution=None, progress=True, min_patch=None, temporal_filter=False)</code></td>
+<td>Analyse de 2 ou 3 dates (<code>LandCoverChange</code>). <code>min_patch</code> (ha) ignore les taches de changement plus petites ; <code>temporal_filter</code> (3 dates) ignore les allers-retours A → B → A.</td>
+</tr>
+</tbody>
+</table>
+<p><code>group()</code>, <code>rename()</code> et <code>set_colors()</code> renvoient un <strong>nouvel</strong> objet.</p>
+</section>
+<section id="landcoverchange" class="level3">
+<h3 class="anchored" data-anchor-id="landcoverchange"><code>LandCoverChange</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>areas(unit="km2")</code></td>
+<td>Superficie de chaque classe à chaque date.</td>
+</tr>
+<tr class="even">
+<td><code>statistics(unit="km2")</code></td>
+<td>Par classe et par période : <code>net_change</code>, <code>speed</code>, <code>change_rate</code>, <code>annual_rate</code>, <code>gain</code>, <code>loss</code>, <code>stable</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>summary(unit="km2")</code></td>
+<td>Superficie totale changée et vitesse, toutes classes réunies.</td>
+</tr>
+<tr class="even">
+<td><code>transitions(start=None, end=None, output="dataframe", unit="km2", percent=False)</code></td>
+<td>Matrice de transition (<code>"heatmap"</code> pour un graphique).</td>
+</tr>
+<tr class="odd">
+<td><code>chart(kind="sankey", unit="km2", min_share=0)</code></td>
+<td><code>"sankey"</code>, <code>"bar"</code>, <code>"line"</code>, <code>"gain_loss"</code> ou <code>"rate"</code>.</td>
+</tr>
+<tr class="even">
+<td><code>plot(orientation="horizontal", path=None, …)</code></td>
+<td>Cartes des dates côte à côte ou l’une sous l’autre, légende commune.</td>
+</tr>
+<tr class="odd">
+<td><code>plot_changes(focus=None, pairs="consecutive", …)</code></td>
+<td>Cartes des changements 2 à 2 ; <code>focus="Forêts et boisements"</code> montre pertes, gains et stabilité d’une classe.</td>
+</tr>
+<tr class="even">
+<td><code>group()</code>, <code>rename()</code>, <code>set_colors()</code></td>
+<td>Comme <code>LandCover</code>, sans relire les données.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="roi-et-landcovermap-classer-une-image" class="level2">
+<h2 class="anchored" data-anchor-id="roi-et-landcovermap-classer-une-image"><code>ROI</code> et <code>LandCoverMap</code> : classer une image</h2>
+<p>Zones d’entraînement et cartes faites à partir d’une image satellite (extra <code>classification</code>). Usage complet : <a href="../processing/image-classification.html">Classer une image satellite</a>.</p>
+<section id="roiimagenone-bandsnone-classesnone" class="level3">
+<h3 class="anchored" data-anchor-id="roiimagenone-bandsnone-classesnone"><code>ROI(image=None, bands=None, classes=None)</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>edit(image=None, bands=None, height=560, lang="fr")</code></td>
+<td>Éditeur interactif dans un notebook.</td>
+</tr>
+<tr class="even">
+<td><code>gui(image=None, bands=None, lang="fr")</code></td>
+<td>Même éditeur dans une fenêtre tkinter ; renvoie la ROI à la fermeture.</td>
+</tr>
+<tr class="odd">
+<td><code>add_class(name, color=None, class_id=None)</code>, <code>remove_class()</code>, <code>rename_class()</code>, <code>set_color()</code></td>
+<td>Gestion des classes.</td>
+</tr>
+<tr class="even">
+<td><code>add(name, geometry, crs=4326)</code>, <code>remove(index)</code>, <code>undo()</code></td>
+<td>Gestion des zones (points ou polygones).</td>
+</tr>
+<tr class="odd">
+<td><code>classes</code></td>
+<td><code>DataFrame</code> des classes, avec le nombre de points et de polygones.</td>
+</tr>
+<tr class="even">
+<td><code>ROI.from_file(path, class_column=None, x=None, y=None, crs=None)</code></td>
+<td>Import : GeoPackage, GeoJSON, Shapefile, CSV.</td>
+</tr>
+<tr class="odd">
+<td><code>ROI.from_gdf(gdf, class_column=None)</code> / <code>to_gdf(crs=4326)</code></td>
+<td>Depuis et vers un <code>GeoDataFrame</code>.</td>
+</tr>
+<tr class="even">
+<td><code>save(path, crs=4326)</code></td>
+<td>Export selon l’extension.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="créer-une-carte" class="level3">
+<h3 class="anchored" data-anchor-id="créer-une-carte">Créer une carte</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode de <code>LandCover</code></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>from_image(image, roi, method="random_forest", bands=None, indices=(), band_names=None, texture=False, validation=0.3, buffer=None, class_column=None, max_pixels=5000, year=None, title=None, lang="en", random_state=0, **options)</code></td>
+<td>Classification supervisée. <code>indices</code> : <code>ndvi</code>, <code>gndvi</code>, <code>ndre</code>, <code>ndwi</code>, <code>mndwi</code>, <code>ndmi</code>, <code>ndbi</code>, <code>nbr</code>. <code>options</code> va au classificateur (<code>n_estimators=500</code>).</td>
+</tr>
+<tr class="even">
+<td><code>from_raster(path, classes=None, colors=None, year=None)</code></td>
+<td>Ouvre un raster déjà classé (uint8, 0 = sans donnée).</td>
+</tr>
+<tr class="odd">
+<td><code>compare({2020: carte1, 2024: carte2}, min_patch=None, temporal_filter=False)</code></td>
+<td>Compare 2 ou 3 cartes (<code>LandCoverChange</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Les bandes sont numérotées à partir de 1.</p>
+</section>
+<section id="landcovermap" class="level3">
+<h3 class="anchored" data-anchor-id="landcovermap"><code>LandCoverMap</code></h3>
+<p>Les méthodes de <code>LandCover</code>, avec une zone facultative (toute l’image par défaut), plus :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>accuracy(reference=None, output="dataframe", buffer=None)</code></td>
+<td>Précision par classe (producteur, utilisateur, F1) ou matrice de confusion (<code>"matrix"</code>) ; précision globale et kappa dans <code>.attrs</code>.</td>
+</tr>
+<tr class="even">
+<td><code>training</code></td>
+<td>ROI et pixels utilisés pour chaque classe.</td>
+</tr>
+<tr class="odd">
+<td><code>save(path)</code></td>
+<td>GeoTIFF avec noms et couleurs des classes.</td>
+</tr>
+<tr class="even">
+<td><code>model</code>, <code>features</code></td>
+<td>Classificateur entraîné et ses variables.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="organisation" class="level2">
+<h2 class="anchored" data-anchor-id="organisation">Organisation</h2>
+<p><code>cartograpy.data</code> est un sous-package, un fichier par responsabilité :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fichier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>io.py</code></td>
+<td><code>load</code>, <code>save</code>, <code>describe</code>, <code>list_geofiles</code></td>
+</tr>
+<tr class="even">
+<td><code>boundaries.py</code></td>
+<td><code>GeoBoundaries</code>, <code>Bound</code></td>
+</tr>
+<tr class="odd">
+<td><code>geocoding.py</code></td>
+<td><code>Geocoder</code></td>
+</tr>
+<tr class="even">
+<td><code>osm.py</code></td>
+<td><code>OSM</code></td>
+</tr>
+<tr class="odd">
+<td><code>hydro.py</code></td>
+<td><code>Hydro</code></td>
+</tr>
+<tr class="even">
+<td><code>dem.py</code></td>
+<td><code>DEM</code>, <code>DEMDownloadError</code></td>
+</tr>
+<tr class="odd">
+<td><code>worldbank.py</code></td>
+<td><code>WorldBank</code></td>
+</tr>
+<tr class="even">
+<td><code>climate.py</code></td>
+<td><code>Climate</code></td>
+</tr>
+<tr class="odd">
+<td><code>gee.py</code></td>
+<td><code>Gee</code></td>
+</tr>
+<tr class="even">
+<td><code>stac.py</code></td>
+<td><code>STAC</code>, <code>STACResults</code></td>
+</tr>
+<tr class="odd">
+<td><code>landcover.py</code>, <code>landcover_change.py</code>, <code>landcover_image.py</code></td>
+<td><code>LandCover</code>, <code>LandCoverChange</code>, <code>LandCoverMap</code></td>
+</tr>
+<tr class="even">
+<td><code>roi.py</code></td>
+<td><code>ROI</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tout reste importable depuis <code>cartograpy.data</code> directement (<code>from cartograpy.data import GeoBoundaries</code>) : l’organisation en fichiers est un détail d’implémentation, pas une API à connaître.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mr-kam\.github\.io\/cartograpy\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../reference/api-overview.html" class="pagination-link" aria-label="Référence API : vue d'ensemble">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Référence API : vue d’ensemble</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../reference/processing-functions.html" class="pagination-link" aria-label="Référence : fonctions de traitement">
+        <span class="nav-page-text">Référence : fonctions de traitement</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>cartograpy, licence MIT</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/reference/data.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://pypi.org/project/cartograpy/">
+<p>PyPI</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

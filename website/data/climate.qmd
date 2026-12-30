@@ -1,0 +1,62 @@
+---
+title: "Climat : séries météo NASA POWER"
+description: "Télécharger des séries de température, de pluie, de rayonnement et d'humidité en un point ou sur une grille avec Python, à partir de NASA POWER, sans clé, avec la classe Climate de cartograpy."
+---
+
+`Climate` télécharge les données météorologiques et climatiques de
+[NASA POWER](https://power.larc.nasa.gov/) : température, précipitations,
+rayonnement solaire, humidité, vent. Les réponses sont mises en cache.
+
+| | |
+|---|---|
+| Type de données | Séries temporelles en points (tableau géolocalisé) |
+| Couverture | Monde entier, grille d'environ 0,5° |
+| Période | Depuis 1981 (journalier) |
+| Authentification | Aucune |
+| Objet renvoyé | `GeoDataFrame` de points datés |
+
+## Série en un point
+
+```python
+from cartograpy.data import Climate
+
+clim = Climate()
+
+serie = clim.get_point(
+    -5.28, 6.82, "2023-01-01", "2023-12-31",      # longitude, latitude, début, fin
+    parameters=["T2M", "T2M_MIN", "T2M_MAX", "PRECTOTCORR"],
+    temporal="daily",
+)
+```
+
+Le résultat est indexé par date, avec une colonne par paramètre.
+
+## Grille de points sur une zone
+
+```python
+grille = clim.get_region(
+    (-6, 4, -2, 8), 2020, 2022,                   # emprise, années de début et de fin
+    parameters=["T2M", "PRECTOTCORR"],
+    temporal="monthly",
+)
+```
+
+Le résultat est au format long : `parameter`, `date`, `value`, `geometry`.
+
+## Paramètres
+
+- `parameters` : codes NASA POWER. Sans précision, `Climate.DEFAULT_PARAMETERS`
+  est utilisé : `T2M`, `T2M_MIN`, `T2M_MAX`, `T2MDEW`, `PRECTOTCORR`, `WS2M`,
+  `ALLSKY_SFC_SW_DWN`, `RH2M`. Liste complète :
+  <https://power.larc.nasa.gov/parameters/>.
+- `temporal` : `"daily"`, `"hourly"`, `"monthly"` ou `"climatology"`
+  (moyennes mensuelles de long terme).
+- `community` : `"ag"` (agriculture, par défaut), `"sb"` (bâtiment),
+  `"re"` (énergies renouvelables). Elle fixe les unités renvoyées.
+
+La galerie utilise la climatologie de la pluie dans
+[Relief de la région de Man](../gallery/relief-man-tonkpi.qmd).
+
+## Voir aussi
+
+- [Référence de `Climate`](../reference/data.qmd#climate)

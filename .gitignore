@@ -116,3 +116,7 @@ benchmarks/output/
 *.doc
 *.docx
 *.dotx
+
+# Quarto website build
+website/_site/
+website/.quarto/
