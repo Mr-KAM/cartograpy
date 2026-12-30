@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "f62f68a1347390058a8e99ff5e7af013.txt"
 
 lang: fr
 
