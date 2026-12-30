@@ -1,0 +1,85 @@
+---
+title: "Géocodage : adresses et lieux en coordonnées"
+description: "Transformer des noms de lieux et des adresses en points géographiques avec Python, et l'inverse, grâce à la classe Geocoder de cartograpy (Nominatim, sans clé)."
+---
+
+`Geocoder` convertit des noms de lieux ou des adresses en coordonnées (géocodage)
+et des coordonnées en adresses (géocodage inverse). Il interroge
+[Nominatim](https://nominatim.org/), le service de recherche d'OpenStreetMap :
+aucune clé n'est nécessaire, mais une connexion réseau l'est.
+
+| | |
+|---|---|
+| Type de données | Vecteur : points (et contours de lieux) |
+| Couverture | Monde entier |
+| Authentification | Aucune |
+| Objet renvoyé | `GeoDataFrame` en EPSG:4326 |
+
+## Géocoder un lieu ou une liste de lieux
+
+```python
+from cartograpy.data import Geocoder
+
+geocoder = Geocoder()
+
+gdf, non_trouves = geocoder.geocode("Yamoussoukro, Côte d'Ivoire")
+gdf, non_trouves = geocoder.geocode(["Abidjan", "Dakar", "Bamako"])
+```
+
+`geocode()` renvoie un `GeoDataFrame` (colonnes `query`, `address`, `latitude`,
+`longitude`, `geometry`…) et la liste de ce qui n'a pas été trouvé, au lieu de
+lever une erreur. Un lot d'adresses est donc traité jusqu'au bout malgré les
+échecs individuels.
+
+## Géocoder une colonne d'un tableau
+
+```python
+import pandas as pd
+
+sites = pd.DataFrame({"site": ["Bouaké", "Korhogo", "San-Pédro"]})
+sites_geo = geocoder.geocode_dataframe(sites, column="site")
+```
+
+Les lignes introuvables gardent leurs valeurs, avec des coordonnées vides.
+
+## Limiter la recherche à un pays ou à une zone
+
+Un même nom existe souvent dans plusieurs pays. Restreindre la recherche évite
+les confusions :
+
+```python
+gdf, _ = geocoder.geocode_in_country(["Man", "Daloa"], country_codes="ci")
+gdf, _ = geocoder.geocode_in_bbox("Cathédrale", bbox=(-4.1, 5.2, -3.9, 5.4))
+candidats = geocoder.search("Pharmacie", limit=5, country_codes="ci")
+```
+
+## Géocodage inverse
+
+```python
+adresses, _ = geocoder.reverse_geocode((5.3453, -4.0244))   # (latitude, longitude)
+```
+
+## Autres outils
+
+| Méthode | Résultat |
+|---|---|
+| `bbox(lieu)` | Emprise `(ouest, sud, est, nord)` d'un lieu, utilisable par les autres sources |
+| `boundary(lieu)` | Contour polygonal du lieu (ville, région, pays) en `GeoDataFrame` |
+| `components(lieu)` | Éléments de l'adresse : pays, région, ville, code postal, rue |
+| `distance(lieu_a, lieu_b, unit="km")` | Distance géodésique entre deux lieux |
+| `within(lieu, point)` | Indique si un point se trouve dans le contour d'un lieu |
+| `sources()` | Fournisseur, licence et lien de la source |
+
+`bbox()` sert souvent de point de départ : l'emprise obtenue se passe telle
+quelle à [`OSM`](openstreetmap.qmd), [`DEM`](elevation.qmd) ou [`STAC`](stac.qmd).
+
+::: {.callout-note}
+Nominatim limite le nombre de requêtes. `Geocoder` attend `delay=1.0` seconde
+entre deux requêtes ; augmentez ce délai pour de gros volumes, par exemple
+`Geocoder(delay=2.0)`.
+:::
+
+## Voir aussi
+
+- [Limites administratives](boundaries.qmd) pour les contours officiels des pays et des régions
+- [Référence de `Geocoder`](../reference/data.qmd#geocoder)

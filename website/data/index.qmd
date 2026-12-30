@@ -1,0 +1,94 @@
+---
+aliases:
+  - /site/docs/guides/osm-and-online-data.html
+title: "Données : vue d'ensemble"
+description: "Les types de données géographiques que cartograpy télécharge ou lit (vecteur, tableau, raster) et les formats de fichier pris en charge par catégorie."
+---
+
+Tout ce qui concerne l'acquisition de données se trouve dans le module
+`cartograpy.data`. Chaque source renvoie un objet Python standard
+(`GeoDataFrame`, `DataFrame`, `RasterTools` ou fichier GeoTIFF) que l'on peut
+ensuite traiter avec les outils de [Traitement](../processing/vector.qmd) ou
+cartographier avec [Map](../maps/static-maps.qmd).
+
+## Les types de données disponibles
+
+### Données vectorielles
+
+| Donnée | Géométrie | Source | Classe | Objet renvoyé |
+|---|---|---|---|---|
+| Adresses, lieux, contours de lieux | Points, polygones | Nominatim (OpenStreetMap) | [`Geocoder`](geocoding.qmd) | `GeoDataFrame` |
+| Limites administratives (pays, ADM1–ADM5, continents) | Polygones | geoBoundaries, Natural Earth | [`GeoBoundaries`, `Bound`](boundaries.qmd) | `GeoDataFrame` |
+| Bâtiments, routes, écoles, commerces… | Points, lignes, polygones | OpenStreetMap (Overpass) | [`OSM`](openstreetmap.qmd) | `GeoDataFrame` |
+| Cours d'eau et bassins versants | Lignes, polygones | HydroRIVERS, HydroBASINS | [`Hydro`](hydrography.qmd) | `GeoDataFrame` |
+
+### Données tabulaires
+
+| Donnée | Source | Classe | Objet renvoyé |
+|---|---|---|---|
+| Indicateurs socio-économiques par pays et par année | Banque mondiale | [`WorldBank`](world-bank.qmd) | `DataFrame` |
+| Séries météo et climatiques (température, pluie…) en un point ou sur une grille | NASA POWER | [`Climate`](climate.qmd) | `GeoDataFrame` de points datés |
+
+Les tableaux de la Banque mondiale se joignent aux frontières des pays par le
+code ISO3 (voir [Banque mondiale](world-bank.qmd)).
+
+### Données raster
+
+| Donnée | Résolution | Source | Classe | Objet renvoyé |
+|---|---|---|---|---|
+| Altitude (modèle numérique de terrain) | ~30 m | SRTM (tuiles AWS) | [`DEM`](elevation.qmd) | Fichier GeoTIFF |
+| Images satellite (Sentinel-2, Landsat…) et autres collections | Variable | Catalogues STAC (Planetary Computer, Earth Search) | [`STAC`](stac.qmd) | `RasterTools` |
+| Images satellite et produits dérivés | Variable | Google Earth Engine | [`Gee`](earth-engine.qmd) | `ee.Image`, puis GeoTIFF |
+| Occupation du sol mondiale (GHLC, Esri, ESA WorldCover, ESA CCI) | 10 à 300 m | Archives publiques | [`LandCover`](../processing/land-cover.qmd) | Raster classé, statistiques |
+
+L'occupation du sol est décrite dans la partie Traitement, car le module
+fait bien plus que la télécharger : statistiques, analyse des changements et
+classification d'images.
+
+## Les formats de fichier
+
+`load()` et `save()` choisissent le bon lecteur ou le bon écrivain d'après
+l'extension du fichier. Le détail est sur la page
+[Lire et écrire des fichiers](local-files.qmd).
+
+| Catégorie | Lecture avec `load()` | Écriture avec `save()` | Objet Python |
+|---|---|---|---|
+| Vecteur | `shp`, `geojson`, `gpkg` (choix de la couche), `kml`, `gpx` (choix de la couche) | `shp`, `geojson`, `gpkg`, `kml` | `GeoDataFrame` |
+| Tabulaire | `csv`, `parquet` | `csv`, `parquet`, `xlsx`, `feather` (géométrie retirée) ; `geoparquet` (géométrie conservée) | `DataFrame` |
+| Raster | `tif`, `tiff` | `tif`, `tiff` (depuis un raster ouvert ou un tableau NumPy avec ses métadonnées) | `rasterio` `DatasetReader` |
+
+Les outils de traitement et de cartographie ont aussi leurs propres sorties :
+
+| Objet | Formats d'export |
+|---|---|
+| `VectorTools` | GeoPackage, Shapefile, GeoJSON, CSV |
+| `RasterTools` | GeoTIFF, GeoTIFF optimisé pour le cloud (COG), grille ASCII, image PNG |
+| `LandCover` | GeoTIFF avec noms de classes, table de couleurs et provenance |
+| `Map`, `Layout` | PNG, JPEG, SVG, PDF |
+| `WebMap` | HTML |
+
+## Provenance et cache
+
+Chaque tableau renvoyé par une source en ligne garde une trace de son origine :
+fournisseur, requête, paramètres, date d'accès, licence et version de
+cartograpy. `Map.save(..., metadata=True)` écrit ces informations, avec les
+versions des dépendances et le système de coordonnées de chaque couche, dans un
+fichier à côté de la carte. Une carte reste ainsi reproductible et citable.
+
+Les réponses des services en ligne sont mises en cache sur le disque : un
+deuxième appel identique ne repasse pas par le réseau. Les sources qui le
+permettent exposent une méthode `sources()` qui décrit le fournisseur, la
+licence et la couverture.
+
+## Dans quel ordre lire cette partie
+
+1. [Lire et écrire des fichiers](local-files.qmd) : vos propres données.
+2. Les sources vectorielles : [Géocodage](geocoding.qmd),
+   [Limites administratives](boundaries.qmd), [OpenStreetMap](openstreetmap.qmd),
+   [Hydrographie](hydrography.qmd).
+3. Les sources tabulaires : [Banque mondiale](world-bank.qmd), [Climat](climate.qmd).
+4. Les sources raster : [Relief](elevation.qmd),
+   [Catalogues STAC](stac.qmd), [Google Earth Engine](earth-engine.qmd).
+
+La page [Sources](../sources/index.qmd) récapitule les fournisseurs, les
+licences et ce qui demande une connexion réseau.

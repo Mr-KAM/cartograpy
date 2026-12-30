@@ -1,0 +1,57 @@
+---
+aliases:
+  - /site/docs/reference/api-overview.html
+title: "Référence API : vue d'ensemble"
+description: "Tous les objets et fonctions publics de cartograpy, regroupés par module."
+---
+
+Les exports publics sont centralisés dans `cartograpy.__init__`.
+
+## Version
+
+`cartograpy.__version__` expose la version installée (lue depuis les métadonnées
+du paquet, comme `numpy.__version__` / `pandas.__version__`) :
+
+```python
+import cartograpy as cp
+cp.__version__   # ex. "3.2.0"
+```
+
+## Modules publics
+
+- `data`
+- `processing`
+- `mapper`
+- `styling`
+- `project`
+- `iso_code`
+
+## Objets majeurs
+
+- `Map`, `Map2D`, `WebMap`, `SituationMap`, `Layout`
+- `GeoBoundaries`, `Bound`, `Geocoder`, `OSM`, `Hydro`, `DEM`, `DEMDownloadError`, `WorldBank`, `Climate`, `Gee`, `STAC`, `STACResults`, `LandCover`, `LandCoverChange`, `LandCoverMap`, `ROI`
+- `VectorTools`, `RasterTools`
+- `Project`
+
+## Fonctions cartographiques
+
+- `read_image`, `plot_choropleth`
+- Choroplèthe bivariée : `plot_bivariate_choropleth`, `plot_bivariate_legend`,
+  `assign_bivariate_classes`, `classify_variable`, `get_bivariate_palette`,
+  `generate_bivariate_palette`, `list_bivariate_palettes`,
+  `preview_bivariate_palette`, `BIVARIATE_PALETTES`
+- Grille hexagonale : `make_hex_grid`, `aggregate_to_hex`, `plot_hexgrid_choropleth`
+
+Toute la surface publique de `cartograpy.data` (dont `Geocoder`, `DEMDownloadError`,
+`Gee`, `STAC`, `describe`) est réexportée à la racine du package : `from cartograpy import
+Gee` fonctionne au même titre que `from cartograpy.data import Gee`.
+
+## Ligne de commande
+
+`pip install cartograpy` installe aussi une commande `cartograpy` (`init`, `fetch
+boundary`/`fetch dem`, `inspect`, `convert`, `map`, `doctor`) pour les tâches
+courantes sans écrire de script Python. Voir [Reference CLI](/cli/index.qmd).
+
+## Recommandation
+
+Chaque page de référence doit lister les signatures, paramètres, retours, erreurs courantes et exemples courts.

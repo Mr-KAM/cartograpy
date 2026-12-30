@@ -1,444 +1,1334 @@
-<!doctype html>
-<html lang="fr">
-<head>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cartograpy : Cartographie Python, simplement</title>
-<meta name="description" content="Package Python pour charger, traiter et cartographier des données géographiques en quelques lignes de code.">
-<link rel="icon" href="assets/logo-small.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="cartograpy est un package Python pour télécharger des données géographiques (limites, OpenStreetMap, relief, climat, images satellite), les traiter, analyser l’occupation du sol et produire des cartes de qualité publication en quelques lignes.">
+
+<title>cartograpy</title>
 <style>
-  /* Charte cartograpy (même palette que docs/site/style.scss) */
-  :root {
-    --paper: #F5F6FA;
-    --card: #FFFFFF;
-    --line: #DDE1EA;
-    --grid: rgba(27, 31, 75, .045);
-    --navy: #1B1F4B;
-    --text: #2A2E52;
-    --muted: #5A5F80;
-    --blue: #4562B2;
-    --green: #3A9A47;
-    --arrow: #B9C1D9;
-    --code-bg: #FFFFFF;
-    --header-bg: rgba(255, 255, 255, .88);
-    --shadow: 0 1px 2px rgba(27, 31, 75, .04);
-    --shadow-hover: 0 12px 28px rgba(27, 31, 75, .10);
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
   }
-  :root[data-theme="dark"] {
-    --paper: #12152E; --card: #1A1E3F; --line: rgba(255,255,255,.09);
-    --grid: rgba(255,255,255,.035); --navy: #F0F2FA; --text: #D5D9EE;
-    --muted: #A3A8C8; --blue: #8EA2E8; --green: #7CC788; --arrow: #3A4170;
-    --code-bg: #161A38; --header-bg: rgba(18,21,46,.88);
-    --shadow: none; --shadow-hover: 0 12px 28px rgba(0,0,0,.35);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #12152E; --card: #1A1E3F; --line: rgba(255,255,255,.09);
-      --grid: rgba(255,255,255,.035); --navy: #F0F2FA; --text: #D5D9EE;
-      --muted: #A3A8C8; --blue: #8EA2E8; --green: #7CC788; --arrow: #3A4170;
-      --code-bg: #161A38; --header-bg: rgba(18,21,46,.88);
-      --shadow: none; --shadow-hover: 0 12px 28px rgba(0,0,0,.35);
-    }
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; overflow-x: hidden; }
-  body {
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 84px 84px;
-    color: var(--text);
-    font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  code, pre { font-family: "JetBrains Mono", SFMono-Regular, Consolas, monospace; }
-
-  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 32px; }
-
-  /* Libellé en capitales espacées, façon « 01 · ENTRER EN CONTEXTE » */
-  .eyebrow {
-    display: block;
-    font-size: .74rem;
-    font-weight: 600;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 14px;
-  }
-  .g { color: var(--green); }
-  .b { color: var(--blue); }
-
-  /* ---------- En-tête ---------- */
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: var(--header-bg);
-    backdrop-filter: saturate(160%) blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: var(--navy); }
-  .brand img { width: 28px; height: 28px; border-radius: 6px; }
-  nav.links { display: flex; align-items: center; gap: 28px; }
-  nav.links a { color: var(--text); font-size: .92rem; font-weight: 500; transition: color .15s ease; }
-  nav.links a:hover { color: var(--blue); }
-  .pill-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--navy);
-    font-size: .88rem; font-weight: 500;
-    transition: border-color .15s ease, color .15s ease;
-  }
-  .pill-btn:hover { border-color: var(--blue); color: var(--blue); }
-  .pill-btn svg { width: 16px; height: 16px; flex: none; }
-
-  /* ---------- Héros ---------- */
-  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; padding-block: 88px 72px; }
-  h1 {
-    font-size: clamp(2.3rem, 5vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -.03em;
-    font-weight: 800;
-    color: var(--navy);
-    margin: 0 0 22px;
-  }
-  .rule { width: 56px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--green) 50%, var(--blue) 50%); margin: 0 0 26px; }
-  .lead { font-size: 1.12rem; color: var(--muted); max-width: 560px; margin: 0 0 32px; }
-  .lead code { font-size: .9em; color: var(--blue); background: rgba(69,98,178,.08); padding: 1px 6px; border-radius: 5px; }
-
-  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 24px;
-    border-radius: 999px;
-    font-size: .95rem; font-weight: 600;
-    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-  }
-  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 22px rgba(69,98,178,.28); }
-  .btn-primary:hover { transform: translateY(-1px); background: #3A55A0; }
-  :root[data-theme="dark"] .btn-primary { color: #12152E; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { color: #12152E; } }
-  .btn-ghost { background: var(--card); border: 1px solid var(--line); color: var(--navy); }
-  .btn-ghost:hover { border-color: var(--blue); transform: translateY(-1px); }
-
-  .install {
-    display: inline-flex; align-items: center; gap: 14px;
-    max-width: 100%;
-    padding: 10px 10px 10px 18px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    font-size: .92rem;
-  }
-  .install code { color: var(--navy); white-space: nowrap; overflow-x: auto; }
-  .install code::before { content: "$ "; color: var(--muted); }
-  .copy {
-    border: 1px solid var(--line); background: transparent; color: var(--muted);
-    border-radius: 8px; padding: 6px 12px; font: 500 .8rem "Inter", sans-serif; cursor: pointer;
-    transition: color .15s ease, border-color .15s ease;
-  }
-  .copy:hover { color: var(--blue); border-color: var(--blue); }
-
-  /* Pipeline vertical, comme le schéma Entrée → Traitement → Stockage → Sortie */
-  .flow { list-style: none; margin: 0; padding: 0; justify-self: center; }
-  .flow li { display: flex; align-items: center; gap: 22px; position: relative; }
-  .flow li + li { margin-top: 38px; }
-  .flow li + li::before {
-    content: ""; position: absolute; left: 42px; top: -30px;
-    border-left: 10px solid transparent; border-right: 10px solid transparent;
-    border-top: 12px solid var(--arrow);
-  }
-  .flow li + li::after {
-    content: ""; position: absolute; left: 48px; top: -36px;
-    width: 8px; height: 10px; background: var(--arrow);
-  }
-  .node {
-    width: 104px; height: 104px; flex: none;
-    border-radius: 50%;
-    display: grid; place-items: center;
-    color: #fff;
-    box-shadow: 0 10px 24px rgba(27,31,75,.12);
-  }
-  .node svg { width: 46px; height: 46px; }
-  .node.g { background: var(--green); }
-  .node.b { background: var(--blue); }
-  .flow strong { display: block; color: var(--navy); font-size: 1.15rem; font-weight: 700; }
-  .flow span { color: var(--muted); font-size: 1.02rem; }
-  .flow code { font-size: .85rem; color: var(--blue); }
-
-  /* ---------- Sections ---------- */
-  section.block { padding-block: 56px; }
-  h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; color: var(--navy); margin: 0 0 28px; }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-  }
-  .name-card { padding: 36px 40px; }
-  .name-card .word { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 700; color: var(--navy); letter-spacing: -.02em; margin: 0 0 14px; }
-  .name-card p { margin: 0; font-size: 1.05rem; max-width: 640px; }
-
-  .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
-  h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin: 0 0 18px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
-  .pills a, .pills li > span {
-    display: inline-block;
-    padding: 9px 22px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--navy);
-    font-size: .95rem;
-    transition: border-color .15s ease, color .15s ease;
-  }
-  .pills a:hover { border-color: var(--blue); color: var(--blue); }
-  .pills code { font-size: .9em; }
-
-  /* Galerie */
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .shot { overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; display: flex; flex-direction: column; }
-  .shot:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-  .shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; border-bottom: 1px solid var(--line); }
-  .shot div { padding: 16px 20px 20px; }
-  .shot small { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
-  .shot strong { color: var(--navy); font-weight: 700; line-height: 1.35; }
-  .more { margin-top: 26px; }
-  .more a { color: var(--blue); font-weight: 600; }
-  .more a:hover { color: var(--green); }
-
-  /* Code */
-  .code { overflow: hidden; }
-  .code-bar { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
-  .code-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-  .code-bar em { margin-left: auto; font-style: normal; font-family: "JetBrains Mono", monospace; }
-  .code pre { margin: 0; padding: 22px 24px; background: var(--code-bg); overflow-x: auto; font-size: .88rem; line-height: 1.75; color: var(--navy); }
-  .code .k { color: var(--blue); font-weight: 500; }
-  .code .s { color: var(--green); }
-  .code .c { color: var(--muted); font-style: italic; }
-
-  /* ---------- Pied de page ---------- */
-  footer { border-top: 1px solid var(--line); background: var(--header-bg); margin-top: 40px; }
-  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 26px; }
-  .mark { display: flex; align-items: center; gap: 14px; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  .mark img { width: 24px; height: 24px; border-radius: 5px; }
-  footer nav { display: flex; gap: 22px; font-size: .88rem; flex-wrap: wrap; }
-  footer nav a { color: var(--muted); }
-  footer nav a:hover { color: var(--blue); }
-
-  /* ---------- Mobile ---------- */
-  @media (max-width: 900px) {
-    .hero, .split { grid-template-columns: 1fr; }
-    .hero { gap: 48px; padding-block: 56px 40px; }
-    .flow { justify-self: start; }
-    .gallery { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .wrap { padding-inline: 16px; }
-    nav.links { display: none; }
-    .gallery { grid-template-columns: 1fr; }
-    .name-card { padding: 26px 22px; }
-    .node { width: 84px; height: 84px; }
-    .node svg { width: 38px; height: 38px; }
-    .flow li + li::before { left: 32px; }
-    .flow li + li::after { left: 38px; }
-    .install { width: 100%; }
-  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
-</head>
-<body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <img src="assets/logo-small.png" alt="">
-      cartograpy
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./get-started/installation.html" rel="next">
+<link href="./assets/logo-small.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a331d0b9949f3d3898632c47968f98f8.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f73dbb7307418def7ade2aa6b0e8701c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4dd08c8f7cf82bad1f17484d5dff779d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<meta property="og:title" content="cartograpy">
+<meta property="og:description" content="cartograpy est un package Python pour télécharger des données géographiques (limites, OpenStreetMap, relief, climat, images satellite), les traiter, analyser l’occupation du sol et produire des cartes de qualité publication en quelques lignes.">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:site_name" content="cartograpy">
+<meta property="og:image:height" content="5193">
+<meta property="og:image:width" content="7320">
+<meta name="twitter:title" content="cartograpy">
+<meta name="twitter:description" content="cartograpy est un package Python pour télécharger des données géographiques (limites, OpenStreetMap, relief, climat, images satellite), les traiter, analyser l’occupation du sol et produire des cartes de qualité publication en quelques lignes.">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image-height" content="5193">
+<meta name="twitter:image-width" content="7320">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mr-kam.github.io/cartograpy/">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/logo-small.png" alt="" class="navbar-logo light-content">
+    <img src="./assets/logo-small.png" alt="" class="navbar-logo dark-content">
     </a>
-    <nav class="links" aria-label="Navigation principale">
-      <a href="site/docs/index.html">Documentation</a>
-      <a href="site/docs/getting-started/quickstart.html">Démarrage rapide</a>
-      <a href="site/docs/gallery/index.html">Galerie</a>
-      <a href="site/docs/reference/api-overview.html">Référence API</a>
-    </nav>
-    <a class="pill-btn" href="https://github.com/mr-kam/cartograpy" target="_blank" rel="noopener">
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      GitHub
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">cartograpy</span>
     </a>
   </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./get-started/installation.html" aria-current="page"> 
+<span class="menu-text">Prise en main</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./project/index.html"> 
+<span class="menu-text">Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./gallery/index.html"> 
+<span class="menu-text">Galerie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./reference/api-overview.html"> 
+<span class="menu-text">Référence API</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about/citing.html"> 
+<span class="menu-text">Citer</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Accueil</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Prise en main</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./get-started/installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./get-started/quickstart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Démarrage rapide</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">1. Projet</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./project/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organiser un projet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./project/first-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Premier projet</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">2. Données</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Données : vue d’ensemble</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/local-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lire et écrire des fichiers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Sources vectorielles</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/geocoding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Géocodage : adresses et lieux en coordonnées</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Limites administratives : pays, régions, continents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/openstreetmap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OpenStreetMap : bâtiments, routes et points d’intérêt</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/hydrography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hydrographie : cours d’eau et bassins versants</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Sources tabulaires</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/world-bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Banque mondiale : indicateurs par pays</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/climate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Climat : séries météo NASA POWER</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Sources raster</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/elevation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relief : modèle numérique de terrain SRTM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/stac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Images satellite par catalogue STAC</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/earth-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Google Earth Engine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">3. Traitement</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./processing/vector.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traitement vectoriel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Raster</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./processing/raster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traitement raster</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./processing/land-cover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Occupation du sol : cartes et changements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./processing/image-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classer une image satellite</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">4. Cartes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maps/static-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartes statiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maps/thematic-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartes thématiques : choroplèthe, bivariée, hexagonale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maps/web-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartes web interactives</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Ligne de commande</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Sources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Galerie</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galerie de cartes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/civ-districts-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Districts de Côte d’Ivoire : carte de référence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/cote-divoire-densite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Densité de population : Côte d’Ivoire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/bivariate-civ.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Choroplèthe bivariée : Côte d’Ivoire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/relief-man-tonkpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relief hypsométrique : région de Man</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/hexbin-farm-density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Densité d’exploitations : grille hexagonale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/emploi-agricole-femmes-afrique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emploi agricole des femmes : Afrique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/co2-europe-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Émissions de CO₂ en Europe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gallery/etats-unis-mosaique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Carte mosaïque : États-Unis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">Référence API</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/api-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence API : vue d’ensemble</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : cartograpy.data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/processing-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : fonctions de traitement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/vector-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : VectorTools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/raster-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : RasterTools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : cartograpy.mapper</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/styling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : cartograpy.styling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reference/project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Référence : Project</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
+ <span class="menu-text">Concepts</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concepts/architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Architecture du package</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concepts/crs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systèmes de coordonnées et projections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false">
+ <span class="menu-text">À propos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about/citing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citer cartograpy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about/changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Journal des versions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">cartograpy</h1>
+<p class="subtitle lead">Données géographiques, occupation du sol et cartes de qualité publication, en Python</p>
+</div>
+
+<div>
+  <div class="description">
+    cartograpy est un package Python pour télécharger des données géographiques (limites, OpenStreetMap, relief, climat, images satellite), les traiter, analyser l’occupation du sol et produire des cartes de qualité publication en quelques lignes.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+  
+    
+  </div>
+  
+
+
 </header>
 
-<main>
-  <!-- ===== Héros ===== -->
-  <section class="wrap hero">
-    <div>
-      <span class="eyebrow">Package Python · Open source · Licence MIT</span>
-      <h1>Créer des cartes en Python, sans se battre avec Matplotlib.</h1>
-      <div class="rule"></div>
-      <p class="lead">
-        <code>cartograpy</code> réunit le téléchargement de données géographiques, le traitement
-        vecteur/raster et la cartographie statique &amp; interactive dans une seule API :
-        des cartes soignées en quelques lignes de code.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="site/docs/getting-started/quickstart.html">Démarrer</a>
-        <a class="btn btn-ghost" href="site/docs/index.html">Voir la documentation</a>
-      </div>
-      <div class="install">
-        <code id="pip">pip install cartograpy</code>
-        <button class="copy" type="button" data-copy="pip install cartograpy">Copier</button>
-      </div>
+
+<p>cartograpy relie en une seule interface tout le parcours d’une carte : télécharger les données, les traiter, analyser l’occupation du sol et produire une carte prête à publier, partout dans le monde. Il s’appuie sur GeoPandas, Rasterio, Matplotlib et Cartopy, et renvoie leurs objets habituels.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install cartograpy</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cartograpy <span class="im">as</span> cp</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>regions <span class="op">=</span> cp.Bound().get_admin(<span class="st">"CIV"</span>, adm<span class="op">=</span><span class="dv">1</span>)       <span class="co"># limites administratives</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> cp.Map(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>), basemap<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>m.add_polygons(regions, facecolor<span class="op">=</span><span class="st">"#A8D5BA"</span>, edgecolor<span class="op">=</span><span class="st">"#245C45"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>m.add_north_arrow()</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>m.add_scale_bar()</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>m.save(<span class="st">"civ.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, metadata<span class="op">=</span><span class="va">True</span>)          <span class="co"># carte + fichier de provenance</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/civ-districts-example.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Les districts de Côte d’Ivoire, carte produite avec cartograpy</figcaption>
+</figure>
+</div>
+<section id="le-parcours-de-cartograpy" class="level2">
+<h2 class="anchored" data-anchor-id="le-parcours-de-cartograpy">Le parcours de cartograpy</h2>
+<div class="grid">
+<section id="projet" class="level3 g-col-12 g-col-md-6 g-col-lg-4">
+<h3 class="anchored" data-anchor-id="projet"><a href="./project/index.html">1. Projet</a></h3>
+<p>Un dossier de travail organisé, un système de coordonnées commun, un manifeste des données.</p>
+</section>
+<section id="données" class="level3 g-col-12 g-col-md-6 g-col-lg-4">
+<h3 class="anchored" data-anchor-id="données"><a href="./data/index.html">2. Données</a></h3>
+<p>Fichiers locaux, géocodage, limites administratives, OpenStreetMap, hydrographie, Banque mondiale, climat, relief, images satellite.</p>
+</section>
+<section id="traitement" class="level3 g-col-12 g-col-md-6 g-col-lg-4">
+<h3 class="anchored" data-anchor-id="traitement"><a href="./processing/vector.html">3. Traitement</a></h3>
+<p>Vecteur et raster, occupation du sol mondiale, analyse des changements et classification de vos propres images.</p>
+</section>
+<section id="cartes" class="level3 g-col-12 g-col-md-6 g-col-lg-4">
+<h3 class="anchored" data-anchor-id="cartes"><a href="./maps/static-maps.html">4. Cartes</a></h3>
+<p>Cartes statiques avec flèche du Nord, échelle et carte de situation, cartes thématiques, planches, cartes web.</p>
+</section>
+<section id="ligne-de-commande" class="level3 g-col-12 g-col-md-6 g-col-lg-4">
+<h3 class="anchored" data-anchor-id="ligne-de-commande"><a href="./cli/index.html">5. Ligne de commande</a></h3>
+<p>Créer un projet, télécharger des données et faire une carte rapide depuis le terminal.</p>
+</section>
+<section id="sources" class="level3 g-col-12 g-col-md-6 g-col-lg-4">
+<h3 class="anchored" data-anchor-id="sources"><a href="./sources/index.html">6. Sources</a></h3>
+<p>Les fournisseurs de données, leurs licences, et ce qui demande une connexion.</p>
+</section>
+</div>
+</section>
+<section id="pour-commencer" class="level2">
+<h2 class="anchored" data-anchor-id="pour-commencer">Pour commencer</h2>
+<ol type="1">
+<li><a href="./get-started/installation.html">Installation</a> : Python 3.11 ou plus, et les extras selon vos besoins.</li>
+<li><a href="./get-started/quickstart.html">Démarrage rapide</a> : une première carte en moins de dix lignes.</li>
+<li><a href="./project/first-project.html">Premier projet</a> : un projet complet, des données à la carte.</li>
+</ol>
+<p>Parcourez aussi la <a href="./gallery/index.html">Galerie</a> : chaque carte est livrée avec son script complet.</p>
+</section>
+<section id="citer-cartograpy" class="level2">
+<h2 class="anchored" data-anchor-id="citer-cartograpy">Citer cartograpy</h2>
+<p>Si cartograpy vous sert dans un travail scientifique, merci de le citer : voir <a href="./about/citing.html">Citer cartograpy</a>. Le code est sur <a href="https://github.com/Mr-KAM/cartograpy">GitHub</a>, sous licence MIT.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mr-kam\.github\.io\/cartograpy\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-page-right">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./get-started/installation.html" class="pagination-link" aria-label="Installation">
+        <span class="nav-page-text">Installation</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>cartograpy, licence MIT</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Mr-KAM/cartograpy">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://pypi.org/project/cartograpy/">
+<p>PyPI</p>
+</a>
+  </li>  
+</ul>
     </div>
-
-    <ol class="flow" aria-label="Le pipeline cartograpy">
-      <li>
-        <div class="node g" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7 9 5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-        </div>
-        <div><strong>Données</strong><span>frontières, OSM, SRTM, STAC… · <code>data</code></span></div>
-      </li>
-      <li>
-        <div class="node b" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-        </div>
-        <div><strong>Traitement</strong><span>vecteur, raster, CRS · <code>processing</code></span></div>
-      </li>
-      <li>
-        <div class="node g" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
-        </div>
-        <div><strong>Cartographie</strong><span>cartes statiques et web · <code>mapper</code></span></div>
-      </li>
-      <li>
-        <div class="node b" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-        </div>
-        <div><strong>Sortie</strong><span>PNG, SVG, PDF, HTML</span></div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ===== 01 · Le nom ===== -->
-  <section class="wrap block">
-    <span class="eyebrow">01 · Entrer en contexte</span>
-    <h2>Cartographie + Python = cartograpy</h2>
-    <div class="split">
-      <div class="card name-card">
-        <p class="word"><span class="g">CARTO</span>graphie + <span class="b">PY</span>thon</p>
-        <p>Une boîte à outils pensée pour aller de la donnée brute à la carte finale, sans limite
-        géographique : n'importe quel pays, continent ou zone d'étude, partout dans le monde.</p>
-      </div>
-      <div>
-        <h3>Ses composantes</h3>
-        <ul class="pills">
-          <li><a href="site/docs/reference/data.html"><code>data</code></a></li>
-          <li><a href="site/docs/reference/vector-tools.html"><code>processing</code></a></li>
-          <li><a href="site/docs/reference/mapper.html"><code>mapper</code></a></li>
-          <li><a href="site/docs/reference/styling.html"><code>styling</code></a></li>
-          <li><a href="site/docs/reference/project.html"><code>project</code></a></li>
-          <li><a href="site/docs/reference/cli.html">CLI</a></li>
-        </ul>
-        <h3>Extras optionnels</h3>
-        <ul class="pills">
-          <li><span>osm</span></li>
-          <li><span>worldbank</span></li>
-          <li><span>gee</span></li>
-          <li><span>stac</span></li>
-          <li><span>webmap</span></li>
-          <li><span>styling</span></li>
-          <li><span>export</span></li>
-          <li><span>hexgrid</span></li>
-          <li><span>charts</span></li>
-          <li><span>classification</span></li>
-          <li><span>all</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 02 · Exemples ===== -->
-  <section class="wrap block">
-    <span class="eyebrow">02 · Exemples</span>
-    <h2>Des cartes prêtes à publier</h2>
-    <div class="gallery">
-      <a class="card shot" href="site/docs/gallery/etats-unis-mosaique.html">
-        <img src="site/docs/assets/etats-unis-mosaique-example.png" alt="Carte mosaïque des États-Unis" loading="lazy">
-        <div><small>Choroplèthe</small><strong>Carte mosaïque : États-Unis</strong></div>
-      </a>
-      <a class="card shot" href="site/docs/gallery/bivariate-civ.html">
-        <img src="site/docs/assets/bivariate-civ-example.png" alt="Choroplèthe bivariée de la Côte d'Ivoire" loading="lazy">
-        <div><small>Bivariée</small><strong>Densité × espérance de vie : Côte d'Ivoire</strong></div>
-      </a>
-      <a class="card shot" href="site/docs/gallery/hexbin-farm-density.html">
-        <img src="site/docs/assets/hexbin-farms-example.png" alt="Grille hexagonale de densité d'exploitations" loading="lazy">
-        <div><small>Hexbin</small><strong>Densité d'exploitations agricoles</strong></div>
-      </a>
-      <a class="card shot" href="site/docs/gallery/co2-europe-emissions.html">
-        <img src="site/docs/assets/co2-europe-example.png" alt="Émissions de CO2 par habitant en Europe" loading="lazy">
-        <div><small>Annotations</small><strong>Émissions de CO₂ en Europe</strong></div>
-      </a>
-      <a class="card shot" href="site/docs/gallery/relief-man-tonkpi.html">
-        <img src="site/docs/assets/relief-man-example.png" alt="Relief hypsométrique de la région de Man" loading="lazy">
-        <div><small>Raster</small><strong>Relief hypsométrique : région de Man</strong></div>
-      </a>
-      <a class="card shot" href="site/docs/gallery/cote-divoire-densite.html">
-        <img src="site/docs/assets/cote-divoire-densite-example.png" alt="Densité de population en Côte d'Ivoire" loading="lazy">
-        <div><small>Population</small><strong>Densité de population : Côte d'Ivoire</strong></div>
-      </a>
-    </div>
-    <p class="more"><a href="site/docs/gallery/index.html">Toute la galerie, code compris →</a></p>
-  </section>
-
-  <!-- ===== 03 · Démarrer ===== -->
-  <section class="wrap block">
-    <span class="eyebrow">03 · Démarrer</span>
-    <h2>Une carte en dix lignes</h2>
-    <div class="card code">
-      <div class="code-bar"><i></i><i></i><i></i><em>cote_divoire.py</em></div>
-<pre><code><span class="k">from</span> cartograpy.data <span class="k">import</span> Bound
-<span class="k">from</span> cartograpy.mapper <span class="k">import</span> Map
-
-civ = Bound().get_admin(<span class="s">"CIV"</span>, adm=<span class="s">0</span>)      <span class="c"># frontières nationales (GeoBoundaries)</span>
-
-m = Map(title=<span class="s">"Côte d'Ivoire"</span>)
-m.add_polygons(civ, facecolor=<span class="s">"lightyellow"</span>, edgecolor=<span class="s">"black"</span>)
-m.add_north_arrow()
-m.add_scale_bar()
-m.save(<span class="s">"cote-divoire.png"</span>, dpi=<span class="s">300</span>)    <span class="c"># export prêt à imprimer</span></code></pre>
-    </div>
-    <p class="more"><a href="site/docs/getting-started/quickstart.html">Suivre le démarrage rapide →</a></p>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="mark"><img src="assets/logo-small.png" alt="">cartograpy · Licence MIT</div>
-    <nav aria-label="Liens de pied de page">
-      <a href="site/docs/index.html">Documentation</a>
-      <a href="site/docs/gallery/index.html">Galerie</a>
-      <a href="https://github.com/mr-kam/cartograpy" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/mr-kam/cartograpy/issues" target="_blank" rel="noopener">Signaler un problème</a>
-    </nav>
   </div>
 </footer>
 
-<script>
-  document.querySelectorAll(".copy").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var done = function () { btn.textContent = "Copié"; setTimeout(function () { btn.textContent = "Copier"; }, 1500); };
-      try { navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {}); } catch (e) {}
-    });
-  });
-</script>
-</body>
-</html>
+
+
+
+</body></html>

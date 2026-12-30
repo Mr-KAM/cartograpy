@@ -1,0 +1,72 @@
+---
+title: "Banque mondiale : indicateurs par pays"
+description: "Télécharger des indicateurs de la Banque mondiale (population, PIB, emploi) par pays et par année avec Python, puis les joindre à des limites pour faire une carte choroplèthe."
+---
+
+`WorldBank` interroge l'API de la Banque mondiale, en particulier les
+*World Development Indicators* : population, PIB, accès à l'électricité, emploi
+agricole et des milliers d'autres séries par pays et par année.
+
+| | |
+|---|---|
+| Type de données | Tableau, une ligne par pays et par année |
+| Couverture | Plus de 200 pays et territoires |
+| Authentification | Aucune |
+| Dépendance | extra `worldbank` : `pip install "cartograpy[worldbank]"` |
+| Objet renvoyé | `DataFrame` |
+
+## Télécharger un indicateur
+
+```python
+from cartograpy.data import WorldBank
+
+wb = WorldBank()
+pop = wb.get_data({"SP.POP.TOTL": "population"}, country=["CIV", "SEN", "MLI"])
+```
+
+`indicators` associe le code de l'indicateur au nom de colonne voulu.
+`country` accepte des codes ISO2 ou ISO3, ou `"all"`. Les autres arguments
+(`date`, `freq`…) sont transmis à `wbdata`.
+
+## Trouver un indicateur
+
+```python
+wb.get_sources()                 # catalogues de l'API (WDI, Doing Business…)
+wb.get_indicators(source=2)      # indicateurs d'un catalogue
+wb.get_countries(query="Africa") # pays reconnus
+```
+
+::: {.callout-warning}
+L'argument `query` de `get_indicators()` est accepté mais pas encore transmis à
+l'API : filtrez le tableau renvoyé vous-même, par exemple avec
+`str.contains("population", case=False)`.
+:::
+
+## Cartographier un indicateur
+
+Le tableau n'a pas de géométrie et identifie les pays par leur nom. On convertit
+ce nom en code ISO3, puis on joint le tableau aux frontières de
+`Bound.get_world()` :
+
+```python
+import wbdata
+from cartograpy.data import Bound
+
+df = wb.get_data({"SL.AGR.EMPL.FE.ZS": "valeur"}, country="all", date="2025").reset_index()
+
+nom_vers_iso3 = {c["name"]: c["id"] for c in wbdata.get_countries()
+                 if c["region"]["value"] != "Aggregates"}      # sans les agrégats régionaux
+df["iso3"] = df["country"].map(nom_vers_iso3)
+
+monde = Bound().get_world("country")                           # name, iso3, continent, geometry
+afrique = monde[monde["continent"] == "Africa"]
+carte = afrique.merge(df[["iso3", "valeur"]], on="iso3", how="inner")
+```
+
+La galerie en tire une carte complète :
+[Emploi agricole des femmes en Afrique](../gallery/emploi-agricole-femmes-afrique.qmd).
+
+## Voir aussi
+
+- [Cartes thématiques](../maps/thematic-maps.qmd)
+- [Référence de `WorldBank`](../reference/data.qmd#worldbank)

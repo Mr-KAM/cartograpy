@@ -1,0 +1,91 @@
+---
+aliases:
+  - /site/docs/index.html
+title: "cartograpy"
+subtitle: "Données géographiques, occupation du sol et cartes de qualité publication, en Python"
+description: "cartograpy est un package Python pour télécharger des données géographiques (limites, OpenStreetMap, relief, climat, images satellite), les traiter, analyser l'occupation du sol et produire des cartes de qualité publication en quelques lignes."
+page-layout: full
+toc: false
+---
+
+cartograpy relie en une seule interface tout le parcours d'une carte :
+télécharger les données, les traiter, analyser l'occupation du sol et produire
+une carte prête à publier, partout dans le monde. Il s'appuie sur GeoPandas,
+Rasterio, Matplotlib et Cartopy, et renvoie leurs objets habituels.
+
+```bash
+pip install cartograpy
+```
+
+```python
+import cartograpy as cp
+
+regions = cp.Bound().get_admin("CIV", adm=1)       # limites administratives
+
+m = cp.Map(figsize=(8, 8), basemap=False)
+m.add_polygons(regions, facecolor="#A8D5BA", edgecolor="#245C45")
+m.add_north_arrow()
+m.add_scale_bar()
+m.save("civ.png", dpi=300, metadata=True)          # carte + fichier de provenance
+```
+
+![Les districts de Côte d'Ivoire, carte produite avec cartograpy](assets/civ-districts-example.png){width=60% fig-align="center"}
+
+## Le parcours de cartograpy
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [1. Projet](project/index.qmd)
+Un dossier de travail organisé, un système de coordonnées commun, un manifeste
+des données.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [2. Données](data/index.qmd)
+Fichiers locaux, géocodage, limites administratives, OpenStreetMap,
+hydrographie, Banque mondiale, climat, relief, images satellite.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [3. Traitement](processing/vector.qmd)
+Vecteur et raster, occupation du sol mondiale, analyse des changements et
+classification de vos propres images.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [4. Cartes](maps/static-maps.qmd)
+Cartes statiques avec flèche du Nord, échelle et carte de situation, cartes
+thématiques, planches, cartes web.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [5. Ligne de commande](cli/index.qmd)
+Créer un projet, télécharger des données et faire une carte rapide depuis le
+terminal.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+### [6. Sources](sources/index.qmd)
+Les fournisseurs de données, leurs licences, et ce qui demande une connexion.
+:::
+
+:::
+
+## Pour commencer
+
+1. [Installation](get-started/installation.qmd) : Python 3.11 ou plus, et les
+   extras selon vos besoins.
+2. [Démarrage rapide](get-started/quickstart.qmd) : une première carte en
+   moins de dix lignes.
+3. [Premier projet](project/first-project.qmd) : un projet complet, des
+   données à la carte.
+
+Parcourez aussi la [Galerie](gallery/index.qmd) : chaque carte est livrée avec
+son script complet.
+
+## Citer cartograpy
+
+Si cartograpy vous sert dans un travail scientifique, merci de le citer : voir
+[Citer cartograpy](about/citing.qmd). Le code est sur
+[GitHub](https://github.com/Mr-KAM/cartograpy), sous licence MIT.

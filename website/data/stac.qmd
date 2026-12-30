@@ -1,0 +1,70 @@
+---
+title: "Images satellite par catalogue STAC"
+description: "Chercher et lire des images Sentinel-2, Landsat et d'autres collections dans les catalogues STAC (Microsoft Planetary Computer, Earth Search) avec Python, sans tout télécharger."
+---
+
+`STAC` cherche des images dans les catalogues au format
+[STAC](https://stacspec.org/) et ne lit que les bandes et la zone utiles, sans
+télécharger la scène entière.
+
+| | |
+|---|---|
+| Type de données | Raster : bandes d'images satellite, produits dérivés |
+| Collections | Sentinel-2, Landsat, Sentinel-1, MNT, occupation du sol… selon le catalogue |
+| Authentification | Aucune pour les catalogues prédéfinis |
+| Dépendance | extra `stac` : `pip install "cartograpy[stac]"` |
+| Objet renvoyé | `STACResults`, puis `RasterTools` |
+
+Catalogues prédéfinis : `planetary-computer` (Microsoft, par défaut),
+`earth-search` (Element 84 sur AWS), `digital-earth-africa`,
+`copernicus-dataspace`. L'adresse de n'importe quel autre catalogue STAC est
+aussi acceptée.
+
+## Chercher des images
+
+```python
+from cartograpy.data import STAC
+
+stac = STAC("planetary-computer")
+
+images = stac.search(
+    collection="sentinel-2-l2a",
+    bbox=(-5.42, 6.68, -5.13, 6.95),
+    start="2023-12-01", end="2023-12-31",
+    cloud_cover=10,
+)
+images.to_dataframe()        # une ligne par image : date, nuages, identifiant
+```
+
+## Choisir et lire une image
+
+```python
+best = images.best()         # l'image la moins nuageuse
+best.assets()                # bandes disponibles
+
+rt = best.load(["red", "nir"])        # RasterTools, bandes empilées
+ndvi = rt.ndvi()
+```
+
+`load()` accepte les noms exacts des bandes (`"B04"`) ou leurs noms communs
+(`"red"`, `"nir"`). Avec `mosaic=True`, plusieurs images sont assemblées pour
+couvrir une zone plus grande qu'une scène. `crs` et `resolution` reprojettent
+au passage.
+
+| Méthode de `STACResults` | Usage |
+|---|---|
+| `to_dataframe()` | Tableau des images trouvées |
+| `best(sort_by="eo:cloud_cover")` | Meilleure image selon un critère |
+| `filter_year(année)` | Images d'une année |
+| `assets()` | Bandes disponibles |
+| `classes(band)` | Légende d'un produit classé (occupation du sol, par exemple) |
+| `load(bands, bbox, mosaic, crs, resolution)` | Lecture en `RasterTools` |
+
+L'image de la [classification Sentinel-2](../processing/image-classification.qmd)
+a été obtenue ainsi.
+
+## Voir aussi
+
+- [Google Earth Engine](earth-engine.qmd) pour calculer côté serveur sur de longues séries
+- [Traitement raster](../processing/raster.qmd)
+- [Référence de `STAC`](../reference/data.qmd#stac-et-stacresults)

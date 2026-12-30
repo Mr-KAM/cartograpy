@@ -1,0 +1,63 @@
+---
+title: "Google Earth Engine"
+description: "Utiliser Google Earth Engine depuis Python avec cartograpy : composites Sentinel-2, Landsat 9 et Sentinel-1, NDVI, statistiques par zone et export en GeoTIFF."
+---
+
+`Gee` simplifie les opérations courantes de
+[Google Earth Engine](https://earthengine.google.com/) : obtenir un composite
+sans nuages, calculer un indice, faire des statistiques et exporter le résultat
+en GeoTIFF.
+
+| | |
+|---|---|
+| Type de données | Raster : images et collections Earth Engine |
+| Couverture | Catalogue Earth Engine complet |
+| Authentification | Compte Google Earth Engine et projet Google Cloud |
+| Dépendance | extra `gee` : `pip install "cartograpy[gee]"` (installe `earthengine-api` et `geemap`) |
+| Objet renvoyé | `ee.Image` ou `ee.ImageCollection`, puis GeoTIFF |
+
+::: {.callout-warning}
+Authentifiez-vous une fois avec `ee.Authenticate()` avant la première
+utilisation. Passez ensuite votre projet Google Cloud : `Gee(project="mon-projet")`.
+Un compte de service est aussi possible avec `service_account` et `key_file`.
+:::
+
+## Composite et indice
+
+```python
+from cartograpy.data import Gee
+
+gee = Gee(project="mon-projet")
+zone = (-5.45, 6.60, -5.10, 6.95)
+
+s2 = gee.get_sentinel2(zone, start="2024-01-01", end="2024-03-01", cloud=0.2)
+ndvi = gee.compute_ndvi(s2)
+gee.zonal_stats(ndvi, zone, scale=30, reducer="mean")
+```
+
+`get_landsat9()` et `get_sentinel1()` fonctionnent de la même façon. Avec
+`mosaic=True` (par défaut), la collection est réduite à une image médiane
+découpée à la zone.
+
+## Exporter
+
+```python
+gee.download(ndvi, bbox=zone, filename="ndvi.tif", scale=10)   # fichier local
+gee.export_to_drive(ndvi, bbox=zone, description="ndvi_yakro")  # gros volumes
+```
+
+`download()` convient aux petites zones. Au-delà de quelques dizaines de
+mégaoctets, l'export vers Google Drive est plus fiable.
+
+## Explorer
+
+| Méthode | Usage |
+|---|---|
+| `collection(id, bbox, start, end)` | N'importe quelle collection du catalogue |
+| `info()`, `count()`, `dates()` | Métadonnées, nombre d'images, dates |
+| `show_map()`, `add_layer()`, `map()` | Carte interactive geemap |
+
+## Voir aussi
+
+- [Catalogues STAC](stac.qmd) pour lire des images sans compte
+- [Référence de `Gee`](../reference/data.qmd#gee)

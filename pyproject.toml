@@ -8,7 +8,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cartograpy"
 version = "3.2.0"
-description = "Python package to create maps easily"
+description = "Python toolkit for geospatial data acquisition, land cover analysis and publication-ready maps"
+keywords = [
+    "cartography", "maps", "gis", "geospatial", "geopandas", "cartopy", "matplotlib",
+    "land-cover", "remote-sensing", "sentinel-2", "image-classification", "choropleth",
+    "openstreetmap", "geoboundaries", "stac", "earth-engine", "raster", "africa",
+]
 authors = [
     { name = "Anicet Cyrille KAMBOU", email = "kanicetcyrille@gmail.com" },
 ]
