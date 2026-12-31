@@ -920,7 +920,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="bassins-versants" class="level2">
 <h2 class="anchored" data-anchor-id="bassins-versants">Bassins versants</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bassins <span class="op">=</span> hydro.basins(region<span class="op">=</span><span class="st">"af"</span>, level<span class="op">=</span><span class="st">"05"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>level</code> va de <code>"01"</code> (grands bassins) à <code>"12"</code> (sous-bassins très fins). Malgré son nom, <code>rivers(region, resolution=15)</code> renvoie les bassins de l’archive HydroSHEDS v1, à 15 ou 30 secondes d’arc, et non des cours d’eau.</p>
+<p><code>level</code> va de <code>"01"</code> (grands bassins) à <code>"12"</code> (sous-bassins très fins). L’archive bêta des bassins HydroSHEDS v1, à 15 ou 30 secondes d’arc, reste disponible avec <code>basins_archive(region, resolution=15)</code>. <code>rivers(region)</code> renvoie, comme <code>download(region)</code>, le réseau de rivières HydroRIVERS.</p>
 </section>
 <section id="voir-aussi" class="level2">
 <h2 class="anchored" data-anchor-id="voir-aussi">Voir aussi</h2>

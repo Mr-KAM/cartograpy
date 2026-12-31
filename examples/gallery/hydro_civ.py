@@ -4,7 +4,7 @@ from cartograpy.processing import clip_gdf_by_mask
 
 # --- 1. Données : frontière nationale + réseau HydroRIVERS d'Afrique -------
 civ = Bound().get_admin("CIV", adm=0)
-rivers = Hydro().download("af", output_dir="_hydro")          # tout le continent africain
+rivers = Hydro().rivers("af", output_dir="_hydro")            # tout le continent africain
 
 # --- 2. Garder les cours d'eau de Côte d'Ivoire, débit moyen > 0,5 m³/s ----
 riv = clip_gdf_by_mask(rivers, civ)

@@ -362,21 +362,34 @@ rivers(region: str, resolution: int = 15, output_dir: str = "hydrorivers_data") 
 ```
 
 - **`region`** (`str`, required): region code among `"af"`, `"as"`, `"au"`, `"eu"`, `"na"`, `"sa"`.
-- **`resolution`** (`int`, default `15`): resolution in arc-seconds, `15` or `30`.
+- **`resolution`** (`int`, default `15`): kept for compatibility; HydroRIVERS exists only at 15 arc-seconds.
 - **`output_dir`** (`str`, default `"hydrorivers_data"`): local folder where the downloaded zip is extracted.
-- **Returns** (`GeoDataFrame`): basins of the HydroSHEDS v1 archive for the requested region and resolution (also available as `hydro.basins_data`).
-- **Errors**: `ValueError` if `region` or `resolution` is invalid; `RuntimeError` if the download fails; `FileNotFoundError` if no `.shp` is found after extraction.
+- **Returns** (`GeoDataFrame`): the region's HydroRIVERS river network, same result as `download()`.
+- **Errors**: `ValueError` if `region` is invalid or `resolution` is not `15`.
 
 ```python
 hydro = Hydro()
-basins_af_15s = hydro.rivers("af", resolution=15)
+rivers_af = hydro.rivers("af")
 ```
 
 ::: {.callout-note}
-Despite its name, `rivers()` downloads **basins** (`bas_{resolution}s_shp/...`),
-not a linear river network: it is the HydroSHEDS source used by this method.
-For a river network, use `download()` (HydroRIVERS).
+Up to version 3.2.0, `rivers()` returned, despite its name, the **basins** of the
+HydroSHEDS v1 archive. That layer is now `basins_archive()`.
 :::
+
+### `basins_archive(region, resolution=15, output_dir="hydrorivers_data")`
+
+```python
+basins_archive(region: str, resolution: int = 15, output_dir: str = "hydrorivers_data") -> gpd.GeoDataFrame
+```
+
+- **`region`** (`str`, required): region code among `"af"`, `"as"`, `"au"`, `"eu"`, `"na"`, `"sa"`.
+- **`resolution`** (`int`, default `15`): resolution in arc-seconds, `15` or `30`.
+- **`output_dir`** (`str`, default `"hydrorivers_data"`): local folder where the downloaded zip is extracted.
+- **Returns** (`GeoDataFrame`): basins of the HydroSHEDS v1 (beta) archive for the requested region and resolution (also available as `hydro.basins_data`).
+- **Errors**: `ValueError` if `region` or `resolution` is invalid; `RuntimeError` if the download fails; `FileNotFoundError` if no `.shp` is found after extraction.
+
+For watersheds organised by level, prefer `basins()` (HydroBASINS).
 
 ### `basins(region, level="01", output_dir="hydrorivers_data")`
 
@@ -400,7 +413,7 @@ the columns of the HydroRIVERS dataset (`HYRIV_ID`, `LENGTH_KM`, `DIS_AV_CMS`,
 `ORD_STRA`…), handy for display in a notebook.
 
 `hydro.sources()` returns a `DataFrame` (columns `name`, `url`, `description`)
-listing the data sources used by `download()`, `rivers()` and `basins()`.
+listing the data sources used by `download()`, `rivers()`, `basins_archive()` and `basins()`.
 
 ## `DEM`
 

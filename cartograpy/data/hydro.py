@@ -70,7 +70,35 @@ class Hydro :
     
     def rivers(self, region: str, resolution: int = 15, output_dir: str = "hydrorivers_data") -> gpd.GeoDataFrame:
         """
-        Downloads and loads the HydroSHEDS basins for a given region.
+        Downloads and loads the HydroRIVERS river network for a given region.
+
+        Same result as :meth:`download`. Up to version 3.2.0 this method returned
+        the HydroSHEDS beta basin archive despite its name; that layer is now
+        :meth:`basins_archive`.
+
+        Parameters:
+            region (str): Region code (e.g. 'af', 'as', 'eu', 'na', 'sa', 'au').
+            resolution (int): Kept for compatibility. HydroRIVERS exists only at
+                15 arc-seconds, so any other value raises ``ValueError``.
+            output_dir (str): Local folder where the files will be extracted.
+
+        Returns:
+            gpd.GeoDataFrame: River reaches (lines), with ``ORD_STRA``,
+            ``DIS_AV_CMS`` and the other HydroRIVERS attributes.
+        """
+        if resolution != 15:
+            raise ValueError(
+                "HydroRIVERS n'existe qu'à 15 secondes d'arc. Pour l'archive des "
+                "bassins à 30 secondes, utilisez basins_archive(region, resolution=30)."
+            )
+        return self.download(region, output_dir=output_dir)
+
+    def basins_archive(self, region: str, resolution: int = 15, output_dir: str = "hydrorivers_data") -> gpd.GeoDataFrame:
+        """
+        Downloads and loads the HydroSHEDS v1 beta basin archive for a region.
+
+        This is what ``rivers()`` returned up to version 3.2.0. For hierarchical
+        watersheds by level, prefer :meth:`basins` (HydroBASINS).
 
         Parameters:
             region (str): Region code (e.g. 'af', 'as', 'eu', 'na', 'sa', 'au').
@@ -175,12 +203,12 @@ class Hydro :
             {
                 "name": "HydroRIVERS",
                 "url": "https://www.hydrosheds.org/products/hydrorivers",
-                "description": "Global river network (used by download()).",
+                "description": "Global river network (used by download() and rivers()).",
             },
             {
                 "name": "HydroSHEDS - basins (v1 archive)",
                 "url": "https://www.hydrosheds.org/hydrosheds-core-downloads",
-                "description": "Hydrographic basins, beta archive (used by rivers()).",
+                "description": "Hydrographic basins, beta archive (used by basins_archive()).",
             },
             {
                 "name": "HydroBASINS",

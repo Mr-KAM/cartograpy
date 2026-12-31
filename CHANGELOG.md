@@ -38,9 +38,16 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - The "known gaps" documentation page and the Google Translate widget.
 
 ### Fixed
+- `Hydro.rivers()` now returns the HydroRIVERS river network, as its name says
+  (same result as `download()`). Up to 3.2.0 it returned the HydroSHEDS v1 beta basin
+  archive; that layer is now `Hydro.basins_archive()`. `rivers(resolution=30)` raises
+  a `ValueError` pointing to `basins_archive()`.
+- `Bound` decodes geoBoundaries GeoJSON as UTF-8 (the files are served without a
+  charset) and repairs names that are double-encoded in the source files, such as
+  "OumÃ©" for "Oumé" in the Côte d'Ivoire ADM3 layer.
 - Documentation that no longer matched the package: core dependencies and extras
   (`styling`, `hexgrid`, `export`), `load()` returns a `DataFrame` for CSV and
-  Parquet, `Hydro.rivers()` returns basins, the DOI of version 3.2.0.
+  Parquet, the DOI of version 3.2.0.
 - Documentation examples that did not match the API: `DEM.download()` requires
   `out_tif`; `Gee.get_sentinel2()` takes `start` and `end`; `Gee.zonal_stats()` takes a
   bounding box; World Bank data are joined to boundaries through country names converted

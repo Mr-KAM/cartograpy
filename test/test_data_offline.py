@@ -73,6 +73,61 @@ class TestBoundOffline:
             bound.get_admin("CIV", adm=3)
 
 
+class TestBoundEncoding:
+    """geoBoundaries files are served without a charset, and some names are double-encoded."""
+
+    def test_repair_text_fixes_double_encoding(self):
+        from cartograpy.data.boundaries import _repair_text
+
+        assert _repair_text("OumÃ©") == "Oumé"
+        assert _repair_text("AssiÃ©-Koumassi") == "Assié-Koumassi"
+
+    def test_repair_text_keeps_clean_and_non_text_values(self):
+        from cartograpy.data.boundaries import _repair_text
+
+        for value in ("Oumé", "Abidjan", "Ã", None, 3):
+            assert _repair_text(value) == value
+
+    def test_get_admin_decodes_bytes_and_repairs_names(self, bound):
+        geojson = bound._session.geojson.replace("Abidjan", "AssiÃ©")
+        bound._session.geojson = geojson
+
+        def get(url, **kwargs):
+            resp = FakeGeoBoundariesSession.get(bound._session, url, **kwargs)
+            if url == bound._session.meta["simplifiedGeometryGeoJSON"]:
+                resp.content = geojson.encode("utf-8")   # served as raw bytes
+                resp.text = geojson.encode("utf-8").decode("latin-1")  # what requests would guess
+            return resp
+
+        bound._session.get = get
+        gdf = bound.get_admin("CIV", adm=1)
+        assert list(gdf["shapeName"]) == ["Assié", "Yamoussoukro"]
+
+
+class TestHydroOffline:
+    def test_rivers_returns_the_river_network(self, monkeypatch):
+        from cartograpy.data import Hydro
+
+        network = gpd.GeoDataFrame({"ORD_STRA": [1]}, geometry=[box(0, 0, 1, 1).boundary], crs="EPSG:4326")
+        calls = []
+        h = Hydro()
+        monkeypatch.setattr(h, "download", lambda region, output_dir="x": calls.append((region, output_dir)) or network)
+        assert h.rivers("af", output_dir="d") is network
+        assert calls == [("af", "d")]
+
+    def test_rivers_rejects_other_resolutions(self):
+        from cartograpy.data import Hydro
+
+        with pytest.raises(ValueError, match="basins_archive"):
+            Hydro().rivers("af", resolution=30)
+
+    def test_basins_archive_keeps_the_former_behaviour(self):
+        from cartograpy.data import Hydro
+
+        assert callable(Hydro().basins_archive)
+        assert "basins_archive" in Hydro().sources()["description"].str.cat()
+
+
 class TestOSMOffline:
     @pytest.fixture
     def osm(self, monkeypatch):

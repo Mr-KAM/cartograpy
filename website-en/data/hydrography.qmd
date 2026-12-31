@@ -43,8 +43,9 @@ basins = hydro.basins(region="af", level="05")
 ```
 
 `level` ranges from `"01"` (large basins) to `"12"` (very fine sub-basins).
-Despite its name, `rivers(region, resolution=15)` returns the basins of the
-HydroSHEDS v1 archive, at 15 or 30 arc-seconds, not rivers.
+The HydroSHEDS v1 beta basin archive, at 15 or 30 arc-seconds, remains
+available with `basins_archive(region, resolution=15)`. `rivers(region)` returns,
+like `download(region)`, the HydroRIVERS river network.
 
 ## See also
 

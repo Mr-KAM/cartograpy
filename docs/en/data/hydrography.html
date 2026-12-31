@@ -916,7 +916,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="watersheds" class="level2">
 <h2 class="anchored" data-anchor-id="watersheds">Watersheds</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>basins <span class="op">=</span> hydro.basins(region<span class="op">=</span><span class="st">"af"</span>, level<span class="op">=</span><span class="st">"05"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>level</code> ranges from <code>"01"</code> (large basins) to <code>"12"</code> (very fine sub-basins). Despite its name, <code>rivers(region, resolution=15)</code> returns the basins of the HydroSHEDS v1 archive, at 15 or 30 arc-seconds, not rivers.</p>
+<p><code>level</code> ranges from <code>"01"</code> (large basins) to <code>"12"</code> (very fine sub-basins). The HydroSHEDS v1 beta basin archive, at 15 or 30 arc-seconds, remains available with <code>basins_archive(region, resolution=15)</code>. <code>rivers(region)</code> returns, like <code>download(region)</code>, the HydroRIVERS river network.</p>
 </section>
 <section id="see-also" class="level2">
 <h2 class="anchored" data-anchor-id="see-also">See also</h2>

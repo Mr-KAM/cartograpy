@@ -889,7 +889,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><img src="../assets/localisation-zone-etude-example.png" class="img-fluid"></p>
 <p>Presque chaque mémoire, thèse ou article de terrain commence par une carte de localisation. <code>ChainSituationMap</code> la construit à partir de quelques couches : des cadres de contexte reliés par des flèches, l’entité étudiée en surbrillance, puis la carte principale avec étiquettes, nord, échelle et légende.</p>
-<p>L’exemple répare aussi au passage des noms de sous-préfectures mal encodés dans la couche ADM3 de geoBoundaries (« OumÃ© » au lieu de « Oumé »).</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-montrent-les-travaux-de-recherche">Ce que montrent les travaux de recherche</h2>
 <ul>
@@ -908,26 +907,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>regions <span class="op">=</span> bound.get_admin(<span class="st">"CIV"</span>, adm<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>goh <span class="op">=</span> regions[regions[<span class="st">"shapeName"</span>] <span class="op">==</span> <span class="st">"Goh"</span>]</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># sous-préfectures du Gôh ; certains noms ADM3 arrivent mal encodés (« OumÃ© ») : on les répare</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># sous-préfectures du Gôh</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sp <span class="op">=</span> bound.get_admin(<span class="st">"CIV"</span>, adm<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>sp <span class="op">=</span> sp[sp.representative_point().within(goh.geometry.iloc[<span class="dv">0</span>])].copy()</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sp[<span class="st">"nom"</span>] <span class="op">=</span> sp[<span class="st">"shapeName"</span>].<span class="bu">map</span>(<span class="kw">lambda</span> s: s.encode(<span class="st">"latin-1"</span>).decode(<span class="st">"utf-8"</span>) <span class="cf">if</span> <span class="st">"Ã"</span> <span class="kw">in</span> s <span class="cf">else</span> s)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Carte de localisation en chaîne : Afrique -&gt; Côte d'Ivoire -&gt; zone d'étude --</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>sm <span class="op">=</span> cp.ChainSituationMap(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">6.5</span>), title<span class="op">=</span><span class="st">"Zone d'étude : région du Gôh"</span>,</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                          side<span class="op">=</span><span class="st">"left"</span>, highlight_color<span class="op">=</span><span class="st">"#d4a017"</span>, dpi<span class="op">=</span><span class="dv">300</span>)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>sm.add_context(africa, highlight<span class="op">=</span>africa[africa[<span class="st">"iso3"</span>] <span class="op">==</span> <span class="st">"CIV"</span>], title<span class="op">=</span><span class="st">"Afrique"</span>)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>sm.add_context(regions, highlight<span class="op">=</span>goh, title<span class="op">=</span><span class="st">"Côte d'Ivoire"</span>)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>sm.add_main_layer(sp, facecolor<span class="op">=</span><span class="st">"#f3ead2"</span>, edgecolor<span class="op">=</span><span class="st">"#6b5a2e"</span>, linewidth<span class="op">=</span><span class="fl">0.7</span>,</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>                  label_column<span class="op">=</span><span class="st">"nom"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>sm.add_main_layer(sp[sp[<span class="st">"nom"</span>] <span class="op">==</span> <span class="st">"Oumé"</span>], facecolor<span class="op">=</span><span class="st">"#d4a017"</span>, edgecolor<span class="op">=</span><span class="st">"#6b5a2e"</span>,</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>                  linewidth<span class="op">=</span><span class="fl">0.9</span>, label<span class="op">=</span><span class="st">"Sous-préfecture d'Oumé"</span>)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>sm.add_north_arrow()</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>sm.add_scale_bar()</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>sm.add_legend(loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>sm.add_source(<span class="st">"Limites : geoBoundaries (Runfola et al. 2020) · Natural Earth"</span>)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>sm.save(<span class="st">"localisation-goh.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>)</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sp[<span class="st">"nom"</span>].tolist())</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>sp <span class="op">=</span> sp[sp.representative_point().within(goh.geometry.iloc[<span class="dv">0</span>])]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Carte de localisation en chaîne : Afrique -&gt; Côte d'Ivoire -&gt; zone d'étude --</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>sm <span class="op">=</span> cp.ChainSituationMap(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">6.5</span>), title<span class="op">=</span><span class="st">"Zone d'étude : région du Gôh"</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                          side<span class="op">=</span><span class="st">"left"</span>, highlight_color<span class="op">=</span><span class="st">"#d4a017"</span>, dpi<span class="op">=</span><span class="dv">300</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>sm.add_context(africa, highlight<span class="op">=</span>africa[africa[<span class="st">"iso3"</span>] <span class="op">==</span> <span class="st">"CIV"</span>], title<span class="op">=</span><span class="st">"Afrique"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>sm.add_context(regions, highlight<span class="op">=</span>goh, title<span class="op">=</span><span class="st">"Côte d'Ivoire"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>sm.add_main_layer(sp, facecolor<span class="op">=</span><span class="st">"#f3ead2"</span>, edgecolor<span class="op">=</span><span class="st">"#6b5a2e"</span>, linewidth<span class="op">=</span><span class="fl">0.7</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>                  label_column<span class="op">=</span><span class="st">"shapeName"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>sm.add_main_layer(sp[sp[<span class="st">"shapeName"</span>] <span class="op">==</span> <span class="st">"Oumé"</span>], facecolor<span class="op">=</span><span class="st">"#d4a017"</span>, edgecolor<span class="op">=</span><span class="st">"#6b5a2e"</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                  linewidth<span class="op">=</span><span class="fl">0.9</span>, label<span class="op">=</span><span class="st">"Sous-préfecture d'Oumé"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>sm.add_north_arrow()</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>sm.add_scale_bar()</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>sm.add_legend(loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>sm.add_source(<span class="st">"Limites : geoBoundaries (Runfola et al. 2020) · Natural Earth"</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>sm.save(<span class="st">"localisation-goh.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="données-et-sources" class="level2">
 <h2 class="anchored" data-anchor-id="données-et-sources">Données et sources</h2>

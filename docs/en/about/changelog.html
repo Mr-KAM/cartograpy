@@ -902,6 +902,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Documentation website reorganized along the cartograpy workflow: project, data (overview of data types and formats, local files, then one page per source, vector sources first, then tabular and raster), processing (vector, raster, land cover), maps (static maps with styling, thematic maps, web maps), command line and sources. Quarto sources moved to <code>website/</code>; short URLs at the site root, with redirects from the old <code>/site/docs/...</code> addresses.</li>
 <li>Search engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards, SEO titles and descriptions, PyPI keywords and a more specific package description.</li>
 <li>The documentation is built and deployed by a GitHub Actions workflow (<code>docs.yml</code>).</li>
+<li>Gallery: eight new examples by field (public health, hydrology, climate, agriculture, urban planning, energy, terrain, study-area location map), each with its full script, links to the open data and the research papers that use the same data or method. Gallery pages now carry categories (field and kind: short, technical, beautiful) and the index can be filtered by them. Scripts are in <code>examples/gallery/</code>.</li>
 <li>Responsive documentation: no page overflows horizontally at 360, 768 or 1024 px. Wide tables scroll inside their own frame (with an edge shadow), long links and DOIs wrap, the breadcrumb stays on one line, the sidebar uses short labels, API signature headings are smaller on phones, code blocks show a scroll shadow and the workflow diagram of the static-maps page is vertical. Applied to the French and English sites.</li>
 <li>English version of the whole documentation website under <code>/en/</code> (sources in <code>website-en/</code>), linked page by page to the French version (<code>hreflang</code>, language switch in the navigation bar); <code>website/build.py</code> builds both languages and a single sitemap.</li>
 </ul>
@@ -915,7 +916,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="fixed" class="level3">
 <h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
 <ul>
-<li>Documentation that no longer matched the package: core dependencies and extras (<code>styling</code>, <code>hexgrid</code>, <code>export</code>), <code>load()</code> returns a <code>DataFrame</code> for CSV and Parquet, <code>Hydro.rivers()</code> returns basins, the DOI of version 3.2.0.</li>
+<li><code>Hydro.rivers()</code> now returns the HydroRIVERS river network, as its name says (same result as <code>download()</code>). Up to 3.2.0 it returned the HydroSHEDS v1 beta basin archive; that layer is now <code>Hydro.basins_archive()</code>. <code>rivers(resolution=30)</code> raises a <code>ValueError</code> pointing to <code>basins_archive()</code>.</li>
+<li><code>Bound</code> decodes geoBoundaries GeoJSON as UTF-8 (the files are served without a charset) and repairs names that are double-encoded in the source files, such as “OumÃ©” for “Oumé” in the Côte d’Ivoire ADM3 layer.</li>
+<li>Documentation that no longer matched the package: core dependencies and extras (<code>styling</code>, <code>hexgrid</code>, <code>export</code>), <code>load()</code> returns a <code>DataFrame</code> for CSV and Parquet, the DOI of version 3.2.0.</li>
 <li>Documentation examples that did not match the API: <code>DEM.download()</code> requires <code>out_tif</code>; <code>Gee.get_sentinel2()</code> takes <code>start</code> and <code>end</code>; <code>Gee.zonal_stats()</code> takes a bounding box; World Bank data are joined to boundaries through country names converted to ISO3.</li>
 </ul>
 </section>

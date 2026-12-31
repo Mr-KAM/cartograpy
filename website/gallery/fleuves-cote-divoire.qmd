@@ -7,7 +7,7 @@ categories: ["Hydrologie", "Environnement", "Beau"]
 
 ![](/assets/fleuves-cote-divoire-example.png)
 
-Le réseau hydrographique d'un pays en quelques lignes : `Hydro.download()` récupère
+Le réseau hydrographique d'un pays en quelques lignes : `Hydro.rivers()` récupère
 HydroRIVERS pour toute l'Afrique, `clip_gdf_by_mask()` le découpe à la frontière, puis
 l'ordre de Strahler (`ORD_STRA`) règle l'épaisseur et la couleur des traits. On voit
 apparaître les quatre grands bassins orientés nord-sud : Cavally, Sassandra, Bandama
@@ -34,7 +34,7 @@ from cartograpy.processing import clip_gdf_by_mask
 
 # --- 1. Données : frontière nationale + réseau HydroRIVERS d'Afrique -------
 civ = Bound().get_admin("CIV", adm=0)
-rivers = Hydro().download("af", output_dir="_hydro")          # tout le continent africain
+rivers = Hydro().rivers("af", output_dir="_hydro")            # tout le continent africain
 
 # --- 2. Garder les cours d'eau de Côte d'Ivoire, débit moyen > 0,5 m³/s ----
 riv = clip_gdf_by_mask(rivers, civ)
