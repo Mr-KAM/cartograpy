@@ -51,77 +51,120 @@ website:
         href: index.qmd
       - section: "Get started"
         contents:
-          - get-started/installation.qmd
-          - get-started/quickstart.qmd
+          - href: get-started/installation.qmd
+            text: "Installation"
+          - href: get-started/quickstart.qmd
+            text: "Quickstart"
       - section: "1. Project"
         contents:
-          - project/index.qmd
-          - project/first-project.qmd
+          - href: project/index.qmd
+            text: "Organise a project"
+          - href: project/first-project.qmd
+            text: "First project"
       - section: "2. Data"
         contents:
-          - data/index.qmd
-          - data/local-files.qmd
+          - href: data/index.qmd
+            text: "Overview"
+          - href: data/local-files.qmd
+            text: "Read and write files"
           - section: "Vector sources"
             contents:
-              - data/geocoding.qmd
-              - data/boundaries.qmd
-              - data/openstreetmap.qmd
-              - data/hydrography.qmd
+              - href: data/geocoding.qmd
+                text: "Geocoding"
+              - href: data/boundaries.qmd
+                text: "Administrative boundaries"
+              - href: data/openstreetmap.qmd
+                text: "OpenStreetMap"
+              - href: data/hydrography.qmd
+                text: "Rivers and watersheds"
           - section: "Tabular sources"
             contents:
-              - data/world-bank.qmd
-              - data/climate.qmd
+              - href: data/world-bank.qmd
+                text: "World Bank"
+              - href: data/climate.qmd
+                text: "Climate (NASA POWER)"
           - section: "Raster sources"
             contents:
-              - data/elevation.qmd
-              - data/stac.qmd
-              - data/earth-engine.qmd
+              - href: data/elevation.qmd
+                text: "Elevation (SRTM)"
+              - href: data/stac.qmd
+                text: "STAC catalogues"
+              - href: data/earth-engine.qmd
+                text: "Google Earth Engine"
       - section: "3. Processing"
         contents:
-          - processing/vector.qmd
+          - href: processing/vector.qmd
+            text: "Vector"
           - section: "Raster"
             contents:
-              - processing/raster.qmd
-              - processing/land-cover.qmd
-              - processing/image-classification.qmd
+              - href: processing/raster.qmd
+                text: "RasterTools"
+              - href: processing/land-cover.qmd
+                text: "Land cover"
+              - href: processing/image-classification.qmd
+                text: "Image classification"
       - section: "4. Maps"
         contents:
-          - maps/static-maps.qmd
-          - maps/thematic-maps.qmd
-          - maps/web-maps.qmd
+          - href: maps/static-maps.qmd
+            text: "Static maps"
+          - href: maps/thematic-maps.qmd
+            text: "Thematic maps"
+          - href: maps/web-maps.qmd
+            text: "Web maps"
       - text: "5. Command line"
         href: cli/index.qmd
       - text: "6. Sources"
         href: sources/index.qmd
       - section: "Gallery"
         contents:
-          - gallery/index.qmd
-          - gallery/civ-districts-reference.qmd
-          - gallery/cote-divoire-densite.qmd
-          - gallery/bivariate-civ.qmd
-          - gallery/relief-man-tonkpi.qmd
-          - gallery/hexbin-farm-density.qmd
-          - gallery/emploi-agricole-femmes-afrique.qmd
-          - gallery/co2-europe-emissions.qmd
-          - gallery/etats-unis-mosaique.qmd
+          - href: gallery/index.qmd
+            text: "All maps"
+          - href: gallery/civ-districts-reference.qmd
+            text: "Districts of Côte d'Ivoire"
+          - href: gallery/cote-divoire-densite.qmd
+            text: "Population density"
+          - href: gallery/bivariate-civ.qmd
+            text: "Bivariate map"
+          - href: gallery/relief-man-tonkpi.qmd
+            text: "Relief of Man"
+          - href: gallery/hexbin-farm-density.qmd
+            text: "Hexagonal grid"
+          - href: gallery/emploi-agricole-femmes-afrique.qmd
+            text: "Agricultural employment in Africa"
+          - href: gallery/co2-europe-emissions.qmd
+            text: "CO₂ in Europe"
+          - href: gallery/etats-unis-mosaique.qmd
+            text: "United States mosaic"
       - section: "API reference"
         contents:
-          - reference/api-overview.qmd
-          - reference/data.qmd
-          - reference/processing-functions.qmd
-          - reference/vector-tools.qmd
-          - reference/raster-tools.qmd
-          - reference/mapper.qmd
-          - reference/styling.qmd
-          - reference/project.qmd
+          - href: reference/api-overview.qmd
+            text: "Overview"
+          - href: reference/data.qmd
+            text: "cartograpy.data"
+          - href: reference/processing-functions.qmd
+            text: "Processing functions"
+          - href: reference/vector-tools.qmd
+            text: "VectorTools"
+          - href: reference/raster-tools.qmd
+            text: "RasterTools"
+          - href: reference/mapper.qmd
+            text: "cartograpy.mapper"
+          - href: reference/styling.qmd
+            text: "cartograpy.styling"
+          - href: reference/project.qmd
+            text: "Project"
       - section: "Concepts"
         contents:
-          - concepts/architecture.qmd
-          - concepts/crs.qmd
+          - href: concepts/architecture.qmd
+            text: "Architecture"
+          - href: concepts/crs.qmd
+            text: "Coordinate reference systems"
       - section: "About"
         contents:
-          - about/citing.qmd
-          - about/changelog.qmd
+          - href: about/citing.qmd
+            text: "Citing cartograpy"
+          - href: about/changelog.qmd
+            text: "Changelog"
 
 format:
   html:

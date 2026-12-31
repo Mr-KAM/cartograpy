@@ -217,6 +217,9 @@ body.quarto-dark .quarto-title-breadcrumbs .breadcrumb {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+// Dans un tableau, un nom de code ne se coupe que s'il ne tient pas seul sur sa ligne
+// (sinon les colonnes rétrécissent et « GeoDataFrame » devient « GeoDataF / rame »)
+main :is(td, th) code { overflow-wrap: break-word; }
 // …mais pas dans les titres ni la table des matières
 body.quarto-dark :not(pre) > code {
   color: #A9B8F0;
@@ -269,23 +272,104 @@ body.quarto-light .nav-footer {
   border-top: 1px solid $brand-line;
 }
 
-/* --- Widget Google Translate (pied de page) --- */
-// Masque la barre supérieure injectée par Google (qui décale la page).
-.goog-te-banner-frame { display: none !important; }
-body { top: 0 !important; }
-#google_translate_element {
-  display: inline-block;
+
+// ---------- Petits écrans (téléphones, petites tablettes) ----------
+@media (max-width: 767.98px) {
+  // Tableaux larges : ils défilent dans leur propre zone au lieu de décaler la page
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  main table th,
+  main table td { min-width: 7.5rem; }
+  main table td:first-child,
+  main table th:first-child { min-width: 6rem; }
+
+  // Liens et code en ligne très longs (URL, DOI) : retour à la ligne autorisé
+  main p a, main li a, main td a, main blockquote a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  // Texte simple sans espace (adresse web écrite en clair, DOI)
+  main :is(p, li, blockquote, td, dd) { overflow-wrap: break-word; }
+
+  // Titres-signatures de la référence API plus compacts
+  main h3 { font-size: 1.12rem; }
+  main h4 { font-size: 1.02rem; }
+  main :is(h3, h4) code {
+    font-size: .82em;
+    overflow-wrap: anywhere;
+  }
+  h1.title { font-size: 1.75rem; }
+
+  // Fil d'Ariane sur une seule ligne, coupé par « … » si trop long
+  .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: .85rem;
+  }
+  .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb-item:last-child { flex-shrink: 0; max-width: 60%; }
+
+  // Tableaux qui défilent : ombre sur le bord où il reste des colonnes
+  body.quarto-light main table {
+    background:
+      linear-gradient(to right, #fff 30%, rgba(#fff, 0)) left center / 1.5rem 100% no-repeat local,
+      linear-gradient(to left, #fff 30%, rgba(#fff, 0)) right center / 1.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba($brand-navy, .16), transparent) left center / .6rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba($brand-navy, .16), transparent) right center / .6rem 100% no-repeat scroll,
+      #fff;
+  }
+  body.quarto-light main table thead { background-color: transparent; }
+
+  // Schémas : jamais plus larges que l'écran
+  main .cell-output-display svg,
+  main pre.mermaid svg,
+  main .mermaid svg { max-width: 100% !important; height: auto; }
 }
-// Ne garde que le menu déroulant, sans le texte « Powered by ».
-.goog-te-gadget {
-  font-size: 0;
-  color: transparent;
+
+// Blocs de code qui défilent : ombre sur le bord où il reste du code
+body.quarto-light div.sourceCode {
+  background:
+    linear-gradient(to right, #fff 30%, rgba(#fff, 0)) left center / 1.5rem 100% no-repeat local,
+    linear-gradient(to left, #fff 30%, rgba(#fff, 0)) right center / 1.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba($brand-navy, .16), transparent) left center / .6rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba($brand-navy, .16), transparent) right center / .6rem 100% no-repeat scroll,
+    #fff;
 }
-.goog-te-gadget .goog-te-combo {
-  font-size: 0.8rem;
-  padding: 0.15rem 0.4rem;
-  margin: 0;
-  border-radius: 4px;
-  text-transform: none;
-  letter-spacing: 0;
+body.quarto-light div.sourceCode pre.sourceCode { background: transparent; border: none; }
+body.quarto-dark div.sourceCode {
+  background:
+    linear-gradient(to right, #1A1E3F 30%, rgba(#1A1E3F, 0)) left center / 1.5rem 100% no-repeat local,
+    linear-gradient(to left, #1A1E3F 30%, rgba(#1A1E3F, 0)) right center / 1.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(#000, .5), transparent) left center / .6rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(#000, .5), transparent) right center / .6rem 100% no-repeat scroll,
+    #1A1E3F;
+}
+body.quarto-dark div.sourceCode pre.sourceCode { background: transparent; border: none; }
+
+// Barre latérale : un titre trop long se termine par « … » au lieu d'être coupé net
+.sidebar-item .sidebar-item-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Tablettes : même défilement horizontal des tableaux larges qu'au téléphone
+@media (min-width: 768px) and (max-width: 991.98px) {
+  main table { display: block; max-width: 100%; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+}
+
+// Ordinateur : un nom de classe court ne se coupe pas au milieu dans un tableau
+@media (min-width: 992px) {
+  main :is(td, th) code:not(.sourceCode) { white-space: nowrap; }
+  // …et un tableau trop large pour la colonne défile au lieu de déborder sur la table des matières
+  main table { display: block; width: max-content; max-width: 100%; overflow-x: auto !important; }
 }

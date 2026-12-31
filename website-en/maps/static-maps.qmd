@@ -9,7 +9,7 @@ arrow, grid, export. It is the richest class of the package (70 public
 methods).
 
 ```{mermaid}
-graph LR
+graph TD
     A[Create a Map object]
     B[Add layers<br><i>vector, raster, choropleth</i>]
     C[Decorate<br><i>text, north arrow, legend, logo</i>]
