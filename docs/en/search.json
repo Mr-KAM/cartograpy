@@ -128,7 +128,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Thematic maps: choropleth, bivariate, hexagonal grid"
+      "Thematic maps"
     ]
   },
   {
@@ -140,7 +140,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Thematic maps: choropleth, bivariate, hexagonal grid"
+      "Thematic maps"
     ]
   },
   {
@@ -152,7 +152,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Thematic maps: choropleth, bivariate, hexagonal grid"
+      "Thematic maps"
     ]
   },
   {
@@ -164,7 +164,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Thematic maps: choropleth, bivariate, hexagonal grid"
+      "Thematic maps"
     ]
   },
   {
@@ -176,7 +176,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Thematic maps: choropleth, bivariate, hexagonal grid"
+      "Thematic maps"
     ]
   },
   {
@@ -188,7 +188,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -200,7 +200,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -212,7 +212,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -224,7 +224,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -236,7 +236,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -248,7 +248,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -260,7 +260,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -272,7 +272,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -284,7 +284,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -296,7 +296,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -308,7 +308,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -320,7 +320,7 @@
     "crumbs": [
       "Get started",
       "4. Maps",
-      "Interactive web maps"
+      "Web maps"
     ]
   },
   {
@@ -376,7 +376,7 @@
     "crumbs": [
       "Get started",
       "2. Data",
-      "Data: overview"
+      "Overview"
     ]
   },
   {
@@ -388,7 +388,7 @@
     "crumbs": [
       "Get started",
       "2. Data",
-      "Data: overview"
+      "Overview"
     ]
   },
   {
@@ -400,7 +400,7 @@
     "crumbs": [
       "Get started",
       "2. Data",
-      "Data: overview"
+      "Overview"
     ]
   },
   {
@@ -412,7 +412,7 @@
     "crumbs": [
       "Get started",
       "2. Data",
-      "Data: overview"
+      "Overview"
     ]
   },
   {
@@ -424,7 +424,7 @@
     "crumbs": [
       "Get started",
       "2. Data",
-      "Data: overview"
+      "Overview"
     ]
   },
   {
@@ -502,7 +502,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "Climate: NASA POWER weather series"
+      "Climate (NASA POWER)"
     ]
   },
   {
@@ -515,7 +515,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "Climate: NASA POWER weather series"
+      "Climate (NASA POWER)"
     ]
   },
   {
@@ -528,7 +528,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "Climate: NASA POWER weather series"
+      "Climate (NASA POWER)"
     ]
   },
   {
@@ -541,7 +541,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "Climate: NASA POWER weather series"
+      "Climate (NASA POWER)"
     ]
   },
   {
@@ -554,7 +554,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "Climate: NASA POWER weather series"
+      "Climate (NASA POWER)"
     ]
   },
   {
@@ -567,7 +567,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Elevation: SRTM digital elevation model"
+      "Elevation (SRTM)"
     ]
   },
   {
@@ -580,7 +580,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Elevation: SRTM digital elevation model"
+      "Elevation (SRTM)"
     ]
   },
   {
@@ -593,7 +593,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Elevation: SRTM digital elevation model"
+      "Elevation (SRTM)"
     ]
   },
   {
@@ -606,7 +606,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Elevation: SRTM digital elevation model"
+      "Elevation (SRTM)"
     ]
   },
   {
@@ -619,7 +619,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "OpenStreetMap: buildings, roads and points of interest"
+      "OpenStreetMap"
     ]
   },
   {
@@ -632,7 +632,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "OpenStreetMap: buildings, roads and points of interest"
+      "OpenStreetMap"
     ]
   },
   {
@@ -645,7 +645,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "OpenStreetMap: buildings, roads and points of interest"
+      "OpenStreetMap"
     ]
   },
   {
@@ -658,7 +658,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "OpenStreetMap: buildings, roads and points of interest"
+      "OpenStreetMap"
     ]
   },
   {
@@ -813,7 +813,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: RasterTools"
+      "RasterTools"
     ]
   },
   {
@@ -825,7 +825,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -837,7 +837,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -849,7 +849,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -861,7 +861,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -873,7 +873,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -885,7 +885,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -897,7 +897,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -909,7 +909,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -921,7 +921,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -933,7 +933,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -945,7 +945,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: processing functions"
+      "Processing functions"
     ]
   },
   {
@@ -957,7 +957,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -969,7 +969,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -981,7 +981,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -993,7 +993,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -1005,7 +1005,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -1017,7 +1017,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -1029,7 +1029,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -1041,7 +1041,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -1053,7 +1053,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: Project"
+      "Project"
     ]
   },
   {
@@ -1065,7 +1065,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.styling"
+      "cartograpy.styling"
     ]
   },
   {
@@ -1077,7 +1077,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.styling"
+      "cartograpy.styling"
     ]
   },
   {
@@ -1089,7 +1089,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.styling"
+      "cartograpy.styling"
     ]
   },
   {
@@ -1101,7 +1101,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.styling"
+      "cartograpy.styling"
     ]
   },
   {
@@ -1113,7 +1113,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Bivariate choropleth: Côte d'Ivoire"
+      "Bivariate map"
     ]
   },
   {
@@ -1125,7 +1125,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Map gallery"
+      "All maps"
     ]
   },
   {
@@ -1137,7 +1137,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Women's agricultural employment: Africa"
+      "Agricultural employment in Africa"
     ]
   },
   {
@@ -1149,7 +1149,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Population density: Côte d'Ivoire"
+      "Population density"
     ]
   },
   {
@@ -1329,7 +1329,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Coordinate reference systems and projections"
+      "Coordinate reference systems"
     ]
   },
   {
@@ -1341,7 +1341,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Coordinate reference systems and projections"
+      "Coordinate reference systems"
     ]
   },
   {
@@ -1353,7 +1353,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Coordinate reference systems and projections"
+      "Coordinate reference systems"
     ]
   },
   {
@@ -1365,7 +1365,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Coordinate reference systems and projections"
+      "Coordinate reference systems"
     ]
   },
   {
@@ -1377,7 +1377,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Coordinate reference systems and projections"
+      "Coordinate reference systems"
     ]
   },
   {
@@ -1389,7 +1389,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Coordinate reference systems and projections"
+      "Coordinate reference systems"
     ]
   },
   {
@@ -1401,7 +1401,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Coordinate reference systems and projections"
+      "Coordinate reference systems"
     ]
   },
   {
@@ -1413,7 +1413,7 @@
     "crumbs": [
       "Get started",
       "3. Processing",
-      "Vector processing"
+      "Vector"
     ]
   },
   {
@@ -1425,7 +1425,7 @@
     "crumbs": [
       "Get started",
       "3. Processing",
-      "Vector processing"
+      "Vector"
     ]
   },
   {
@@ -1437,7 +1437,7 @@
     "crumbs": [
       "Get started",
       "3. Processing",
-      "Vector processing"
+      "Vector"
     ]
   },
   {
@@ -1449,7 +1449,7 @@
     "crumbs": [
       "Get started",
       "3. Processing",
-      "Vector processing"
+      "Vector"
     ]
   },
   {
@@ -1461,7 +1461,7 @@
     "crumbs": [
       "Get started",
       "3. Processing",
-      "Vector processing"
+      "Vector"
     ]
   },
   {
@@ -1474,7 +1474,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Raster processing"
+      "RasterTools"
     ]
   },
   {
@@ -1487,7 +1487,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Raster processing"
+      "RasterTools"
     ]
   },
   {
@@ -1500,7 +1500,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Raster processing"
+      "RasterTools"
     ]
   },
   {
@@ -1513,7 +1513,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Raster processing"
+      "RasterTools"
     ]
   },
   {
@@ -1526,7 +1526,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Raster processing"
+      "RasterTools"
     ]
   },
   {
@@ -1539,7 +1539,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Classify a satellite image"
+      "Image classification"
     ]
   },
   {
@@ -1552,7 +1552,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Classify a satellite image"
+      "Image classification"
     ]
   },
   {
@@ -1565,7 +1565,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Classify a satellite image"
+      "Image classification"
     ]
   },
   {
@@ -1578,7 +1578,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Classify a satellite image"
+      "Image classification"
     ]
   },
   {
@@ -1591,7 +1591,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Classify a satellite image"
+      "Image classification"
     ]
   },
   {
@@ -1604,7 +1604,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Classify a satellite image"
+      "Image classification"
     ]
   },
   {
@@ -1617,7 +1617,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Land cover: maps and change"
+      "Land cover"
     ]
   },
   {
@@ -1630,7 +1630,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Land cover: maps and change"
+      "Land cover"
     ]
   },
   {
@@ -1643,7 +1643,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Land cover: maps and change"
+      "Land cover"
     ]
   },
   {
@@ -1656,7 +1656,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Land cover: maps and change"
+      "Land cover"
     ]
   },
   {
@@ -1669,7 +1669,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Land cover: maps and change"
+      "Land cover"
     ]
   },
   {
@@ -1682,7 +1682,7 @@
       "Get started",
       "3. Processing",
       "Raster",
-      "Land cover: maps and change"
+      "Land cover"
     ]
   },
   {
@@ -1694,7 +1694,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Package architecture"
+      "Architecture"
     ]
   },
   {
@@ -1706,7 +1706,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Package architecture"
+      "Architecture"
     ]
   },
   {
@@ -1718,7 +1718,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Package architecture"
+      "Architecture"
     ]
   },
   {
@@ -1730,7 +1730,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Package architecture"
+      "Architecture"
     ]
   },
   {
@@ -1742,7 +1742,7 @@
     "crumbs": [
       "Get started",
       "Concepts",
-      "Package architecture"
+      "Architecture"
     ]
   },
   {
@@ -1850,7 +1850,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Districts of Côte d'Ivoire: reference map"
+      "Districts of Côte d'Ivoire"
     ]
   },
   {
@@ -1862,7 +1862,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Hypsometric relief: Man region"
+      "Relief of Man"
     ]
   },
   {
@@ -1874,7 +1874,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Mosaic map: United States"
+      "United States mosaic"
     ]
   },
   {
@@ -1886,7 +1886,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "Farm density: hexagonal grid"
+      "Hexagonal grid"
     ]
   },
   {
@@ -1898,7 +1898,7 @@
     "crumbs": [
       "Get started",
       "Gallery",
-      "CO₂ emissions in Europe"
+      "CO₂ in Europe"
     ]
   },
   {
@@ -1910,7 +1910,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: VectorTools"
+      "VectorTools"
     ]
   },
   {
@@ -1922,7 +1922,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -1934,7 +1934,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -1946,7 +1946,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -1958,7 +1958,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -1970,7 +1970,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -1982,7 +1982,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -1994,7 +1994,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -2006,7 +2006,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -2018,7 +2018,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -2030,7 +2030,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -2042,7 +2042,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -2054,7 +2054,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -2066,7 +2066,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.mapper"
+      "cartograpy.mapper"
     ]
   },
   {
@@ -2078,7 +2078,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2090,7 +2090,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2102,7 +2102,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2114,7 +2114,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2126,7 +2126,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2138,7 +2138,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2150,7 +2150,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2162,7 +2162,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2174,7 +2174,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2186,7 +2186,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2198,7 +2198,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2210,7 +2210,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2222,7 +2222,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2234,7 +2234,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "Reference: cartograpy.data"
+      "cartograpy.data"
     ]
   },
   {
@@ -2246,7 +2246,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "API reference: overview"
+      "Overview"
     ]
   },
   {
@@ -2258,7 +2258,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "API reference: overview"
+      "Overview"
     ]
   },
   {
@@ -2270,7 +2270,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "API reference: overview"
+      "Overview"
     ]
   },
   {
@@ -2282,7 +2282,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "API reference: overview"
+      "Overview"
     ]
   },
   {
@@ -2294,7 +2294,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "API reference: overview"
+      "Overview"
     ]
   },
   {
@@ -2306,7 +2306,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "API reference: overview"
+      "Overview"
     ]
   },
   {
@@ -2318,7 +2318,7 @@
     "crumbs": [
       "Get started",
       "API reference",
-      "API reference: overview"
+      "Overview"
     ]
   },
   {
@@ -2419,7 +2419,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Satellite imagery from STAC catalogues"
+      "STAC catalogues"
     ]
   },
   {
@@ -2432,7 +2432,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Satellite imagery from STAC catalogues"
+      "STAC catalogues"
     ]
   },
   {
@@ -2445,7 +2445,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Satellite imagery from STAC catalogues"
+      "STAC catalogues"
     ]
   },
   {
@@ -2458,7 +2458,7 @@
       "Get started",
       "2. Data",
       "Raster sources",
-      "Satellite imagery from STAC catalogues"
+      "STAC catalogues"
     ]
   },
   {
@@ -2471,7 +2471,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Geocoding: addresses and places to coordinates"
+      "Geocoding"
     ]
   },
   {
@@ -2484,7 +2484,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Geocoding: addresses and places to coordinates"
+      "Geocoding"
     ]
   },
   {
@@ -2497,7 +2497,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Geocoding: addresses and places to coordinates"
+      "Geocoding"
     ]
   },
   {
@@ -2510,7 +2510,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Geocoding: addresses and places to coordinates"
+      "Geocoding"
     ]
   },
   {
@@ -2523,7 +2523,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Geocoding: addresses and places to coordinates"
+      "Geocoding"
     ]
   },
   {
@@ -2536,7 +2536,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Geocoding: addresses and places to coordinates"
+      "Geocoding"
     ]
   },
   {
@@ -2549,7 +2549,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Geocoding: addresses and places to coordinates"
+      "Geocoding"
     ]
   },
   {
@@ -2634,7 +2634,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "World Bank: indicators by country"
+      "World Bank"
     ]
   },
   {
@@ -2647,7 +2647,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "World Bank: indicators by country"
+      "World Bank"
     ]
   },
   {
@@ -2660,7 +2660,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "World Bank: indicators by country"
+      "World Bank"
     ]
   },
   {
@@ -2673,7 +2673,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "World Bank: indicators by country"
+      "World Bank"
     ]
   },
   {
@@ -2686,7 +2686,7 @@
       "Get started",
       "2. Data",
       "Tabular sources",
-      "World Bank: indicators by country"
+      "World Bank"
     ]
   },
   {
@@ -2699,7 +2699,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2712,7 +2712,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2725,7 +2725,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2738,7 +2738,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2751,7 +2751,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2764,7 +2764,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2777,7 +2777,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2790,7 +2790,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2803,7 +2803,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2816,7 +2816,7 @@
       "Get started",
       "2. Data",
       "Vector sources",
-      "Administrative boundaries: countries, regions, continents"
+      "Administrative boundaries"
     ]
   },
   {
@@ -2942,7 +2942,7 @@
     "href": "maps/static-maps.html",
     "title": "Static maps",
     "section": "",
-    "text": "Map (in cartograpy.mapper) handles static map production with Matplotlib and Cartopy: vector and raster layers, choropleths, legend, scale bar, north arrow, grid, export. It is the richest class of the package (70 public methods).\ngraph LR\n    A[Create a Map object]\n    B[Add layers&lt;br&gt;&lt;i&gt;vector, raster, choropleth&lt;/i&gt;]\n    C[Decorate&lt;br&gt;&lt;i&gt;text, north arrow, legend, logo&lt;/i&gt;]\n    D[Frame&lt;br&gt;&lt;i&gt;set_extent, zoom_to_layer&lt;/i&gt;]\n    E[Show / export&lt;br&gt;&lt;i&gt;show, save&lt;/i&gt;]\n\n    A --&gt; B --&gt; C --&gt; D --&gt; E",
+    "text": "Map (in cartograpy.mapper) handles static map production with Matplotlib and Cartopy: vector and raster layers, choropleths, legend, scale bar, north arrow, grid, export. It is the richest class of the package (70 public methods).\ngraph TD\n    A[Create a Map object]\n    B[Add layers&lt;br&gt;&lt;i&gt;vector, raster, choropleth&lt;/i&gt;]\n    C[Decorate&lt;br&gt;&lt;i&gt;text, north arrow, legend, logo&lt;/i&gt;]\n    D[Frame&lt;br&gt;&lt;i&gt;set_extent, zoom_to_layer&lt;/i&gt;]\n    E[Show / export&lt;br&gt;&lt;i&gt;show, save&lt;/i&gt;]\n\n    A --&gt; B --&gt; C --&gt; D --&gt; E",
     "crumbs": [
       "Get started",
       "4. Maps",

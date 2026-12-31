@@ -12,7 +12,7 @@ flèche du Nord, grille, export. C'est la classe la plus riche du package (70
 méthodes publiques).
 
 ```{mermaid}
-graph LR
+graph TD
     A[Créer un objet Map]
     B[Ajouter des couches<br><i>vecteur, raster, choroplèthe</i>]
     C[Habiller<br><i>texte, flèche du Nord, légende, logo</i>]

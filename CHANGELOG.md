@@ -18,6 +18,11 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - Search engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards,
   SEO titles and descriptions, PyPI keywords and a more specific package description.
 - The documentation is built and deployed by a GitHub Actions workflow (`docs.yml`).
+- Responsive documentation: no page overflows horizontally at 360, 768 or 1024 px.
+  Wide tables scroll inside their own frame (with an edge shadow), long links and DOIs
+  wrap, the breadcrumb stays on one line, the sidebar uses short labels, API signature
+  headings are smaller on phones, code blocks show a scroll shadow and the workflow
+  diagram of the static-maps page is vertical. Applied to the French and English sites.
 - English version of the whole documentation website under `/en/` (sources in
   `website-en/`), linked page by page to the French version (`hreflang`, language
   switch in the navigation bar); `website/build.py` builds both languages and a
