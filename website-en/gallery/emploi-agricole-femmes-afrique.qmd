@@ -2,6 +2,7 @@
 title: "Women's agricultural employment: Africa"
 description: "Continental choropleth from World Bank data: ISO3 join, decile legend, value label per country."
 image: /assets/emploi-agricole-femmes-afrique-example.png
+categories: ["Agriculture", "Socio-economics", "Beautiful"]
 ---
 
 ![](/assets/emploi-agricole-femmes-afrique-example.png)

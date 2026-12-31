@@ -1,0 +1,54 @@
+---
+title: "Land cover in the cocoa belt"
+description: "ESA WorldCover 2021 map and statistics for the Soubré sub-prefecture, in three calls."
+image: /assets/occupation-sol-soubre-example.png
+categories: ["Agriculture", "Forest", "Short"]
+---
+
+![](/assets/occupation-sol-soubre-example.png)
+
+Three calls are enough: the area, `LandCover.statistics()` for the area of each class and
+`LandCover.plot()` for a publication-ready map (legend with percentages, scale bar,
+north arrow). Soubré lies at the heart of the country's main cocoa region.
+
+The result illustrates a known limit: WorldCover puts almost the whole area in "tree
+cover" (61%) and "shrubland" (21%), and less than 0.1% in cropland. Cocoa farms, often
+shaded by trees, look like forest from space.
+
+## What research shows
+
+- [Kalischek et al. 2023](https://doi.org/10.1038/s43016-023-00751-8) trained a neural network on more
+  than 100,000 geolocated farms to map cocoa at 10 m in Côte d'Ivoire and Ghana. They
+  estimate that cocoa drives over 37% of forest loss in Ivorian protected areas, and that
+  official statistics underestimate the planted area (up to 40% in Ghana).
+- Their work starts from the same observation as this example: a generic land-cover map
+  does not tell cocoa from forest. `LandCover` lets you make that observation in a few
+  lines, then move on to an [image classification](/processing/image-classification.qmd)
+  trained on your own plots.
+
+## The code
+
+```python
+import cartograpy as cp
+from cartograpy.data import Bound
+
+# --- 1. Zone : sous-préfecture de Soubré, cœur de la « boucle du cacao » ------
+zone = Bound().get_admin("CIV", adm=3)
+zone = zone[zone["shapeName"].str.contains("Soubr")]
+
+# --- 2. Occupation du sol ESA WorldCover 2021 (10 m) --------------------------
+lc = cp.LandCover("worldcover", lang="fr")
+stats = lc.statistics(zone, year=2021, unit="km2", resolution=30)   # 30 m suffit pour les surfaces
+print(stats)
+
+# --- 3. Carte prête à publier : légende, échelle, nord, pourcentages ----------
+m = lc.plot(zone, year=2021, resolution=30, percent=True, width=8,
+            title="Occupation du sol, sous-préfecture de Soubré (ESA WorldCover 2021)")
+m.save("cacao-soubre.png", dpi=300)
+```
+
+## Data and sources
+
+- [ESA WorldCover 10 m 2021 v200](https://esa-worldcover.org/), Zanaga et al. 2022, [doi:10.5281/zenodo.7254221](https://doi.org/10.5281/zenodo.7254221), CC BY 4.0
+- [geoBoundaries](https://www.geoboundaries.org/): sub-prefectures (ADM3)
+- Other `LandCover` sources: GHLC, Esri 10 m, ESA CCI (see [Land cover](/processing/land-cover.qmd))

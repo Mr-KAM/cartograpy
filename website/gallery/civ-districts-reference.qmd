@@ -4,6 +4,7 @@ aliases:
 title: "Districts de Côte d'Ivoire : carte de référence"
 description: "Carte administrative sobre : graticule, flèche du Nord SVG, barre d'échelle à graduations, étiquettes et mini-carte de situation circulaire."
 image: /assets/civ-districts-example.png
+categories: ["Référence", "Court"]
 ---
 
 ![](/assets/civ-districts-example.png)

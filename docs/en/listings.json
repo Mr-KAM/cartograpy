@@ -2,13 +2,21 @@
   {
     "listing": "/gallery/index.html",
     "items": [
+      "/gallery/acces-sante-abidjan.html",
       "/gallery/bivariate-civ.html",
       "/gallery/co2-europe-emissions.html",
       "/gallery/civ-districts-reference.html",
       "/gallery/hexbin-farm-density.html",
       "/gallery/relief-man-tonkpi.html",
+      "/gallery/occupation-sol-soubre.html",
       "/gallery/etats-unis-mosaique.html",
       "/gallery/cote-divoire-densite.html",
+      "/gallery/pluie-cote-divoire.html",
+      "/gallery/pentes-man.html",
+      "/gallery/localisation-zone-etude.html",
+      "/gallery/fleuves-cote-divoire.html",
+      "/gallery/forme-urbaine-abidjan.html",
+      "/gallery/electricite-afrique.html",
       "/gallery/emploi-agricole-femmes-afrique.html"
     ]
   }

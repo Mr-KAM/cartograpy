@@ -4,6 +4,7 @@ aliases:
 title: "Relief hypsométrique : région de Man"
 description: "MNT SRTM teinté par altitude + ombrage exagéré (z_factor) sur fond marine, détouré à la forme du département de Tonkpi (Tonkoui, Dents de Man)."
 image: /assets/relief-man-example.png
+categories: ["Relief", "Beau"]
 ---
 
 ![](/assets/relief-man-example.png)

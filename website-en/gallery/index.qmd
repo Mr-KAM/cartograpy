@@ -1,16 +1,23 @@
 ---
 title: "Map gallery"
-description: "Maps made in Python with cartograpy: choropleths, bivariate map, relief, hexagonal grid, reference map, each with its full script."
+description: "Maps made in Python with cartograpy, by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain. Each with its full script, data sources and the research that supports it."
 listing:
   contents: .
   type: grid
   grid-columns: 2
   image-height: "240px"
-  fields: [image, title, description]
+  fields: [image, title, description, categories]
+  categories: true
   sort: "title"
 page-layout: full
 ---
 
-A selection of maps made with `cartograpy`. Each map below leads to a
-dedicated page with the full code and the explanations to reproduce it. The
-text in the maps themselves is in French, as in the original figures.
+A selection of maps made with `cartograpy`, grouped by field: public health,
+hydrology, climate, agriculture, urban planning, energy, terrain, population. Some
+fit in ten lines, others show a complete analysis; all use open data, with no account
+or API key.
+
+Each page gives the full script, links to the data and, for the new examples, the
+research that uses the same data or method. Filter by field or by kind of example
+(**Short**, **Technical**, **Beautiful**) with the categories on the right. The text
+in the maps themselves is in French, as in the original figures.

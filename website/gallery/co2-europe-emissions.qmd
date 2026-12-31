@@ -4,6 +4,7 @@ aliases:
 title: "Émissions de CO₂ en Europe"
 description: "Choroplèthe éditoriale : annotations par pays, flèche déportée pour un micro-état, légende par classes."
 image: /assets/co2-europe-example.png
+categories: ["Environnement", "Socio-économie"]
 ---
 
 ![](/assets/co2-europe-example.png)

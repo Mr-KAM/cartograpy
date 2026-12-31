@@ -1,0 +1,72 @@
+---
+title: "Les fleuves de Côte d'Ivoire"
+description: "Réseau HydroRIVERS découpé à la frontière nationale, épaisseur selon l'ordre de Strahler, sur fond nuit."
+image: /assets/fleuves-cote-divoire-example.png
+categories: ["Hydrologie", "Environnement", "Beau"]
+---
+
+![](/assets/fleuves-cote-divoire-example.png)
+
+Le réseau hydrographique d'un pays en quelques lignes : `Hydro.download()` récupère
+HydroRIVERS pour toute l'Afrique, `clip_gdf_by_mask()` le découpe à la frontière, puis
+l'ordre de Strahler (`ORD_STRA`) règle l'épaisseur et la couleur des traits. On voit
+apparaître les quatre grands bassins orientés nord-sud : Cavally, Sassandra, Bandama
+et Comoé.
+
+## Ce que montrent les travaux de recherche
+
+- HydroSHEDS dérive d'un même modèle d'élévation un réseau de rivières et des bassins
+  cohérents à l'échelle du globe, pensés pour l'hydrologie régionale à mondiale
+  ([Lehner & Grill 2013](https://doi.org/10.1002/hyp.9740)). C'est la base de la couche HydroRIVERS
+  utilisée ici.
+- HydroATLAS rattache à ces tronçons et sous-bassins 56 variables (débit, climat,
+  occupation du sol, pressions humaines), à environ 500 m de résolution
+  ([Linke et al. 2019](https://doi.org/10.1038/s41597-019-0300-6)). Le même découpage par pays
+  sert donc de point de départ à des études de ressources en eau, d'écologie d'eau douce
+  ou de risques d'inondation.
+
+## Le code
+
+```python
+import cartograpy as cp
+from cartograpy.data import Bound, Hydro
+from cartograpy.processing import clip_gdf_by_mask
+
+# --- 1. Données : frontière nationale + réseau HydroRIVERS d'Afrique -------
+civ = Bound().get_admin("CIV", adm=0)
+rivers = Hydro().download("af", output_dir="_hydro")          # tout le continent africain
+
+# --- 2. Garder les cours d'eau de Côte d'Ivoire, débit moyen > 0,5 m³/s ----
+riv = clip_gdf_by_mask(rivers, civ)
+riv = riv[riv["DIS_AV_CMS"] > 0.5].copy()
+# épaisseur du trait selon l'ordre de Strahler (1 = ruisseau de tête)
+riv["lw"] = 0.15 * riv["ORD_STRA"] ** 1.4
+
+# --- 3. Carte : fond nuit, fleuves en dégradé de bleus ---------------------
+font_title = cp.google_font("Bebas Neue")
+font_text = cp.google_font("Fira Sans", weight="light")
+
+m = cp.Map(figsize=(8, 8), dpi=300, basemap=False, title="", verbose=False)
+m.set_background_color("#0b1d33")
+m.add_polygons(civ, facecolor="#10294a", edgecolor="#3d6b99", linewidth=0.6, alpha=1)
+water = cp.to_cmap(["#2b5d8a", "#4f9bd1", "#9fd6ff", "#eaf8ff"], cmap_type="continuous")
+top = riv["ORD_STRA"].max()
+for order, sub in riv.groupby("ORD_STRA"):                    # plus le fleuve est grand, plus il est clair
+    m.add_lines(sub, color=water((order - 1) / (top - 1)),
+                linewidth=sub["lw"].iloc[0], alpha=0.95)
+m.hide_gridline()
+m.add_custom_text("LES FLEUVES DE CÔTE D'IVOIRE", (0.5, 0.95), to="fig",
+                  fontsize=30, color="#e8f1fa", font=font_title, ha="center", va="top")
+m.add_custom_text("Cours d'eau HydroRIVERS (débit moyen supérieur à 0,5 m³/s), épaisseur selon l'ordre de Strahler",
+                  (0.5, 0.89), to="fig", fontsize=9.5, color="#a9c4de", font=font_text,
+                  ha="center", va="top")
+m.add_custom_text("Données : HydroSHEDS / HydroRIVERS v1.0 (Lehner & Grill 2013) · geoBoundaries",
+                  (0.5, 0.04), to="fig", fontsize=8, color="#7f9bb8", font=font_text, ha="center")
+m.save("hydro-civ.png", dpi=300)
+```
+
+## Données et sources
+
+- [HydroRIVERS v1.0](https://www.hydrosheds.org/products/hydrorivers) (HydroSHEDS), licence libre avec attribution
+- [HydroATLAS](https://www.hydrosheds.org/hydroatlas) : attributs environnementaux des mêmes tronçons
+- [geoBoundaries](https://www.geoboundaries.org/) : frontière nationale

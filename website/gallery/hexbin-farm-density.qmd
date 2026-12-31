@@ -4,6 +4,7 @@ aliases:
 title: "Densité d'exploitations : grille hexagonale"
 description: "Carte hexbin : 2000 exploitations agrégées dans une grille hexagonale régulière, comptage par cellule."
 image: /assets/hexbin-farms-example.png
+categories: ["Agriculture", "Technique"]
 ---
 
 ![](/assets/hexbin-farms-example.png)

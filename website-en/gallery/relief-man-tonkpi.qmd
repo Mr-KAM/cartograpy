@@ -2,6 +2,7 @@
 title: "Hypsometric relief: Man region"
 description: "SRTM elevation tinted by altitude + exaggerated hillshade (z_factor) on a navy background, clipped to the Tonkpi department (Tonkoui, Dents de Man)."
 image: /assets/relief-man-example.png
+categories: ["Terrain", "Beautiful"]
 ---
 
 ![](/assets/relief-man-example.png)

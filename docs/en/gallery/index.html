@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Maps made in Python with cartograpy: choropleths, bivariate map, relief, hexagonal grid, reference map, each with its full script.">
+<meta name="description" content="Maps made in Python with cartograpy, by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain. Each with its full script, data sources and the research that supports it.">
 
 <title>Map gallery – cartograpy</title>
 <style>
@@ -90,9 +90,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-image','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -141,16 +141,16 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="Map gallery – cartograpy">
-<meta property="og:description" content="Maps made in Python with cartograpy: choropleths, bivariate map, relief, hexagonal grid, reference map, each with its full script.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/en/assets/bivariate-civ-example.png">
+<meta property="og:description" content="Maps made in Python with cartograpy, by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain. Each with its full script, data sources and the research that supports it.">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/en/assets/acces-sante-abidjan-example.png">
 <meta property="og:site_name" content="cartograpy">
-<meta property="og:image:height" content="1347">
-<meta property="og:image:width" content="1323">
+<meta property="og:image:height" content="814">
+<meta property="og:image:width" content="1800">
 <meta name="twitter:title" content="Map gallery – cartograpy">
-<meta name="twitter:description" content="Maps made in Python with cartograpy: choropleths, bivariate map, relief, hexagonal grid, reference map, each with its full script.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en/assets/bivariate-civ-example.png">
-<meta name="twitter:image-height" content="1347">
-<meta name="twitter:image-width" content="1323">
+<meta name="twitter:description" content="Maps made in Python with cartograpy, by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain. Each with its full script, data sources and the research that supports it.">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en/assets/acces-sante-abidjan-example.png">
+<meta name="twitter:image-height" content="814">
+<meta name="twitter:image-width" content="1800">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/index.html">
@@ -708,6 +708,54 @@ window.Quarto = {
  <span class="menu-text">United States mosaic</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/acces-sante-abidjan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Health access</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/fleuves-cote-divoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rivers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/pluie-cote-divoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rainfall</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/occupation-sol-soubre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Land cover</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/forme-urbaine-abidjan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Urban form</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/electricite-afrique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Electricity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/pentes-man.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Slopes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/localisation-zone-etude.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Location map</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -820,11 +868,11 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    </div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(16)</span></div><div class="category" data-category="QWdyaWN1bHR1cmU=">Agriculture <span class="quarto-category-count">(5)</span></div><div class="category" data-category="QmVhdXRpZnVs">Beautiful <span class="quarto-category-count">(6)</span></div><div class="category" data-category="Q2xpbWF0ZQ==">Climate <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGV2ZWxvcG1lbnQ=">Development <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RW5lcmd5">Energy <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RW52aXJvbm1lbnQ=">Environment <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Rm9yZXN0">Forest <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SHlkcm9sb2d5">Hydrology <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG9wdWxhdGlvbg==">Population <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHVibGljJTIwaGVhbHRo">Public health <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UmVmZXJlbmNl">Reference <span class="quarto-category-count">(3)</span></div><div class="category" data-category="UmVzZWFyY2g=">Research <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2hvcnQ=">Short <span class="quarto-category-count">(5)</span></div><div class="category" data-category="U29jaW8tZWNvbm9taWNz">Socio-economics <span class="quarto-category-count">(3)</span></div><div class="category" data-category="VGVjaG5pY2Fs">Technical <span class="quarto-category-count">(4)</span></div><div class="category" data-category="VGVycmFpbg==">Terrain <span class="quarto-category-count">(2)</span></div><div class="category" data-category="VXJiYW4lMjBwbGFubmluZw==">Urban planning <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-body" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../gallery/index.html">Gallery</a></li><li class="breadcrumb-item"><a href="../gallery/index.html">All maps</a></li></ol></nav>
@@ -834,12 +882,12 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Maps made in Python with cartograpy: choropleths, bivariate map, relief, hexagonal grid, reference map, each with its full script.
+    Maps made in Python with cartograpy, by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain. Each with its full script, data sources and the research that supports it.
   </div>
 </div>
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-body">
 
     
   
@@ -851,14 +899,40 @@ window.Quarto = {
 </header>
 
 
-<p>A selection of maps made with <code>cartograpy</code>. Each map below leads to a dedicated page with the full code and the explanations to reproduce it. The text in the maps themselves is in French, as in the original figures.</p>
+<p>A selection of maps made with <code>cartograpy</code>, grouped by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain, population. Some fit in ten lines, others show a complete analysis; all use open data, with no account or API key.</p>
+<p>Each page gives the full script, links to the data and, for the new examples, the research that uses the same data or method. Filter by field or by kind of example (<strong>Short</strong>, <strong>Technical</strong>, <strong>Beautiful</strong>) with the categories on the right. The text in the maps themselves is in French, as in the original figures.</p>
 
 
 
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-listing-file-modified-sort="1798672824559" data-listing-reading-time-sort="3" data-listing-word-count-sort="441">
+<div class="g-col-1" data-index="0" data-categories="UHVibGljJTIwaGVhbHRoJTJDVXJiYW4lMjBwbGFubmluZyUyQ1RlY2huaWNhbA==" data-listing-file-modified-sort="1798725889582" data-listing-reading-time-sort="3" data-listing-word-count-sort="594">
+<a href="../gallery/acces-sante-abidjan.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/acces-sante-abidjan-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Access to health facilities: Abidjan
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHVibGljJTIwaGVhbHRo'); return false;">Public health</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VXJiYW4lMjBwbGFubmluZw=='); return false;">Urban planning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVjaG5pY2Fs'); return false;">Technical</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>OpenStreetMap hospitals and clinics, a 500 m hexagon grid and the distance to the nearest facility.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="UG9wdWxhdGlvbiUyQ1NvY2lvLWVjb25vbWljcyUyQ1RlY2huaWNhbA==" data-listing-file-modified-sort="1798725717812" data-listing-reading-time-sort="3" data-listing-word-count-sort="441">
 <a href="../gallery/bivariate-civ.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -868,13 +942,22 @@ window.Quarto = {
 <h5 class="no-anchor card-title listing-title">
 Bivariate choropleth: Côte d’Ivoire
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UG9wdWxhdGlvbg=='); return false;">Population</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U29jaW8tZWNvbm9taWNz'); return false;">Socio-economics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVjaG5pY2Fs'); return false;">Technical</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>Population density crossed with life expectancy across the 14 districts: 3×3 palette, square legend, labels per feature with add_custom_labels().</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-listing-file-modified-sort="1798672824560" data-listing-reading-time-sort="4" data-listing-word-count-sort="774">
+<div class="g-col-1" data-index="2" data-categories="RW52aXJvbm1lbnQlMkNTb2Npby1lY29ub21pY3M=" data-listing-file-modified-sort="1798725717812" data-listing-reading-time-sort="4" data-listing-word-count-sort="774">
 <a href="../gallery/co2-europe-emissions.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -884,13 +967,20 @@ Bivariate choropleth: Côte d’Ivoire
 <h5 class="no-anchor card-title listing-title">
 CO₂ emissions in Europe
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW52aXJvbm1lbnQ='); return false;">Environment</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U29jaW8tZWNvbm9taWNz'); return false;">Socio-economics</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>Editorial choropleth: country annotations, offset arrow for a micro-state, class legend.</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-listing-file-modified-sort="1798672824560" data-listing-reading-time-sort="2" data-listing-word-count-sort="228">
+<div class="g-col-1" data-index="3" data-categories="UmVmZXJlbmNlJTJDU2hvcnQ=" data-listing-file-modified-sort="1798725717812" data-listing-reading-time-sort="2" data-listing-word-count-sort="228">
 <a href="../gallery/civ-districts-reference.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -900,13 +990,20 @@ CO₂ emissions in Europe
 <h5 class="no-anchor card-title listing-title">
 Districts of Côte d’Ivoire: reference map
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UmVmZXJlbmNl'); return false;">Reference</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U2hvcnQ='); return false;">Short</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>A clean administrative map: graticule, SVG north arrow, graduated scale bar, labels and a circular locator inset.</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-listing-file-modified-sort="1798672824560" data-listing-reading-time-sort="2" data-listing-word-count-sort="299">
+<div class="g-col-1" data-index="4" data-categories="QWdyaWN1bHR1cmUlMkNUZWNobmljYWw=" data-listing-file-modified-sort="1798725717814" data-listing-reading-time-sort="2" data-listing-word-count-sort="299">
 <a href="../gallery/hexbin-farm-density.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -916,13 +1013,20 @@ Districts of Côte d’Ivoire: reference map
 <h5 class="no-anchor card-title listing-title">
 Farm density: hexagonal grid
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('QWdyaWN1bHR1cmU='); return false;">Agriculture</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVjaG5pY2Fs'); return false;">Technical</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>Hexbin map: 2,000 farms aggregated into a regular hexagonal grid, count per cell.</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-listing-file-modified-sort="1798672824560" data-listing-reading-time-sort="4" data-listing-word-count-sort="624">
+<div class="g-col-1" data-index="5" data-categories="VGVycmFpbiUyQ0JlYXV0aWZ1bA==" data-listing-file-modified-sort="1798725717814" data-listing-reading-time-sort="4" data-listing-word-count-sort="624">
 <a href="../gallery/relief-man-tonkpi.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -932,13 +1036,45 @@ Farm density: hexagonal grid
 <h5 class="no-anchor card-title listing-title">
 Hypsometric relief: Man region
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVycmFpbg=='); return false;">Terrain</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmVhdXRpZnVs'); return false;">Beautiful</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>SRTM elevation tinted by altitude + exaggerated hillshade (z_factor) on a navy background, clipped to the Tonkpi department (Tonkoui, Dents de Man).</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-listing-file-modified-sort="1798672824560" data-listing-reading-time-sort="3" data-listing-word-count-sort="567">
+<div class="g-col-1" data-index="6" data-categories="QWdyaWN1bHR1cmUlMkNGb3Jlc3QlMkNTaG9ydA==" data-listing-file-modified-sort="1798725890353" data-listing-reading-time-sort="2" data-listing-word-count-sort="296">
+<a href="../gallery/occupation-sol-soubre.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/occupation-sol-soubre-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Land cover in the cocoa belt
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('QWdyaWN1bHR1cmU='); return false;">Agriculture</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Rm9yZXN0'); return false;">Forest</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U2hvcnQ='); return false;">Short</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>ESA WorldCover 2021 map and statistics for the Soubré sub-prefecture, in three calls.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="7" data-categories="UmVmZXJlbmNlJTJDQmVhdXRpZnVs" data-listing-file-modified-sort="1798725717813" data-listing-reading-time-sort="3" data-listing-word-count-sort="567">
 <a href="../gallery/etats-unis-mosaique.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -948,13 +1084,20 @@ Hypsometric relief: Man region
 <h5 class="no-anchor card-title listing-title">
 Mosaic map: United States
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UmVmZXJlbmNl'); return false;">Reference</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmVhdXRpZnVs'); return false;">Beautiful</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>50 states in alternating flat colours, Alaska and Hawaii moved into an inset in the Albers USA style, from Bound boundaries only.</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-listing-file-modified-sort="1798672824560" data-listing-reading-time-sort="3" data-listing-word-count-sort="538">
+<div class="g-col-1" data-index="8" data-categories="UG9wdWxhdGlvbiUyQ1Nob3J0" data-listing-file-modified-sort="1798725717813" data-listing-reading-time-sort="3" data-listing-word-count-sort="538">
 <a href="../gallery/cote-divoire-densite.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -964,13 +1107,168 @@ Mosaic map: United States
 <h5 class="no-anchor card-title listing-title">
 Population density: Côte d’Ivoire
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UG9wdWxhdGlvbg=='); return false;">Population</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U2hvcnQ='); return false;">Short</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>Choropleth of real density (WorldPop) with north arrow, watermark logo and an off-map class legend.</p>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-listing-file-modified-sort="1798672824560" data-listing-reading-time-sort="4" data-listing-word-count-sort="602">
+<div class="g-col-1" data-index="9" data-categories="Q2xpbWF0ZSUyQ0FncmljdWx0dXJlJTJDU2hvcnQ=" data-listing-file-modified-sort="1798725889778" data-listing-reading-time-sort="4" data-listing-word-count-sort="661">
+<a href="../gallery/pluie-cote-divoire.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/pluie-cote-divoire-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Rainfall, from savanna to forest
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q2xpbWF0ZQ=='); return false;">Climate</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QWdyaWN1bHR1cmU='); return false;">Agriculture</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U2hvcnQ='); return false;">Short</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>2001-2020 mean annual rainfall from NASA POWER, drawn cell by cell and clipped to the border.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="10" data-categories="VGVycmFpbiUyQ0FncmljdWx0dXJlJTJDVGVjaG5pY2Fs" data-listing-file-modified-sort="1798725891601" data-listing-reading-time-sort="3" data-listing-word-count-sort="557">
+<a href="../gallery/pentes-man.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/pentes-man-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Slopes of the Man highlands
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVycmFpbg=='); return false;">Terrain</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QWdyaWN1bHR1cmU='); return false;">Agriculture</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVjaG5pY2Fs'); return false;">Technical</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>Slope classes computed from the SRTM DEM, with each class’s share of the area in the legend.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="11" data-categories="UmVzZWFyY2glMkNSZWZlcmVuY2UlMkNTaG9ydA==" data-listing-file-modified-sort="1798725891788" data-listing-reading-time-sort="2" data-listing-word-count-sort="292">
+<a href="../gallery/localisation-zone-etude.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/localisation-zone-etude-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Study area location map
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UmVzZWFyY2g='); return false;">Research</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UmVmZXJlbmNl'); return false;">Reference</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U2hvcnQ='); return false;">Short</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>Chained map Africa, Côte d’Ivoire, Gôh region, with arrows, scale bar and legend, for a thesis or a paper.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="12" data-categories="SHlkcm9sb2d5JTJDRW52aXJvbm1lbnQlMkNCZWF1dGlmdWw=" data-listing-file-modified-sort="1798725889425" data-listing-reading-time-sort="3" data-listing-word-count-sort="443">
+<a href="../gallery/fleuves-cote-divoire.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/fleuves-cote-divoire-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+The rivers of Côte d’Ivoire
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('SHlkcm9sb2d5'); return false;">Hydrology</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW52aXJvbm1lbnQ='); return false;">Environment</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmVhdXRpZnVs'); return false;">Beautiful</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>HydroRIVERS network clipped to the national border, line width by Strahler order, on a night background.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="13" data-categories="VXJiYW4lMjBwbGFubmluZyUyQ0JlYXV0aWZ1bA==" data-listing-file-modified-sort="1798725890862" data-listing-reading-time-sort="2" data-listing-word-count-sort="378">
+<a href="../gallery/forme-urbaine-abidjan.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/forme-urbaine-abidjan-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Urban form: Plateau and Treichville
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('VXJiYW4lMjBwbGFubmluZw=='); return false;">Urban planning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmVhdXRpZnVs'); return false;">Beautiful</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>Figure-ground map of OpenStreetMap buildings and streets on both sides of the Ébrié lagoon.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="14" data-categories="RW5lcmd5JTJDRGV2ZWxvcG1lbnQlMkNCZWF1dGlmdWw=" data-listing-file-modified-sort="1798725891201" data-listing-reading-time-sort="3" data-listing-word-count-sort="476">
+<a href="../gallery/electricite-afrique.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../assets/electricite-afrique-example.png" class="thumbnail-image card-img" style="height: 240px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Who has electricity in Africa?
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW5lcmd5'); return false;">Energy</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RGV2ZWxvcG1lbnQ='); return false;">Development</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmVhdXRpZnVs'); return false;">Beautiful</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>Share of the population with access to electricity in 2023 (World Bank), in 20-point classes.</p>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="15" data-categories="QWdyaWN1bHR1cmUlMkNTb2Npby1lY29ub21pY3MlMkNCZWF1dGlmdWw=" data-listing-file-modified-sort="1798725717813" data-listing-reading-time-sort="4" data-listing-word-count-sort="602">
 <a href="../gallery/emploi-agricole-femmes-afrique.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -980,6 +1278,15 @@ Population density: Côte d’Ivoire
 <h5 class="no-anchor card-title listing-title">
 Women’s agricultural employment: Africa
 </h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('QWdyaWN1bHR1cmU='); return false;">Agriculture</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U29jaW8tZWNvbm9taWNz'); return false;">Socio-economics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmVhdXRpZnVs'); return false;">Beautiful</div>
+
+</div>
 <div class="card-text listing-description delink">
 <p>Continental choropleth from World Bank data: ISO3 join, decile legend, value label per country.</p>
 </div>
@@ -1402,7 +1709,7 @@ Women’s agricultural employment: Africa
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+<nav class="page-navigation column-body">
   <div class="nav-page nav-page-previous">
       <a href="../sources/index.html" class="pagination-link" aria-label="6. Sources">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">6. Sources</span>

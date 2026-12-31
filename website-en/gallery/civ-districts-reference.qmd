@@ -2,6 +2,7 @@
 title: "Districts of Côte d'Ivoire: reference map"
 description: "A clean administrative map: graticule, SVG north arrow, graduated scale bar, labels and a circular locator inset."
 image: /assets/civ-districts-example.png
+categories: ["Reference", "Short"]
 ---
 
 ![](/assets/civ-districts-example.png)
