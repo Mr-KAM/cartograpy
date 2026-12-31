@@ -2643,6 +2643,7 @@ class Map:
         alpha=0.7,
         fontsize=10,
         lang="en",
+        label_color=None,
     ):
         """
         Adds a coordinate grid with cartopy.
@@ -2672,17 +2673,21 @@ class Map:
         fontsize : int
             Label font size
         lang : str
-            "en" (8°W) or "fr" (8°O), for decimal degree labels
+            Language of the cardinal letters of decimal degree labels: "en" (8°W),
+            "fr" or "es" (8°O), "pt" (8°O, 3°L), "ar".
+        label_color : str, optional
+            Color of the coordinate labels (e.g. light grey on a dark frame).
         """
-        if lang not in ("en", "fr"):
-            raise ValueError(f"lang doit être 'en' ou 'fr', reçu : {lang!r}")
+        from cartograpy.translations import CARDINALS
+        if lang not in CARDINALS:
+            raise ValueError(f"lang doit être l'une de {sorted(CARDINALS)}, reçu : {lang!r}")
         # Remember the parameters so the grid can be recreated after an
         # ax.clear() (remove_layer/clear_layers/set_projection).
         self._gridline_kwargs = dict(
             draw_labels=draw_labels, top_right=top_right, dms=dms,
             x_inline=x_inline, y_inline=y_inline, xlocs=xlocs, ylocs=ylocs,
             color=color, linestyle=linestyle, linewidth=linewidth,
-            alpha=alpha, fontsize=fontsize, lang=lang,
+            alpha=alpha, fontsize=fontsize, lang=lang, label_color=label_color,
         )
 
         # Remove the existing grid if present
@@ -2705,6 +2710,9 @@ class Map:
         if draw_labels:
             gl.xlabel_style = {"size": fontsize}
             gl.ylabel_style = {"size": fontsize}
+            if label_color:
+                gl.xlabel_style["color"] = label_color
+                gl.ylabel_style["color"] = label_color
 
             # Label positioning
             if top_right:
@@ -2718,8 +2726,9 @@ class Map:
 
             # Coordinate formatting
             if not dms:
-                gl.xformatter = LongitudeFormatter(cardinal_labels={"west": "O"} if lang == "fr" else None)
-                gl.yformatter = LatitudeFormatter()
+                card = CARDINALS[lang]
+                gl.xformatter = LongitudeFormatter(cardinal_labels={"west": card["west"], "east": card["east"]})
+                gl.yformatter = LatitudeFormatter(cardinal_labels={"north": card["north"], "south": card["south"]})
 
         # Configure the grid line positions
         if xlocs is not None:
@@ -2977,6 +2986,267 @@ class Map:
                     ],
                     **text_kwargs,
                 )
+        return self
+
+    def translate(self, lang: str = "en", from_: str = "builtin", source: str = "fr",
+                  extra: Optional[Dict[str, str]] = None, warn: bool = True) -> "Map":
+        """
+        Translates the texts of the map: title, frame, legends, labels, sources and
+        the cardinal letters of the coordinate grid.
+
+        The translation is applied again by ``show()`` and ``save()``, so texts
+        added after ``translate()`` are translated too, and ``translate("fr")``
+        brings back the original texts.
+
+        Parameters:
+        -----------
+        lang : str
+            Target language. Built-in dictionary: "fr", "en", "es", "pt", "ar".
+            With ``from_="online"``, any language code.
+        from_ : str
+            "builtin" (default): the package's dictionary of map vocabulary
+            (legend, relief, climate, hydrography, land cover, population...);
+            words it does not know stay as written.
+            "online": texts the dictionary does not fully cover go through the
+            ``translate`` package (MyMemory service, internet needed;
+            ``pip install translate``).
+        source : str
+            Language the texts are written in (default "fr").
+        extra : dict, optional
+            Your own translations for this language, ``{"texte": "text"}``: a key
+            matching a whole text replaces it, other keys are replaced as phrases
+            before the dictionary. Use it for titles and place names.
+        warn : bool
+            With the built-in dictionary, warn once about texts it only partly
+            translates (they would otherwise mix two languages).
+
+        Returns:
+        --------
+        Map: self, for chaining.
+
+        Example:
+        --------
+        >>> m.add_frame("Pluie moyenne annuelle", source="Source : NASA POWER")
+        >>> m.translate("en").save("rainfall_en.png")
+        >>> m.translate("en", extra={"La pluie, de la savane à la forêt":
+        ...                          "Rainfall, from savanna to forest"})
+        """
+        from cartograpy import translations
+        if from_ not in ("builtin", "online"):
+            raise ValueError("from_ doit être 'builtin' ou 'online'.")
+        if from_ == "builtin" and lang not in translations.LANGS:
+            raise ValueError(f"Langue '{lang}' sans traduction intégrée "
+                             f"({', '.join(translations.LANGS)}) ; from_='online' pour les autres")
+        self._lang = (lang, from_, source)
+        self._lang_extra = dict(extra or {})
+        self._lang_warn = warn
+        self._lang_warned = set()
+        self._apply_translation()
+        return self
+
+    def _apply_translation(self) -> None:
+        """Translates every text of the figure from its original version (kept on the
+        first pass), so that the language can be changed or reset."""
+        if not getattr(self, "_lang", None):
+            return
+        import re
+        import matplotlib.text as mtext
+        from cartograpy import translations
+        lang, from_, source = self._lang
+
+        extra = getattr(self, "_lang_extra", {}) or {}
+        norm_extra = {" ".join(k.split()): v for k, v in extra.items()}
+        partial = []
+
+        def tr(s: str) -> str:
+            if not s or s.startswith("$") or not re.search(r"[^\W\d_]", s) or lang == source:
+                return s
+            if s in extra:
+                return extra[s]
+            flat = " ".join(s.split())
+            if "\n" in s and flat in norm_extra:          # wrapped text (add_frame subtitle)
+                import textwrap
+                width = max(len(line) for line in s.split("\n"))
+                return "\n".join(textwrap.wrap(norm_extra[flat], width))
+            for k in sorted(extra, key=len, reverse=True):
+                s = s.replace(k, extra[k])
+            if source == "fr" and (from_ == "builtin" or translations.is_known(s, lang)):
+                if lang not in translations.LANGS:
+                    return s
+                if not translations.is_known(s, lang) and not set(s.split()) <= set(extra.values()):
+                    partial.append(s)
+                return translations.builtin(s, lang)
+            return translations.online(s, lang, source)
+
+        # coordinate grid: cardinal letters in the target language
+        kw = getattr(self, "_gridline_kwargs", None)
+        if kw and self.gridlines is not None and lang in translations.CARDINALS:
+            if kw.get("lang") != lang:
+                self.add_gridlines(**{**kw, "lang": lang})
+
+        rtl = lang in ("ar", "fa", "ur", "he")
+        shape = None
+        if rtl:
+            try:                        # optional: join Arabic letters and order right to left
+                import arabic_reshaper
+                from bidi.algorithm import get_display
+                shape = lambda x: get_display(arabic_reshaper.reshape(x))
+            except ImportError:
+                if not getattr(self, "_rtl_warned", False):
+                    self._rtl_warned = True
+                    warnings.warn("Pour un texte arabe lisible (lettres liées, sens de lecture), "
+                                  "installez arabic-reshaper et python-bidi.", stacklevel=3)
+        for t in self.fig.findobj(mtext.Text):
+            cur = t.get_text()
+            orig, done = getattr(t, "_cp_tr", (cur, None))
+            if cur != done:                 # text changed since: new original
+                orig = cur
+                t._cp_font = t.get_fontproperties().copy()
+            new = tr(orig)
+            if rtl and new != orig and shape is not None:
+                new = "\n".join(shape(line) for line in new.split("\n"))
+            if new != cur:
+                t.set_text(new)
+            t._cp_tr = (orig, new)
+            base = getattr(t, "_cp_font", None)
+            if rtl and new != orig:
+                # Latin fonts (Fira Sans...) have no Arabic glyphs: DejaVu Sans instead
+                fp = fm.FontProperties(family=["DejaVu Sans"], size=t.get_fontsize(),
+                                       weight=t.get_fontweight())
+                t.set_fontproperties(fp)
+            elif base is not None and t.get_fontproperties() != base:
+                t.set_fontproperties(base)  # back from Arabic: original font
+        new_partial = [p for p in partial if p not in getattr(self, "_lang_warned", set())]
+        if new_partial and getattr(self, "_lang_warn", True):
+            self._lang_warned.update(new_partial)
+            warnings.warn(
+                f"translate('{lang}') : {len(new_partial)} texte(s) traduit(s) en partie par le "
+                "dictionnaire intégré (ex. " + repr(new_partial[0][:60]) + "). Donnez leur "
+                "traduction avec extra={...} ou utilisez from_='online'.", stacklevel=3)
+
+    FRAME_THEMES = {
+        "light": {"background": "#f7f5f0", "ink": "#1d1d1d", "muted": "#6b6b6b"},
+        "white": {"background": "#ffffff", "ink": "#1d1d1d", "muted": "#6b6b6b"},
+        "dark": {"background": "#0e1420", "ink": "#f2f2f2", "muted": "#9aa3b2"},
+    }
+
+    def add_frame(
+        self,
+        title: str,
+        subtitle: Optional[str] = None,
+        source: Optional[str] = None,
+        credit: Optional[str] = None,
+        theme: str = "light",
+        accent: Optional[str] = None,
+        map_rect: Tuple[float, float, float, float] = (0.05, 0.11, 0.90, 0.72),
+        title_font=None,
+        text_font=None,
+        title_size: float = 22,
+        subtitle_size: float = 11,
+        footer_size: float = 8,
+        margin: float = 0.05,
+    ) -> "Map":
+        """
+        Gives the figure an editorial frame: title block, accent bar, footer
+        with source and credit, and a fixed place for the map.
+
+        The map keeps the place set by ``map_rect`` when saved: ``save()``
+        then skips ``tight_layout`` and the automatic extent, and saves the
+        whole figure (``bbox_inches=None``), so every map made with the same
+        frame has the same layout. Set the extent with ``set_extent()``.
+
+        Parameters:
+        -----------
+        title : str
+            Main title, top left.
+        subtitle : str, optional
+            One or two lines under the title; long text is wrapped.
+        source : str, optional
+            Data sources, bottom left (e.g. "Source : NASA POWER").
+        credit : str, optional
+            Author or credit line, bottom right.
+        theme : str
+            "light" (default, warm paper), "white" or "dark".
+        accent : str, optional
+            Color of an optional short bar under the title block (none by default).
+        map_rect : tuple
+            (left, bottom, width, height) of the map in figure fractions.
+        title_font, text_font : FontProperties, optional
+            Fonts for the title and the other texts (e.g. from
+            ``google_font``). Default: matplotlib's sans-serif.
+        title_size, subtitle_size, footer_size : float
+            Font sizes in points.
+        margin : float
+            Left and right page margin of the title block and footer, in figure
+            fraction, independent of ``map_rect`` (a legend column can sit
+            between the margin and the map).
+
+        The map is lowered if needed so that it starts below the title block,
+        with room for the top labels of a coordinate grid.
+
+        Returns:
+        --------
+        Map: self, for chaining.
+        """
+        import textwrap
+
+        if theme not in self.FRAME_THEMES:
+            raise ValueError(f"theme doit être l'un de {sorted(self.FRAME_THEMES)}.")
+        colors = self.FRAME_THEMES[theme]
+        map_left, bottom, width, height = map_rect
+        left, right = margin, 1 - margin   # title block and footer span the page
+
+        self.fig.set_facecolor(colors["background"])
+        self.ax.set_facecolor(colors["background"])
+        self.ax.set_position([map_left, bottom, width, height])
+        self.fixed_layout = True
+        self._frame_background = colors["background"]
+
+        def _font(font, size, weight=None):
+            kw = {"fontsize": size}
+            if font is not None:
+                kw["fontproperties"] = font.copy() if hasattr(font, "copy") else font
+                kw["fontproperties"].set_size(size)
+            elif weight:
+                kw["fontweight"] = weight
+            return kw
+
+        fig_w_in, fig_h_in = self.fig.get_size_inches()
+        renderer = self.fig.canvas.get_renderer()
+
+        def _bottom_of(artist):
+            box = artist.get_window_extent(renderer=renderer)
+            return box.y0 / (fig_h_in * self.fig.dpi)
+
+        top = 0.955
+        last = self.fig.text(left, top, title, ha="left", va="top", color=colors["ink"],
+                             **_font(title_font, title_size, "bold"))
+        if subtitle:
+            chars = max(30, int(fig_w_in * (right - left) * 0.75 * 72 / (subtitle_size * 0.5)))
+            text = "\n".join(textwrap.wrap(subtitle, chars))
+            gap = 0.35 * title_size / 72 / fig_h_in
+            last = self.fig.text(left, _bottom_of(last) - gap, text, ha="left", va="top",
+                                 color=colors["muted"], linespacing=1.35,
+                                 **_font(text_font, subtitle_size))
+        bar_y = _bottom_of(last) - 0.45 * subtitle_size / 72 / fig_h_in
+        if accent:
+            self.fig.add_artist(mlines.Line2D([left, left + 0.06], [bar_y, bar_y], color=accent,
+                                              lw=3, solid_capstyle="butt"))
+        # keep the map (and the top labels of a grid) below the title block
+        room = bar_y - 0.05
+        if bottom + height > room:
+            height = room - bottom
+            self.ax.set_position([map_left, bottom, width, height])
+        footer_y = bottom * 0.62
+        self.fig.add_artist(mlines.Line2D([left, right], [footer_y, footer_y],
+                                          color=colors["muted"], lw=0.4, alpha=0.8))
+        text_y = footer_y * 0.55
+        if source:
+            self.fig.text(left, text_y, source, ha="left", va="center", color=colors["muted"],
+                          **_font(text_font, footer_size))
+        if credit:
+            self.fig.text(right, text_y, credit, ha="right", va="center", color=colors["muted"],
+                          **_font(text_font, footer_size))
         return self
 
     def add_title(self, title, fontsize=16, pad=20):
@@ -5600,7 +5870,10 @@ class Map:
                 if minor_div is not None:
                     bar_dict["minor_div"] = minor_div
                 if length is not None:
-                    bar_dict["length"] = length
+                    # length is a distance in `units` (e.g. 100 km): it is the bar's
+                    # maximum value for matplotlib-map-utils ("length" there is a size
+                    # in inches, which drew a default 25 % bar instead).
+                    bar_dict["max"] = length
                     bar_dict["unit"] = units
                 if bar is not None:
                     bar_dict.update(bar)
@@ -5890,6 +6163,8 @@ class Map:
                 self._draw_scale_bar(**layer["params"])
                 layer["rendered"] = True
 
+        self._apply_translation()
+
         if tight_layout:
             self.fig.tight_layout()
 
@@ -5947,7 +6222,14 @@ class Map:
             ``cartograpy.provenance``). Default False.
         """
         self._render(legend=legend, auto_extent=auto_extent, tight_layout=tight_layout, smart_centering=smart_centering, title=title, **kwargs)
-        self.fig.savefig(filename, dpi=dpi, bbox_inches=self._resolve_bbox_inches(bbox_inches))
+        if getattr(self, "_frame_background", None) is not None:
+            # add_frame(): keep the whole page and its layout
+            if bbox_inches == "tight":
+                bbox_inches = None
+            kwargs_save = {"facecolor": self._frame_background}
+        else:
+            kwargs_save = {}
+        self.fig.savefig(filename, dpi=dpi, bbox_inches=self._resolve_bbox_inches(bbox_inches), **kwargs_save)
         self._log(f"Carte sauvegardée: {filename}")
         if metadata:
             meta_path = os.path.splitext(str(filename))[0] + ".json"

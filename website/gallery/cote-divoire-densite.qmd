@@ -2,49 +2,28 @@
 aliases:
   - /site/docs/gallery/cote-divoire-densite.html
 title: "Densité de population : Côte d'Ivoire"
-description: "Choroplèthe de densité réelle (WorldPop) avec flèche du Nord, logo en filigrane et légende par classes hors-carte."
+description: "Population WorldPop 2020 sommée par district, densité par classes et valeur affichée sur chaque district."
 image: /assets/cote-divoire-densite-example.png
 categories: ["Population", "Court"]
 ---
 
 ![](/assets/cote-divoire-densite-example.png)
 
-Carte minimaliste sur les 14 régions administratives de Côte d'Ivoire,
-frontières récupérées via `Bound().get_admin()` (aucun fichier local requis),
-colorées par **densité de population réelle** : population 2020 estimée par
-[WorldPop](https://www.worldpop.org/) (grille ~100 m, ajustée sur les
-estimations ONU, CC BY 4.0), sommée par région via
-`RasterTools.zonal_statistics()` et rapportée à la superficie réelle de
-chaque région. Pensée comme point de départ pour une carte de rapport ou de
-présentation : choroplèthe, flèche du Nord, logo et légende, sans texte
-enrichi ni annotation par entité.
+La population vient d'une grille WorldPop (~100 m, ajustée sur les estimations des
+Nations unies), sommée dans chaque district avec `RasterTools.zonal_statistics()`, puis
+rapportée à la surface calculée dans une projection UTM. La densité est très étalée
+(16 hab./km² dans le Denguélé, plus de 2 500 dans le district d'Abidjan) : des classes
+de largeur croissante et la valeur écrite sur chaque district évitent qu'Abidjan écrase
+le reste de la carte.
 
-La densité ivoirienne est dominée par le district d'Abidjan (~2 550 hab/km²,
-loin devant le reste du pays) : une coloration linéaire écraserait donc
-toutes les autres régions dans la même teinte pâle. La carte colore sur une
-**échelle logarithmique** (`np.log10`), tout en affichant les vraies valeurs
-en hab/km² dans la légende — pratique standard pour une variable aussi
-étalée.
+## À quoi sert cet exemple
 
-Techniques utilisées :
+- C'est le schéma de base de toute carte de rapport à partir d'un raster : une grille de
+  valeurs, des polygones, une statistique zonale, une carte par classes.
+- Le même code donne la population d'une sous-préfecture, d'un bassin versant ou d'une
+  zone tampon autour d'une route : il suffit de changer les polygones.
 
-- `Bound().get_admin("CIV", adm=1)` pour les frontières administratives,
-  sans dépendance à un fichier `.gpkg` local
-- `geodf.to_crs(geodf.estimate_utm_crs()).area` pour une surface en km²
-  correcte (projection UTM adaptée à l'emprise, pas de distorsion des degrés)
-- téléchargement direct (et mise en cache locale) d'un raster de population
-  WorldPop, sans dépendance à Google Earth Engine
-- `RasterTools(pop_tif).zonal_statistics(regions, stats=["sum"])` pour
-  sommer la population des pixels contenus dans chaque région
-- coloration sur `log10(densité)` pour une variable à distribution très
-  étalée (primatie urbaine d'Abidjan), légende en valeurs réelles
-- `add_polygons_choropleth()` pour la coloration continue
-- `add_north_arrow()` avec `scale` pour une flèche compacte
-- `add_image()` pour incruster un logo en filigrane (coordonnées figure)
-- classes par quantiles (`np.quantile`) + `add_swatch_legend(..., to="fig")`
-  pour une légende à classes hors-carte, alignée sur la colormap réellement
-  utilisée par la carte
-- `add_custom_text(..., to="fig")` pour la légende de la carte
+## Le code
 
 ```python
 import os
@@ -53,11 +32,11 @@ import numpy as np
 import cartograpy as cp
 from cartograpy.processing import RasterTools
 
-# --- Frontières réelles : 14 régions administratives ---------------------
+# --- Frontières : 14 districts (ADM1) ------------------------------------------
 regions = cp.Bound().get_admin("CIV", adm=1).set_crs("EPSG:4326")
 regions["superficie_km2"] = regions.to_crs(regions.estimate_utm_crs()).area / 1e6
 
-# --- Population réelle : grille WorldPop 2020 (~100 m, ajustée ONU) ------
+# --- Population : grille WorldPop 2020 (~100 m, ajustée ONU) --------------------
 os.makedirs("_pop_cache", exist_ok=True)
 pop_tif = "_pop_cache/civ_ppp_2020_UNadj.tif"
 if not os.path.exists(pop_tif):
@@ -68,42 +47,51 @@ if not os.path.exists(pop_tif):
             for chunk in r.iter_content(chunk_size=1 << 20):
                 f.write(chunk)
 
-# --- Population par région = somme des pixels dans chaque polygone -------
-regions = (
-    RasterTools(pop_tif)
-    .zonal_statistics(regions, stats=["sum"])
-    .rename(columns={"sum": "population"})
-)
-regions["densite_hab_km2"] = regions["population"] / regions["superficie_km2"]
-regions["log_densite"] = np.log10(regions["densite_hab_km2"])
+# --- Population par district = somme des pixels dans chaque polygone -----------
+regions = (RasterTools(pop_tif).zonal_statistics(regions, stats=["sum"])
+           .rename(columns={"sum": "population"}))
+regions["densite"] = regions["population"] / regions["superficie_km2"]
 
-m = cp.Map(figsize=(8, 8), dpi=150, basemap=False, title="")
-m.set_background_color("white")
-m.add_polygons_choropleth(
-    regions, column_to_plot="log_densite", cmap="YlOrRd",
-    edge_color="black", linewidth=0.5,
-    show_labels=False, show_colorbar=False,
-)
-m.hide_gridline()
-m.add_north_arrow(location="upper right", scale=0.35)
-m.add_image("assets/img/logo.png", (0.10, 0.10), zoom=0.05)
-m.add_custom_text(
-    "Densité de population (hab/km²) : Côte d'Ivoire",
-    (0.5, 0.92), to="fig", fontsize=13, ha="center", va="center",
-)
+# --- Classes et carte --------------------------------------------------------------
+bins = [25, 50, 100, 200, 1000]
+labels = ["moins de 25", "25 - 50", "50 - 100", "100 - 200", "200 - 1 000", "plus de 1 000"]
+cmap = cp.load_cmap("YlOrRd")
+colors = [cmap(0.12 + 0.17 * i) for i in range(6)]
+regions["classe"] = np.digitize(regions["densite"], bins)
 
-# --- Légende par classes (quantiles), en valeurs réelles -----------------
-cmap_obj = cp.load_cmap("YlOrRd")
-lmin, lmax = regions["log_densite"].min(), regions["log_densite"].max()
-edges = np.quantile(regions["densite_hab_km2"], [0, 1 / 3, 2 / 3, 1])
-items = [
-    (f"{edges[i]:,.0f} - {edges[i + 1]:,.0f} hab/km²",
-     cmap_obj((np.log10((edges[i] + edges[i + 1]) / 2) - lmin) / (lmax - lmin)))
-    for i in range(3)
-]
-m.add_swatch_legend(items, xy=(0.85, 0.4), to="fig",
-                     rect_width=0.02, rect_height=0.03, y_step=0.03,
-                     label_dx=0.045, label_dy=0.012, fontsize=9)
-
-m.save("densite-civ.png", dpi=150)
+f_titre = cp.google_font("Fira Sans", weight="semi-bold")
+f_texte = cp.google_font("Fira Sans", weight="light")
+m = cp.Map(figsize=(11, 8.6), dpi=300, basemap=False, title="", verbose=False)
+for k, sub in regions.groupby("classe"):
+    m.add_polygons(sub, facecolor=colors[k], edgecolor="white", linewidth=0.8, alpha=1)
+for _, r in regions.iterrows():
+    p = r.geometry.representative_point()
+    m.add_text(f"{r['densite']:.0f}", (p.x, p.y), fontsize=9, color="#1d1d1d",
+               outline_width=2, outline_color="white", ha="center", fontproperties=f_texte)
+w, s, e, n = regions.total_bounds
+m.set_extent([w - 0.15, e + 0.15, s - 0.15, n + 0.15])
+m.add_gridlines(top_right=True, lang="fr", fontsize=7, color="#bdbdbd", linewidth=0.4)
+m.add_north_arrow(location="upper right", scale=0.3)
+m.add_scale_bar(style="ticks", length=100, fontsize=7, location="lower right")
+items = [(f"{lab} hab./km²", c) for lab, c in zip(labels, colors)][::-1]
+m.add_custom_text("Densité", (0.05, 0.70), to="fig", fontsize=9.5, font=f_titre, ha="left")
+m.add_swatch_legend(items, xy=(0.05, 0.635), to="fig", rect_width=0.02, rect_height=0.03,
+                    y_step=0.045, label_dx=0.028, label_dy=0.006, fontsize=9, font=f_texte,
+                    edgecolor="white")
+m.add_frame(
+    "Où vivent les Ivoiriens ?",
+    subtitle="Densité de population par district en 2020, en habitants par km² (valeur sur la carte). "
+             "Population WorldPop sommée dans chaque district.",
+    source="Source : WorldPop 2020 (ajusté ONU), geoBoundaries",
+    credit="Carte : A. C. Kambou · cartograpy",
+    title_font=f_titre, text_font=f_texte,
+    map_rect=(0.27, 0.10, 0.67, 0.72),                   # colonne de gauche pour la légende
+)
+m.save("densite-civ.png", dpi=300)
+print(regions[["shapeName", "densite"]].sort_values("densite"))
 ```
+
+## Données et sources
+
+- [WorldPop](https://www.worldpop.org/), population 2020 ajustée ONU, ~100 m (CC BY 4.0)
+- [geoBoundaries](https://www.geoboundaries.org/) : districts (ADM1)

@@ -187,3 +187,10 @@ class TestGeocoderOffline:
         assert missing == ["Nowhere"]
         assert gdf.crs.to_epsg() == 4326
         assert (gdf.geometry.iloc[0].x, gdf.geometry.iloc[0].y) == (-4.02, 5.32)
+
+
+def test_world_countries_have_iso3_for_france_and_norway():
+    from cartograpy.data import Bound
+    world = Bound().get_world("country")
+    codes = dict(zip(world["name"], world["iso3"]))
+    assert codes.get("France") == "FRA" and codes.get("Norway") == "NOR"

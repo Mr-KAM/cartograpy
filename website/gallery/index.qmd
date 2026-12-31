@@ -16,6 +16,9 @@ page-layout: full
 
 Une sélection de cartes réalisées avec `cartograpy`, rangées par domaine : santé
 publique, hydrologie, climat, agriculture, urbanisme, énergie, relief, population.
+Elles couvrent la Côte d'Ivoire, la sous-région (Burkina Faso, Sénégal, bassins
+d'Afrique de l'Ouest), l'Afrique de l'Est (Rwanda), l'Amazonie et le monde, et
+plusieurs se traduisent en une ligne avec `Map.translate()`.
 Certaines tiennent en dix lignes, d'autres montrent une analyse complète ; toutes
 utilisent des données ouvertes, sans compte ni clé d'API.
 

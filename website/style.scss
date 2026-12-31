@@ -45,17 +45,6 @@ body.quarto-light {
 }
 h1.title { font-weight: 800; }
 
-// Petit trait vert → bleu sous le titre de page
-#title-block-header .title::after {
-  content: "";
-  display: block;
-  width: 3.5rem;
-  height: 4px;
-  margin-top: .6rem;
-  border-radius: 2px;
-  background: linear-gradient(90deg, $brand-green 50%, $brand-blue 50%);
-}
-
 h2 {
   margin-top: 2.5rem;
   padding-top: 0;

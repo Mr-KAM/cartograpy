@@ -8,6 +8,29 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 
 ## [Unreleased]
 
+### Added
+- `Map.add_frame()`: an editorial frame (title, wrapped subtitle, source and credit
+  footer, light, white or dark theme) that keeps the map's position fixed on save.
+- `Map.translate()` and `cartograpy.translations`: translate every text of a map into
+  English, Spanish, Portuguese or Arabic (right-to-left shaping when arabic-reshaper and
+  python-bidi are installed), with exact or phrase overrides through `extra=`, optional
+  online translation, cardinal letters of the graticule in the target language, and
+  `translate("fr")` to restore the original.
+- `add_gridlines(label_color=...)`, and `lang` accepts every language of
+  `translations.CARDINALS`.
+- Gallery: eleven more examples, now grouped by field in the sidebar, with countries of
+  West Africa (Senegal, Burkina Faso), East Africa (Rwanda), South America (Rondônia)
+  and the world; an A4 atlas plate, a folium web map, a map translated into four
+  languages, and two maps from the author's doctoral thesis on the Téné classified
+  forest (topography, soils of the experimental design). Scientific maps carry a
+  legend, a north arrow, a scale bar and coordinates on all four sides.
+
+### Fixed
+- Scale bar: `add_scale_bar(length=...)` now sets the bar's length in map units; it was
+  read as inches and ignored.
+- Natural Earth countries whose `ISO_A3` is "-99" (France, Norway) get their code from
+  `ISO_A3_EH` or `ADM0_A3`.
+
 ### Changed
 - Documentation website reorganized along the cartograpy workflow: project, data
   (overview of data types and formats, local files, then one page per source, vector

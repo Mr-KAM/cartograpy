@@ -47,33 +47,37 @@ cells = clip_gdf_by_mask(ann, civ)                   # mailles découpées à la
 
 # --- 3. Classes de 150 mm et carte ------------------------------------------------
 bins = np.arange(1050, 2000, 150)                     # 1050, 1200, ..., 1950
-labels = ["moins de 1050"] + [f"{a} - {b}" for a, b in zip(bins[:-1], bins[1:])] + ["plus de 1950"]
+labels = ["moins de 1 050"] + [f"{a:,} - {b:,}".replace(",", " ") for a, b in zip(bins[:-1], bins[1:])] + ["plus de 1 950"]
 cells["classe"] = np.digitize(cells["mm_an"], bins)
 rain = cp.to_cmap(["#f3e3b5", "#c9d98f", "#7fbf7b", "#2f9e8f", "#1f6f9e", "#2b3f8c"],
                   cmap_type="continuous")
 colors = [rain(i / (len(labels) - 1)) for i in range(len(labels))]
 
-font_title = cp.google_font("Bebas Neue")
-font_text = cp.google_font("Fira Sans", weight="light")
-m = cp.Map(figsize=(8, 7.4), dpi=300, basemap=False, title="", verbose=False)
-m.set_background_color("white")
+f_titre = cp.google_font("Fira Sans", weight="semi-bold")
+f_texte = cp.google_font("Fira Sans", weight="light")
+m = cp.Map(figsize=(11, 8.6), dpi=300, basemap=False, title="", verbose=False)
 for k, sub in cells.groupby("classe"):
-    m.add_polygons(sub, facecolor=colors[k], edgecolor="white", linewidth=0.6, alpha=1)
-m.add_polygons(civ, facecolor="none", edgecolor="#1b1b1b", linewidth=0.8, alpha=1)
-m.set_extent([w - 1.6, e + 0.2, s - 0.2, n + 0.2])  # marge à gauche pour la légende
-m.hide_gridline()
+    m.add_polygons(sub, facecolor=colors[k], edgecolor="#f7f5f0", linewidth=0.6, alpha=1)
+m.add_polygons(civ, facecolor="none", edgecolor="#1d1d1d", linewidth=0.8, alpha=1)
+m.set_extent([w - 0.15, e + 0.15, s - 0.15, n + 0.15])
+m.add_gridlines(top_right=True, lang="fr", fontsize=7, color="#bdbdbd", linewidth=0.4)
+m.add_north_arrow(location="upper right", scale=0.3)
+m.add_scale_bar(style="ticks", length=100, fontsize=7, location="lower right")
 items = [(f"{lab} mm", c) for lab, c in zip(labels, colors)][::-1]
-m.add_swatch_legend(items, xy=(0.08, 0.55), to="fig", rect_width=0.025, rect_height=0.03,
-                    y_step=0.038, label_dx=0.032, label_dy=0.008, fontsize=8.5, font=font_text,
-                    edgecolor="white")
-m.add_custom_text("LA PLUIE, DE LA SAVANE À LA FORÊT", (0.5, 0.955), to="fig", fontsize=28,
-                  font=font_title, ha="center", va="top")
-m.add_custom_text("Pluie moyenne annuelle en Côte d'Ivoire, 2001-2020 · une case = une maille NASA POWER (0,5° x 0,625°)",
-                  (0.5, 0.9), to="fig", fontsize=9, font=font_text, ha="center", va="top", color="#444")
-m.add_custom_text("Données : NASA Langley POWER Project (PRECTOTCORR) · geoBoundaries", (0.5, 0.04),
-                  to="fig", fontsize=7.5, font=font_text, ha="center", color="#777")
-m.save("pluie-civ.png", dpi=300, smart_centering=False, auto_extent=False)
-print(cells["mm_an"].min(), cells["mm_an"].max(), len(cells))
+m.add_custom_text("Pluie annuelle", (0.05, 0.70), to="fig", fontsize=9.5, font=f_titre, ha="left")
+m.add_swatch_legend(items, xy=(0.05, 0.635), to="fig", rect_width=0.02, rect_height=0.03,
+                    y_step=0.045, label_dx=0.028, label_dy=0.006, fontsize=9, font=f_texte,
+                    edgecolor="#f7f5f0")
+m.add_frame(
+    "La pluie, de la savane à la forêt",
+    subtitle="Pluie moyenne annuelle en Côte d'Ivoire, 2001-2020. Chaque case est une maille "
+             "de la grille NASA POWER (0,5° x 0,625°), découpée à la frontière.",
+    source="Source : NASA Langley POWER Project (PRECTOTCORR), geoBoundaries",
+    credit="Carte : A. C. Kambou · cartograpy",
+    title_font=f_titre, text_font=f_texte,
+    map_rect=(0.27, 0.10, 0.67, 0.72),                   # colonne de gauche pour la légende
+)
+m.save("pluie-civ.png", dpi=300)
 ```
 
 ## Data and sources

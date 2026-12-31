@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "assets/*.html"
 
 lang: en
 
@@ -119,38 +121,74 @@ website:
         contents:
           - href: gallery/index.qmd
             text: "All maps"
-          - href: gallery/civ-districts-reference.qmd
-            text: "Districts of Côte d'Ivoire"
-          - href: gallery/cote-divoire-densite.qmd
-            text: "Population density"
-          - href: gallery/bivariate-civ.qmd
-            text: "Bivariate map"
-          - href: gallery/relief-man-tonkpi.qmd
-            text: "Relief of Man"
-          - href: gallery/hexbin-farm-density.qmd
-            text: "Hexagonal grid"
-          - href: gallery/emploi-agricole-femmes-afrique.qmd
-            text: "Agricultural employment in Africa"
-          - href: gallery/co2-europe-emissions.qmd
-            text: "CO₂ in Europe"
-          - href: gallery/etats-unis-mosaique.qmd
-            text: "United States mosaic"
-          - href: gallery/acces-sante-abidjan.qmd
-            text: "Health access"
-          - href: gallery/fleuves-cote-divoire.qmd
-            text: "Rivers"
-          - href: gallery/pluie-cote-divoire.qmd
-            text: "Rainfall"
-          - href: gallery/occupation-sol-soubre.qmd
-            text: "Land cover"
-          - href: gallery/forme-urbaine-abidjan.qmd
-            text: "Urban form"
-          - href: gallery/electricite-afrique.qmd
-            text: "Electricity"
-          - href: gallery/pentes-man.qmd
-            text: "Slopes"
-          - href: gallery/localisation-zone-etude.qmd
-            text: "Location map"
+          - section: "Health and society"
+            contents:
+              - href: gallery/acces-sante-abidjan.qmd
+                text: "Health access"
+              - href: gallery/carte-web-sante-abidjan.qmd
+                text: "Health web map"
+              - href: gallery/esperance-vie-monde.qmd
+                text: "Life expectancy"
+              - href: gallery/cote-divoire-densite.qmd
+                text: "Density: Côte d'Ivoire"
+              - href: gallery/densite-senegal.qmd
+                text: "Density: Senegal"
+              - href: gallery/bivariate-civ.qmd
+                text: "Bivariate map"
+              - href: gallery/electricite-afrique.qmd
+                text: "Electricity"
+              - href: gallery/emploi-agricole-femmes-afrique.qmd
+                text: "Agricultural employment in Africa"
+              - href: gallery/co2-europe-emissions.qmd
+                text: "CO₂ in Europe"
+          - section: "Water, climate and hazards"
+            contents:
+              - href: gallery/fleuves-cote-divoire.qmd
+                text: "Rivers"
+              - href: gallery/bassins-afrique-ouest.qmd
+                text: "Watersheds"
+              - href: gallery/pluie-cote-divoire.qmd
+                text: "Rainfall"
+              - href: gallery/mois-humides-burkina.qmd
+                text: "Rainy months: Burkina Faso"
+              - href: gallery/littoral-abidjan.qmd
+                text: "Abidjan coast"
+          - section: "Land, forests and agriculture"
+            contents:
+              - href: gallery/occupation-sol-soubre.qmd
+                text: "Land cover"
+              - href: gallery/deforestation-rondonia.qmd
+                text: "Deforestation: Rondônia"
+              - href: gallery/pentes-man.qmd
+                text: "Slopes"
+              - href: gallery/relief-man-tonkpi.qmd
+                text: "Relief of Man"
+              - href: gallery/relief-rwanda.qmd
+                text: "Rwanda relief"
+              - href: gallery/hexbin-farm-density.qmd
+                text: "Hexagonal grid"
+          - section: "Cities"
+            contents:
+              - href: gallery/forme-urbaine-abidjan.qmd
+                text: "Urban form"
+          - section: "Doctoral thesis"
+            contents:
+              - href: gallery/these-topographie-tene.qmd
+                text: "Thesis: topographic map"
+              - href: gallery/these-pedologie-tene.qmd
+                text: "Thesis: soil map"
+          - section: "Layout and translation"
+            contents:
+              - href: gallery/localisation-zone-etude.qmd
+                text: "Location map"
+              - href: gallery/planche-cote-divoire.qmd
+                text: "Atlas plate"
+              - href: gallery/traduction-carte.qmd
+                text: "Translate a map"
+              - href: gallery/civ-districts-reference.qmd
+                text: "Districts of Côte d'Ivoire"
+              - href: gallery/etats-unis-mosaique.qmd
+                text: "United States mosaic"
       - section: "API reference"
         contents:
           - href: reference/api-overview.qmd

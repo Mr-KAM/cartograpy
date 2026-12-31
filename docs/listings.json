@@ -2,21 +2,33 @@
   {
     "listing": "/gallery/index.html",
     "items": [
+      "/gallery/littoral-abidjan.html",
       "/gallery/acces-sante-abidjan.html",
       "/gallery/localisation-zone-etude.html",
       "/gallery/etats-unis-mosaique.html",
+      "/gallery/carte-web-sante-abidjan.html",
       "/gallery/bivariate-civ.html",
+      "/gallery/mois-humides-burkina.html",
       "/gallery/hexbin-farm-density.html",
       "/gallery/cote-divoire-densite.html",
+      "/gallery/densite-senegal.html",
       "/gallery/civ-districts-reference.html",
+      "/gallery/deforestation-rondonia.html",
       "/gallery/emploi-agricole-femmes-afrique.html",
+      "/gallery/esperance-vie-monde.html",
       "/gallery/forme-urbaine-abidjan.html",
       "/gallery/pluie-cote-divoire.html",
+      "/gallery/relief-rwanda.html",
       "/gallery/fleuves-cote-divoire.html",
+      "/gallery/bassins-afrique-ouest.html",
       "/gallery/pentes-man.html",
       "/gallery/occupation-sol-soubre.html",
+      "/gallery/planche-cote-divoire.html",
       "/gallery/electricite-afrique.html",
       "/gallery/relief-man-tonkpi.html",
+      "/gallery/these-pedologie-tene.html",
+      "/gallery/these-topographie-tene.html",
+      "/gallery/traduction-carte.html",
       "/gallery/co2-europe-emissions.html"
     ]
   }
