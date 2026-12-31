@@ -1,6 +1,6 @@
 ---
 title: "Reference: cartograpy.data"
-description: "Signatures and parameters of the functions and classes of cartograpy.data: load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI."
+description: "Signatures and parameters of cartograpy.data: load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI."
 ---
 
 `cartograpy.data` gathers the loading and saving of geospatial files and the

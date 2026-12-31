@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="2720">
 <meta property="og:image:width" content="2499">
+<meta property="og:image:alt" content="Emploi agricole des femmes : Afrique">
 <meta name="twitter:title" content="Emploi agricole des femmes : Afrique – cartograpy">
 <meta name="twitter:description" content="Choroplèthe continentale sur données World Bank : jointure par ISO3, légende en déciles, étiquette chiffrée par pays.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/emploi-agricole-femmes-afrique-example.png">
 <meta name="twitter:image-height" content="2720">
 <meta name="twitter:image-width" content="2499">
+<meta name="twitter:image:alt" content="Emploi agricole des femmes : Afrique">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/emploi-agricole-femmes-afrique.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/emploi-agricole-femmes-afrique.html">
@@ -1017,7 +1019,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/emploi-agricole-femmes-afrique-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/emploi-agricole-femmes-afrique-example.png" class="img-fluid figure-img" alt="Emploi agricole des femmes : Afrique"></p>
+<figcaption>Emploi agricole des femmes : Afrique</figcaption>
+</figure>
+</div>
 <p>Part des femmes actives employées dans l’agriculture (indicateur World Bank <code>SL.AGR.EMPL.FE.ZS</code>, 2025), pour tous les pays d’Afrique. Les valeurs sont récupérées via <code>WorldBank</code>, rattachées aux frontières Natural Earth par code ISO3, puis cartographiées avec une palette séquentielle et une légende en déciles.</p>
 <p>L’exemple illustre le chaînage <strong>données en ligne → jointure → carte éditoriale</strong> : <code>cartograpy.data</code> pour l’indicateur et les géométries, <code>cartograpy.mapper</code> pour tout le rendu (choroplèthe, légende, étiquettes, flèche du Nord, échelle et logo hors-carte).</p>
 <p>Techniques utilisées :</p>

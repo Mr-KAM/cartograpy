@@ -2,10 +2,11 @@
 title: "Population density: Senegal"
 description: "The same script as for Côte d'Ivoire, applied to Senegal: WorldPop 2020 summed by region."
 image: /assets/densite-senegal-example.png
+image-alt: "Population density: Senegal"
 categories: ["Population", "West Africa", "Short"]
 ---
 
-![](/assets/densite-senegal-example.png)
+![Population density: Senegal](/assets/densite-senegal-example.png){fig-alt="Population density: Senegal"}
 
 The script of the Ivorian density map works for any country covered by geoBoundaries
 and WorldPop: change the ISO3 code (`"SEN"`) and the WorldPop file name. The contrast is

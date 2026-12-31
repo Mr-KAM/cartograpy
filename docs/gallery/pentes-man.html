@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1375">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Les pentes du pays de Man">
 <meta name="twitter:title" content="Les pentes du pays de Man – cartograpy">
 <meta name="twitter:description" content="Classes de pente calculées sur le MNT SRTM, avec la part de surface de chaque classe dans la légende.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/pentes-man-example.png">
 <meta name="twitter:image-height" content="1375">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Les pentes du pays de Man">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/pentes-man.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/pentes-man.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/pentes-man-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/pentes-man-example.png" class="img-fluid figure-img" alt="Les pentes du pays de Man"></p>
+<figcaption>Les pentes du pays de Man</figcaption>
+</figure>
+</div>
 <p>La pente est la première couche d’une étude d’aptitude des terres, d’érosion ou d’aménagement. <code>DEM.slope()</code> la calcule en degrés sur le MNT SRTM, on la convertit en pourcentage, puis on la découpe en cinq classes. La part de surface de chaque classe est calculée directement sur le raster et affichée dans la légende : un tiers du département a une pente supérieure à 15 %.</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-montrent-les-travaux-de-recherche">Ce que montrent les travaux de recherche</h2>

@@ -2,10 +2,11 @@
 title: "Land cover in the cocoa belt"
 description: "ESA WorldCover 2021 map and statistics for the Soubré sub-prefecture, in three calls."
 image: /assets/occupation-sol-soubre-example.png
+image-alt: "Land cover in the cocoa belt"
 categories: ["Agriculture", "Forest", "Short"]
 ---
 
-![](/assets/occupation-sol-soubre-example.png)
+![Land cover in the cocoa belt](/assets/occupation-sol-soubre-example.png){fig-alt="Land cover in the cocoa belt"}
 
 Three calls are enough: the area, `LandCover.statistics()` for the area of each class and
 `LandCover.plot()` for a publication-ready map (legend with percentages, scale bar,

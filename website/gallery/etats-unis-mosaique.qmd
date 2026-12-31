@@ -4,10 +4,11 @@ aliases:
 title: "Carte mosaïque : États-Unis"
 description: "50 états en aplats de teintes alternées, Alaska et Hawaii repositionnés en encart façon « Albers USA », à partir des seules frontières Bound."
 image: /assets/etats-unis-mosaique-example.png
+image-alt: "Carte mosaïque : États-Unis"
 categories: ["Référence", "Beau"]
 ---
 
-![](/assets/etats-unis-mosaique-example.png)
+![Carte mosaïque : États-Unis](/assets/etats-unis-mosaique-example.png){fig-alt="Carte mosaïque : États-Unis"}
 
 Reproduction du style « mosaïque colorée » : les 50 états en aplats de
 couleurs alternées, **sans aucune donnée statistique** — juste une

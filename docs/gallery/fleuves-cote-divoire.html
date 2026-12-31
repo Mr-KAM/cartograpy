@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="2000">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Les fleuves de Côte d'Ivoire">
 <meta name="twitter:title" content="Les fleuves de Côte d’Ivoire – cartograpy">
 <meta name="twitter:description" content="Réseau HydroRIVERS découpé à la frontière nationale, épaisseur selon l’ordre de Strahler, sur fond nuit.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/fleuves-cote-divoire-example.png">
 <meta name="twitter:image-height" content="2000">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Les fleuves de Côte d'Ivoire">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/fleuves-cote-divoire.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/fleuves-cote-divoire.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/fleuves-cote-divoire-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/fleuves-cote-divoire-example.png" class="img-fluid figure-img" alt="Les fleuves de Côte d'Ivoire"></p>
+<figcaption>Les fleuves de Côte d’Ivoire</figcaption>
+</figure>
+</div>
 <p>Le réseau hydrographique d’un pays en quelques lignes : <code>Hydro.rivers()</code> récupère HydroRIVERS pour toute l’Afrique, <code>clip_gdf_by_mask()</code> le découpe à la frontière, puis l’ordre de Strahler (<code>ORD_STRA</code>) règle l’épaisseur et la couleur des traits. On voit apparaître les quatre grands bassins orientés nord-sud : Cavally, Sassandra, Bandama et Comoé.</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-montrent-les-travaux-de-recherche">Ce que montrent les travaux de recherche</h2>

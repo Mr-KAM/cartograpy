@@ -2,10 +2,11 @@
 title: "Who has electricity in Africa?"
 description: "Share of the population with access to electricity in 2023 (World Bank), in 20-point classes."
 image: /assets/electricite-afrique-example.png
+image-alt: "Who has electricity in Africa?"
 categories: ["Energy", "Development", "Beautiful"]
 ---
 
-![](/assets/electricite-afrique-example.png)
+![Who has electricity in Africa?](/assets/electricite-afrique-example.png){fig-alt="Who has electricity in Africa?"}
 
 A World Bank indicator, a join on the ISO3 code and a classed map: the basic pattern of
 every country-level socio-economic map. Here, access to electricity (SDG indicator 7.1.1)

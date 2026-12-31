@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/guides/vector-processing.html
 title: "Traitement vectoriel"
-description: "Traiter des données vectorielles en Python avec VectorTools : nettoyage, découpe, mesures en mètres, jointures spatiales, proximité, statistiques spatiales et export."
+description: "Traiter des données vectorielles en Python avec VectorTools : nettoyage, découpe, mesures en mètres, jointures, proximité, statistiques et export."
 ---
 
 `cartograpy.processing` expose une API en deux niveaux : des fonctions simples pour

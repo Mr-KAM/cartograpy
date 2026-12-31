@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1244">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Combien de mois de pluie au Burkina Faso ?">
 <meta name="twitter:title" content="Combien de mois de pluie au Burkina Faso ? – cartograpy">
 <meta name="twitter:description" content="Nombre de mois recevant au moins 100 mm de pluie, calculé maille par maille sur la climatologie NASA POWER.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/mois-humides-burkina-example.png">
 <meta name="twitter:image-height" content="1244">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Combien de mois de pluie au Burkina Faso ?">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/mois-humides-burkina.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/mois-humides-burkina.html">
@@ -1026,7 +1028,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/mois-humides-burkina-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/mois-humides-burkina-example.png" class="img-fluid figure-img" alt="Combien de mois de pluie au Burkina Faso ?"></p>
+<figcaption>Combien de mois de pluie au Burkina Faso ?</figcaption>
+</figure>
+</div>
 <p>Un indicateur agroclimatique simple : pour chaque maille NASA POWER, on convertit la pluie mensuelle moyenne (2001-2020) en millimètres, puis on compte les mois qui reçoivent au moins 100 mm. Le résultat (de 2 mois au nord à 6 mois au sud-ouest) donne une idée de la longueur de la saison des pluies, et donc du calendrier cultural possible. Le calcul tient en une ligne de pandas (<code>groupby</code>).</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-montrent-les-travaux-de-recherche">Ce que montrent les travaux de recherche</h2>

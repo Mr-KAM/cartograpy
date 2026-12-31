@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/guides/boundaries-and-admin-data.html
 title: "Limites administratives : pays, régions, continents"
-description: "Télécharger les limites administratives de n'importe quel pays (ADM0 à ADM5) et des continents en GeoDataFrame avec Python, grâce à geoBoundaries et à la classe Bound de cartograpy."
+description: "Télécharger les limites administratives de tout pays (ADM0 à ADM5) et des continents en GeoDataFrame avec Python, via geoBoundaries et la classe Bound."
 ---
 
 `GeoBoundaries` et `Bound` (qui hérite de `GeoBoundaries` et ajoute des raccourcis)

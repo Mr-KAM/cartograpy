@@ -2,10 +2,11 @@
 title: "Les grands bassins versants d'Afrique de l'Ouest"
 description: "Bassins HydroBASINS de niveau 3, grands cours d'eau HydroRIVERS et frontières nationales en pointillés."
 image: /assets/bassins-afrique-ouest-example.png
+image-alt: "Les grands bassins versants d'Afrique de l'Ouest"
 categories: ["Hydrologie", "Beau"]
 ---
 
-![](/assets/bassins-afrique-ouest-example.png)
+![Les grands bassins versants d'Afrique de l'Ouest](/assets/bassins-afrique-ouest-example.png){fig-alt="Les grands bassins versants d'Afrique de l'Ouest"}
 
 `Hydro.basins()` donne les bassins HydroBASINS à 12 niveaux d'emboîtement ; le niveau 3
 montre les grands ensembles (Niger, Sénégal, Volta, lac Tchad) et regroupe les petits

@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1015">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Accès aux centres de santé : Abidjan">
 <meta name="twitter:title" content="Accès aux centres de santé : Abidjan – cartograpy">
 <meta name="twitter:description" content="Hôpitaux et cliniques d’OpenStreetMap, grille d’hexagones de 500 m et distance au centre de santé le plus proche.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/acces-sante-abidjan-example.png">
 <meta name="twitter:image-height" content="1015">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Accès aux centres de santé : Abidjan">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/acces-sante-abidjan.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/acces-sante-abidjan.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/acces-sante-abidjan-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/acces-sante-abidjan-example.png" class="img-fluid figure-img" alt="Accès aux centres de santé : Abidjan"></p>
+<figcaption>Accès aux centres de santé : Abidjan</figcaption>
+</figure>
+</div>
 <p>Une analyse d’accessibilité classique en santé publique : les hôpitaux et cliniques cartographiés dans OpenStreetMap, une grille régulière d’hexagones de 500 m (<code>make_hex_grid</code>) et, pour chaque hexagone, la distance au centre de santé le plus proche (<code>VectorTools.distance_to_nearest</code>). Le contraste entre les communes centrales et la périphérie (Anyama, Bingerville, Songon) apparaît tout de suite.</p>
 <p>La distance est mesurée à vol d’oiseau. Pour un temps de trajet, il faut une surface de friction (routes, relief, mode de transport), comme dans les travaux cités ci-dessous. La carte dépend aussi de la complétude d’OpenStreetMap, qui varie d’un quartier à l’autre.</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">

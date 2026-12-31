@@ -2,10 +2,11 @@
 title: "Combien de mois de pluie au Burkina Faso ?"
 description: "Nombre de mois recevant au moins 100 mm de pluie, calculé maille par maille sur la climatologie NASA POWER."
 image: /assets/mois-humides-burkina-example.png
+image-alt: "Combien de mois de pluie au Burkina Faso ?"
 categories: ["Climat", "Agriculture", "Afrique de l'Ouest", "Technique"]
 ---
 
-![](/assets/mois-humides-burkina-example.png)
+![Combien de mois de pluie au Burkina Faso ?](/assets/mois-humides-burkina-example.png){fig-alt="Combien de mois de pluie au Burkina Faso ?"}
 
 Un indicateur agroclimatique simple : pour chaque maille NASA POWER, on convertit la
 pluie mensuelle moyenne (2001-2020) en millimètres, puis on compte les mois qui

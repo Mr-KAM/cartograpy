@@ -286,7 +286,7 @@ Lists the north arrow SVG files shipped with the package.
 add_north_arrow(arrow=1, position=(0.95, 0.95), zoom=1, color='black', style='auto', location='upper right', scale=None, rotation='auto', label='N', fancy=True, shadow=False, size=None, base=None, pack=None, aob=None, zorder=99, to='ax', **kwargs)
 set_north_arrow(**kwargs)
 ```
-Adds a north arrow to the map, or modifies the one already created. `to="ax"` (default) anchors it to the map axis, `to="fig"` to the whole figure (e.g. a position in the margin, outside the axis).
+Adds a north arrow to the map, or modifies the one already created. `to="ax"` (default) anchors it to the map axis, `to="fig"` to the whole figure (e.g. a position in the margin, outside the axis). `add_arrow(...)` is an alias of `add_north_arrow(...)`, with the same arguments.
 
 ::: {.callout-note}
 In `style="svg"` mode, the 17 shipped icons have very different native

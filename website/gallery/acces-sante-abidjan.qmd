@@ -2,10 +2,11 @@
 title: "Accès aux centres de santé : Abidjan"
 description: "Hôpitaux et cliniques d'OpenStreetMap, grille d'hexagones de 500 m et distance au centre de santé le plus proche."
 image: /assets/acces-sante-abidjan-example.png
+image-alt: "Accès aux centres de santé : Abidjan"
 categories: ["Santé publique", "Urbanisme", "Technique"]
 ---
 
-![](/assets/acces-sante-abidjan-example.png)
+![Accès aux centres de santé : Abidjan](/assets/acces-sante-abidjan-example.png){fig-alt="Accès aux centres de santé : Abidjan"}
 
 Une analyse d'accessibilité classique en santé publique : les hôpitaux et cliniques
 cartographiés dans OpenStreetMap, une grille régulière d'hexagones de 500 m

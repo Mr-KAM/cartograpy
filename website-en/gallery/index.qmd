@@ -1,6 +1,6 @@
 ---
 title: "Map gallery"
-description: "Maps made in Python with cartograpy, by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain. Each with its full script, data sources and the research that supports it."
+description: "Maps made in Python with cartograpy, by field (health, water, climate, farming, cities, energy), each with full script, data and references."
 listing:
   contents: .
   type: grid

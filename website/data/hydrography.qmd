@@ -1,6 +1,6 @@
 ---
 title: "Hydrographie : cours d'eau et bassins versants"
-description: "Télécharger les cours d'eau (HydroRIVERS) et les bassins versants (HydroBASINS) d'un continent en GeoDataFrame avec Python, grâce à la classe Hydro de cartograpy."
+description: "Télécharger les cours d'eau (HydroRIVERS) et bassins versants (HydroBASINS) d'un continent en GeoDataFrame avec Python et la classe Hydro."
 ---
 
 `Hydro` télécharge les jeux de données [HydroSHEDS](https://www.hydrosheds.org/)

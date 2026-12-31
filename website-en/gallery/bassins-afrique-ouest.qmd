@@ -2,10 +2,11 @@
 title: "The major watersheds of West Africa"
 description: "Level-3 HydroBASINS watersheds, major HydroRIVERS rivers and national borders as dotted lines."
 image: /assets/bassins-afrique-ouest-example.png
+image-alt: "The major watersheds of West Africa"
 categories: ["Hydrology", "Beautiful"]
 ---
 
-![](/assets/bassins-afrique-ouest-example.png)
+![The major watersheds of West Africa](/assets/bassins-afrique-ouest-example.png){fig-alt="The major watersheds of West Africa"}
 
 `Hydro.basins()` gives the HydroBASINS watersheds at 12 nested levels; level 3 shows the
 large units (Niger, Senegal, Volta, Lake Chad) and groups the small coastal rivers into

@@ -2,10 +2,11 @@
 title: "Forme urbaine : Plateau et Treichville"
 description: "Carte « figure-fond » du bâti et de la voirie d'OpenStreetMap de part et d'autre de la lagune Ébrié."
 image: /assets/forme-urbaine-abidjan-example.png
+image-alt: "Forme urbaine : Plateau et Treichville"
 categories: ["Urbanisme", "Beau"]
 ---
 
-![](/assets/forme-urbaine-abidjan-example.png)
+![Forme urbaine : Plateau et Treichville](/assets/forme-urbaine-abidjan-example.png){fig-alt="Forme urbaine : Plateau et Treichville"}
 
 La carte « figure-fond » est un outil classique des urbanistes : le bâti en noir, les
 vides en clair. Trois requêtes `OSM.get_data()` sur une emprise (bâtiments, voirie,

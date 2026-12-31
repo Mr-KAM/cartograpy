@@ -557,7 +557,7 @@ m.save("web-map-with-custom-legend.png", dpi=600)
 
 ### Result
 
-![](/assets/co2-europe-example.png)
+![CO₂ emissions in Europe](/assets/co2-europe-example.png){fig-alt="Map of CO₂ emissions in Europe"}
 
 ## Variants
 

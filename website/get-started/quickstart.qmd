@@ -31,6 +31,15 @@ m.add_scale_bar()
 m.show()
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Carte de la Côte d'Ivoire produite par l'exemple minimal](../assets/out-quickstart.png){.cp-output-img fig-alt="Carte de la Côte d'Ivoire produite par l'exemple minimal"}
+
+[Avec `m.save("carte.png")` à la place de `m.show()`.]{.cp-output-note}
+<!-- out-quickstart -->
+:::
+
 ::: {.callout-note}
 `"CIV"` est un code ISO3 : n'importe quel pays fonctionne de la même façon
 (`bound.get_admin("SEN", adm=0)`, `bound.get_admin("France", adm=1)`...). Voir

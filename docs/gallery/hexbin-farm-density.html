@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="846">
 <meta property="og:image:width" content="1042">
+<meta property="og:image:alt" content="Densité d'exploitations : grille hexagonale">
 <meta name="twitter:title" content="Densité d’exploitations : grille hexagonale – cartograpy">
 <meta name="twitter:description" content="Carte hexbin : 2000 exploitations agrégées dans une grille hexagonale régulière, comptage par cellule.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/hexbin-farms-example.png">
 <meta name="twitter:image-height" content="846">
 <meta name="twitter:image-width" content="1042">
+<meta name="twitter:image:alt" content="Densité d'exploitations : grille hexagonale">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/hexbin-farm-density.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/hexbin-farm-density.html">
@@ -1022,7 +1024,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/hexbin-farms-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/hexbin-farms-example.png" class="img-fluid figure-img" alt="Densité d'exploitations : grille hexagonale"></p>
+<figcaption>Densité d’exploitations : grille hexagonale</figcaption>
+</figure>
+</div>
 <p>Plus de 2000 parcelles agricoles de la région du Western Cape (jeu de données d’entraînement QGIS, <code>farms_33S.shp</code>, en UTM 33S : donc en mètres) ramenées à leur point représentatif, puis agrégées dans une grille d’hexagones réguliers de 3 km de rayon. Chaque hexagone est coloré par le <strong>nombre d’exploitations</strong> qu’il contient (<code>n_points</code>), les cellules vides étant masquées.</p>
 <p>C’est le cas d’usage classique du <em>hexbin</em> : révéler une densité spatiale sans biais de forme ni de taille des unités administratives, à partir d’un semis de points brut.</p>
 <p>Techniques utilisées :</p>

@@ -2,10 +2,11 @@
 title: "Population density: Côte d'Ivoire"
 description: "WorldPop 2020 population summed by district, density in classes with the value shown on each district."
 image: /assets/cote-divoire-densite-example.png
+image-alt: "Population density: Côte d'Ivoire"
 categories: ["Population", "Short"]
 ---
 
-![](/assets/cote-divoire-densite-example.png)
+![Population density: Côte d'Ivoire](/assets/cote-divoire-densite-example.png){fig-alt="Population density: Côte d'Ivoire"}
 
 Population comes from a WorldPop grid (~100 m, adjusted to United Nations estimates),
 summed in each district with `RasterTools.zonal_statistics()`, then divided by the area

@@ -2,10 +2,11 @@
 title: "Densité de population : Sénégal"
 description: "Le même script que pour la Côte d'Ivoire, appliqué au Sénégal : WorldPop 2020 sommé par région."
 image: /assets/densite-senegal-example.png
+image-alt: "Densité de population : Sénégal"
 categories: ["Population", "Afrique de l'Ouest", "Court"]
 ---
 
-![](/assets/densite-senegal-example.png)
+![Densité de population : Sénégal](/assets/densite-senegal-example.png){fig-alt="Densité de population : Sénégal"}
 
 Le script de la carte de densité ivoirienne fonctionne pour tout pays couvert par
 geoBoundaries et WorldPop : il suffit de changer le code ISO3 (`"SEN"`) et le nom du

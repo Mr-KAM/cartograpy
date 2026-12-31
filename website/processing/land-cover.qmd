@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/guides/land-cover.html
 title: "Occupation du sol : cartes et changements"
-description: "Télécharger les cartes mondiales d'occupation du sol (GHLC, Esri, ESA WorldCover, ESA CCI) en Python, calculer les surfaces par classe et analyser les changements entre deux ou trois dates."
+description: "Cartes mondiales d'occupation du sol (GHLC, Esri, WorldCover, ESA CCI) en Python : surfaces par classe et changements entre deux ou trois dates."
 ---
 
 `LandCover` lit quatre cartes mondiales d'occupation du sol, sans compte ni clé, et

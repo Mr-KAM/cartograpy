@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/gallery/index.html
 title: "Galerie de cartes"
-description: "Exemples de cartes faites en Python avec cartograpy, par domaine : santé publique, hydrologie, climat, agriculture, urbanisme, énergie, relief. Chacune avec son script complet, ses sources de données et les travaux de recherche qui l'appuient."
+description: "Cartes faites en Python avec cartograpy, par domaine (santé, eau, climat, agriculture, villes, énergie), avec script complet, données et références."
 listing:
   contents: .
   type: grid

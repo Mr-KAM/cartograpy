@@ -2,10 +2,11 @@
 title: "Déforestation en arête de poisson : Rondônia"
 description: "Occupation du sol WorldCover autour d'Ariquemes (Amazonie brésilienne) : pâturages le long des routes, forêt en bandes."
 image: /assets/deforestation-rondonia-example.png
+image-alt: "Déforestation en arête de poisson : Rondônia"
 categories: ["Forêt", "Agriculture", "Amérique du Sud", "Court"]
 ---
 
-![](/assets/deforestation-rondonia-example.png)
+![Déforestation en arête de poisson : Rondônia](/assets/deforestation-rondonia-example.png){fig-alt="Déforestation en arête de poisson : Rondônia"}
 
 Une emprise en degrés suffit à `LandCover` : ici un carré de 0,8° autour d'Ariquemes, dans
 l'État de Rondônia. Le motif « en arête de poisson » des défrichements le long des routes

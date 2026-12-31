@@ -2,10 +2,11 @@
 title: "Districts of Côte d'Ivoire: reference map"
 description: "A clean administrative map: graticule, SVG north arrow, graduated scale bar, labels and a circular locator inset."
 image: /assets/civ-districts-example.png
+image-alt: "Districts of Côte d'Ivoire: reference map"
 categories: ["Reference", "Short"]
 ---
 
-![](/assets/civ-districts-example.png)
+![Districts of Côte d'Ivoire: reference map](/assets/civ-districts-example.png){fig-alt="Districts of Côte d'Ivoire: reference map"}
 
 Reference map of the 14 districts of Côte d'Ivoire (`GeoBoundaries`
 boundaries, ADM-1 level): no choropleth, just a clean administrative map with

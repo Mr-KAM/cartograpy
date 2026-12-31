@@ -1,6 +1,6 @@
 ---
 title: "Images satellite par catalogue STAC"
-description: "Chercher et lire des images Sentinel-2, Landsat et d'autres collections dans les catalogues STAC (Microsoft Planetary Computer, Earth Search) avec Python, sans tout télécharger."
+description: "Chercher et lire des images Sentinel-2, Landsat et autres dans les catalogues STAC (Planetary Computer, Earth Search) avec Python, sans tout télécharger."
 ---
 
 `STAC` cherche des images dans les catalogues au format

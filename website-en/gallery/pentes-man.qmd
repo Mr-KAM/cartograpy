@@ -2,10 +2,11 @@
 title: "Slopes of the Man highlands"
 description: "Slope classes computed from the SRTM DEM, with each class's share of the area in the legend."
 image: /assets/pentes-man-example.png
+image-alt: "Slopes of the Man highlands"
 categories: ["Terrain", "Agriculture", "Technical"]
 ---
 
-![](/assets/pentes-man-example.png)
+![Slopes of the Man highlands](/assets/pentes-man-example.png){fig-alt="Slopes of the Man highlands"}
 
 Slope is the first layer of any land suitability, erosion or planning study.
 `DEM.slope()` computes it in degrees on the SRTM DEM; it is converted to percent, then

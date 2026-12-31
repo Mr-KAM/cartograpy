@@ -292,6 +292,11 @@ histogram_raster(band_index=0, bins=256)
 Histogramme d'une bande.
 
 ```python
+class_areas(band_index=0, unit="ha", crs=None)
+```
+Superficie de chaque classe d'un raster catégoriel (occupation du sol, classification) : `DataFrame` trié par classe, colonnes `class`, `pixel_count`, `area` (dans `unit` : `"pixel"`, `"m2"`, `"ha"` ou `"km2"`) et `percent`. Sur un raster en degrés, la surface réelle de chaque ligne de pixels (géodésique, WGS 84) est utilisée, sans reprojection ; `crs` reprojette d'abord si on le souhaite.
+
+```python
 zonal_statistics(geodf, stats=None, band_index=0)
 ```
 Statistiques zonales par polygone (`'min'`, `'max'`, `'mean'`, `'std'`, `'median'`, `'sum'`, `'count'`).

@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1375">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Slopes of the Man highlands">
 <meta name="twitter:title" content="Slopes of the Man highlands – cartograpy">
 <meta name="twitter:description" content="Slope classes computed from the SRTM DEM, with each class’s share of the area in the legend.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/pentes-man-example.png">
 <meta name="twitter:image-height" content="1375">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Slopes of the Man highlands">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/pentes-man.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/pentes-man.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/pentes-man-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/pentes-man-example.png" class="img-fluid figure-img" alt="Slopes of the Man highlands"></p>
+<figcaption>Slopes of the Man highlands</figcaption>
+</figure>
+</div>
 <p>Slope is the first layer of any land suitability, erosion or planning study. <code>DEM.slope()</code> computes it in degrees on the SRTM DEM; it is converted to percent, then cut into five classes. Each class’s share of the area is computed on the raster and shown in the legend: a third of the department has a slope above 15%.</p>
 <section id="what-research-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-research-shows">What research shows</h2>

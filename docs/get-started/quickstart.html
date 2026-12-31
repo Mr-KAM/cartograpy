@@ -117,11 +117,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Démarrage rapide – cartograpy">
 <meta property="og:description" content="Une première carte en Python en moins de dix lignes avec cartograpy : télécharger des limites administratives, les cartographier et exporter la carte.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/out-quickstart.png">
 <meta property="og:site_name" content="cartograpy">
+<meta property="og:image:alt" content="Carte de la Côte d'Ivoire produite par l'exemple minimal">
+<meta property="og:image:height" content="1129">
+<meta property="og:image:width" content="1600">
 <meta name="twitter:title" content="Démarrage rapide – cartograpy">
 <meta name="twitter:description" content="Une première carte en Python en moins de dix lignes avec cartograpy : télécharger des limites administratives, les cartographier et exporter la carte.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/out-quickstart.png">
+<meta name="twitter:image:alt" content="Carte de la Côte d'Ivoire produite par l'exemple minimal">
+<meta name="twitter:image-height" content="1129">
+<meta name="twitter:image-width" content="1600">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/get-started/quickstart.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/get-started/quickstart.html">
@@ -1038,6 +1044,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>m.add_north_arrow()</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>m.add_scale_bar()</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>m.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Sortie</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/out-quickstart.png" class="cp-output-img img-fluid figure-img" alt="Carte de la Côte d'Ivoire produite par l'exemple minimal"></p>
+<figcaption>Carte de la Côte d’Ivoire produite par l’exemple minimal</figcaption>
+</figure>
+</div>
+<p><span class="cp-output-note">Avec <code>m.save("carte.png")</code> à la place de <code>m.show()</code>.</span> <!-- out-quickstart --></p>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

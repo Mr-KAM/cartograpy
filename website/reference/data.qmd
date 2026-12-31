@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/reference/data.html
 title: "Référence : cartograpy.data"
-description: "Signatures et paramètres des fonctions et classes de cartograpy.data : load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI."
+description: "Signatures et paramètres de cartograpy.data : load, save, Bound, Geocoder, OSM, Hydro, DEM, WorldBank, Climate, Gee, STAC, LandCover, ROI."
 ---
 
 `cartograpy.data` regroupe le chargement/sauvegarde de fichiers géospatiaux et les connecteurs vers des sources externes : frontières administratives (GeoBoundaries/Natural Earth), géocodage (Nominatim/OSM), OpenStreetMap, réseau hydrographique (HydroRIVERS), modèles numériques de terrain (SRTM), indicateurs Banque mondiale, Google Earth Engine et catalogues STAC (Planetary Computer, AWS Earth Search, Digital Earth Africa, Copernicus Data Space). La plupart des connecteurs font des appels réseau et certains nécessitent des dépendances optionnelles installées séparément : chaque section ci-dessous précise les erreurs et pièges réels du code source.

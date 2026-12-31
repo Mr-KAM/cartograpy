@@ -1,6 +1,6 @@
 ---
 title: "Administrative boundaries: countries, regions, continents"
-description: "Download the administrative boundaries of any country (ADM0 to ADM5) and of continents as a GeoDataFrame in Python, with geoBoundaries and the Bound class of cartograpy."
+description: "Download the administrative boundaries of any country (ADM0 to ADM5) and of continents as a GeoDataFrame in Python, with geoBoundaries and Bound."
 ---
 
 `GeoBoundaries` and `Bound` (which inherits from `GeoBoundaries` and adds

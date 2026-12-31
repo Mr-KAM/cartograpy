@@ -4,10 +4,11 @@ aliases:
 title: "Densité de population : Côte d'Ivoire"
 description: "Population WorldPop 2020 sommée par district, densité par classes et valeur affichée sur chaque district."
 image: /assets/cote-divoire-densite-example.png
+image-alt: "Densité de population : Côte d'Ivoire"
 categories: ["Population", "Court"]
 ---
 
-![](/assets/cote-divoire-densite-example.png)
+![Densité de population : Côte d'Ivoire](/assets/cote-divoire-densite-example.png){fig-alt="Densité de population : Côte d'Ivoire"}
 
 La population vient d'une grille WorldPop (~100 m, ajustée sur les estimations des
 Nations unies), sommée dans chaque district avec `RasterTools.zonal_statistics()`, puis

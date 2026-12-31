@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="2551">
 <meta property="og:image:width" content="2013">
+<meta property="og:image:alt" content="Relief hypsométrique : région de Man">
 <meta name="twitter:title" content="Relief hypsométrique : région de Man – cartograpy">
 <meta name="twitter:description" content="MNT SRTM teinté par altitude + ombrage exagéré (z_factor) sur fond marine, détouré à la forme du département de Tonkpi (Tonkoui, Dents de Man).">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/relief-man-example.png">
 <meta name="twitter:image-height" content="2551">
 <meta name="twitter:image-width" content="2013">
+<meta name="twitter:image:alt" content="Relief hypsométrique : région de Man">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/relief-man-tonkpi.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/relief-man-tonkpi.html">
@@ -1016,7 +1018,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/relief-man-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/relief-man-example.png" class="img-fluid figure-img" alt="Relief hypsométrique : région de Man"></p>
+<figcaption>Relief hypsométrique : région de Man</figcaption>
+</figure>
+</div>
 <p>Le relief du département de <strong>Tonkpi</strong> (massif du Tonkoui, Dents de Man), le point culminant de Côte d’Ivoire, à partir d’un MNT SRTM ~30 m téléchargé et traité entièrement avec <code>cartograpy</code> — aucun appel direct à <code>rasterio</code> ou <code>numpy.nan</code> pour le détourage.</p>
 <p>Le relief est accentué par une <strong>exagération verticale du hillshade</strong> (<code>z_factor=3</code>) combinée à un soleil rasant (<code>altitude=30°</code>) : les pentes ressortent nettement plus qu’avec un ombrage « réaliste ». La palette hypsométrique (turquoise → vert → or → orange) est resserrée sur le 25ᵉ centile des altitudes pour concentrer les couleurs chaudes sur les hauteurs plutôt que sur les fonds de vallée.</p>
 <p>Techniques utilisées :</p>

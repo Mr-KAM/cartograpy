@@ -2,10 +2,11 @@
 title: "Les fleuves de Côte d'Ivoire"
 description: "Réseau HydroRIVERS découpé à la frontière nationale, épaisseur selon l'ordre de Strahler, sur fond nuit."
 image: /assets/fleuves-cote-divoire-example.png
+image-alt: "Les fleuves de Côte d'Ivoire"
 categories: ["Hydrologie", "Environnement", "Beau"]
 ---
 
-![](/assets/fleuves-cote-divoire-example.png)
+![Les fleuves de Côte d'Ivoire](/assets/fleuves-cote-divoire-example.png){fig-alt="Les fleuves de Côte d'Ivoire"}
 
 Le réseau hydrographique d'un pays en quelques lignes : `Hydro.rivers()` récupère
 HydroRIVERS pour toute l'Afrique, `clip_gdf_by_mask()` le découpe à la frontière, puis

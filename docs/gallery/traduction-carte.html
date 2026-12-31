@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1407">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Une carte, quatre langues : Map.translate()">
 <meta name="twitter:title" content="Une carte, quatre langues : Map.translate() – cartograpy">
 <meta name="twitter:description" content="La carte de la pluie traduite en anglais, espagnol, portugais et arabe, légende et points cardinaux compris.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/traduction-carte-example.png">
 <meta name="twitter:image-height" content="1407">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Une carte, quatre langues : Map.translate()">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/traduction-carte.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/traduction-carte.html">
@@ -1024,7 +1026,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/traduction-carte-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/traduction-carte-example.png" class="img-fluid figure-img" alt="Une carte, quatre langues : Map.translate()"></p>
+<figcaption>Une carte, quatre langues : Map.translate()</figcaption>
+</figure>
+</div>
 <p><code>Map.translate(lang)</code> traduit tous les textes d’une carte : légende, source, crédit, étiquettes et points cardinaux de la grille (8°O devient 8°W en anglais ; 3°E devient 3°L en portugais). Le dictionnaire intégré couvre le vocabulaire cartographique courant ; le titre et le sous-titre, propres à chaque carte, se donnent avec <code>extra={...}</code>. Les nombres suivent l’usage de chaque langue (1 050 devient 1,050 en anglais).</p>
 <p>Pour l’arabe, installez <code>arabic-reshaper</code> et <code>python-bidi</code> : les lettres sont alors liées et le texte lu de droite à gauche. Pour toute autre langue, <code>translate("de", from_="online")</code> passe par le service MyMemory.</p>
 <section id="à-quoi-sert-cet-exemple" class="level2">

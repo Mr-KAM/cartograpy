@@ -4,10 +4,11 @@ aliases:
 title: "Districts de Côte d'Ivoire : carte de référence"
 description: "Carte administrative sobre : graticule, flèche du Nord SVG, barre d'échelle à graduations, étiquettes et mini-carte de situation circulaire."
 image: /assets/civ-districts-example.png
+image-alt: "Districts de Côte d'Ivoire : carte de référence"
 categories: ["Référence", "Court"]
 ---
 
-![](/assets/civ-districts-example.png)
+![Districts de Côte d'Ivoire : carte de référence](/assets/civ-districts-example.png){fig-alt="Districts de Côte d'Ivoire : carte de référence"}
 
 Carte de référence des 14 districts de Côte d'Ivoire (frontières `GeoBoundaries`
 niveau ADM-1) : pas de choroplèthe, juste une carte administrative propre avec

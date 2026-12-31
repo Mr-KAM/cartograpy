@@ -4,10 +4,11 @@ aliases:
 title: "Émissions de CO₂ en Europe"
 description: "Choroplèthe éditoriale : annotations par pays, flèche déportée pour un micro-état, légende par classes."
 image: /assets/co2-europe-example.png
+image-alt: "Émissions de CO₂ en Europe"
 categories: ["Environnement", "Socio-économie"]
 ---
 
-![](/assets/co2-europe-example.png)
+![Émissions de CO₂ en Europe](/assets/co2-europe-example.png){fig-alt="Émissions de CO₂ en Europe"}
 
 Carte éditoriale (émissions de CO₂ par habitant en Europe, 2021), inspirée
 d'un exemple de [The Python Graph

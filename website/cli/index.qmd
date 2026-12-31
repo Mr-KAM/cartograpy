@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/reference/cli.html
 title: "Ligne de commande"
-description: "Utiliser cartograpy depuis le terminal : créer un projet, télécharger limites, OpenStreetMap ou occupation du sol, inspecter et convertir des fichiers, faire une carte rapide."
+description: "Utiliser cartograpy dans le terminal : créer un projet, télécharger limites, OSM ou occupation du sol, convertir des fichiers et faire une carte rapide."
 ---
 
 `pip install cartograpy` installe aussi une commande `cartograpy`, construite avec
