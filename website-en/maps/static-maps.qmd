@@ -139,6 +139,40 @@ items = [("0-10", "yellow"), ("10-50", "orange"), ("50+", "red")]
 m.add_swatch_legend(items, xy=(-5, 5))
 ```
 
+## Editorial frame and translation
+
+`add_frame()` gives the map a publication layout: title and subtitle at the top left,
+a footer with the source and the credit, and a fixed place for the map
+(`map_rect`). Every map of the [gallery](/gallery/index.qmd) uses it. `translate()`
+then translates every text of the map, legends and the cardinal letters of the grid
+included.
+
+```python
+m = cp.Map(figsize=(10, 9), basemap=False, title="")
+m.add_polygons(regions, column="densite", cmap="YlOrRd")
+m.add_gridlines(top_right=True, lang="fr", fontsize=7)        # grid on all 4 sides
+m.add_north_arrow(location="upper right", scale=0.3)
+m.add_scale_bar(style="ticks", length=100, fontsize=7)
+m.add_frame(
+    "Densité de population par district",
+    subtitle="Population WorldPop 2020 sommée dans chaque district.",
+    source="Source : WorldPop, geoBoundaries",
+    credit="Carte : A. C. Kambou · cartograpy",
+    theme="light",                       # "light", "white" or "dark"
+    map_rect=(0.27, 0.10, 0.67, 0.72),   # left column free for the legend
+)
+m.save("density_fr.png")
+m.translate("en").save("density_en.png")   # "Population density by district"
+m.translate("pt").save("density_pt.png")   # cardinal letters: 8°O, 3°L
+```
+
+The built-in dictionary covers the usual vocabulary of maps (legend, relief, climate,
+hydrography, land cover, population, health) in English, Spanish, Portuguese and
+Arabic, from French. For other languages, or texts outside the dictionary,
+`translate("de", from_="online")` goes through the MyMemory service (`translate`
+package, internet needed). Words the dictionary does not know stay as written:
+proofread the translated map before publishing it.
+
 ## Framing
 
 ```python

@@ -142,6 +142,40 @@ items = [("0-10", "yellow"), ("10-50", "orange"), ("50+", "red")]
 m.add_swatch_legend(items, xy=(-5, 5))
 ```
 
+## Cadre éditorial et traduction
+
+`add_frame()` donne à la carte un habillage de publication : titre et sous-titre en
+haut à gauche, pied de page avec la source et le crédit, et une place
+fixe pour la carte (`map_rect`). Toutes les cartes de la [galerie](/gallery/index.qmd)
+l'utilisent. `translate()` traduit ensuite tous les textes de la carte, légendes et
+points cardinaux de la grille compris.
+
+```python
+m = cp.Map(figsize=(10, 9), basemap=False, title="")
+m.add_polygons(regions, column="densite", cmap="YlOrRd")
+m.add_gridlines(top_right=True, lang="fr", fontsize=7)        # grille sur les 4 côtés
+m.add_north_arrow(location="upper right", scale=0.3)
+m.add_scale_bar(style="ticks", length=100, fontsize=7)
+m.add_frame(
+    "Densité de population par district",
+    subtitle="Population WorldPop 2020 sommée dans chaque district.",
+    source="Source : WorldPop, geoBoundaries",
+    credit="Carte : A. C. Kambou · cartograpy",
+    theme="light",                       # "light", "white" ou "dark"
+    map_rect=(0.27, 0.10, 0.67, 0.72),   # colonne de gauche libre pour la légende
+)
+m.save("densite_fr.png")
+m.translate("en").save("densite_en.png")   # "Population density by district"
+m.translate("pt").save("densite_pt.png")   # points cardinaux : 8°O, 3°L
+```
+
+Le dictionnaire intégré couvre le vocabulaire courant des cartes (légende, relief,
+climat, hydrographie, occupation du sol, population, santé) en anglais, espagnol,
+portugais et arabe. Pour d'autres langues, ou pour des textes hors dictionnaire,
+`translate("de", from_="online")` passe par le service MyMemory (paquet `translate`,
+connexion requise). Les mots inconnus du dictionnaire restent tels quels :
+relisez la carte traduite avant de la publier.
+
 ## Cadrage
 
 ```python

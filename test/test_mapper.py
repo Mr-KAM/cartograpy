@@ -750,3 +750,95 @@ def test_gridlines_in_french_and_no_geopandas_axis_titles():
     with pytest.raises(ValueError, match="lang"):
         m.add_gridlines(lang="de")
     plt.close("all")
+
+
+class TestTranslate:
+    """Map.translate(): built-in dictionary, grid cardinals, reset to French."""
+
+    def _map(self):
+        import matplotlib
+        matplotlib.use("Agg")
+        import cartograpy as cp
+        m = cp.Map(figsize=(4, 4), dpi=60, basemap=False, title="", verbose=False)
+        m.ax.set_extent([-8, -3, 4, 11])
+        m.add_frame("Densité de population par district", subtitle="Pluie annuelle et cours d'eau",
+                    source="Source : NASA POWER", credit="Carte : test")
+        return m
+
+    def _texts(self, m):
+        import matplotlib.text as mtext
+        return {t.get_text() for t in m.fig.findobj(mtext.Text)}
+
+    def test_builtin_dictionary(self):
+        from cartograpy import translations as tr
+        assert tr.builtin("Densité de population par district", "en") == "Population density by district"
+        assert tr.builtin("Pluie moyenne annuelle", "pt") == "Precipitação média anual"
+        assert tr.builtin("Espérance de vie : 61,9 ans", "en") == "Life expectancy : 61.9 years"
+        assert tr.builtin("1 050 - 1 200 mm", "en") == "1,050 - 1,200 mm"
+        assert tr.builtin("Carte", "fr") == "Carte"
+
+    def test_is_known(self):
+        from cartograpy import translations as tr
+        assert tr.is_known("Densité de population", "en")
+        assert not tr.is_known("Ruisseaux temporaires", "en")
+
+    def test_translate_and_reset(self):
+        m = self._map()
+        m.translate("en")
+        texts = self._texts(m)
+        assert "Population density by district" in texts and "Map : test" in texts
+        m.translate("fr")
+        assert "Densité de population par district" in self._texts(m)
+
+    def test_unknown_language_raises(self):
+        import pytest
+        with pytest.raises(ValueError, match="online"):
+            self._map().translate("de")
+
+    def test_grid_cardinals_follow_language(self, tmp_path):
+        m = self._map()
+        m.add_gridlines(lang="fr")
+        m.translate("en")
+        m.save(tmp_path / "en.png", dpi=40)
+        assert m._gridline_kwargs["lang"] == "en"
+
+
+class TestFrame:
+    def test_frame_keeps_page_size_and_layout(self, tmp_path):
+        import matplotlib
+        matplotlib.use("Agg")
+        from PIL import Image
+        import cartograpy as cp
+        m = cp.Map(figsize=(5, 4), dpi=50, basemap=False, title="", verbose=False)
+        m.ax.set_extent([-8, -3, 4, 11])
+        m.add_frame("Titre", subtitle="Sous-titre", source="Source", credit="Crédit",
+                    map_rect=(0.1, 0.12, 0.8, 0.7))
+        assert m.fixed_layout
+        m.save(tmp_path / "f.png", dpi=50)
+        assert Image.open(tmp_path / "f.png").size == (250, 200)
+
+    def test_frame_rejects_unknown_theme(self):
+        import pytest
+        import cartograpy as cp
+        m = cp.Map(figsize=(4, 4), basemap=False, title="", verbose=False)
+        with pytest.raises(ValueError):
+            m.add_frame("Titre", theme="neon")
+
+
+class TestTranslateExtra:
+    def test_extra_and_partial_warning(self):
+        import warnings
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.text as mtext
+        import cartograpy as cp
+        m = cp.Map(figsize=(4, 4), dpi=60, basemap=False, title="", verbose=False)
+        m.ax.set_extent([-8, -3, 4, 11])
+        m.add_frame("La pluie, de la savane à la forêt", source="Source : NASA POWER")
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            m.translate("en")
+        assert any("extra=" in str(x.message) for x in w)
+        m.translate("en", extra={"La pluie, de la savane à la forêt": "Rainfall, from savanna to forest"})
+        texts = {t.get_text() for t in m.fig.findobj(mtext.Text)}
+        assert "Rainfall, from savanna to forest" in texts and "Source : NASA POWER" in texts

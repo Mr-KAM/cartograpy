@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - "f62f68a1347390058a8e99ff5e7af013.txt"
+    - "assets/*.html"
 
 lang: fr
 
@@ -121,38 +122,74 @@ website:
         contents:
           - href: gallery/index.qmd
             text: "Toutes les cartes"
-          - href: gallery/civ-districts-reference.qmd
-            text: "Districts de Côte d'Ivoire"
-          - href: gallery/cote-divoire-densite.qmd
-            text: "Densité de population"
-          - href: gallery/bivariate-civ.qmd
-            text: "Carte bivariée"
-          - href: gallery/relief-man-tonkpi.qmd
-            text: "Relief de Man"
-          - href: gallery/hexbin-farm-density.qmd
-            text: "Grille hexagonale"
-          - href: gallery/emploi-agricole-femmes-afrique.qmd
-            text: "Emploi agricole en Afrique"
-          - href: gallery/co2-europe-emissions.qmd
-            text: "CO₂ en Europe"
-          - href: gallery/etats-unis-mosaique.qmd
-            text: "Mosaïque des États-Unis"
-          - href: gallery/acces-sante-abidjan.qmd
-            text: "Accès aux soins"
-          - href: gallery/fleuves-cote-divoire.qmd
-            text: "Fleuves"
-          - href: gallery/pluie-cote-divoire.qmd
-            text: "Pluie"
-          - href: gallery/occupation-sol-soubre.qmd
-            text: "Occupation du sol"
-          - href: gallery/forme-urbaine-abidjan.qmd
-            text: "Forme urbaine"
-          - href: gallery/electricite-afrique.qmd
-            text: "Électricité"
-          - href: gallery/pentes-man.qmd
-            text: "Pentes"
-          - href: gallery/localisation-zone-etude.qmd
-            text: "Carte de localisation"
+          - section: "Santé et société"
+            contents:
+              - href: gallery/acces-sante-abidjan.qmd
+                text: "Accès aux soins"
+              - href: gallery/carte-web-sante-abidjan.qmd
+                text: "Carte web des soins"
+              - href: gallery/esperance-vie-monde.qmd
+                text: "Espérance de vie"
+              - href: gallery/cote-divoire-densite.qmd
+                text: "Densité : Côte d'Ivoire"
+              - href: gallery/densite-senegal.qmd
+                text: "Densité : Sénégal"
+              - href: gallery/bivariate-civ.qmd
+                text: "Carte bivariée"
+              - href: gallery/electricite-afrique.qmd
+                text: "Électricité"
+              - href: gallery/emploi-agricole-femmes-afrique.qmd
+                text: "Emploi agricole en Afrique"
+              - href: gallery/co2-europe-emissions.qmd
+                text: "CO₂ en Europe"
+          - section: "Eau, climat et risques"
+            contents:
+              - href: gallery/fleuves-cote-divoire.qmd
+                text: "Fleuves"
+              - href: gallery/bassins-afrique-ouest.qmd
+                text: "Bassins versants"
+              - href: gallery/pluie-cote-divoire.qmd
+                text: "Pluie"
+              - href: gallery/mois-humides-burkina.qmd
+                text: "Mois humides : Burkina Faso"
+              - href: gallery/littoral-abidjan.qmd
+                text: "Littoral d'Abidjan"
+          - section: "Terre, forêts et agriculture"
+            contents:
+              - href: gallery/occupation-sol-soubre.qmd
+                text: "Occupation du sol"
+              - href: gallery/deforestation-rondonia.qmd
+                text: "Déforestation : Rondônia"
+              - href: gallery/pentes-man.qmd
+                text: "Pentes"
+              - href: gallery/relief-man-tonkpi.qmd
+                text: "Relief de Man"
+              - href: gallery/relief-rwanda.qmd
+                text: "Relief du Rwanda"
+              - href: gallery/hexbin-farm-density.qmd
+                text: "Grille hexagonale"
+          - section: "Villes"
+            contents:
+              - href: gallery/forme-urbaine-abidjan.qmd
+                text: "Forme urbaine"
+          - section: "Thèse de doctorat"
+            contents:
+              - href: gallery/these-topographie-tene.qmd
+                text: "Thèse : carte topographique"
+              - href: gallery/these-pedologie-tene.qmd
+                text: "Thèse : carte pédologique"
+          - section: "Mise en page et traduction"
+            contents:
+              - href: gallery/localisation-zone-etude.qmd
+                text: "Carte de localisation"
+              - href: gallery/planche-cote-divoire.qmd
+                text: "Planche d'atlas"
+              - href: gallery/traduction-carte.qmd
+                text: "Traduire une carte"
+              - href: gallery/civ-districts-reference.qmd
+                text: "Districts de Côte d'Ivoire"
+              - href: gallery/etats-unis-mosaique.qmd
+                text: "Mosaïque des États-Unis"
       - section: "Référence API"
         contents:
           - href: reference/api-overview.qmd

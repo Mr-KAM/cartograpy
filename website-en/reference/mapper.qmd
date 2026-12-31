@@ -203,9 +203,11 @@ Adds a standalone colour bar to the map (independent of a choropleth layer).
 ## Grid, titles, annotations and labels
 
 ```python
-add_gridlines(draw_labels=True, top_right=True, dms=False, x_inline=False, y_inline=False, xlocs=None, ylocs=None, color='gray', linestyle='--', linewidth=0.5, alpha=0.7, fontsize=10, lang='en')
+add_gridlines(draw_labels=True, top_right=True, dms=False, x_inline=False, y_inline=False, xlocs=None, ylocs=None, color='gray', linestyle='--', linewidth=0.5, alpha=0.7, fontsize=10, lang='en', label_color=None)
 ```
-Adds a coordinate grid with cartopy.
+Adds a coordinate grid with cartopy. `top_right=True` puts labels on all four
+sides; `lang` sets the cardinal letters (`"fr"`: 8°O, `"en"`: 8°W, `"pt"`: 3°L…);
+`label_color` colours the labels (dark frame).
 
 ```python
 add_labels(gdf, label_column=None, custom_label=None, filter_column=None, filter_values=None, fontsize=10, color='#0f172a', outline_width=2, outline_color='white', format_str=None, **text_kwargs)
@@ -437,6 +439,23 @@ Removes every layer from the map.
 
 ::: {.callout-note collapse="true"}
 ## Rendering and export
+
+```python
+add_frame(title, subtitle=None, source=None, credit=None, theme="light", accent=None, map_rect=(0.05, 0.11, 0.90, 0.72), title_font=None, text_font=None, title_size=22, subtitle_size=11, footer_size=8, margin=0.05)
+```
+Editorial frame: title, subtitle (wrapped automatically), footer (source
+on the left, credit on the right) and a fixed place for the map. `save()` then keeps
+the whole page and its layout (no `tight_layout`, no automatic extent: set the extent
+with `set_extent()`). The map is lowered if needed to stay below the title. Themes:
+`"light"`, `"white"`, `"dark"`.
+
+```python
+translate(lang="en", from_="builtin", source="fr")
+```
+Translates every text of the figure (title, frame, legends, labels, source) and the
+cardinal letters of the grid. Built-in dictionary: `"fr"`, `"en"`, `"es"`, `"pt"`,
+`"ar"`; `from_="online"` for any other language (`translate` package). Applied again
+by `show()` and `save()`; `translate("fr")` brings back the original text.
 
 ```python
 show(legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)

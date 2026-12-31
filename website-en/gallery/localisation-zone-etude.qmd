@@ -45,6 +45,7 @@ sm.add_main_layer(sp, facecolor="#f3ead2", edgecolor="#6b5a2e", linewidth=0.7,
 sm.add_main_layer(sp[sp["shapeName"] == "Oumé"], facecolor="#d4a017", edgecolor="#6b5a2e",
                   linewidth=0.9, label="Sous-préfecture d'Oumé")
 sm.add_north_arrow()
+sm.add_gridlines(lang="fr")
 sm.add_scale_bar()
 sm.add_legend(loc="lower right")
 sm.add_source("Limites : geoBoundaries (Runfola et al. 2020) · Natural Earth")

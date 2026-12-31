@@ -204,9 +204,11 @@ Ajoute une barre de couleurs autonome à la carte (indépendante d'une couche ch
 ## Grille, titres, annotations et étiquettes
 
 ```python
-add_gridlines(draw_labels=True, top_right=True, dms=False, x_inline=False, y_inline=False, xlocs=None, ylocs=None, color='gray', linestyle='--', linewidth=0.5, alpha=0.7, fontsize=10, lang='en')
+add_gridlines(draw_labels=True, top_right=True, dms=False, x_inline=False, y_inline=False, xlocs=None, ylocs=None, color='gray', linestyle='--', linewidth=0.5, alpha=0.7, fontsize=10, lang='en', label_color=None)
 ```
-Ajoute une grille de coordonnées avec cartopy.
+Ajoute une grille de coordonnées avec cartopy. `top_right=True` met les
+libellés sur les quatre côtés ; `lang` règle les points cardinaux (`"fr"` : 8°O,
+`"en"` : 8°W, `"pt"` : 3°L…) ; `label_color` colore les libellés (fond sombre).
 
 ```python
 add_labels(gdf, label_column=None, custom_label=None, filter_column=None, filter_values=None, fontsize=10, color='#0f172a', outline_width=2, outline_color='white', format_str=None, **text_kwargs)
@@ -434,6 +436,22 @@ Supprime toutes les couches de la carte.
 
 ::: {.callout-note collapse="true"}
 ## Rendu et export
+
+```python
+add_frame(title, subtitle=None, source=None, credit=None, theme="light", accent=None, map_rect=(0.05, 0.11, 0.90, 0.72), title_font=None, text_font=None, title_size=22, subtitle_size=11, footer_size=8, margin=0.05)
+```
+Habillage éditorial : titre, sous-titre (replié automatiquement), pied de page (source à gauche, crédit à droite) et place fixe de la carte. `save()`
+garde alors la page entière et sa mise en page (pas de `tight_layout`, pas de cadrage
+automatique : fixez l'emprise avec `set_extent()`). La carte est abaissée si besoin
+pour rester sous le titre. Thèmes : `"light"`, `"white"`, `"dark"`.
+
+```python
+translate(lang="en", from_="builtin", source="fr")
+```
+Traduit tous les textes de la figure (titre, cadre, légendes, étiquettes, source) et
+les points cardinaux de la grille. Dictionnaire intégré : `"fr"`, `"en"`, `"es"`,
+`"pt"`, `"ar"` ; `from_="online"` pour toute autre langue (paquet `translate`).
+Réappliqué par `show()` et `save()` ; `translate("fr")` revient au texte d'origine.
 
 ```python
 show(legend=True, auto_extent=True, tight_layout=True, smart_centering=True, title=None, **kwargs)

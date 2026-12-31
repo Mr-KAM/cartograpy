@@ -13,11 +13,15 @@ page-layout: full
 ---
 
 A selection of maps made with `cartograpy`, grouped by field: public health,
-hydrology, climate, agriculture, urban planning, energy, terrain, population. Some
+hydrology, climate, agriculture, urban planning, energy, terrain, population.
+They cover Côte d'Ivoire, the sub-region (Burkina Faso, Senegal, West African
+watersheds), East Africa (Rwanda), the Amazon and the world, and several translate in
+one line with `Map.translate()`. Some
 fit in ten lines, others show a complete analysis; all use open data, with no account
 or API key.
 
 Each page gives the full script, links to the data and, for the new examples, the
 research that uses the same data or method. Filter by field or by kind of example
 (**Short**, **Technical**, **Beautiful**) with the categories on the right. The text
-in the maps themselves is in French, as in the original figures.
+in the maps themselves is in French; see [Translate a map](traduction-carte.qmd) for
+other languages.

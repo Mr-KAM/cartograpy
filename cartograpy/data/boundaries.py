@@ -595,7 +595,13 @@ class Bound(GeoBoundaries):
     def _load_countries(self) -> gpd.GeoDataFrame:
         """Loads and caches the Natural Earth countries."""
         if self._countries_gdf is None:
-            world = self._read_natural_earth()
+            world = self._read_natural_earth().copy()
+            # Natural Earth sets ISO_A3 to "-99" for a few countries (France, Norway...):
+            # fall back on ISO_A3_EH, then ADM0_A3, which carry the usual code.
+            for fallback in ("ISO_A3_EH", "ADM0_A3"):
+                if fallback in world.columns:
+                    missing = world["ISO_A3"].astype(str).eq("-99") & ~world[fallback].astype(str).eq("-99")
+                    world.loc[missing, "ISO_A3"] = world.loc[missing, fallback]
             self._countries_gdf = stamp(
                 world[['NAME', 'ISO_A3', 'CONTINENT', 'geometry']].rename(
                     columns={'NAME': 'name', 'ISO_A3': 'iso3', 'CONTINENT': 'continent'}

@@ -1,0 +1,52 @@
+---
+title: "Fishbone deforestation: Rondônia"
+description: "WorldCover land cover around Ariquemes (Brazilian Amazon): pastures along roads, forest in strips."
+image: /assets/deforestation-rondonia-example.png
+categories: ["Forest", "Agriculture", "South America", "Short"]
+---
+
+![](/assets/deforestation-rondonia-example.png)
+
+An extent in degrees is enough for `LandCover`: here a 0.8° square around Ariquemes, in
+the state of Rondônia. The "fishbone" pattern of clearings along secondary roads stands
+out: grassland (pasture) covers 55% of the area and tree cover 41%.
+
+## What research shows
+
+- [Hansen et al. 2013](https://doi.org/10.1126/science.1244693) mapped forest loss and gain worldwide
+  from 2000 to 2012 at 30 m from Landsat images: 2.3 million km² lost and 0.8 million
+  gained. Their dataset (Global Forest Watch) dates the clearings this map shows in 2021.
+
+## The code
+
+```python
+import cartograpy as cp
+
+# --- 1. Zone : un carré de 0,8° autour d'Ariquemes (Rondônia, Amazonie brésilienne) --
+zone = (-63.55, -10.25, -62.75, -9.45)                # (ouest, sud, est, nord)
+
+# --- 2. Occupation du sol ESA WorldCover 2021, statistiques et carte ---------------------
+lc = cp.LandCover("worldcover", lang="fr")
+stats = lc.statistics(zone, year=2021, unit="km2", resolution=30)
+print(stats)
+foret = stats.set_index("class").loc["Couvert arboré", "percent"]
+
+m = lc.plot(zone, year=2021, resolution=30, percent=True, width=10, title="", grid=True)
+f_titre = cp.google_font("Fira Sans", weight="semi-bold")
+f_texte = cp.google_font("Fira Sans", weight="light")
+m.add_frame(
+    "La déforestation « en arête de poisson » en Rondônia",
+    subtitle=f"Autour d'Ariquemes, les pâturages (herbages) ouverts le long des routes découpent la forêt "
+             f"en bandes parallèles. Le couvert arboré n'occupe plus que {foret:.0f} % de la zone.",
+    source="Source : ESA WorldCover 10 m 2021 v200 (Zanaga et al. 2022)",
+    credit="Carte : A. C. Kambou · cartograpy",
+    theme="white", title_font=f_titre, text_font=f_texte,
+    map_rect=(0.06, 0.10, 0.62, 0.72),
+)
+m.save("deforestation-rondonia.png", dpi=300)
+```
+
+## Data and sources
+
+- [ESA WorldCover 10 m 2021 v200](https://esa-worldcover.org/), Zanaga et al. 2022, [doi:10.5281/zenodo.7254221](https://doi.org/10.5281/zenodo.7254221), CC BY 4.0
+- To date the losses: [Global Forest Change (Hansen et al.)](https://glad.earthengine.app/view/global-forest-change)

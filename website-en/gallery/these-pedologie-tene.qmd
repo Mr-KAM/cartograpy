@@ -1,0 +1,32 @@
+---
+title: "Thesis: soil map of the experimental design"
+description: "WRB soil types and 0-30 cm pH on the 100 one-hectare squares of the design, soil pits and a table of medians."
+image: /assets/these-pedologie-tene-example.png
+categories: ["Thesis", "Forest", "Soils", "Technical"]
+---
+
+![](/assets/these-pedologie-tene-example.png)
+
+A second map from the thesis, made with `cartograpy`: the 25 plots of the Téné design,
+each divided into four one-hectare squares, coloured by measured soil type (WRB
+classification: 73 squares of Ferralsol, 27 of Arenosol), with the 0-30 cm pH written in
+each square and the 9 soil pits. The background is the shaded relief and contour lines
+of the DEM; a table gives the medians by soil type.
+
+The map combines polygons coloured by class, value labels, point symbols, an inset
+location map, a structured legend and a table in one figure: the kind of plate that
+`cartograpy` lets you rebuild in one command when the measurements change.
+
+## What this example is for
+
+- The soils come from per-square measurements of a neighbouring thesis on the same design
+  (Mathurin, thesis in progress); linking them to the inventory squares makes it possible
+  to test their effect on floristic composition.
+- Relief comes from FABDEM ([Hawker et al. 2022](https://doi.org/10.1088/1748-9326/ac4d4f)), closer
+  to the ground than SRTM under forest.
+
+## Data and sources
+
+- Soils per one-hectare square and soil pits: Mathurin, thesis in progress (unpublished)
+- [FABDEM V1-2](https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn), BNETD / OCHA rivers
+- Experimental design and plots: thesis project data (unpublished)
