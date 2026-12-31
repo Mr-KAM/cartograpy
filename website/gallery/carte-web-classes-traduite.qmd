@@ -1,0 +1,48 @@
+---
+title: "Carte web en classes, traduite en anglais"
+description: "Choroplèthe en seuils naturels (Jenks), légende de classes et traduction des textes avec translate()."
+image: /assets/carte-web-classes-traduite-example.webp
+image-alt: "Carte web en classes, traduite en anglais"
+categories: ["Carte web", "Traduction", "Court"]
+---
+
+<iframe src="../assets/regions-classes-en.html" title="Carte web en classes, traduite en anglais" style="width:100%;height:560px;border:1px solid #ddd;border-radius:6px" loading="lazy"></iframe>
+
+`add_layer(column=..., scheme="jenks", k=5)` calcule les classes comme `Map` et
+ajoute la légende. `translate("en")` traduit ensuite la légende, les infobulles et le nom
+des couches ; `extra` complète le dictionnaire intégré avec vos propres libellés.
+
+## À quoi sert cet exemple
+
+- Publier la même carte pour des lecteurs francophones et anglophones sans refaire le code.
+- Les seuils naturels regroupent les régions semblables et séparent les ruptures de la
+  distribution.
+
+## Le code
+
+```python
+import geopandas as gpd
+from cartograpy.data import Bound
+from cartograpy.mapper import WebMap
+
+b = Bound()
+regions = b.get_admin("CIV", adm=1)[["shapeName", "geometry"]].rename(columns={"shapeName": "Région"})
+pts = b.get_admin("CIV", adm=3).to_crs(32630).representative_point().to_crs(4326)
+compte = gpd.sjoin(gpd.GeoDataFrame(geometry=pts), regions, predicate="within").groupby("index_right").size()
+regions["Sous-préfectures"] = compte.reindex(regions.index).fillna(0).astype(int)
+regions["Surface (km²)"] = (regions.to_crs(32630).area / 1e6).round(0)
+
+wm = WebMap(tiles="esri-gray")
+wm.add_layer(regions, column="Sous-préfectures", scheme="jenks", k=5, cmap="PuRd",
+             tooltip_columns=["Région", "Sous-préfectures", "Surface (km²)"],
+             name="Sous-préfectures par région", legend_title="Sous-préfectures")
+wm.add_controls("fullscreen", "mouse")
+wm.translate("en", extra={"Région": "Region", "Sous-préfectures": "Sub-prefectures", "Surface (km²)": "Area (km²)",
+                          "Sous-préfectures par région": "Sub-prefectures by region"})
+wm.save("regions-classes-en.html")
+```
+
+## Données et sources
+
+- [geoBoundaries](https://www.geoboundaries.org/) : régions (ADM1) et sous-préfectures (ADM3)
+- Fond : World Light Gray Canvas d'Esri

@@ -114,6 +114,8 @@ website:
             text: "Cartes thématiques"
           - href: maps/web-maps.qmd
             text: "Cartes web"
+          - href: maps/web-apps.qmd
+            text: "Applications web"
       - text: "5. Ligne de commande"
         href: cli/index.qmd
       - text: "6. Sources"
@@ -168,6 +170,14 @@ website:
                 text: "Relief du Rwanda"
               - href: gallery/hexbin-farm-density.qmd
                 text: "Grille hexagonale"
+          - section: "Applications et cartes web"
+            contents:
+              - href: gallery/application-web-cote-divoire.qmd
+                text: "Application web"
+              - href: gallery/carte-web-occupation-sol.qmd
+                text: "Occupation du sol (web)"
+              - href: gallery/carte-web-classes-traduite.qmd
+                text: "Carte web traduite"
           - section: "Villes"
             contents:
               - href: gallery/forme-urbaine-abidjan.qmd

@@ -1,0 +1,180 @@
+---
+title: "Web apps"
+description: "A multi-page mapping app in a single HTML file with WebApp: map, explorer, dashboard, dialogs, themes and an editable CSS sheet."
+---
+
+`WebApp` (in `cartograpy.mapper`) builds a full mapping application in **a single HTML
+file** from a few lines of Python: several pages, a sidebar (a bottom bar on phones), a
+top bar, maps, a point explorer, a dashboard, a data table, dialogs, translation and
+themes. Blocks that share a dataset are linked: clicking a region in the chart
+highlights it on the map and in the table.
+
+![Dashboard of a WebApp application](../assets/webapp-tableau-de-bord.webp){fig-alt="Dashboard of a WebApp application in dark theme"}
+
+The interface uses [Tailwind CSS](https://tailwindcss.com/), [Leaflet](https://leafletjs.com/),
+[Chart.js](https://www.chartjs.org/) and [Lucide](https://lucide.dev/) icons, loaded from
+a CDN. The data is embedded in the page: the file opens in a browser and is hosted like
+a static page, with no server.
+
+[See the full example in the gallery](../gallery/application-web-cote-divoire.qmd){.btn .btn-outline-primary}
+
+## A first application
+
+```python
+from cartograpy.data import Bound
+from cartograpy.mapper import WebApp
+
+regions = Bound().get_admin("CIV", adm=1)
+regions["surface_km2"] = (regions.to_crs(32630).area / 1e6).round(0)
+
+app = WebApp("Côte d'Ivoire", subtitle="Administrative divisions", langs=["en", "fr"])
+
+carte = app.page("Map", icon="map")
+carte.map(regions, column="surface_km2", scheme="quantiles", k=5, label="shapeName")
+
+tdb = app.page("Dashboard", icon="layout-dashboard")
+tdb.kpis({"Regions": len(regions), "Area (km²)": int(regions.surface_km2.sum())})
+tdb.chart(regions, x="shapeName", y="surface_km2", width="two-thirds")
+tdb.ranking(regions, width="third")
+
+app.page("Data", icon="table").table(regions, download=["csv", "geojson"])
+app.allow_upload()                 # "Add data" button (GeoJSON, CSV lat/lon)
+app.save("application.html")       # or app.show() in a notebook
+```
+
+## The default interface
+
+With no settings, the application has:
+
+- a **sidebar** of icons with tooltips (a navigation bar at the bottom of the screen on
+  phones); `layout="topbar"` replaces it with a menu bar at the top;
+- a **top bar** with the page title, its subtitle and the action buttons;
+- a **language** button (when `langs` has several) and an **Appearance** button;
+- **animations**: blocks appearing in sequence, animated counters, hover effects, page
+  transitions (turned off when the system asks for reduced motion).
+
+![Mobile version: top bar and bottom navigation bar](../assets/webapp-mobile.webp){fig-alt="WebApp application on a phone" width="320"}
+
+## Blocks
+
+Each page takes blocks, laid out in a grid. `width=` sets their width: `"full"`
+(default), `"half"`, `"third"`, `"two-thirds"`.
+
+| Method | Block |
+|---|---|
+| `map(gdf, column=, variables=, scheme=, k=, cmap=, tooltip=, label=)` | thematic map with variable and class pickers and search |
+| `explorer(gdf, title=, subtitle=, badge=, metrics=, icon=)` | filterable list of cards linked to a marker map |
+| `kpis(dict or list)` | key figures with icons and animated counters |
+| `chart(data, x=, y=, kind=)` | `bar`, `line`, `pie`, `doughnut` or `scatter` chart |
+| `ranking(data, column=, n=)` | ranking with bars |
+| `table(data, search=, download=)` | sortable, filterable, paged, downloadable table |
+| `callout(text, title=, tone=)` | `info`, `success`, `warning`, `danger` or `tip` box |
+| `progress(items)`, `strip(items)` | progress bars; strip of figures |
+| `markdown(text)`, `html(code)`, `image(src)` | text, raw HTML, image |
+| `webmap(wm)` | an existing `WebMap` |
+
+Icons are [Lucide](https://lucide.dev/icons/) names (over 2,000); an unknown name raises
+an error that suggests close names.
+
+## Dialogs and actions
+
+```python
+app.modal("Method", "## Data\n- geoBoundaries\n- OpenStreetMap", icon="book-open")
+app.action("Method", icon="book-open", modal="Method")        # opens the dialog
+app.action("Data", icon="table", page="data")                 # goes to a page
+app.action("Download", icon="download", download=regions)     # downloads a dataset
+```
+
+Clicking a feature on the map also opens a dialog with its values.
+
+## Themes
+
+The **Appearance** button opens a menu where readers pick the mode (light, dark or the
+system's) and a colour palette. Their choice is kept from one visit to the next.
+
+![Appearance menu: mode and palettes](../assets/webapp-apparence.webp){fig-alt="Appearance menu of a WebApp application, Ocean palette in light mode"}
+
+```python
+WebApp.palettes()     # cartograpy, fuchsia, ocean, foret, savane, nuit, corail, graphite
+
+app = WebApp("Côte d'Ivoire", theme="light", palette="foret")             # at opening
+app = WebApp("Côte d'Ivoire", palettes=["ocean", "foret", "savane"])      # palettes offered
+app = WebApp("Côte d'Ivoire", palettes=False)                             # light/dark button only
+app = WebApp("Côte d'Ivoire", primary="#7b2d26", accent="#e0a458")         # your colours
+```
+
+- **`theme`**: `"dark"` (default), `"light"` or `"auto"` (system setting).
+- **`palette`**: palette at opening. A palette sets the accent colours and may tint the
+  interface greys (slate for Ocean and Night, stone for Forest and Savanna).
+- **`primary`**, **`accent`**: your colours make a "Custom" palette.
+- The basemap follows the mode (OpenStreetMap in light, Esri dark in dark), unless you
+  set `tiles=`.
+
+## Editable CSS sheet
+
+Three ways to provide the style, with `css=`:
+
+| `css=` | Result |
+|---|---|
+| `"cdn"` (default) | Tailwind loaded from its CDN; handy while developing |
+| `"inline"` | compiled sheet embedded: one file, no Tailwind download |
+| `"file"` | `save("app.html")` also writes `app.css`, which the page loads: edit it directly |
+
+```python
+app = WebApp("Côte d'Ivoire", css="file")
+app.save("app.html")        # writes app.html and app.css
+```
+
+The sheet starts with the parts to edit, with comments:
+
+```css
+/* 1. Variables ------------------------------------------------------------ */
+:root {
+  --cp-primary: #d946ef;   /* buttons, selection, links */
+  --cp-accent: #4ade80;     /* gradients, selection in charts */
+  --cp-font: ui-sans-serif, system-ui, …;
+}
+
+/* 2. Palettes ------------------------------------------------------------- */
+[data-cp-palette="ocean"] {
+  --cp-primary: #0284c7;
+  --cp-accent: #f59e0b;
+  --color-zinc-900: oklch(20.8% 0.042 265.755);   /* interface greys */
+  …
+}
+
+/* 3. Components ----------------------------------------------------------- */
+.cp-btn-primary { … }
+```
+
+To keep your changes from one build to the next, export the sheet, edit it and pass it
+back with `custom_css`: it is added after the built-in styles, whatever the `css` mode.
+
+```python
+app.export_css("my-theme.css")                         # once, then edit the file
+app = WebApp("Côte d'Ivoire", custom_css="my-theme.css", css="inline")
+app = WebApp("Côte d'Ivoire", custom_css=".cp-btn-primary { border-radius: 6px; }")
+```
+
+## Languages
+
+```python
+app = WebApp("Côte d'Ivoire", langs=["en", "fr", "ar"])
+app.translate({"fr": {"Administrative divisions": "Découpage administratif"}})
+```
+
+The interface (buttons, menus, legends) exists in French, English, Spanish, Portuguese
+and Arabic (right to left). Your titles are translated with cartograpy's dictionary when
+it knows them; `translate()` adds your own.
+
+## Large data
+
+The data is embedded in the page. Above `max_mb` (5 MB by default), geometries are
+simplified with a warning; coordinates are rounded to six decimals. For hundreds of
+thousands of features, prefer [`WebMap(engine="lonboard")`](web-maps.qmd).
+
+## Going further
+
+- [Web maps](web-maps.qmd): a single interactive map, with Folium or lonboard
+- [Gallery: web app](../gallery/application-web-cote-divoire.qmd)
+- [`cartograpy.mapper` reference](../reference/mapper.qmd)

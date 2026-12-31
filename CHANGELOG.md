@@ -9,6 +9,26 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 ## [Unreleased]
 
 ### Added
+- `WebApp` (`cartograpy.mapper`): a multi-page mapping application in a single HTML
+  file, built from a few lines of Python with Tailwind CSS, Leaflet, Chart.js and Lucide
+  icons: sidebar (bottom navigation on phones), top bar with actions, thematic map with
+  variable and class pickers, point explorer with cards and a detail panel, KPIs,
+  charts, rankings, sortable and downloadable tables, callouts, dialogs, file upload
+  (GeoJSON, CSV), linked selection across blocks, animations, and an interface in
+  French, English, Spanish, Portuguese and Arabic. Readers choose light, dark or system
+  mode and one of eight colour palettes; `css="cdn"`, `"inline"` or `"file"` (an
+  editable, commented `.css` sheet written next to the page), `export_css()` and
+  `custom_css=` to restyle it.
+- `WebMap`: classed choropleths (`scheme="quantiles" | "equal" | "jenks"`, `k`),
+  categories with automatic legends, proportional circles (`size=`), plain styles
+  (`color=`, `weight=`, `opacity=`), column aliases in tooltips; `add_landcover()`;
+  `add_raster()` reprojects to Web Mercator and honours colour tables and nodata;
+  `add_minimap()`, `add_mouse_position()`, `add_search()`, `add_locate()`,
+  `add_controls()`; `translate()`; `WebMap.basemaps()`, a catalogue of keyless
+  basemaps (OpenStreetMap, OpenTopoMap, Esri) with CARTO through `carto_key=`;
+  lonboard colours features by `column`.
+- Documentation: the web maps page rewritten with rendered outputs, a new web apps page,
+  and three interactive gallery examples (a web app, land cover, a translated map).
 - `Map.add_frame()`: an editorial frame (title, wrapped subtitle, source and credit
   footer, light, white or dark theme) that keeps the map's position fixed on save.
 - `Map.translate()` and `cartograpy.translations`: translate every text of a map into
@@ -28,6 +48,11 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   legend, a north arrow, a scale bar and coordinates on all four sides.
 
 ### Changed
+- `WebMap` without `location` now fits the first layer instead of opening on (0, 0);
+  `split()` keeps the layers added before and uses the same class thresholds on both
+  sides; a choropleth on a text column no longer fails; legends are Leaflet controls.
+- `WebMap` default basemap is OpenStreetMap; CARTO basemaps (which now show a watermark
+  without a key) warn when no key is given, and Stamen names fall back to OpenTopoMap.
 - `cartograpy map --column` draws a choropleth with its colour bar (it had no legend),
   and every quick map gets a north arrow and a scale bar; an unknown column is reported
   with the list of columns.

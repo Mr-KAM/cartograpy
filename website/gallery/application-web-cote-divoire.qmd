@@ -1,0 +1,113 @@
+---
+title: "Application web : territoire et santé en Côte d'Ivoire"
+description: "Une application de quatre pages (explorateur, carte, tableau de bord, données) écrite en Python avec WebApp."
+image: /assets/application-web-cote-divoire-example.webp
+image-alt: "Application web : territoire et santé en Côte d'Ivoire"
+categories: ["Application web", "Santé publique", "Technique"]
+---
+
+<iframe src="../assets/application-cote-divoire.html" title="Application web : territoire et santé en Côte d'Ivoire" style="width:100%;height:760px;border:1px solid #ddd;border-radius:6px" loading="lazy"></iframe>
+
+Une application cartographique complète dans un seul fichier HTML, construite avec
+`WebApp` : barre latérale (barre du bas sur téléphone), explorateur des hôpitaux et
+cliniques d'Abidjan avec fiches, carte thématique des régions, tableau de bord lié à la
+carte, tableau téléchargeable et bouton d'ajout de données. Essayez le bouton
+**Apparence** (en bas de la barre latérale) pour passer en clair, en sombre ou changer de
+palette, et le bouton **FR** pour l'anglais. Le choix du lecteur est mémorisé.
+
+## À quoi sert cet exemple
+
+- Publier un résultat pour des partenaires qui n'ont ni SIG ni Python : le fichier
+  s'ouvre dans un navigateur et s'héberge comme une page statique.
+- Les sélections sont liées : cliquer sur une région dans le graphique, le classement ou
+  le tableau la met en évidence sur la carte.
+- Le style est modifiable : `css="file"` écrit une feuille `.css` commentée à côté de la
+  page (voir [Applications web](../maps/web-apps.qmd)).
+
+## Le code
+
+```python
+import numpy as np
+import geopandas as gpd
+from cartograpy.data import Bound, OSM
+from cartograpy.mapper import WebApp
+
+# Régions : surfaces et nombre de départements et de sous-préfectures (geoBoundaries)
+b = Bound()
+regions = b.get_admin("CIV", adm=1)[["shapeName", "geometry"]].rename(columns={"shapeName": "region"})
+utm = regions.to_crs(32630)
+regions["surface_km2"] = (utm.area / 1e6).round(0)
+for col, level in (("departements", 2), ("sous_prefectures", 3)):
+    pts = b.get_admin("CIV", adm=level).to_crs(32630).representative_point().to_crs(4326)
+    joined = gpd.sjoin(gpd.GeoDataFrame(geometry=pts), regions, predicate="within")
+    regions[col] = joined.groupby("index_right").size().reindex(regions.index).fillna(0).astype(int)
+regions["sp_1000km2"] = (regions.sous_prefectures / regions.surface_km2 * 1000).round(2)
+regions["region"] = regions["region"].str.replace("District Autonome D'", "", regex=False).str.replace("District Autonome De ", "", regex=False)
+
+# Hôpitaux et cliniques d'Abidjan (OpenStreetMap)
+sante = OSM().get_data("Abidjan, Côte d'Ivoire", tags={"amenity": ["hospital", "clinic"]})
+sante = sante.to_crs(32630)
+sante["geometry"] = sante.geometry.representative_point()
+xy = np.c_[sante.geometry.x, sante.geometry.y]
+d = np.hypot(*(xy[:, None, :] - xy[None, :, :]).transpose(2, 0, 1))
+np.fill_diagonal(d, np.inf)
+sante["voisin_km"] = (d.min(1) / 1000).round(2)
+sante = sante.to_crs(4326)
+sante["type"] = sante["amenity"].map({"hospital": "Hôpital", "clinic": "Clinique"})
+sante["urgences"] = sante.get("emergency").map({"yes": "Oui", "no": "Non"}).fillna("Non renseigné")
+sante["nom"] = sante["name"].fillna("Sans nom")
+sante = sante.drop_duplicates("nom")[["nom", "type", "urgences", "voisin_km", "geometry"]].reset_index(drop=True)
+
+noms = {"region": "Région", "sous_prefectures": "Sous-préfectures", "departements": "Départements",
+        "surface_km2": "Surface (km²)", "sp_1000km2": "Sous-préfectures pour 1 000 km²", "nom": "Nom",
+        "type": "Type", "urgences": "Urgences", "voisin_km": "Établissement le plus proche (km)"}
+
+app = WebApp("Côte d'Ivoire", subtitle="Territoire et santé", langs=["fr", "en"], theme="dark",
+             palette="fuchsia", palettes=["fuchsia", "ocean", "foret", "savane", "cartograpy"],
+             footer="Données : geoBoundaries (Runfola et al. 2020), © contributeurs OpenStreetMap (ODbL).")
+app.modal("Méthode", "Surfaces calculées en UTM 30 N ; distance à vol d'oiseau entre établissements.", icon="book-open")
+
+ex = app.page("Explorer", icon="map-pinned", intro="Hôpitaux et cliniques du district d'Abidjan")
+ex.strip([{"label": "établissements", "value": len(sante), "icon": "hospital"},
+          {"label": "hôpitaux", "value": int((sante["type"] == "Hôpital").sum())}])
+ex.explorer(sante, title="nom", subtitle="type", badge="type", icon="hospital",
+            badge_colors={"Hôpital": "#d946ef", "Clinique": "#4ade80"},
+            badge_icons={"Hôpital": "hospital", "Clinique": "stethoscope"},
+            metrics=["urgences", "voisin_km"], units={"voisin_km": "km"}, sort=["nom", "voisin_km"],
+            popup=["type", "urgences"], aliases=noms, name="Établissements de santé")
+
+carte = app.page("Carte", icon="map", intro="Découpage administratif par région")
+carte.map(regions, column="sous_prefectures", variables=["sp_1000km2", "surface_km2", "departements"],
+          label="region", tooltip=["sous_prefectures", "surface_km2"], aliases=noms, name="Régions", cmap="PuRd")
+
+tdb = app.page("Tableau de bord", icon="layout-dashboard", intro="Chiffres du découpage administratif")
+tdb.kpis([{"label": "Régions et districts", "value": len(regions), "icon": "map"},
+          {"label": "Départements", "value": int(regions.departements.sum()), "icon": "building"},
+          {"label": "Sous-préfectures", "value": int(regions.sous_prefectures.sum()), "icon": "landmark"},
+          {"label": "Surface", "value": int(regions.surface_km2.sum()), "unit": "km²", "icon": "ruler"}])
+tdb.chart(regions, x="region", width="two-thirds")
+tdb.ranking(regions, width="third")
+
+app.page("Données", icon="table-2", intro="Tableau des régions").table(regions, aliases=noms)
+app.action("Méthode", icon="book-open", modal="Méthode")
+app.allow_upload()
+app.translate({"en": {"Territoire et santé": "Territory and health", "Hôpitaux et cliniques du district d'Abidjan":
+                      "Hospitals and clinics of the Abidjan district", "établissements": "facilities",
+                      "hôpitaux": "hospitals", "Hôpital": "Hospital", "Clinique": "Clinic", "Oui": "Yes", "Non": "No",
+                      "Non renseigné": "Not given", "Méthode": "Method", "Établissements de santé": "Health facilities",
+                      "Établissement le plus proche (km)": "Nearest facility (km)", "Urgences": "Emergency",
+                      "Nom": "Name", "Carte": "Map", "Découpage administratif par région": "Administrative divisions by region",
+                      "Tableau de bord": "Dashboard", "Chiffres du découpage administratif": "Figures of the divisions",
+                      "Données": "Data", "Tableau des régions": "Regions table", "Régions et districts": "Regions and districts",
+                      "Départements": "Departments", "Sous-préfectures": "Sub-prefectures", "Surface": "Area",
+                      "Région": "Region", "Surface (km²)": "Area (km²)", "Régions": "Regions",
+                      "Sous-préfectures pour 1 000 km²": "Sub-prefectures per 1,000 km²",
+                      "Surfaces calculées en UTM 30 N ; distance à vol d'oiseau entre établissements.":
+                      "Areas computed in UTM 30 N; straight-line distance between facilities."}})
+app.save("application-cote-divoire.html")
+```
+
+## Données et sources
+
+- [geoBoundaries](https://www.geoboundaries.org/) (Runfola et al. 2020) : régions, départements, sous-préfectures
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) : hôpitaux et cliniques

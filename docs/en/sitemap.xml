@@ -2,115 +2,123 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/about/changelog.html</loc>
-    <lastmod>2026-12-31T17:05:59.914Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/maps/thematic-maps.html</loc>
-    <lastmod>2026-12-31T17:16:56.705Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/maps/web-maps.html</loc>
-    <lastmod>2026-12-31T17:16:56.703Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/maps/static-maps.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/index.html</loc>
-    <lastmod>2026-12-31T16:58:19.589Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/index.html</loc>
-    <lastmod>2026-12-31T16:50:01.401Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/earth-engine.html</loc>
-    <lastmod>2026-12-31T17:22:53.495Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/climate.html</loc>
-    <lastmod>2026-12-31T17:16:56.700Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/elevation.html</loc>
-    <lastmod>2026-12-31T17:16:56.699Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/openstreetmap.html</loc>
-    <lastmod>2026-12-31T17:05:59.913Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/get-started/quickstart.html</loc>
-    <lastmod>2026-12-31T17:16:56.698Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/cli/index.html</loc>
-    <lastmod>2026-12-31T17:17:33.283Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/raster-tools.html</loc>
-    <lastmod>2026-12-31T17:05:59.914Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/processing-functions.html</loc>
+    <loc>https://mr-kam.github.io/cartograpy/en/sources/index.html</loc>
     <lastmod>2026-12-30T23:20:24.561Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/project.html</loc>
-    <lastmod>2026-12-31T17:05:59.914Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/hydrography.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/styling.html</loc>
-    <lastmod>2026-12-31T17:06:27.974Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/boundaries.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/planche-cote-divoire.html</loc>
-    <lastmod>2026-12-31T17:16:56.687Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/world-bank.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/co2-europe-emissions.html</loc>
-    <lastmod>2026-12-31T17:16:56.686Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/local-files.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/bivariate-civ.html</loc>
-    <lastmod>2026-12-31T17:16:56.685Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/geocoding.html</loc>
+    <lastmod>2026-12-31T16:50:01.401Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/bassins-afrique-ouest.html</loc>
-    <lastmod>2026-12-31T17:16:56.684Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/stac.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/get-started/installation.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/api-overview.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/data.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/mapper.html</loc>
+    <lastmod>2026-12-31T19:17:24.507Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/vector-tools.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/littoral-abidjan.html</loc>
+    <lastmod>2026-12-31T19:27:03.171Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/densite-senegal.html</loc>
+    <lastmod>2026-12-31T19:27:04.383Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/electricite-afrique.html</loc>
+    <lastmod>2026-12-31T19:27:01.888Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/hexbin-farm-density.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/forme-urbaine-abidjan.html</loc>
+    <lastmod>2026-12-31T19:27:01.617Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/fleuves-cote-divoire.html</loc>
-    <lastmod>2026-12-31T17:16:56.684Z</lastmod>
+    <lastmod>2026-12-31T19:26:59.886Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/localisation-zone-etude.html</loc>
-    <lastmod>2026-12-31T17:16:56.683Z</lastmod>
+    <lastmod>2026-12-31T19:27:02.468Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/occupation-sol-soubre.html</loc>
-    <lastmod>2026-12-31T17:16:56.682Z</lastmod>
+    <lastmod>2026-12-31T19:27:01.035Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/carte-web-sante-abidjan.html</loc>
-    <lastmod>2026-12-31T17:16:56.682Z</lastmod>
+    <lastmod>2026-12-31T19:27:04.134Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/etats-unis-mosaique.html</loc>
-    <lastmod>2026-12-31T17:16:56.681Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/pluie-cote-divoire.html</loc>
-    <lastmod>2026-12-31T17:16:56.680Z</lastmod>
+    <lastmod>2026-12-31T19:27:00.434Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/cote-divoire-densite.html</loc>
-    <lastmod>2026-12-31T17:16:56.679Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/carte-web-classes-traduite.html</loc>
+    <lastmod>2026-12-31T19:27:07.087Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/these-topographie-tene.html</loc>
-    <lastmod>2026-12-31T17:16:56.678Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/relief-rwanda.html</loc>
+    <lastmod>2026-12-31T19:27:05.051Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/mois-humides-burkina.html</loc>
+    <lastmod>2026-12-31T19:27:04.625Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/traduction-carte.html</loc>
-    <lastmod>2026-12-31T17:16:56.677Z</lastmod>
+    <lastmod>2026-12-31T19:27:05.902Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/civ-districts-reference.html</loc>
@@ -118,67 +126,71 @@
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/project/index.html</loc>
-    <lastmod>2026-12-31T17:15:27.718Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/concepts/crs.html</loc>
-    <lastmod>2026-12-31T17:16:56.675Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/processing/vector.html</loc>
-    <lastmod>2026-12-31T17:16:56.674Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/processing/raster.html</loc>
-    <lastmod>2026-12-31T17:16:56.673Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/processing/image-classification.html</loc>
-    <lastmod>2026-12-31T17:16:56.673Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/processing/land-cover.html</loc>
-    <lastmod>2026-12-31T17:16:56.674Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/concepts/architecture.html</loc>
-    <lastmod>2026-12-31T17:24:44.795Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/project/first-project.html</loc>
-    <lastmod>2026-12-31T17:15:36.750Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/acces-sante-abidjan.html</loc>
-    <lastmod>2026-12-31T17:16:56.676Z</lastmod>
+    <lastmod>2026-12-31T19:27:00.189Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/deforestation-rondonia.html</loc>
-    <lastmod>2026-12-31T17:16:56.677Z</lastmod>
+    <lastmod>2026-12-31T19:27:05.575Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/mois-humides-burkina.html</loc>
-    <lastmod>2026-12-31T17:16:56.678Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/carte-web-occupation-sol.html</loc>
+    <lastmod>2026-12-31T19:27:07.013Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/relief-rwanda.html</loc>
-    <lastmod>2026-12-31T17:16:56.679Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/these-topographie-tene.html</loc>
+    <lastmod>2026-12-31T19:27:06.318Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/cote-divoire-densite.html</loc>
+    <lastmod>2026-12-31T19:27:02.717Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/relief-man-tonkpi.html</loc>
-    <lastmod>2026-12-31T17:16:56.680Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/emploi-agricole-femmes-afrique.html</loc>
-    <lastmod>2026-12-31T17:16:56.681Z</lastmod>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/these-pedologie-tene.html</loc>
-    <lastmod>2026-12-31T17:16:56.681Z</lastmod>
+    <lastmod>2026-12-31T19:27:06.652Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/esperance-vie-monde.html</loc>
-    <lastmod>2026-12-31T17:16:56.682Z</lastmod>
+    <lastmod>2026-12-31T19:27:03.673Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/index.html</loc>
@@ -186,79 +198,83 @@
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/gallery/pentes-man.html</loc>
-    <lastmod>2026-12-31T17:16:56.683Z</lastmod>
+    <lastmod>2026-12-31T19:27:02.250Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/forme-urbaine-abidjan.html</loc>
-    <lastmod>2026-12-31T17:16:56.684Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/application-web-cote-divoire.html</loc>
+    <lastmod>2026-12-31T19:27:06.771Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/hexbin-farm-density.html</loc>
-    <lastmod>2026-12-31T17:16:56.685Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/bassins-afrique-ouest.html</loc>
+    <lastmod>2026-12-31T19:27:03.462Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/electricite-afrique.html</loc>
-    <lastmod>2026-12-31T17:16:56.686Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/bivariate-civ.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/densite-senegal.html</loc>
-    <lastmod>2026-12-31T17:16:56.687Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/co2-europe-emissions.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/gallery/littoral-abidjan.html</loc>
-    <lastmod>2026-12-31T17:16:56.687Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/gallery/planche-cote-divoire.html</loc>
+    <lastmod>2026-12-31T19:27:04.006Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/vector-tools.html</loc>
-    <lastmod>2026-12-31T17:05:59.914Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/styling.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/mapper.html</loc>
-    <lastmod>2026-12-31T16:58:19.589Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/project.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/data.html</loc>
-    <lastmod>2026-12-31T17:05:33.794Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/reference/api-overview.html</loc>
-    <lastmod>2026-12-31T17:05:59.914Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/get-started/installation.html</loc>
-    <lastmod>2026-12-31T17:15:26.661Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/stac.html</loc>
-    <lastmod>2026-12-31T17:16:56.698Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/geocoding.html</loc>
-    <lastmod>2026-12-31T16:50:01.401Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/local-files.html</loc>
-    <lastmod>2026-12-31T17:15:36.752Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/world-bank.html</loc>
-    <lastmod>2026-12-31T17:05:33.792Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/boundaries.html</loc>
-    <lastmod>2026-12-31T17:16:56.701Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/data/hydrography.html</loc>
-    <lastmod>2026-12-31T17:16:56.702Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/sources/index.html</loc>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/processing-functions.html</loc>
     <lastmod>2026-12-30T23:20:24.561Z</lastmod>
   </url>
   <url>
-    <loc>https://mr-kam.github.io/cartograpy/en/maps/static-maps.html</loc>
-    <lastmod>2026-12-31T17:16:56.705Z</lastmod>
+    <loc>https://mr-kam.github.io/cartograpy/en/reference/raster-tools.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/cli/index.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/get-started/quickstart.html</loc>
+    <lastmod>2026-12-31T17:28:33.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/openstreetmap.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/elevation.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/climate.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/earth-engine.html</loc>
+    <lastmod>2026-12-31T17:28:33.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/data/index.html</loc>
+    <lastmod>2026-12-31T16:50:01.401Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/index.html</loc>
+    <lastmod>2026-12-31T16:58:19.589Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/maps/web-maps.html</loc>
+    <lastmod>2026-12-31T19:23:12.477Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mr-kam.github.io/cartograpy/en/maps/web-apps.html</loc>
+    <lastmod>2026-12-31T19:23:12.478Z</lastmod>
   </url>
   <url>
     <loc>https://mr-kam.github.io/cartograpy/en/about/citing.html</loc>

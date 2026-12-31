@@ -1,0 +1,39 @@
+---
+title: "Carte web : occupation du sol autour de Yamoussoukro"
+description: "Esri Land Cover 2023 sur l'imagerie Esri, avec sa légende officielle, en six lignes."
+image: /assets/carte-web-occupation-sol-example.webp
+image-alt: "Carte web : occupation du sol autour de Yamoussoukro"
+categories: ["Occupation du sol", "Carte web", "Court"]
+---
+
+<iframe src="../assets/occupation-sol-yamoussoukro.html" title="Carte web : occupation du sol autour de Yamoussoukro" style="width:100%;height:560px;border:1px solid #ddd;border-radius:6px" loading="lazy"></iframe>
+
+`add_landcover` télécharge la carte d'occupation du sol de la zone, la reprojette pour
+la carte web et la dessine avec les couleurs et la légende officielles de la source. Le
+fond d'imagerie Esri ne demande aucune clé. Mini-carte, recherche de lieu, mesure et
+coordonnées du curseur s'ajoutent avec `add_controls`.
+
+## À quoi sert cet exemple
+
+- Comparer d'un coup d'œil la classification et l'image satellite : en zoomant, on voit
+  où le bâti et les cultures sont bien délimités.
+- Les mêmes sources que [`LandCover`](../processing/land-cover.qmd) : ESA WorldCover, Esri, Dynamic World…
+
+## Le code
+
+```python
+import cartograpy as cp
+from cartograpy.mapper import WebMap
+
+yakro = [-5.45, 6.60, -5.10, 6.95]
+
+wm = WebMap(tiles="esri-imagery")                      # imagerie Esri, sans clé
+wm.add_landcover(cp.LandCover("esri", lang="fr"), yakro, 2023, opacity=0.8)
+wm.add_controls("fullscreen", "search", "measure", "minimap", "mouse", "layers")
+wm.save("occupation-sol-yamoussoukro.html")
+```
+
+## Données et sources
+
+- [Esri / Impact Observatory 10 m Annual Land Cover](https://livingatlas.arcgis.com/landcoverexplorer) (CC BY 4.0)
+- Fond : World Imagery d'Esri

@@ -1,184 +1,211 @@
 ---
 title: "Interactive web maps"
-description: "Create interactive web maps in Python with WebMap: Folium, lonboard and kepler.gl, layers, markers, heatmaps, comparison and HTML export."
+description: "Interactive web maps in Python with WebMap: classed choropleths, categories, proportional circles, land cover, rasters, controls and translation."
 ---
 
-`WebMap` (in `cartograpy.mapper`) covers interactive uses from a
-`GeoDataFrame`. Three engines are available: Folium/Leaflet by default (full
-feature set), or two GPU engines (deck.gl) for large volumes: lonboard and
+`WebMap` (in `cartograpy.mapper`) turns a `GeoDataFrame` into an interactive web map,
+saved as a self-contained HTML file. Three engines: Folium/Leaflet by default (every
+feature on this page), or two GPU engines (deck.gl) for large volumes: lonboard and
 kepler.gl.
+
+For a full application (several pages, dashboard, dialogs, themes), see
+[Web apps](web-apps.qmd).
+
+::: {.callout-warning}
+`WebMap` needs `folium`, `lonboard` and `keplergl`, which are not core dependencies of
+cartograpy: `pip install cartograpy[webmap]` installs all three (with `rio-tiler` and
+`pyarrow`). On Python 3.13+, `keplergl` is not installed (no wheel published). A missing
+engine raises an explicit `ImportError`.
+:::
 
 ## Create a map
 
 ```python
 from cartograpy.mapper import WebMap
 
-wm = WebMap(location=(5.35, -4.0), zoom_start=7, tiles="OpenStreetMap")
+wm = WebMap()                       # centred on the first layer added
+wm = WebMap(location=(5.35, -4.0), zoom_start=7, tiles="esri-gray")
+```
+
+Without `location`, the map fits the first layer added. The scale bar is shown by
+default.
+
+## Basemaps
+
+```python
+WebMap.basemaps()        # table of the available basemaps
+```
+
+| Name | Basemap | Key |
+|---|---|---|
+| `osm` | OpenStreetMap | no |
+| `opentopomap` | OpenTopoMap relief | no |
+| `esri-imagery` | Esri satellite imagery | no |
+| `esri-topo`, `esri-street` | Esri topographic and street maps | no |
+| `esri-gray`, `esri-dark` | Esri light and dark neutral basemaps | no |
+| `carto-positron`, `carto-dark`, `carto-voyager` | CARTO basemaps | **yes**, free |
+
+CARTO basemaps now need a key: pass `carto_key="..."` or set the `CARTO_API_KEY`
+environment variable. Without a key, a warning explains that the tiles will carry a
+watermark. Old names (`"CartoDB positron"`, `"Stamen Terrain"`…) are still accepted:
+Stamen falls back to OpenTopoMap with a warning. The lonboard engine uses OpenFreeMap
+vector styles, with no key.
+
+## Classed choropleth
+
+```python
+wm = WebMap(tiles="esri-gray")
+wm.add_layer(regions, column="Sous-préfectures", scheme="jenks", k=5, cmap="PuRd",
+             tooltip_columns=["Région", "Sous-préfectures", "Surface (km²)"],
+             name="Sub-prefectures by region")
+wm.save("regions.html")
 ```
 
 ::: {.cp-output}
 [<i class="bi bi-terminal"></i> Output]{.cp-output-label}
 
-![Interactive web map](../assets/carte-web-sante-abidjan-example.webp){.cp-output-img fig-alt="Interactive web map"}
+![Choropleth in Jenks classes](../assets/carte-web-classes-traduite-example.webp){.cp-output-img fig-alt="Choropleth in Jenks classes"}
 
-[Open the interactive map](../gallery/carte-web-sante-abidjan.qmd)
-<!-- out-webmap -->
+[Open the interactive map](../gallery/carte-web-classes-traduite.qmd)
+<!-- out-webmap-classes -->
 :::
 
+- **`scheme`**: `"quantiles"`, `"equal"` (equal intervals) or `"jenks"` (natural
+  breaks), or a list of thresholds; without `scheme`, a continuous ramp with a colour bar.
+- **`k`** (`int`, default `5`): number of classes.
+- **`cmap`**: matplotlib or ColorBrewer palette (`"YlOrRd"`, `"viridis"`…), or a list of colours.
+- **`aliases`**: names shown instead of column names in tooltips.
 
-- **`tiles`** (`str`, default `OpenStreetMap`): basemap: `"OpenStreetMap"`,
-  `"CartoDB positron"`, `"Stamen Terrain"`, etc. (any basemap supported by
-  Folium).
+The class legend is added automatically (`legend=False` to remove it, `legend_title=`,
+`legend_position=`). Features without a value are grey and listed in the legend.
 
-::: {.callout-warning}
-`WebMap` requires `folium`, `lonboard` and `keplergl`, which are not core
-dependencies of cartograpy: `pip install cartograpy[webmap]` installs all
-three (with `rio-tiler`, required by `add_cog` and `add_raster`, and
-`pyarrow`, required by `lonboard`). On Python 3.13+, `keplergl` is not
-installed (no wheel published): the `kepler.gl` engine is unavailable there.
-An engine that is not installed raises an explicit `ImportError` when
-`WebMap(engine=...)` is created.
+## Categories, plain colour and proportional circles
+
+```python
+wm.add_layer(soils, column="soil_type", cmap="Set2")          # categories, automatic legend
+wm.add_layer(soils, column="soil_type", cmap={"Ferralsol": "#c0392b", "Gleysol": "#2471a3"})
+wm.add_layer(roads, color="#444", weight=2, opacity=0.8)      # plain style, no style_function
+wm.add_layer(towns, size="population", size_range=(4, 30), color="#d946ef")  # proportional circles
+```
+
+A text column is treated as categories (force it with `categorical=True`). Points are
+drawn as circles; `size=` makes their radius proportional to a column, with a size
+legend.
+
+## Land cover and rasters
+
+```python
+import cartograpy as cp
+
+wm = WebMap(tiles="esri-imagery")
+wm.add_landcover(cp.LandCover("esri", lang="fr"), [-5.45, 6.60, -5.10, 6.95], 2023)
+wm.add_controls("fullscreen", "search", "measure", "minimap", "mouse", "layers")
+```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Land cover around Yamoussoukro on Esri imagery](../assets/carte-web-occupation-sol-example.webp){.cp-output-img fig-alt="Land cover around Yamoussoukro on Esri imagery"}
+
+[Open the interactive map](../gallery/carte-web-occupation-sol.qmd)
+<!-- out-webmap-landcover -->
 :::
+
+`add_landcover` accepts every [`LandCover`](../processing/land-cover.qmd) source (ESA
+WorldCover, Esri, Dynamic World…): only the classes present in the area appear in the
+legend, with their official colours.
+
+```python
+wm.add_raster("data/elevation.tif", cmap="terrain", vmin=0, vmax=1500, colorbar=True)
+wm.add_raster("classes.tif", colormap={1: "#2e7d32", 2: "#f9a825"}, legend={"Forest": "#2e7d32", "Crops": "#f9a825"})
+wm.add_cog("https://.../scene.tif", bands=[3, 2, 1])   # remote COG, read without a full download
+```
+
+`add_raster` reprojects the file to Web Mercator before overlaying it, makes nodata
+pixels transparent and keeps the colour table of a classified raster. `add_cog` reads a
+decimated overview of a remote COG through `rio-tiler`.
+
+## Controls
+
+```python
+wm.add_controls()                                 # all of them
+wm.add_controls("fullscreen", "minimap", "mouse") # a selection
+```
+
+| Name | Method | Purpose |
+|---|---|---|
+| `fullscreen` | `add_fullscreen()` | full screen |
+| `search` | `add_search()` | place search (Nominatim) |
+| `locate` | `add_locate()` | user's position |
+| `measure` | `add_measure_control()` | distances and areas |
+| `minimap` | `add_minimap()` | overview map |
+| `mouse` | `add_mouse_position()` | cursor coordinates |
+| `layers` | `add_layer_control()` | show or hide layers |
+
+Also: `add_draw_control()`, `add_legend()`, `add_colorbar()`, `fit_bounds()`.
+
+## Translate the map
+
+```python
+wm.translate("en", extra={"Région": "Region", "Sous-préfectures": "Sub-prefectures"})
+wm.save("regions-en.html")
+```
+
+`translate` translates legend titles and labels, layer names and tooltip labels when the
+map is saved, with the same dictionary as [`Map.translate`](static-maps.qmd) (French,
+English, Spanish, Portuguese, Arabic); `extra` adds your own terms.
+
+## Markers, clusters and heat
+
+```python
+wm.add_marker((5.35, -4.0), popup="Abidjan", tooltip="Click for more")
+wm.add_cluster(schools, popup_columns=["name"])      # clustered markers
+wm.add_heatmap(incidents, weight_column="severity")  # heat map
+```
+
+## Side-by-side comparison and animation
+
+```python
+wm.split(left=landcover_2015, right=landcover_2025, left_name="2015", right_name="2025",
+         column="class")
+wm.time_slider(detections, time_column="date")
+```
+
+`split` keeps the layers added before on both sides and uses the same class thresholds
+left and right.
 
 ## Millions of features: lonboard and kepler.gl
 
-Folium/Leaflet slows down noticeably beyond a few tens of thousands of features
-(DOM/SVG rendering in the browser). For large vector volumes,
-`engine="lonboard"` hands rendering over to the GPU through deck.gl and
-GeoArrow:
-
 ```python
-wm = WebMap(engine="lonboard")
-wm.add_layer(big_gdf)           # millions of points or polygons, GPU rendering
-wm.add_basemap("positron")      # lonboard.basemap.CartoStyle style
+wm = WebMap(engine="lonboard", tiles="positron")    # OpenFreeMap vector style
+wm.add_layer(big_gdf, column="density", cmap="viridis")   # GPU rendering, colours by column
 wm.save("gpu_map.html")
 ```
 
-`engine="kepler.gl"` (also deck.gl) adds a built-in "studio" interface
-(filters, styles, automatic detection of time columns):
-
-```python
-wm = WebMap(engine="kepler.gl")
-wm.add_layer(big_gdf, name="Points")
-wm.save("kepler_map.html")
-```
-
-::: {.callout-note}
-The two GPU engines only cover `add_layer`, `add_geojson` and `fit_bounds`
-(plus `add_basemap` for lonboard): the Leaflet controls (measure, draw, static
-legend, fullscreen…), `add_heatmap`, `add_cluster`, `split()` and
-`time_slider()` remain specific to `engine="folium"` and raise an explicit
-`NotImplementedError` on the other two engines.
-:::
-
-## Add a vector layer
-
-```python
-wm.add_layer(regions_gdf, column="density", cmap="YlOrRd",
-             tooltip_columns=["name", "density"], name="Density")
-```
-
-Without `column`, the layer is shown with a plain style instead of a
-choropleth:
-
-```python
-wm.add_layer(roads_gdf, name="Roads")
-```
-
-::: {.callout-note}
-`add_layer` reprojects to `EPSG:4326` automatically if the layer is in another
-CRS: Folium and Leaflet only accept WGS 84.
-:::
-
-## Markers, clusters and heatmaps (folium)
-
-```python
-wm.add_marker((5.35, -4.0), popup="Abidjan", tooltip="Click for more information")
-wm.add_cluster(schools_gdf, popup_columns=["name"])     # clustered markers
-wm.add_heatmap(incidents_gdf, weight_column="severity") # heatmap
-```
-
-## Basemaps, WMS and rasters (add_cog)
-
-```python
-wm.add_basemap("CartoDB positron", name="Carto")
-wm.add_xyz("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", attr="OpenTopoMap")
-wm.add_wms("https://ahocevar.com/geoserver/wms", layers="topp:states")
-
-# Local raster or remote COG, read with rio-tiler (never fully downloaded)
-wm.add_cog("https://.../landcover.tif", cmap="terrain")
-wm.add_raster("data/elevation.tif", cmap="viridis", vmin=0, vmax=1500)
-```
-
-::: {.callout-tip}
-`add_cog` and `add_raster` read a decimated overview (`max_size`, default
-`1024` px) directly from the file with `rio-tiler`: even on a remote Sentinel
-scene of several hundred MB, only this overview is transferred. `cmap` accepts
-the names of `rio_tiler.colormap.cmap.list()` (matplotlib and ColorBrewer
-palettes).
-:::
-
-## Legend, colour bar and controls (folium)
-
-```python
-wm.add_legend({"Low": "green", "High": "red"}, title="Density")
-wm.add_colorbar(0, 100, cmap="YlOrRd", caption="Density (inh./km²)")
-wm.add_layer_control()       # button to toggle layers
-wm.add_measure_control()     # distance and area measuring tool
-wm.add_draw_control()        # drawing and editing
-wm.add_fullscreen()          # fullscreen button
-wm.fit_bounds(regions_gdf)   # zooms to the extent of a layer
-```
-
-## Side-by-side comparison and time animation (folium)
-
-```python
-wm.split(left=land_cover_2015, right=land_cover_2025,
-         left_name="2015", right_name="2025")
-```
-
-```python
-wm.time_slider(detections_gdf, time_column="date")
-```
-
-`time_slider` expects one row per (feature, date): see the
-[`cartograpy.mapper` reference](/reference/mapper.qmd) for the parameters.
-
-## Every method can be chained
-
-```python
-wm = (
-    WebMap(location=(5.35, -4.0), zoom_start=7)
-    .add_layer(regions_gdf, column="density", name="Density")
-    .add_marker((5.35, -4.0), popup="Abidjan")
-    .add_layer_control()
-)
-```
+lonboard colours features by `column` and `cmap`. kepler.gl brings its own interface
+(filters, styles) and ignores `column` with a warning. Leaflet controls, `add_heatmap`,
+`add_cluster`, `split()` and `time_slider()` are Folium only and raise an explicit
+`NotImplementedError` elsewhere.
 
 ## Show and export
 
 ```python
-wm.show()              # displayed automatically in a Jupyter or Marimo notebook
-wm.save("map.html")    # standalone HTML export
+wm.show()              # in a Jupyter or Marimo notebook
+wm.save("map.html")    # self-contained HTML file
+html = wm.to_html()    # the HTML as text
 ```
 
-## Compared with `Map`
+## `Map` or `WebMap`?
 
 | | `Map` | `WebMap` (folium) | `WebMap` (lonboard/kepler.gl) |
 |---|---|---|---|
-| Rendering | static (PNG, PDF, print) | interactive (HTML, browser zoom and pan) | interactive, GPU rendering |
-| Legend, scale bar, north arrow | yes, fully handled | static legend and colour bar; no scale bar or north arrow | no (kepler.gl has its own UI) |
-| Data volumes | suited to large datasets | keep moderate: large GeoJSON slows the browser | suited to large volumes (millions of features) |
-| Distribution | image or PDF to insert in a document | standalone HTML file, shareable as is | standalone HTML file (larger) |
-
-::: {.callout-tip}
-For large volumes with `engine="folium"` (several tens of thousands of
-features), simplify the geometry before `add_layer`
-(`VectorTools(gdf).simplify_geometry(tolerance=...)`), or switch to
-`engine="lonboard"` or `"kepler.gl"` rather than forcing Leaflet.
-:::
+| Rendering | static (PNG, PDF) | interactive (HTML) | interactive, GPU |
+| Legend, scale | complete, north arrow | class legend, scale bar | lonboard: no; kepler.gl: its own UI |
+| Volumes | large datasets | a few tens of thousands of features | millions of features |
+| Sharing | image for a document | self-contained HTML file | self-contained HTML file, heavier |
 
 ## Going further
 
-- [Static maps](/maps/static-maps.qmd): the equivalent for image and PDF export
-- [`cartograpy.mapper` reference](/reference/mapper.qmd): full signatures
+- [Web apps](web-apps.qmd): pages, dashboard, themes and editable CSS
+- [Static maps](static-maps.qmd): the equivalent for image or PDF export
+- [`cartograpy.mapper` reference](../reference/mapper.qmd): full signatures
