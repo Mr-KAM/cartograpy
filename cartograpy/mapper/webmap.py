@@ -571,7 +571,7 @@ class WebMap:
                 t, w, h = calculate_default_transform(src.crs, dst_crs, src.width, src.height, *src.bounds)
                 scale = max(w, h) / max_size if max(w, h) > max_size else 1.0
                 ow, oh = max(1, round(w / scale)), max(1, round(h / scale))
-                dst_t = t @ rasterio.Affine.scale(w / ow, h / oh)
+                dst_t = t * rasterio.Affine.scale(w / ow, h / oh)
                 categorical = colormap is not None or (src.dtypes[0].startswith(("uint", "int")) and len(idx) == 1
                                                        and not cmap and _has_colortable(src))
                 rs = resampling or (Resampling.nearest if categorical else Resampling.bilinear)
