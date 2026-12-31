@@ -1,7 +1,7 @@
 ---
 title: "cartograpy"
 subtitle: "Geographic data, land cover and publication-ready maps, in Python"
-description: "cartograpy is a Python package to download geographic data (boundaries, OpenStreetMap, elevation, climate, satellite imagery), process it, analyse land cover and produce publication-ready maps in a few lines."
+description: "Python package to download geographic data, process it, analyse land cover and make publication-ready maps in a few lines."
 page-layout: full
 toc: false
 ---
@@ -27,7 +27,7 @@ m.add_scale_bar()
 m.save("civ.png", dpi=300, metadata=True)          # map + provenance file
 ```
 
-![The districts of Côte d'Ivoire, a map made with cartograpy](assets/civ-districts-example.png){width=60% fig-align="center"}
+![The districts of Côte d'Ivoire, a map made with cartograpy](assets/civ-districts-example.png){width=60% fig-align="center" fig-alt="The districts of Côte d'Ivoire, a map made with cartograpy"}
 
 ## The cartograpy workflow
 

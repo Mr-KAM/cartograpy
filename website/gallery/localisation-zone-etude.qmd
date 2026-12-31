@@ -2,10 +2,11 @@
 title: "Carte de localisation d'une zone d'étude"
 description: "Carte en chaîne Afrique, Côte d'Ivoire, région du Gôh, avec flèches, échelle et légende, pour un mémoire ou un article."
 image: /assets/localisation-zone-etude-example.png
+image-alt: "Carte de localisation d'une zone d'étude"
 categories: ["Recherche", "Référence", "Court"]
 ---
 
-![](/assets/localisation-zone-etude-example.png)
+![Carte de localisation d'une zone d'étude](/assets/localisation-zone-etude-example.png){fig-alt="Carte de localisation d'une zone d'étude"}
 
 Presque chaque mémoire, thèse ou article de terrain commence par une carte de
 localisation. `ChainSituationMap` la construit à partir de quelques couches : des cadres

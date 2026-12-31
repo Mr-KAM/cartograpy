@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1211">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Abidjan face à la mer">
 <meta name="twitter:title" content="Abidjan face à la mer – cartograpy">
 <meta name="twitter:description" content="Tranches d’altitude SRTM du littoral abidjanais et part des terres du district sous 10 m, lagunes retirées.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/littoral-abidjan-example.png">
 <meta name="twitter:image-height" content="1211">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Abidjan face à la mer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/littoral-abidjan.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/littoral-abidjan.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/littoral-abidjan-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/littoral-abidjan-example.png" class="img-fluid figure-img" alt="Abidjan face à la mer"></p>
+<figcaption>Abidjan face à la mer</figcaption>
+</figure>
+</div>
 <p>Un exemple de cartographie des risques côtiers : le MNT SRTM découpé en tranches d’altitude, la mer et les lagunes (OpenStreetMap) retirées du calcul, puis la part des terres du district situées sous 10 m. Le script combine trois sources (<code>DEM</code>, <code>OSM</code>, <code>Bound</code>) et un masque par coordonnées de pixels (<code>shapely.contains_xy</code>).</p>
 <p>Le chiffre obtenu est une estimation basse : SRTM mesure le haut du bâti et de la végétation, pas le sol, ce qui gonfle l’altitude dans une ville comme Abidjan.</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
@@ -1117,7 +1124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="https://registry.opendata.aws/terrain-tiles/">SRTM ~30 m</a> (tuiles AWS Terrain, sans clé)</li>
 <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) : plans d’eau <code>natural=water</code></li>
 <li><a href="https://www.geoboundaries.org/">geoBoundaries</a> : district et trait de côte</li>
-<li>Données de référence : <a href="https://sedac.ciesin.columbia.edu/data/collection/lecz">zones côtières de basse altitude du SEDAC</a> (NASA, Université Columbia)</li>
+<li>Données de référence : <a href="https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-lecz-urplaev3-3.00">zones côtières de basse altitude LECZ v3 du SEDAC</a> (NASA, Université Columbia)</li>
 </ul>
 
 

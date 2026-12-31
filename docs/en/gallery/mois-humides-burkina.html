@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1244">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="How many rainy months in Burkina Faso?">
 <meta name="twitter:title" content="How many rainy months in Burkina Faso? – cartograpy">
 <meta name="twitter:description" content="Number of months with at least 100 mm of rain, computed cell by cell from the NASA POWER climatology.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/mois-humides-burkina-example.png">
 <meta name="twitter:image-height" content="1244">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="How many rainy months in Burkina Faso?">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/mois-humides-burkina.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/mois-humides-burkina.html">
@@ -1026,7 +1028,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/mois-humides-burkina-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/mois-humides-burkina-example.png" class="img-fluid figure-img" alt="How many rainy months in Burkina Faso?"></p>
+<figcaption>How many rainy months in Burkina Faso?</figcaption>
+</figure>
+</div>
 <p>A simple agroclimatic indicator: for each NASA POWER cell, the mean monthly rainfall (2001-2020) is converted to millimetres, then the months receiving at least 100 mm are counted. The result (from 2 months in the north to 6 in the south-west) gives an idea of the length of the rainy season, and so of the possible cropping calendar. The computation fits in one pandas line (<code>groupby</code>).</p>
 <section id="what-research-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-research-shows">What research shows</h2>

@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="2551">
 <meta property="og:image:width" content="2013">
+<meta property="og:image:alt" content="Hypsometric relief: Man region">
 <meta name="twitter:title" content="Hypsometric relief: Man region – cartograpy">
 <meta name="twitter:description" content="SRTM elevation tinted by altitude + exaggerated hillshade (z_factor) on a navy background, clipped to the Tonkpi department (Tonkoui, Dents de Man).">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/relief-man-example.png">
 <meta name="twitter:image-height" content="2551">
 <meta name="twitter:image-width" content="2013">
+<meta name="twitter:image:alt" content="Hypsometric relief: Man region">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/relief-man-tonkpi.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/relief-man-tonkpi.html">
@@ -1016,7 +1018,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/relief-man-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/relief-man-example.png" class="img-fluid figure-img" alt="Hypsometric relief: Man region"></p>
+<figcaption>Hypsometric relief: Man region</figcaption>
+</figure>
+</div>
 <p>The relief of the <strong>Tonkpi</strong> department (Tonkoui massif, Dents de Man), the highest point of Côte d’Ivoire, from a ~30 m SRTM elevation model downloaded and processed entirely with <code>cartograpy</code>: no direct call to <code>rasterio</code> or <code>numpy.nan</code> for clipping.</p>
 <p>The relief is enhanced by a <strong>vertical exaggeration of the hillshade</strong> (<code>z_factor=3</code>) combined with a low sun (<code>altitude=30°</code>): slopes stand out much more than with a “realistic” shading. The hypsometric palette (turquoise → green → gold → orange) is tightened on the 25th percentile of elevations to concentrate the warm colours on the heights rather than on valley floors.</p>
 <p>Techniques used:</p>

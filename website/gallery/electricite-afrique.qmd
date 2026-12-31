@@ -2,10 +2,11 @@
 title: "Qui a l'électricité en Afrique ?"
 description: "Part de la population ayant accès à l'électricité en 2023 (Banque mondiale), par classes de 20 points."
 image: /assets/electricite-afrique-example.png
+image-alt: "Qui a l'électricité en Afrique ?"
 categories: ["Énergie", "Développement", "Beau"]
 ---
 
-![](/assets/electricite-afrique-example.png)
+![Qui a l'électricité en Afrique ?](/assets/electricite-afrique-example.png){fig-alt="Qui a l'électricité en Afrique ?"}
 
 Un indicateur de la Banque mondiale, une jointure sur le code ISO3 et une carte par
 classes : c'est le schéma de base de toutes les cartes socio-économiques par pays. Ici,

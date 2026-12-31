@@ -3,7 +3,7 @@ aliases:
   - /site/docs/index.html
 title: "cartograpy"
 subtitle: "Données géographiques, occupation du sol et cartes de qualité publication, en Python"
-description: "cartograpy est un package Python pour télécharger des données géographiques (limites, OpenStreetMap, relief, climat, images satellite), les traiter, analyser l'occupation du sol et produire des cartes de qualité publication en quelques lignes."
+description: "Package Python pour télécharger des données géographiques, les traiter, analyser l'occupation du sol et faire des cartes de qualité publication."
 page-layout: full
 toc: false
 ---
@@ -29,7 +29,7 @@ m.add_scale_bar()
 m.save("civ.png", dpi=300, metadata=True)          # carte + fichier de provenance
 ```
 
-![Les districts de Côte d'Ivoire, carte produite avec cartograpy](assets/civ-districts-example.png){width=60% fig-align="center"}
+![Les districts de Côte d'Ivoire, carte produite avec cartograpy](assets/civ-districts-example.png){width=60% fig-align="center" fig-alt="Les districts de Côte d'Ivoire, carte produite avec cartograpy"}
 
 ## Le parcours de cartograpy
 

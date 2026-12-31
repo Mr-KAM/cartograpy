@@ -2,6 +2,7 @@
 title: "Interactive web map: Abidjan health facilities"
 description: "The same accessibility analysis as a web map: hexagons with tooltips, clustered facilities, full screen."
 image: /assets/carte-web-sante-abidjan-example.png
+image-alt: "Interactive web map: Abidjan health facilities"
 categories: ["Public health", "Web map", "Technical"]
 ---
 

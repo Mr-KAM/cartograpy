@@ -2,6 +2,7 @@
 title: "Carte web interactive : centres de santé d'Abidjan"
 description: "La même analyse d'accessibilité en carte web : hexagones survolables, centres regroupés, plein écran."
 image: /assets/carte-web-sante-abidjan-example.png
+image-alt: "Carte web interactive : centres de santé d'Abidjan"
 categories: ["Santé publique", "Carte web", "Technique"]
 ---
 

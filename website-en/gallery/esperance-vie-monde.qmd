@@ -2,10 +2,11 @@
 title: "Life expectancy worldwide"
 description: "2023 World Bank indicator in 5-year classes, in the Robinson projection."
 image: /assets/esperance-vie-monde-example.png
+image-alt: "Life expectancy worldwide"
 categories: ["Public health", "Socio-economics", "Beautiful"]
 ---
 
-![](/assets/esperance-vie-monde-example.png)
+![Life expectancy worldwide](/assets/esperance-vie-monde-example.png){fig-alt="Life expectancy worldwide"}
 
 A world map in about twenty lines: the World Bank indicator `SP.DYN.LE00.IN`, a join on
 the ISO3 code and the Robinson projection (`projection=ccrs.Robinson()`), which limits

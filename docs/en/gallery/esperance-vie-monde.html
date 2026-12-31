@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1140">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Life expectancy worldwide">
 <meta name="twitter:title" content="Life expectancy worldwide – cartograpy">
 <meta name="twitter:description" content="2023 World Bank indicator in 5-year classes, in the Robinson projection.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/esperance-vie-monde-example.png">
 <meta name="twitter:image-height" content="1140">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Life expectancy worldwide">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/esperance-vie-monde.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/esperance-vie-monde.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/esperance-vie-monde-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/esperance-vie-monde-example.png" class="img-fluid figure-img" alt="Life expectancy worldwide"></p>
+<figcaption>Life expectancy worldwide</figcaption>
+</figure>
+</div>
 <p>A world map in about twenty lines: the World Bank indicator <code>SP.DYN.LE00.IN</code>, a join on the ISO3 code and the Robinson projection (<code>projection=ccrs.Robinson()</code>), which limits area distortion at high latitudes. Countries without data stay light grey, distinct from the lowest class.</p>
 <section id="what-this-example-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-example-is-for">What this example is for</h2>

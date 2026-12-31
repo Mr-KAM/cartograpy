@@ -2,10 +2,11 @@
 title: "Land of a thousand hills: Rwanda's relief"
 description: "Hypsometric map of Rwanda (SRTM ~30 m) with hillshade, provinces, colour bar and median slope."
 image: /assets/relief-rwanda-example.png
+image-alt: "Land of a thousand hills: Rwanda's relief"
 categories: ["Terrain", "East Africa", "Beautiful"]
 ---
 
-![](/assets/relief-rwanda-example.png)
+![Land of a thousand hills: Rwanda's relief](/assets/relief-rwanda-example.png){fig-alt="Land of a thousand hills: Rwanda's relief"}
 
 Rwanda fits in a few SRTM tiles: `DEM.download()` mosaics them, `mask_raster()` clips
 the country, `DEM.hillshade()` gives the shading and `DEM.slope()` the slope. The

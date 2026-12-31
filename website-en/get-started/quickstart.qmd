@@ -29,6 +29,15 @@ m.add_scale_bar()
 m.show()
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Map of Côte d'Ivoire made by the minimal example](../assets/out-quickstart-en.png){.cp-output-img fig-alt="Map of Côte d'Ivoire made by the minimal example"}
+
+[With `m.save("map.png")` instead of `m.show()`.]{.cp-output-note}
+<!-- out-quickstart -->
+:::
+
 ::: {.callout-note}
 `"CIV"` is an ISO3 code: any country works the same way
 (`bound.get_admin("SEN", adm=0)`, `bound.get_admin("France", adm=1)`…). See

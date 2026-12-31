@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1407">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Le pays des mille collines : relief du Rwanda">
 <meta name="twitter:title" content="Le pays des mille collines : relief du Rwanda – cartograpy">
 <meta name="twitter:description" content="Carte hypsométrique du Rwanda (SRTM ~30 m) avec ombrage, provinces, barre de couleur et pente médiane.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/relief-rwanda-example.png">
 <meta name="twitter:image-height" content="1407">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Le pays des mille collines : relief du Rwanda">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/relief-rwanda.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/relief-rwanda.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/relief-rwanda-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/relief-rwanda-example.png" class="img-fluid figure-img" alt="Le pays des mille collines : relief du Rwanda"></p>
+<figcaption>Le pays des mille collines : relief du Rwanda</figcaption>
+</figure>
+</div>
 <p>Le Rwanda tient en quelques tuiles SRTM : <code>DEM.download()</code> les assemble, <code>mask_raster()</code> détoure le pays, <code>DEM.hillshade()</code> donne l’ombrage et <code>DEM.slope()</code> la pente. La palette hypsométrique va des vallées du sud-ouest (vers 900 m) aux volcans des Virunga au nord-ouest (Karisimbi, 4 500 m). La moitié du pays a une pente supérieure à 19 %.</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-montrent-les-travaux-de-recherche">Ce que montrent les travaux de recherche</h2>

@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/guides/project-organization.html
 title: "Organiser un projet"
-description: "Structurer un projet cartographique en Python avec Project : arborescence de dossiers, système de coordonnées commun, ajout et validation des données, manifeste."
+description: "Structurer un projet cartographique en Python avec Project : dossiers, système de coordonnées commun, ajout et validation des données, manifeste."
 ---
 
 La classe `Project` sert à standardiser un répertoire de travail cartographique avec

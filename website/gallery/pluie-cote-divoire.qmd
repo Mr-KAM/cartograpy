@@ -2,10 +2,11 @@
 title: "La pluie, de la savane à la forêt"
 description: "Pluie moyenne annuelle 2001-2020 de NASA POWER, dessinée maille par maille et découpée à la frontière."
 image: /assets/pluie-cote-divoire-example.png
+image-alt: "La pluie, de la savane à la forêt"
 categories: ["Climat", "Agriculture", "Court"]
 ---
 
-![](/assets/pluie-cote-divoire-example.png)
+![La pluie, de la savane à la forêt](/assets/pluie-cote-divoire-example.png){fig-alt="La pluie, de la savane à la forêt"}
 
 `Climate.get_region()` renvoie la climatologie NASA POWER sur une emprise : une valeur
 par mois et une valeur annuelle (`ANN`) pour chaque maille de 0,5° x 0,625°. Plutôt que

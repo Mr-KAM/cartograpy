@@ -295,6 +295,11 @@ histogram_raster(band_index=0, bins=256)
 Histogram of a band.
 
 ```python
+class_areas(band_index=0, unit="ha", crs=None)
+```
+Area of each class of a categorical raster (land cover, classification): a `DataFrame` sorted by class, with columns `class`, `pixel_count`, `area` (in `unit`: `"pixel"`, `"m2"`, `"ha"` or `"km2"`) and `percent`. On a raster in degrees, the true (geodesic, WGS 84) area of each row of pixels is used, with no reprojection; `crs` reprojects first if you want.
+
+```python
 zonal_statistics(geodf, stats=None, band_index=0)
 ```
 Zonal statistics per polygon (`'min'`, `'max'`, `'mean'`, `'std'`, `'median'`, `'sum'`, `'count'`).

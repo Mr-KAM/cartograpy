@@ -1,6 +1,6 @@
 ---
 title: "Relief : modèle numérique de terrain SRTM"
-description: "Télécharger un modèle numérique de terrain SRTM à 30 m pour n'importe quelle zone avec Python, sans clé, puis calculer ombrage, pentes et orientation avec la classe DEM de cartograpy."
+description: "Télécharger un MNT SRTM à 30 m pour toute zone avec Python, sans clé, puis calculer ombrage, pente et orientation avec la classe DEM de cartograpy."
 ---
 
 `DEM` télécharge les tuiles d'altitude SRTM (environ 30 m) qui couvrent une

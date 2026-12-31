@@ -1,6 +1,6 @@
 ---
 title: "Climate: NASA POWER weather series"
-description: "Download temperature, rainfall, solar radiation and humidity series at a point or on a grid in Python, from NASA POWER, without a key, with the Climate class of cartograpy."
+description: "Temperature, rainfall, radiation and humidity series at a point or on a grid in Python, from NASA POWER, with no key: the Climate class."
 ---
 
 `Climate` downloads the weather and climate data of

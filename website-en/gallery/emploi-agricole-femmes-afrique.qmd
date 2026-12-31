@@ -2,10 +2,11 @@
 title: "Women's agricultural employment: Africa"
 description: "Continental choropleth from World Bank data: ISO3 join, decile legend, value label per country."
 image: /assets/emploi-agricole-femmes-afrique-example.png
+image-alt: "Women's agricultural employment: Africa"
 categories: ["Agriculture", "Socio-economics", "Beautiful"]
 ---
 
-![](/assets/emploi-agricole-femmes-afrique-example.png)
+![Women's agricultural employment: Africa](/assets/emploi-agricole-femmes-afrique-example.png){fig-alt="Women's agricultural employment: Africa"}
 
 Share of employed women working in agriculture (World Bank indicator
 `SL.AGR.EMPL.FE.ZS`, 2025), for every African country. The values are

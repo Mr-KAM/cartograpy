@@ -2,10 +2,11 @@
 title: "CO₂ emissions in Europe"
 description: "Editorial choropleth: country annotations, offset arrow for a micro-state, class legend."
 image: /assets/co2-europe-example.png
+image-alt: "CO₂ emissions in Europe"
 categories: ["Environment", "Socio-economics"]
 ---
 
-![](/assets/co2-europe-example.png)
+![CO₂ emissions in Europe](/assets/co2-europe-example.png){fig-alt="CO₂ emissions in Europe"}
 
 Editorial map (CO₂ emissions per capita in Europe, 2021), inspired by an
 example of [The Python Graph Gallery](https://python-graph-gallery.com/),

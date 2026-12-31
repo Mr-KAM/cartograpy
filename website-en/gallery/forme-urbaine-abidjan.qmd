@@ -2,10 +2,11 @@
 title: "Urban form: Plateau and Treichville"
 description: "Figure-ground map of OpenStreetMap buildings and streets on both sides of the Ébrié lagoon."
 image: /assets/forme-urbaine-abidjan-example.png
+image-alt: "Urban form: Plateau and Treichville"
 categories: ["Urban planning", "Beautiful"]
 ---
 
-![](/assets/forme-urbaine-abidjan-example.png)
+![Urban form: Plateau and Treichville](/assets/forme-urbaine-abidjan-example.png){fig-alt="Urban form: Plateau and Treichville"}
 
 The figure-ground map is a classic urban-design tool: buildings in black, open space in
 light. Three `OSM.get_data()` queries over an extent (buildings, streets, water) are

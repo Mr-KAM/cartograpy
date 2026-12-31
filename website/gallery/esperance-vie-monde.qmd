@@ -2,10 +2,11 @@
 title: "Espérance de vie dans le monde"
 description: "Indicateur Banque mondiale 2023 par classes de 5 ans, en projection de Robinson."
 image: /assets/esperance-vie-monde-example.png
+image-alt: "Espérance de vie dans le monde"
 categories: ["Santé publique", "Socio-économie", "Beau"]
 ---
 
-![](/assets/esperance-vie-monde-example.png)
+![Espérance de vie dans le monde](/assets/esperance-vie-monde-example.png){fig-alt="Espérance de vie dans le monde"}
 
 Une carte mondiale en une vingtaine de lignes : l'indicateur `SP.DYN.LE00.IN` de la
 Banque mondiale, une jointure sur le code ISO3 et la projection de Robinson

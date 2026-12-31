@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1407">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Population density: Côte d'Ivoire">
 <meta name="twitter:title" content="Population density: Côte d’Ivoire – cartograpy">
 <meta name="twitter:description" content="WorldPop 2020 population summed by district, density in classes with the value shown on each district.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/cote-divoire-densite-example.png">
 <meta name="twitter:image-height" content="1407">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Population density: Côte d'Ivoire">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/cote-divoire-densite.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/cote-divoire-densite.html">
@@ -1024,7 +1026,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/cote-divoire-densite-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/cote-divoire-densite-example.png" class="img-fluid figure-img" alt="Population density: Côte d'Ivoire"></p>
+<figcaption>Population density: Côte d’Ivoire</figcaption>
+</figure>
+</div>
 <p>Population comes from a WorldPop grid (~100 m, adjusted to United Nations estimates), summed in each district with <code>RasterTools.zonal_statistics()</code>, then divided by the area computed in a UTM projection. Density is very skewed (16 people/km² in Denguélé, over 2,500 in the Abidjan district): classes of growing width and the value written on each district keep Abidjan from flattening the rest of the map.</p>
 <section id="what-this-example-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-example-is-for">What this example is for</h2>

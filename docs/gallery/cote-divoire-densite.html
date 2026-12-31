@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1407">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Densité de population : Côte d'Ivoire">
 <meta name="twitter:title" content="Densité de population : Côte d’Ivoire – cartograpy">
 <meta name="twitter:description" content="Population WorldPop 2020 sommée par district, densité par classes et valeur affichée sur chaque district.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/cote-divoire-densite-example.png">
 <meta name="twitter:image-height" content="1407">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Densité de population : Côte d'Ivoire">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/cote-divoire-densite.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/cote-divoire-densite.html">
@@ -1024,7 +1026,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/cote-divoire-densite-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/cote-divoire-densite-example.png" class="img-fluid figure-img" alt="Densité de population : Côte d'Ivoire"></p>
+<figcaption>Densité de population : Côte d’Ivoire</figcaption>
+</figure>
+</div>
 <p>La population vient d’une grille WorldPop (~100 m, ajustée sur les estimations des Nations unies), sommée dans chaque district avec <code>RasterTools.zonal_statistics()</code>, puis rapportée à la surface calculée dans une projection UTM. La densité est très étalée (16 hab./km² dans le Denguélé, plus de 2 500 dans le district d’Abidjan) : des classes de largeur croissante et la valeur écrite sur chaque district évitent qu’Abidjan écrase le reste de la carte.</p>
 <section id="à-quoi-sert-cet-exemple" class="level2">
 <h2 class="anchored" data-anchor-id="à-quoi-sert-cet-exemple">À quoi sert cet exemple</h2>

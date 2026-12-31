@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1015">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Access to health facilities: Abidjan">
 <meta name="twitter:title" content="Access to health facilities: Abidjan – cartograpy">
 <meta name="twitter:description" content="OpenStreetMap hospitals and clinics, a 500 m hexagon grid and the distance to the nearest facility.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/acces-sante-abidjan-example.png">
 <meta name="twitter:image-height" content="1015">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Access to health facilities: Abidjan">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/acces-sante-abidjan.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/acces-sante-abidjan.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/acces-sante-abidjan-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/acces-sante-abidjan-example.png" class="img-fluid figure-img" alt="Access to health facilities: Abidjan"></p>
+<figcaption>Access to health facilities: Abidjan</figcaption>
+</figure>
+</div>
 <p>A classic public-health accessibility analysis: hospitals and clinics mapped in OpenStreetMap, a regular grid of 500 m hexagons (<code>make_hex_grid</code>) and, for each hexagon, the distance to the nearest facility (<code>VectorTools.distance_to_nearest</code>). The contrast between the central communes and the outskirts (Anyama, Bingerville, Songon) shows at once.</p>
 <p>Distance is measured as the crow flies. A travel time needs a friction surface (roads, terrain, transport mode), as in the studies cited below. The map also depends on how complete OpenStreetMap is, which varies between neighbourhoods.</p>
 <section id="what-research-shows" class="level2">

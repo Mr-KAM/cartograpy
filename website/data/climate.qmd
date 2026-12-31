@@ -1,6 +1,6 @@
 ---
 title: "Climat : séries météo NASA POWER"
-description: "Télécharger des séries de température, de pluie, de rayonnement et d'humidité en un point ou sur une grille avec Python, à partir de NASA POWER, sans clé, avec la classe Climate de cartograpy."
+description: "Séries de température, pluie, rayonnement et humidité en un point ou sur une grille avec Python, depuis NASA POWER, sans clé : la classe Climate."
 ---
 
 `Climate` télécharge les données météorologiques et climatiques de

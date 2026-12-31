@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1407">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="One map, four languages: Map.translate()">
 <meta name="twitter:title" content="One map, four languages: Map.translate() – cartograpy">
 <meta name="twitter:description" content="The rainfall map translated into English, Spanish, Portuguese and Arabic, legend and cardinal letters included.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/traduction-carte-example.png">
 <meta name="twitter:image-height" content="1407">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="One map, four languages: Map.translate()">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/traduction-carte.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/traduction-carte.html">
@@ -1024,7 +1026,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/traduction-carte-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/traduction-carte-example.png" class="img-fluid figure-img" alt="One map, four languages: Map.translate()"></p>
+<figcaption>One map, four languages: Map.translate()</figcaption>
+</figure>
+</div>
 <p><code>Map.translate(lang)</code> translates every text of a map: legend, source, credit, labels and the cardinal letters of the grid (8°O becomes 8°W in English; 3°E becomes 3°L in Portuguese). The built-in dictionary covers the usual map vocabulary; the title and subtitle, specific to each map, are given with <code>extra={...}</code>. Numbers follow each language’s convention (1 050 becomes 1,050 in English).</p>
 <p>For Arabic, install <code>arabic-reshaper</code> and <code>python-bidi</code>: letters are then joined and the text reads right to left. For any other language, <code>translate("de", from_="online")</code> goes through the MyMemory service.</p>
 <section id="what-this-example-is-for" class="level2">

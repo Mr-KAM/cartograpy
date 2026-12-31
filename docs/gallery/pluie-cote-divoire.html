@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1407">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="La pluie, de la savane à la forêt">
 <meta name="twitter:title" content="La pluie, de la savane à la forêt – cartograpy">
 <meta name="twitter:description" content="Pluie moyenne annuelle 2001-2020 de NASA POWER, dessinée maille par maille et découpée à la frontière.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/pluie-cote-divoire-example.png">
 <meta name="twitter:image-height" content="1407">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="La pluie, de la savane à la forêt">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/pluie-cote-divoire.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/pluie-cote-divoire.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/pluie-cote-divoire-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/pluie-cote-divoire-example.png" class="img-fluid figure-img" alt="La pluie, de la savane à la forêt"></p>
+<figcaption>La pluie, de la savane à la forêt</figcaption>
+</figure>
+</div>
 <p><code>Climate.get_region()</code> renvoie la climatologie NASA POWER sur une emprise : une valeur par mois et une valeur annuelle (<code>ANN</code>) pour chaque maille de 0,5° x 0,625°. Plutôt que de lisser ces valeurs, on dessine chaque maille telle quelle : la carte montre à la fois le gradient de pluie (plus de 1 900 mm au sud-ouest, moins de 1 000 mm au nord-est) et la résolution réelle des données.</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-montrent-les-travaux-de-recherche">Ce que montrent les travaux de recherche</h2>

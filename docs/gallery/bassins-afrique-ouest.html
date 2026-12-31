@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1342">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Les grands bassins versants d'Afrique de l'Ouest">
 <meta name="twitter:title" content="Les grands bassins versants d’Afrique de l’Ouest – cartograpy">
 <meta name="twitter:description" content="Bassins HydroBASINS de niveau 3, grands cours d’eau HydroRIVERS et frontières nationales en pointillés.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/bassins-afrique-ouest-example.png">
 <meta name="twitter:image-height" content="1342">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Les grands bassins versants d'Afrique de l'Ouest">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/bassins-afrique-ouest.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/bassins-afrique-ouest.html">
@@ -1024,7 +1026,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/bassins-afrique-ouest-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/bassins-afrique-ouest-example.png" class="img-fluid figure-img" alt="Les grands bassins versants d'Afrique de l'Ouest"></p>
+<figcaption>Les grands bassins versants d’Afrique de l’Ouest</figcaption>
+</figure>
+</div>
 <p><code>Hydro.basins()</code> donne les bassins HydroBASINS à 12 niveaux d’emboîtement ; le niveau 3 montre les grands ensembles (Niger, Sénégal, Volta, lac Tchad) et regroupe les petits fleuves côtiers en une seule unité. La sélection <code>.cx[...]</code> de GeoPandas garde les bassins qui touchent l’emprise, et <code>ORD_FLOW</code> filtre les cours d’eau aux plus forts débits. Les frontières en pointillés montrent qu’un même bassin traverse plusieurs pays, ce qui fonde la gestion transfrontalière de l’eau.</p>
 <section id="ce-que-montrent-les-travaux-de-recherche" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-montrent-les-travaux-de-recherche">Ce que montrent les travaux de recherche</h2>

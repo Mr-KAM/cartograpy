@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1342">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="The major watersheds of West Africa">
 <meta name="twitter:title" content="The major watersheds of West Africa – cartograpy">
 <meta name="twitter:description" content="Level-3 HydroBASINS watersheds, major HydroRIVERS rivers and national borders as dotted lines.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/bassins-afrique-ouest-example.png">
 <meta name="twitter:image-height" content="1342">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="The major watersheds of West Africa">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/bassins-afrique-ouest.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/bassins-afrique-ouest.html">
@@ -1024,7 +1026,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/bassins-afrique-ouest-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/bassins-afrique-ouest-example.png" class="img-fluid figure-img" alt="The major watersheds of West Africa"></p>
+<figcaption>The major watersheds of West Africa</figcaption>
+</figure>
+</div>
 <p><code>Hydro.basins()</code> gives the HydroBASINS watersheds at 12 nested levels; level 3 shows the large units (Niger, Senegal, Volta, Lake Chad) and groups the small coastal rivers into one unit. GeoPandas’ <code>.cx[...]</code> keeps the basins that touch the extent, and <code>ORD_FLOW</code> filters the rivers with the largest discharge. The dotted borders show that one basin crosses several countries, the basis of transboundary water management.</p>
 <section id="what-research-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-research-shows">What research shows</h2>

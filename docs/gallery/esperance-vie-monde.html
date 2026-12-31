@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1140">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Espérance de vie dans le monde">
 <meta name="twitter:title" content="Espérance de vie dans le monde – cartograpy">
 <meta name="twitter:description" content="Indicateur Banque mondiale 2023 par classes de 5 ans, en projection de Robinson.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/esperance-vie-monde-example.png">
 <meta name="twitter:image-height" content="1140">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Espérance de vie dans le monde">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/esperance-vie-monde.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/esperance-vie-monde.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/esperance-vie-monde-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/esperance-vie-monde-example.png" class="img-fluid figure-img" alt="Espérance de vie dans le monde"></p>
+<figcaption>Espérance de vie dans le monde</figcaption>
+</figure>
+</div>
 <p>Une carte mondiale en une vingtaine de lignes : l’indicateur <code>SP.DYN.LE00.IN</code> de la Banque mondiale, une jointure sur le code ISO3 et la projection de Robinson (<code>projection=ccrs.Robinson()</code>), qui limite les déformations des surfaces aux hautes latitudes. Les pays sans donnée restent en gris clair, distincts de la plus basse classe.</p>
 <section id="à-quoi-sert-cet-exemple" class="level2">
 <h2 class="anchored" data-anchor-id="à-quoi-sert-cet-exemple">À quoi sert cet exemple</h2>

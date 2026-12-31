@@ -2,10 +2,11 @@
 title: "Fishbone deforestation: Rondônia"
 description: "WorldCover land cover around Ariquemes (Brazilian Amazon): pastures along roads, forest in strips."
 image: /assets/deforestation-rondonia-example.png
+image-alt: "Fishbone deforestation: Rondônia"
 categories: ["Forest", "Agriculture", "South America", "Short"]
 ---
 
-![](/assets/deforestation-rondonia-example.png)
+![Fishbone deforestation: Rondônia](/assets/deforestation-rondonia-example.png){fig-alt="Fishbone deforestation: Rondônia"}
 
 An extent in degrees is enough for `LandCover`: here a 0.8° square around Ariquemes, in
 the state of Rondônia. The "fishbone" pattern of clearings along secondary roads stands

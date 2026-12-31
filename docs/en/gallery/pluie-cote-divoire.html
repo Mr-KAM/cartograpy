@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1407">
 <meta property="og:image:width" content="1800">
+<meta property="og:image:alt" content="Rainfall, from savanna to forest">
 <meta name="twitter:title" content="Rainfall, from savanna to forest – cartograpy">
 <meta name="twitter:description" content="2001-2020 mean annual rainfall from NASA POWER, drawn cell by cell and clipped to the border.">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en//assets/pluie-cote-divoire-example.png">
 <meta name="twitter:image-height" content="1407">
 <meta name="twitter:image-width" content="1800">
+<meta name="twitter:image:alt" content="Rainfall, from savanna to forest">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/gallery/pluie-cote-divoire.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/pluie-cote-divoire.html">
@@ -1025,7 +1027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/pluie-cote-divoire-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/pluie-cote-divoire-example.png" class="img-fluid figure-img" alt="Rainfall, from savanna to forest"></p>
+<figcaption>Rainfall, from savanna to forest</figcaption>
+</figure>
+</div>
 <p><code>Climate.get_region()</code> returns the NASA POWER climatology over an extent: one value per month and an annual value (<code>ANN</code>) for each 0.5° x 0.625° cell. Instead of smoothing these values, each cell is drawn as it is: the map shows both the rainfall gradient (over 1,900 mm in the south-west, under 1,000 mm in the north-east) and the true resolution of the data.</p>
 <section id="what-research-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-research-shows">What research shows</h2>

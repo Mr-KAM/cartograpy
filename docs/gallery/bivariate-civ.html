@@ -121,11 +121,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="cartograpy">
 <meta property="og:image:height" content="1347">
 <meta property="og:image:width" content="1323">
+<meta property="og:image:alt" content="Choroplèthe bivariée : Côte d'Ivoire">
 <meta name="twitter:title" content="Choroplèthe bivariée : Côte d’Ivoire – cartograpy">
 <meta name="twitter:description" content="Densité de population croisée avec l’espérance de vie sur les 14 districts : palette 3×3, légende carrée, étiquettes par entité via add_custom_labels().">
 <meta name="twitter:image" content="https://mr-kam.github.io/cartograpy//assets/bivariate-civ-example.png">
 <meta name="twitter:image-height" content="1347">
 <meta name="twitter:image-width" content="1323">
+<meta name="twitter:image:alt" content="Choroplèthe bivariée : Côte d'Ivoire">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/gallery/bivariate-civ.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/gallery/bivariate-civ.html">
@@ -1017,7 +1019,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><img src="../assets/bivariate-civ-example.png" class="img-fluid"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/bivariate-civ-example.png" class="img-fluid figure-img" alt="Choroplèthe bivariée : Côte d'Ivoire"></p>
+<figcaption>Choroplèthe bivariée : Côte d’Ivoire</figcaption>
+</figure>
+</div>
 <p>Les 14 districts de Côte d’Ivoire colorés selon <strong>deux variables réelles à la fois</strong> : la densité de population 2021 (axe horizontal de la légende) et l’espérance de vie à la naissance en 2022 (axe vertical), croisées via une palette 3×3 (méthode de Joshua Stevens).</p>
 <p>La légende carrée se lit en diagonale : le coin sombre en haut à droite = les districts où densité <strong>et</strong> espérance de vie sont élevées (Abidjan, Comoé, Yamoussoukro), le coin clair en bas à gauche = ceux où les deux sont faibles (Denguélé, Savanes, Woroba). Les cellules hors-diagonale révèlent les contrastes : Zanzan, peu dense mais avec une espérance de vie parmi les plus hautes ; Sassandra-Marahoué, assez dense mais à espérance de vie basse.</p>
 <p>Techniques utilisées :</p>

@@ -2,10 +2,11 @@
 title: "Farm density: hexagonal grid"
 description: "Hexbin map: 2,000 farms aggregated into a regular hexagonal grid, count per cell."
 image: /assets/hexbin-farms-example.png
+image-alt: "Farm density: hexagonal grid"
 categories: ["Agriculture", "Technical"]
 ---
 
-![](/assets/hexbin-farms-example.png)
+![Farm density: hexagonal grid](/assets/hexbin-farms-example.png){fig-alt="Farm density: hexagonal grid"}
 
 More than 2,000 farm plots of the Western Cape region (QGIS training dataset,
 `farms_33S.shp`, in UTM 33S, hence in metres) reduced to their representative

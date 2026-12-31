@@ -1,6 +1,6 @@
 ---
 title: "Banque mondiale : indicateurs par pays"
-description: "Télécharger des indicateurs de la Banque mondiale (population, PIB, emploi) par pays et par année avec Python, puis les joindre à des limites pour faire une carte choroplèthe."
+description: "Télécharger des indicateurs de la Banque mondiale (population, PIB, emploi) par pays et année avec Python, puis les cartographier en choroplèthe."
 ---
 
 `WorldBank` interroge l'API de la Banque mondiale, en particulier les

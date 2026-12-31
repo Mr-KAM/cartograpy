@@ -2,10 +2,11 @@
 title: "Une carte, quatre langues : Map.translate()"
 description: "La carte de la pluie traduite en anglais, espagnol, portugais et arabe, légende et points cardinaux compris."
 image: /assets/traduction-carte-example.png
+image-alt: "Une carte, quatre langues : Map.translate()"
 categories: ["Traduction", "Technique"]
 ---
 
-![](/assets/traduction-carte-example.png)
+![Une carte, quatre langues : Map.translate()](/assets/traduction-carte-example.png){fig-alt="Une carte, quatre langues : Map.translate()"}
 
 `Map.translate(lang)` traduit tous les textes d'une carte : légende, source, crédit,
 étiquettes et points cardinaux de la grille (8°O devient 8°W en anglais ; 3°E devient
