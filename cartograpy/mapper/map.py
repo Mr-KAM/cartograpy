@@ -3040,7 +3040,7 @@ class Map:
         self._lang = (lang, from_, source)
         self._lang_extra = dict(extra or {})
         self._lang_warn = warn
-        self._lang_warned = set()
+        self._lang_warned: set[str] = set()
         self._apply_translation()
         return self
 

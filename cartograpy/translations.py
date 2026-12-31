@@ -215,14 +215,15 @@ CARDINALS = {
 def _table(lang: str):
     """Expressions -> translation for one language, and the regex that finds them."""
     i = LANGS.index(lang) - 1
-    table = {}
+    table: dict[str, str] = {}
     for fr, tr in PHRASES.items():
-        if tr[i] is None:
+        target = tr[i]
+        if target is None:
             continue
-        table.setdefault(fr, tr[i])
+        table.setdefault(fr, target)
         if not fr[:2].isupper():                       # « Pluie » as « pluie », and back
             flip = str.upper if fr[0].islower() else str.lower
-            table.setdefault(flip(fr[0]) + fr[1:], flip(tr[i][0]) + tr[i][1:])
+            table.setdefault(flip(fr[0]) + fr[1:], flip(target[0]) + target[1:])
     keys = sorted(table, key=len, reverse=True)
     pattern = re.compile(r"(?<!\w)(" + "|".join(re.escape(k).replace(r"\ ", r"\s+") for k in keys)
                          + r")(?!\w)")
@@ -269,8 +270,8 @@ def _leftover_words(text: str, lang: str):
     inside, such as NASA, OpenStreetMap or SRTM30)."""
     rest = _table(lang)[1].sub(" ", text)
     words = re.findall(r"[^\W\d_][\w'’°²³/.-]*", rest)
-    first = re.findall(r"[^\W\d_][\w'’°²³/.-]*", text)
-    first = first[0] if first else None
+    starts = re.findall(r"[^\W\d_][\w'’°²³/.-]*", text)
+    first = starts[0] if starts else None
     left = []
     for i, w in enumerate(words):
         core = w.strip("'’.-/")
