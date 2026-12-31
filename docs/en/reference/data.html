@@ -868,6 +868,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#downloadregion-output_dirhydrorivers_data" id="toc-downloadregion-output_dirhydrorivers_data" class="nav-link" data-scroll-target="#downloadregion-output_dirhydrorivers_data"><code>download(region, output_dir="hydrorivers_data")</code></a></li>
   <li><a href="#riversregion-resolution15-output_dirhydrorivers_data" id="toc-riversregion-resolution15-output_dirhydrorivers_data" class="nav-link" data-scroll-target="#riversregion-resolution15-output_dirhydrorivers_data"><code>rivers(region, resolution=15, output_dir="hydrorivers_data")</code></a></li>
+  <li><a href="#basins_archiveregion-resolution15-output_dirhydrorivers_data" id="toc-basins_archiveregion-resolution15-output_dirhydrorivers_data" class="nav-link" data-scroll-target="#basins_archiveregion-resolution15-output_dirhydrorivers_data"><code>basins_archive(region, resolution=15, output_dir="hydrorivers_data")</code></a></li>
   <li><a href="#basinsregion-level01-output_dirhydrorivers_data" id="toc-basinsregion-level01-output_dirhydrorivers_data" class="nav-link" data-scroll-target="#basinsregion-level01-output_dirhydrorivers_data"><code>basins(region, level="01", output_dir="hydrorivers_data")</code></a></li>
   </ul></li>
   <li><a href="#dem" id="toc-dem" class="nav-link" data-scroll-target="#dem"><code>DEM</code></a>
@@ -1451,13 +1452,13 @@ Note
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>rivers(region: <span class="bu">str</span>, resolution: <span class="bu">int</span> <span class="op">=</span> <span class="dv">15</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"hydrorivers_data"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>region</code></strong> (<code>str</code>, required): region code among <code>"af"</code>, <code>"as"</code>, <code>"au"</code>, <code>"eu"</code>, <code>"na"</code>, <code>"sa"</code>.</li>
-<li><strong><code>resolution</code></strong> (<code>int</code>, default <code>15</code>): resolution in arc-seconds, <code>15</code> or <code>30</code>.</li>
+<li><strong><code>resolution</code></strong> (<code>int</code>, default <code>15</code>): kept for compatibility; HydroRIVERS exists only at 15 arc-seconds.</li>
 <li><strong><code>output_dir</code></strong> (<code>str</code>, default <code>"hydrorivers_data"</code>): local folder where the downloaded zip is extracted.</li>
-<li><strong>Returns</strong> (<code>GeoDataFrame</code>): basins of the HydroSHEDS v1 archive for the requested region and resolution (also available as <code>hydro.basins_data</code>).</li>
-<li><strong>Errors</strong>: <code>ValueError</code> if <code>region</code> or <code>resolution</code> is invalid; <code>RuntimeError</code> if the download fails; <code>FileNotFoundError</code> if no <code>.shp</code> is found after extraction.</li>
+<li><strong>Returns</strong> (<code>GeoDataFrame</code>): the region’s HydroRIVERS river network, same result as <code>download()</code>.</li>
+<li><strong>Errors</strong>: <code>ValueError</code> if <code>region</code> is invalid or <code>resolution</code> is not <code>15</code>.</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>hydro <span class="op">=</span> Hydro()</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>basins_af_15s <span class="op">=</span> hydro.rivers(<span class="st">"af"</span>, resolution<span class="op">=</span><span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>rivers_af <span class="op">=</span> hydro.rivers(<span class="st">"af"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1468,13 +1469,25 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Despite its name, <code>rivers()</code> downloads <strong>basins</strong> (<code>bas_{resolution}s_shp/...</code>), not a linear river network: it is the HydroSHEDS source used by this method. For a river network, use <code>download()</code> (HydroRIVERS).</p>
+<p>Up to version 3.2.0, <code>rivers()</code> returned, despite its name, the <strong>basins</strong> of the HydroSHEDS v1 archive. That layer is now <code>basins_archive()</code>.</p>
 </div>
 </div>
 </section>
+<section id="basins_archiveregion-resolution15-output_dirhydrorivers_data" class="level3">
+<h3 class="anchored" data-anchor-id="basins_archiveregion-resolution15-output_dirhydrorivers_data"><code>basins_archive(region, resolution=15, output_dir="hydrorivers_data")</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>basins_archive(region: <span class="bu">str</span>, resolution: <span class="bu">int</span> <span class="op">=</span> <span class="dv">15</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"hydrorivers_data"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>region</code></strong> (<code>str</code>, required): region code among <code>"af"</code>, <code>"as"</code>, <code>"au"</code>, <code>"eu"</code>, <code>"na"</code>, <code>"sa"</code>.</li>
+<li><strong><code>resolution</code></strong> (<code>int</code>, default <code>15</code>): resolution in arc-seconds, <code>15</code> or <code>30</code>.</li>
+<li><strong><code>output_dir</code></strong> (<code>str</code>, default <code>"hydrorivers_data"</code>): local folder where the downloaded zip is extracted.</li>
+<li><strong>Returns</strong> (<code>GeoDataFrame</code>): basins of the HydroSHEDS v1 (beta) archive for the requested region and resolution (also available as <code>hydro.basins_data</code>).</li>
+<li><strong>Errors</strong>: <code>ValueError</code> if <code>region</code> or <code>resolution</code> is invalid; <code>RuntimeError</code> if the download fails; <code>FileNotFoundError</code> if no <code>.shp</code> is found after extraction.</li>
+</ul>
+<p>For watersheds organised by level, prefer <code>basins()</code> (HydroBASINS).</p>
+</section>
 <section id="basinsregion-level01-output_dirhydrorivers_data" class="level3">
 <h3 class="anchored" data-anchor-id="basinsregion-level01-output_dirhydrorivers_data"><code>basins(region, level="01", output_dir="hydrorivers_data")</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>basins(region: <span class="bu">str</span>, level: <span class="bu">str</span> <span class="op">=</span> <span class="st">"01"</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"hydrorivers_data"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>basins(region: <span class="bu">str</span>, level: <span class="bu">str</span> <span class="op">=</span> <span class="st">"01"</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"hydrorivers_data"</span>) <span class="op">-&gt;</span> gpd.GeoDataFrame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>region</code></strong> (<code>str</code>, required): region code among <code>"af"</code>, <code>"as"</code>, <code>"au"</code>, <code>"eu"</code>, <code>"na"</code>, <code>"sa"</code>.</li>
 <li><strong><code>level</code></strong> (<code>str</code>, default <code>"01"</code>): HydroBASINS level, from <code>"01"</code> to <code>"12"</code> (also accepts an <code>int</code>, e.g.&nbsp;<code>1</code>).</li>
@@ -1482,18 +1495,18 @@ Note
 <li><strong>Returns</strong> (<code>GeoDataFrame</code>): HydroBASINS watersheds of the requested level (also available as <code>hydro.hydrobasins_data</code>).</li>
 <li><strong>Errors</strong>: <code>ValueError</code> if <code>region</code> or <code>level</code> is invalid (outside <code>01</code>–<code>12</code>); <code>RuntimeError</code> if the download fails; <code>FileNotFoundError</code> if no <code>.shp</code> is found after extraction.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>hydro <span class="op">=</span> Hydro()</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>basins_af_lev1 <span class="op">=</span> hydro.basins(<span class="st">"af"</span>, level<span class="op">=</span><span class="st">"01"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>hydro <span class="op">=</span> Hydro()</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>basins_af_lev1 <span class="op">=</span> hydro.basins(<span class="st">"af"</span>, level<span class="op">=</span><span class="st">"01"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>hydro.describe_variables()</code> returns a text description (Markdown table) of the columns of the HydroRIVERS dataset (<code>HYRIV_ID</code>, <code>LENGTH_KM</code>, <code>DIS_AV_CMS</code>, <code>ORD_STRA</code>…), handy for display in a notebook.</p>
-<p><code>hydro.sources()</code> returns a <code>DataFrame</code> (columns <code>name</code>, <code>url</code>, <code>description</code>) listing the data sources used by <code>download()</code>, <code>rivers()</code> and <code>basins()</code>.</p>
+<p><code>hydro.sources()</code> returns a <code>DataFrame</code> (columns <code>name</code>, <code>url</code>, <code>description</code>) listing the data sources used by <code>download()</code>, <code>rivers()</code>, <code>basins_archive()</code> and <code>basins()</code>.</p>
 </section>
 </section>
 <section id="dem" class="level2">
 <h2 class="anchored" data-anchor-id="dem"><code>DEM</code></h2>
 <p>Downloads an SRTM elevation model (~30 m) without an API key through the Skadi tiles hosted on AWS, then mosaics and clips it to an extent.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> DEM</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> DEM(work_dir<span class="op">=</span><span class="st">"_dem_tiles"</span>, timeout<span class="op">=</span><span class="dv">180</span>, keep_intermediate<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> DEM</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> DEM(work_dir<span class="op">=</span><span class="st">"_dem_tiles"</span>, timeout<span class="op">=</span><span class="dv">180</span>, keep_intermediate<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>work_dir</code></strong> (<code>str</code> or <code>Path</code>, default <code>"_dem_tiles"</code>): working folder for the intermediate tiles.</li>
 <li><strong><code>timeout</code></strong> (<code>int</code>, default <code>180</code>): maximum HTTP delay per request, in seconds.</li>
@@ -1515,7 +1528,7 @@ Note
 </div>
 <section id="downloadbbox-out_tif-verbosetrue-max_workers4" class="level3">
 <h3 class="anchored" data-anchor-id="downloadbbox-out_tif-verbosetrue-max_workers4"><code>download(bbox, out_tif, verbose=True, max_workers=4)</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>download(bbox: <span class="bu">tuple</span> <span class="op">|</span> gpd.GeoDataFrame, out_tif: <span class="bu">str</span> <span class="op">|</span> Path, verbose: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, max_workers: <span class="bu">int</span> <span class="op">=</span> <span class="dv">4</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>download(bbox: <span class="bu">tuple</span> <span class="op">|</span> gpd.GeoDataFrame, out_tif: <span class="bu">str</span> <span class="op">|</span> Path, verbose: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, max_workers: <span class="bu">int</span> <span class="op">=</span> <span class="dv">4</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>bbox</code></strong> (<code>tuple</code> <code>(west, south, east, north)</code> or <code>GeoDataFrame</code>, required): extent in EPSG:4326.</li>
 <li><strong><code>out_tif</code></strong> (<code>str</code> or <code>Path</code>, required): path of the final GeoTIFF (mosaic + clip).</li>
@@ -1524,8 +1537,8 @@ Note
 <li><strong>Returns</strong> (<code>Path</code>): path of the final SRTM GeoTIFF.</li>
 <li><strong>Errors</strong>: <code>ValueError</code> if the bbox is out of bounds (longitude outside <code>[-180, 180]</code>, latitude outside <code>[-90, 90]</code>, or <code>south &gt;= north</code>); <code>DEMDownloadError</code> if a download fails, a tile is corrupt, or the clipping window is invalid.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> DEM(work_dir<span class="op">=</span><span class="st">"_dem_tiles"</span>)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> dem.download(bbox<span class="op">=</span>(<span class="op">-</span><span class="fl">8.6</span>, <span class="fl">4.3</span>, <span class="op">-</span><span class="fl">2.5</span>, <span class="fl">10.8</span>), out_tif<span class="op">=</span><span class="st">"srtm_civ.tif"</span>)  <span class="co"># CIV extent</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> DEM(work_dir<span class="op">=</span><span class="st">"_dem_tiles"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> dem.download(bbox<span class="op">=</span>(<span class="op">-</span><span class="fl">8.6</span>, <span class="fl">4.3</span>, <span class="op">-</span><span class="fl">2.5</span>, <span class="fl">10.8</span>), out_tif<span class="op">=</span><span class="st">"srtm_civ.tif"</span>)  <span class="co"># CIV extent</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1599,9 +1612,9 @@ Tip
 <section id="worldbank" class="level2">
 <h2 class="anchored" data-anchor-id="worldbank"><code>WorldBank</code></h2>
 <p>Queries the World Bank API (development indicators) through the <code>wbdata</code> package.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> WorldBank</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>wb <span class="op">=</span> WorldBank()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> WorldBank</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>wb <span class="op">=</span> WorldBank()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1617,15 +1630,15 @@ Warning
 </div>
 <section id="get_dataindicators-countryall-kwargs" class="level3">
 <h3 class="anchored" data-anchor-id="get_dataindicators-countryall-kwargs"><code>get_data(indicators, country='all', **kwargs)</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>get_data(indicators, country<span class="op">=</span><span class="st">"all"</span>, <span class="op">**</span>kwargs) <span class="op">-&gt;</span> pandas.DataFrame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>get_data(indicators, country<span class="op">=</span><span class="st">"all"</span>, <span class="op">**</span>kwargs) <span class="op">-&gt;</span> pandas.DataFrame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>indicators</code></strong> (required): World Bank indicator(s), as expected by <code>wbdata.get_dataframe</code>: typically a <code>dict</code> <code>{code: alias}</code>, e.g.&nbsp;<code>{"SP.POP.TOTL": "population"}</code>.</li>
 <li><strong><code>country</code></strong> (<code>str</code> or list, default <code>"all"</code>): ISO2 or ISO3 country code(s), or <code>"all"</code>.</li>
 <li><strong><code>**kwargs</code></strong>: passed as is to <code>wbdata.get_dataframe</code> (e.g.&nbsp;<code>date</code>, <code>freq</code>, <code>source</code>).</li>
 <li><strong>Returns</strong> (<code>DataFrame</code>): indexed by country and date, one column per indicator.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>wb <span class="op">=</span> WorldBank()</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>pop <span class="op">=</span> wb.get_data({<span class="st">"SP.POP.TOTL"</span>: <span class="st">"population"</span>}, country<span class="op">=</span>[<span class="st">"CIV"</span>, <span class="st">"SEN"</span>, <span class="st">"MLI"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>wb <span class="op">=</span> WorldBank()</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>pop <span class="op">=</span> wb.get_data({<span class="st">"SP.POP.TOTL"</span>: <span class="st">"population"</span>}, country<span class="op">=</span>[<span class="st">"CIV"</span>, <span class="st">"SEN"</span>, <span class="st">"MLI"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1689,24 +1702,24 @@ Warning
 <section id="climate" class="level2">
 <h2 class="anchored" data-anchor-id="climate"><code>Climate</code></h2>
 <p>Global weather and climate series through the <a href="https://power.larc.nasa.gov/">NASA POWER</a> API: <strong>no API key</strong>. MERRA-2 reanalyses and satellite products: temperature, precipitation, wind, radiation, humidity… at daily, hourly, monthly or climatological resolution. Responses are cached locally (<code>requests_cache</code>, 7 days by default).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Climate</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>clim <span class="op">=</span> Climate()  <span class="co"># cache_expire_seconds=604800, timeout=60</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Daily series at a point (Abidjan)</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>gdf_pt <span class="op">=</span> clim.get_point(</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span><span class="fl">3.99</span>, <span class="fl">5.35</span>, <span class="st">"2023-01-01"</span>, <span class="st">"2023-12-31"</span>,</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    parameters<span class="op">=</span>[<span class="st">"T2M"</span>, <span class="st">"T2M_MIN"</span>, <span class="st">"T2M_MAX"</span>, <span class="st">"PRECTOTCORR"</span>],</span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    community<span class="op">=</span><span class="st">"ag"</span>, temporal<span class="op">=</span><span class="st">"daily"</span>,</span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; GeoDataFrame (EPSG:4326) indexed by date, one column per parameter + geometry</span></span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Grid of points over an extent, monthly</span></span>
-<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>gdf <span class="op">=</span> clim.get_region(</span>
-<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>    (<span class="op">-</span><span class="dv">6</span>, <span class="dv">4</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">8</span>), <span class="dv">2020</span>, <span class="dv">2022</span>,</span>
-<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>    parameters<span class="op">=</span>[<span class="st">"T2M"</span>, <span class="st">"PRECTOTCORR"</span>], temporal<span class="op">=</span><span class="st">"monthly"</span>,</span>
-<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; long GeoDataFrame: parameter, date, value, geometry (~0.5° grid)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Climate</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>clim <span class="op">=</span> Climate()  <span class="co"># cache_expire_seconds=604800, timeout=60</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Daily series at a point (Abidjan)</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>gdf_pt <span class="op">=</span> clim.get_point(</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span><span class="fl">3.99</span>, <span class="fl">5.35</span>, <span class="st">"2023-01-01"</span>, <span class="st">"2023-12-31"</span>,</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>    parameters<span class="op">=</span>[<span class="st">"T2M"</span>, <span class="st">"T2M_MIN"</span>, <span class="st">"T2M_MAX"</span>, <span class="st">"PRECTOTCORR"</span>],</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    community<span class="op">=</span><span class="st">"ag"</span>, temporal<span class="op">=</span><span class="st">"daily"</span>,</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; GeoDataFrame (EPSG:4326) indexed by date, one column per parameter + geometry</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Grid of points over an extent, monthly</span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>gdf <span class="op">=</span> clim.get_region(</span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>    (<span class="op">-</span><span class="dv">6</span>, <span class="dv">4</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">8</span>), <span class="dv">2020</span>, <span class="dv">2022</span>,</span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>    parameters<span class="op">=</span>[<span class="st">"T2M"</span>, <span class="st">"PRECTOTCORR"</span>], temporal<span class="op">=</span><span class="st">"monthly"</span>,</span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; long GeoDataFrame: parameter, date, value, geometry (~0.5° grid)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1770,9 +1783,9 @@ Note
 <p><code>Gee</code> is re-exported at the package root (<code>from cartograpy import Gee</code>) like the other classes of <code>data</code>. Importing it does not pull <code>earthengine-api</code>: the <code>ee</code> package is only required when <code>Gee()</code> is created.</p>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Gee</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>gee <span class="op">=</span> Gee(project<span class="op">=</span><span class="st">"my-gcp-project"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> Gee</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>gee <span class="op">=</span> Gee(project<span class="op">=</span><span class="st">"my-gcp-project"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>project</code></strong> (<code>str</code>, optional): ID of the Earth Engine GCP project; otherwise read from the <code>GEE_PROJECT</code> environment variable.</li>
 <li><strong><code>service_account</code></strong> / <strong><code>key_file</code></strong> (<code>str</code>, optional): non-interactive authentication with a service account (both must be given together).</li>
@@ -1792,7 +1805,7 @@ Warning
 </div>
 <section id="get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone" class="level3">
 <h3 class="anchored" data-anchor-id="get_sentinel2bbox-start-end-mosaictrue-cliptrue-cloud0.2-bandsnone"><code>get_sentinel2(bbox, start, end, mosaic=True, clip=True, cloud=0.2, bands=None)</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>get_sentinel2(bbox, start: <span class="bu">str</span>, end: <span class="bu">str</span>, mosaic: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, clip: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, cloud: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.2</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> ee.Image <span class="op">|</span> ee.ImageCollection</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>get_sentinel2(bbox, start: <span class="bu">str</span>, end: <span class="bu">str</span>, mosaic: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, clip: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, cloud: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.2</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> ee.Image <span class="op">|</span> ee.ImageCollection</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>bbox</code></strong> (<code>[xmin, ymin, xmax, ymax]</code>, required): extent in WGS-84.</li>
 <li><strong><code>start</code></strong>, <strong><code>end</code></strong> (<code>str</code>, required): dates as <code>"YYYY-MM-DD"</code>.</li>
@@ -1802,13 +1815,13 @@ Warning
 <li><strong><code>bands</code></strong> (<code>list[str]</code>, optional): bands to select (default: blue, green, red, NIR: <code>B2</code>, <code>B3</code>, <code>B4</code>, <code>B8</code>).</li>
 <li><strong>Returns</strong>: <code>ee.Image</code> if <code>mosaic=True</code>, otherwise <code>ee.ImageCollection</code>. A cloud mask (<code>QA60</code> band) is applied to each image automatically.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>gee <span class="op">=</span> Gee(project<span class="op">=</span><span class="st">"my-gcp-project"</span>)</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>bbox_abidjan <span class="op">=</span> [<span class="op">-</span><span class="fl">4.10</span>, <span class="fl">5.25</span>, <span class="op">-</span><span class="fl">3.85</span>, <span class="fl">5.40</span>]</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> gee.get_sentinel2(bbox_abidjan, <span class="st">"2024-01-01"</span>, <span class="st">"2024-03-01"</span>, cloud<span class="op">=</span><span class="fl">0.15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>gee <span class="op">=</span> Gee(project<span class="op">=</span><span class="st">"my-gcp-project"</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>bbox_abidjan <span class="op">=</span> [<span class="op">-</span><span class="fl">4.10</span>, <span class="fl">5.25</span>, <span class="op">-</span><span class="fl">3.85</span>, <span class="fl">5.40</span>]</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> gee.get_sentinel2(bbox_abidjan, <span class="st">"2024-01-01"</span>, <span class="st">"2024-03-01"</span>, cloud<span class="op">=</span><span class="fl">0.15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone" class="level3">
 <h3 class="anchored" data-anchor-id="downloaddata-bboxnone-filenameimage.tif-scale10-crsepsg4326-bandsnone-output_dir.-mosaic_coltrue-reducernone"><code>download(data, bbox=None, filename="image.tif", scale=10, crs="EPSG:4326", bands=None, output_dir=".", mosaic_col=True, reducer=None)</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>download(data, bbox<span class="op">=</span><span class="va">None</span>, filename: <span class="bu">str</span> <span class="op">=</span> <span class="st">"image.tif"</span>, scale: <span class="bu">int</span> <span class="op">=</span> <span class="dv">10</span>, crs: <span class="bu">str</span> <span class="op">=</span> <span class="st">"EPSG:4326"</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"."</span>, mosaic_col: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, reducer: <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>download(data, bbox<span class="op">=</span><span class="va">None</span>, filename: <span class="bu">str</span> <span class="op">=</span> <span class="st">"image.tif"</span>, scale: <span class="bu">int</span> <span class="op">=</span> <span class="dv">10</span>, crs: <span class="bu">str</span> <span class="op">=</span> <span class="st">"EPSG:4326"</span>, bands: <span class="bu">list</span>[<span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, output_dir: <span class="bu">str</span> <span class="op">=</span> <span class="st">"."</span>, mosaic_col: <span class="bu">bool</span> <span class="op">=</span> <span class="va">True</span>, reducer: <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>data</code></strong> (<code>ee.Image</code> or <code>ee.ImageCollection</code>, required): what to export: a collection is reduced to a median (or mosaicked if <code>mosaic_col=False</code>) before export.</li>
 <li><strong><code>bbox</code></strong> (optional): export region: needed if <code>data</code> is not already clipped to an area.</li>
@@ -1818,7 +1831,7 @@ Warning
 <li><strong><code>crs</code></strong> (<code>str</code>, default <code>"EPSG:4326"</code>), <strong><code>bands</code></strong> (optional), <strong><code>output_dir</code></strong> (<code>str</code>, default <code>"."</code>).</li>
 <li><strong>Returns</strong> (<code>Path</code>): path of the file downloaded locally (through <code>geemap.ee_export_image</code>).</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>gee.download(s2, bbox<span class="op">=</span>bbox_abidjan, filename<span class="op">=</span><span class="st">"abidjan_s2.tif"</span>, scale<span class="op">=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>gee.download(s2, bbox<span class="op">=</span>bbox_abidjan, filename<span class="op">=</span><span class="st">"abidjan_s2.tif"</span>, scale<span class="op">=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1926,9 +1939,9 @@ Note
 <section id="stac-and-stacresults" class="level2">
 <h2 class="anchored" data-anchor-id="stac-and-stacresults"><code>STAC</code> and <code>STACResults</code></h2>
 <p>Queries STAC catalogues (SpatioTemporal Asset Catalog) and loads the imagery found. Relies on <code>pystac-client</code> (search and pagination of the STAC standard) and reads the bands directly with <code>rasterio</code> (never a full file download).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> STAC</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>stac <span class="op">=</span> STAC(<span class="st">"planetary-computer"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.data <span class="im">import</span> STAC</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>stac <span class="op">=</span> STAC(<span class="st">"planetary-computer"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>catalog</code></strong> (<code>str</code>, default <code>"planetary-computer"</code>): name of a preset catalogue (see <code>STAC.CATALOGS</code>) or a direct STAC root URL. <code>"planetary-computer"</code> signs the asset hrefs automatically (required to read Planetary Computer data) through the <code>planetary-computer</code> package.</li>
 </ul>
@@ -1977,8 +1990,8 @@ Warning
 </div>
 <section id="searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs" class="level3">
 <h3 class="anchored" data-anchor-id="searchcollection-bbox-start-end-cloud_covernone-limit100-kwargs"><code>search(collection, bbox, start, end, cloud_cover=None, limit=100, **kwargs)</code></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>search(collection: <span class="bu">str</span> <span class="op">|</span> <span class="bu">list</span>[<span class="bu">str</span>], bbox, start: <span class="bu">str</span>, end: <span class="bu">str</span>,</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>       cloud_cover: <span class="bu">float</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, limit: <span class="bu">int</span> <span class="op">=</span> <span class="dv">100</span>, <span class="op">**</span>kwargs) <span class="op">-&gt;</span> STACResults</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>search(collection: <span class="bu">str</span> <span class="op">|</span> <span class="bu">list</span>[<span class="bu">str</span>], bbox, start: <span class="bu">str</span>, end: <span class="bu">str</span>,</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>       cloud_cover: <span class="bu">float</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>, limit: <span class="bu">int</span> <span class="op">=</span> <span class="dv">100</span>, <span class="op">**</span>kwargs) <span class="op">-&gt;</span> STACResults</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong><code>collection</code></strong> (<code>str</code> or list, required): collection identifier(s) (e.g.&nbsp;<code>"sentinel-2-l2a"</code>).</li>
 <li><strong><code>bbox</code></strong> (<code>[xmin, ymin, xmax, ymax]</code>, required): extent in EPSG:4326.</li>
@@ -1988,12 +2001,12 @@ Warning
 <li><strong><code>**kwargs</code></strong>: passed to <code>pystac_client.Client.search</code> (e.g.&nbsp;<code>query</code> for extra filters, <code>sortby</code>).</li>
 <li><strong>Returns</strong> (<code>STACResults</code>): search results.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> stac.search(</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    collection<span class="op">=</span><span class="st">"sentinel-2-l2a"</span>,</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    bbox<span class="op">=</span>[<span class="op">-</span><span class="fl">4.05</span>, <span class="fl">5.28</span>, <span class="op">-</span><span class="fl">3.95</span>, <span class="fl">5.38</span>],</span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="st">"2025-01-01"</span>, end<span class="op">=</span><span class="st">"2025-12-31"</span>,</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    cloud_cover<span class="op">=</span><span class="dv">10</span>,</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> stac.search(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    collection<span class="op">=</span><span class="st">"sentinel-2-l2a"</span>,</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    bbox<span class="op">=</span>[<span class="op">-</span><span class="fl">4.05</span>, <span class="fl">5.28</span>, <span class="op">-</span><span class="fl">3.95</span>, <span class="fl">5.38</span>],</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="st">"2025-01-01"</span>, end<span class="op">=</span><span class="st">"2025-12-31"</span>,</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>    cloud_cover<span class="op">=</span><span class="dv">10</span>,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="methods-of-stacresults" class="level3">
 <h3 class="anchored" data-anchor-id="methods-of-stacresults">Methods of <code>STACResults</code></h3>
@@ -2035,10 +2048,10 @@ Warning
 </tr>
 </tbody>
 </table>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> images.best()</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>best.assets()                       <span class="co"># available bands</span></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>rt <span class="op">=</span> best.load([<span class="st">"red"</span>, <span class="st">"nir"</span>])      <span class="co"># -&gt; RasterTools</span></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>ndvi <span class="op">=</span> rt.ndvi()                    <span class="co"># existing RasterTools method, reused</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> images.best()</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>best.assets()                       <span class="co"># available bands</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>rt <span class="op">=</span> best.load([<span class="st">"red"</span>, <span class="st">"nir"</span>])      <span class="co"># -&gt; RasterTools</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>ndvi <span class="op">=</span> rt.ndvi()                    <span class="co"># existing RasterTools method, reused</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

@@ -20,6 +20,33 @@ _VALID_ADM = "'ADM0' à 'ADM5', 0 à 5, -1 (niveau le plus fin disponible) ou 'A
 logger = logging.getLogger(__name__)
 
 
+
+_MOJIBAKE_MARKERS = ("Ã", "Â", "â€")
+
+
+def _repair_text(value):
+    """Repairs one string encoded twice in UTF-8 ("OumÃ©" -> "Oumé").
+
+    Some geoBoundaries files (e.g. Côte d'Ivoire ADM3) store names that were
+    UTF-8 encoded, read as Latin-1, then encoded again. A value is changed only
+    if it carries such a marker and decodes cleanly; anything else is kept.
+    """
+    if not isinstance(value, str) or not any(m in value for m in _MOJIBAKE_MARKERS):
+        return value
+    try:
+        return value.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return value
+
+
+def _fix_mojibake(gdf):
+    """Applies :func:`_repair_text` to the text columns of a GeoDataFrame."""
+    geom = gdf.geometry.name
+    for col in gdf.columns:
+        if col != geom and (gdf[col].dtype == object or str(gdf[col].dtype) in ("string", "str")):
+            gdf[col] = gdf[col].map(_repair_text)
+    return gdf
+
 class GeoBoundaries:
     """
     Client to interact with the GeoBoundaries API.
@@ -326,7 +353,11 @@ class GeoBoundaries:
             "license": meta.get("boundaryLicense"),
         }
         resp = _http.check_response(_http.get(self._session, json_uri, _GB, cached=True), _GB, cached=True)
-        return resp.text, details
+        # geoBoundaries serves GeoJSON as application/octet-stream, without a charset:
+        # decode the bytes as UTF-8 (RFC 7946) rather than letting requests guess.
+        content = getattr(resp, "content", None)
+        text = content.decode("utf-8", errors="replace") if isinstance(content, bytes) else resp.text
+        return text, details
 
     def adm(self, territories: Union[str, List[str]], adm: Union[str, int], simplified: bool = True) -> gpd.GeoDataFrame:
         """
@@ -359,7 +390,7 @@ class GeoBoundaries:
             text, details = self._fetch(territory, adm, simplified)
             # GeoJSON is WGS84 by definition (RFC 7946)
             gdf = gpd.GeoDataFrame.from_features(geojson.loads(text), crs="EPSG:4326")
-            gdfs.append(gdf)
+            gdfs.append(_fix_mojibake(gdf))
             datasets.append(details)
 
         result = pd.concat(gdfs, ignore_index=True) if len(gdfs) > 1 else gdfs[0]

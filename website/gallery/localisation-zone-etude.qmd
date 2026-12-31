@@ -12,9 +12,6 @@ localisation. `ChainSituationMap` la construit à partir de quelques couches : d
 de contexte reliés par des flèches, l'entité étudiée en surbrillance, puis la carte
 principale avec étiquettes, nord, échelle et légende.
 
-L'exemple répare aussi au passage des noms de sous-préfectures mal encodés dans la couche
-ADM3 de geoBoundaries (« OumÃ© » au lieu de « Oumé »).
-
 ## Ce que montrent les travaux de recherche
 
 - geoBoundaries publie sous licence ouverte des limites administratives de tous les pays,
@@ -36,10 +33,9 @@ africa = world[world["continent"] == "Africa"]
 regions = bound.get_admin("CIV", adm=2)
 goh = regions[regions["shapeName"] == "Goh"]
 
-# sous-préfectures du Gôh ; certains noms ADM3 arrivent mal encodés (« OumÃ© ») : on les répare
+# sous-préfectures du Gôh
 sp = bound.get_admin("CIV", adm=3)
-sp = sp[sp.representative_point().within(goh.geometry.iloc[0])].copy()
-sp["nom"] = sp["shapeName"].map(lambda s: s.encode("latin-1").decode("utf-8") if "Ã" in s else s)
+sp = sp[sp.representative_point().within(goh.geometry.iloc[0])]
 
 # --- Carte de localisation en chaîne : Afrique -> Côte d'Ivoire -> zone d'étude --
 sm = cp.ChainSituationMap(figsize=(11, 6.5), title="Zone d'étude : région du Gôh",
@@ -47,15 +43,14 @@ sm = cp.ChainSituationMap(figsize=(11, 6.5), title="Zone d'étude : région du G
 sm.add_context(africa, highlight=africa[africa["iso3"] == "CIV"], title="Afrique")
 sm.add_context(regions, highlight=goh, title="Côte d'Ivoire")
 sm.add_main_layer(sp, facecolor="#f3ead2", edgecolor="#6b5a2e", linewidth=0.7,
-                  label_column="nom", fontsize=8)
-sm.add_main_layer(sp[sp["nom"] == "Oumé"], facecolor="#d4a017", edgecolor="#6b5a2e",
+                  label_column="shapeName", fontsize=8)
+sm.add_main_layer(sp[sp["shapeName"] == "Oumé"], facecolor="#d4a017", edgecolor="#6b5a2e",
                   linewidth=0.9, label="Sous-préfecture d'Oumé")
 sm.add_north_arrow()
 sm.add_scale_bar()
 sm.add_legend(loc="lower right")
 sm.add_source("Limites : geoBoundaries (Runfola et al. 2020) · Natural Earth")
 sm.save("localisation-goh.png", dpi=300)
-print(sp["nom"].tolist())
 ```
 
 ## Données et sources
