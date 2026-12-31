@@ -874,10 +874,26 @@ class RasterTools:
 
     # --- Morphological and terrain analysis ------------------------------ #
 
+    def _dem_band(self, band_index):
+        """Band as float64, nodata set to NaN."""
+        dem = self.data[band_index].astype("float64")
+        nodata = self.profile.get("nodata")
+        if nodata is not None and not np.isnan(nodata):
+            dem[dem == nodata] = np.nan
+        return dem
+
+    def _metric_resolution(self, dem):
+        """Cell size (x, y) in metres; degrees are converted in a geographic CRS."""
+        from .._terrain import metric_cellsize
+        t = self.profile.get("transform")
+        if t is None:
+            return self.check_resolution()
+        return metric_cellsize(t, self.profile.get("crs"), dem.shape[0])
+
     def compute_slope(self, band_index=0, degrees=True):
         """Computes the slope from a DEM."""
-        dem = self.data[band_index].astype("float64")
-        res_x, res_y = self.check_resolution()
+        dem = self._dem_band(band_index)
+        res_x, res_y = self._metric_resolution(dem)
         dy, dx = np.gradient(dem, res_y, res_x)
         slope_rad = np.arctan(np.sqrt(dx**2 + dy**2))
         result = np.degrees(slope_rad) if degrees else slope_rad
@@ -887,8 +903,8 @@ class RasterTools:
 
     def compute_aspect(self, band_index=0, degrees=True):
         """Computes the aspect (exposure) from a DEM."""
-        dem = self.data[band_index].astype("float64")
-        res_x, res_y = self.check_resolution()
+        dem = self._dem_band(band_index)
+        res_x, res_y = self._metric_resolution(dem)
         dy, dx = np.gradient(dem, res_y, res_x)
         aspect = np.arctan2(-dy, dx)
         if degrees:
@@ -900,8 +916,8 @@ class RasterTools:
 
     def compute_hillshade(self, band_index=0, azimuth=315, altitude=45):
         """Computes the terrain hillshade."""
-        dem = self.data[band_index].astype("float64")
-        res_x, res_y = self.check_resolution()
+        dem = self._dem_band(band_index)
+        res_x, res_y = self._metric_resolution(dem)
         dy, dx = np.gradient(dem, res_y, res_x)
         slope = np.arctan(np.sqrt(dx**2 + dy**2))
         aspect = np.arctan2(-dy, dx)
@@ -918,8 +934,8 @@ class RasterTools:
 
     def compute_curvature(self, band_index=0):
         """Computes the terrain curvature."""
-        dem = self.data[band_index].astype("float64")
-        res_x, res_y = self.check_resolution()
+        dem = self._dem_band(band_index)
+        res_x, res_y = self._metric_resolution(dem)
         dy, dx = np.gradient(dem, res_y, res_x)
         dyy, dyx = np.gradient(dy, res_y, res_x)
         dxy, dxx = np.gradient(dx, res_y, res_x)

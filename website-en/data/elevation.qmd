@@ -42,6 +42,16 @@ DEM.plot("civ_srtm.tif")                       # quick preview with hillshade
 DEM.reproject("civ_srtm.tif", "civ_utm.tif", dst_crs="EPSG:32630")
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Elevation, hillshade, slope and ruggedness around Man](../assets/out-terrain-en.png){.cp-output-img fig-alt="Elevation, hillshade, slope and ruggedness around Man"}
+
+[Man region (`bbox=(-7.75, 7.30, -7.45, 7.55)`), 30 m SRTM DEM from 290 to 1,259 m. Slope is computed in metres even on a DEM in degrees.]{.cp-output-note}
+<!-- out-terrain -->
+:::
+
+
 For further analysis (clipping to a boundary, zonal statistics,
 reclassification), load the file into [`RasterTools`](../processing/raster.qmd).
 

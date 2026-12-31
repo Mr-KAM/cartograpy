@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-844b7ac6e795d68ebc7f1e27bc4a9f35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1048,6 +1048,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>gdf, not_found <span class="op">=</span> geocoder.geocode(<span class="st">"Yamoussoukro, Côte d'Ivoire"</span>)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>gdf, not_found <span class="op">=</span> geocoder.geocode([<span class="st">"Abidjan"</span>, <span class="st">"Dakar"</span>, <span class="st">"Bamako"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Output</span></p>
+<p>For the list <code>["Abidjan", "Dakar", "Bamako"]</code> (<code>not_found</code> is empty):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">query</th>
+<th style="text-align: left;">address</th>
+<th style="text-align: right;">latitude</th>
+<th style="text-align: right;">longitude</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Abidjan</td>
+<td style="text-align: left;">Abidjan, Côte d’Ivoire</td>
+<td style="text-align: right;">5.3204</td>
+<td style="text-align: right;">-4.0161</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dakar</td>
+<td style="text-align: left;">Dakar, Région de Dakar, Sénégal</td>
+<td style="text-align: right;">14.6934</td>
+<td style="text-align: right;">-17.4479</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bamako</td>
+<td style="text-align: left;">Bamako, Cercle de Kati, Mali</td>
+<td style="text-align: right;">12.6133</td>
+<td style="text-align: right;">-7.9851</td>
+</tr>
+</tbody>
+</table>
+<!-- out-geocoding -->
+</div>
 <p><code>geocode()</code> returns a <code>GeoDataFrame</code> (columns <code>query</code>, <code>address</code>, <code>latitude</code>, <code>longitude</code>, <code>geometry</code>…) and the list of what was not found, instead of raising an error. A batch of addresses is therefore processed to the end, despite individual failures.</p>
 </section>
 <section id="geocode-a-column-of-a-table" class="level2">

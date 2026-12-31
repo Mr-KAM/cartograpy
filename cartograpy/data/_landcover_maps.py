@@ -125,13 +125,15 @@ def single(lc: "LandCover", geom: BaseGeometry, raster: "RasterTools", year: int
     extent, height = _extent(geom, width)
     left, top, side = 0.45, 0.5, 0.35
     names = [c.name for c in lc._classes]
-    room = 0.7 + 0.075 * max(map(len, names)) if legend else 0.0
+    positions = _positions(lc, raster)
+    counts = np.bincount(positions[positions >= 0], minlength=len(names))
+    shown = [n for n, k in zip(names, counts) if k] or names
+    room = 0.75 + 0.085 * (max(map(len, shown)) + (8 if percent else 0)) if legend else 0.0
     total = (left + width + side + room, height + top + 0.35)
     fig = plt.figure(figsize=total, dpi=dpi)
     ax = fig.add_axes((left / total[0], 0.35 / total[1], width / total[0], height / total[1]),
                       projection=ccrs.PlateCarree())
     m = Map(ax=ax, basemap=False, dpi=dpi)
-    positions = _positions(lc, raster)
     if title is None:
         title = f"{TEXT[lc.lang]['title']} {year} – {lc._source.title}"
     panel = Panel(positions, raster.profile["transform"], title)
@@ -140,15 +142,16 @@ def single(lc: "LandCover", geom: BaseGeometry, raster: "RasterTools", year: int
     m.title = title
     ax.set_title(title, fontsize=11, fontweight="bold", loc="left", pad=16 if grid else 6)
     if legend:
-        counts = np.bincount(positions[positions >= 0], minlength=len(names))
         handles = []
         for c, n in zip(lc._classes, counts):
             if n:
-                share = f"  {100 * n / counts.sum():.1f} %" if percent else ""
+                pct = 100 * n / counts.sum()
+                share = (f"  {pct:.1f} %" if pct >= 0.05 else "  < 0.1 %") if percent else ""
                 share = share.replace(".", ",") if lc.lang == "fr" else share
                 handles.append(Patch(facecolor=c.color, edgecolor="#888888", linewidth=0.3, label=c.name + share))
         m.custom_legend(elements=handles, loc="center left", bbox_to_anchor=(1 + side / width, 0.5), frameon=False,
-                        shadow=False, fontsize=8, handlelength=1.2, borderpad=0)
+                        shadow=False, fontsize=9, handlelength=1.3, handleheight=1.1, labelspacing=0.55,
+                        borderpad=0)
     _render(m)
     # save()/show() must not refit what has been laid out here
     m.fixed_layout = True

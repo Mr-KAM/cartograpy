@@ -36,6 +36,24 @@ b.get_admin("CIV", adm=2)   # departments / districts
 b.get_admin("CIV", adm=-1)  # the finest level available for this country
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Four administrative levels of Côte d'Ivoire](../assets/out-boundaries-en.png){.cp-output-img fig-alt="Four administrative levels of Côte d'Ivoire"}
+
+The first five rows of `b.get_admin("CIV", adm=2)`:
+
+| shapeName     | shapeID                 | shapeGroup   | shapeType   |
+|:--------------|:------------------------|:-------------|:------------|
+| Agneby-Tiassa | 98640826B52449815511854 | CIV          | ADM2        |
+| Bafing        | 98640826B37750272367318 | CIV          | ADM2        |
+| Bagoue        | 98640826B26044148659027 | CIV          | ADM2        |
+| Belier        | 98640826B5123145245776  | CIV          | ADM2        |
+| Bere          | 98640826B43857880322183 | CIV          | ADM2        |
+<!-- out-boundaries -->
+:::
+
+
 | Level | Common name |
 |---|---|
 | ADM0 | Country |

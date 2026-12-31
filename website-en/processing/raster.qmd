@@ -96,6 +96,16 @@ slope = rt.compute_slope(degrees=True)
 hillshade = rt.compute_hillshade(azimuth=315, altitude=45)
 tri = rt.compute_tri()   # terrain ruggedness
 ```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Hillshade, slope and ruggedness around Man](../assets/out-terrain-en.png){.cp-output-img fig-alt="Hillshade, slope and ruggedness around Man"}
+
+[On the SRTM DEM of the Man region; see [Elevation](../data/elevation.qmd).]{.cp-output-note}
+<!-- out-terrain-raster -->
+:::
+
 :::
 ::: {.callout-note collapse="true"}
 ## Classification

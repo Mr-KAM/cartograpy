@@ -51,6 +51,24 @@ result = (
 )
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Régions de Côte d'Ivoire, centroïdes et zones tampons](../assets/out-vector.png){.cp-output-img fig-alt="Régions de Côte d'Ivoire, centroïdes et zones tampons"}
+
+Surface et périmètre des cinq plus grandes régions, après `reproject_layer("EPSG:32630")` :
+
+| shapeName     |   surface_km2 |   perimetre_km |
+|:--------------|--------------:|---------------:|
+| Savanes       |        40 146 |          1 739 |
+| Zanzan        |        38 157 |          1 194 |
+| Woroba        |        31 101 |          1 428 |
+| Montagnes     |        30 825 |          1 157 |
+| Bas-Sassandra |        28 330 |          1 041 |
+<!-- out-vector -->
+:::
+
+
 ::: {.callout-note}
 Quelques méthodes sortent de ce pattern et renvoient directement une valeur
 (`dict`, `DataFrame`, chemin de fichier) plutôt qu'un `VectorTools` : la liste

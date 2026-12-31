@@ -41,6 +41,29 @@ m.add_text("Yamoussoukro", (-5.28, 6.82))
 m.save("carte.png")
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Occupation du sol 2024 autour de Yamoussoukro](../assets/out-landcover.png){.cp-output-img fig-alt="Occupation du sol 2024 autour de Yamoussoukro"}
+
+![Superficie par classe](../assets/out-landcover-bar.png){.cp-output-img fig-alt="Superficie par classe"}
+
+`lc.statistics(yakro, 2024, unit="ha")` :
+
+| class                       |    area |   percent |
+|:----------------------------|--------:|----------:|
+| Terres cultivées            | 53 223,9 |      35,5 |
+| Arbustes et landes          | 49 923,8 |      33,3 |
+| Forêts et boisements        | 27 936,4 |      18,7 |
+| Bâti                        | 16 557,6 |      11,1 |
+| Eau                         |   919,1 |       0,6 |
+| Végétation éparse ou sol nu |   720   |       0,5 |
+| Zones humides               |   225   |       0,2 |
+| Herbages                    |   198,1 |       0,1 |
+<!-- out-landcover -->
+:::
+
+
 Les superficies sont calculées sur les pixels du produit, avec leur surface réelle au
 sol. Pour un pays, `resolution=300` donne une valeur approchée en quelques secondes.
 

@@ -9,6 +9,15 @@ source returns a standard Python object (`GeoDataFrame`, `DataFrame`,
 [Processing](../processing/vector.qmd) tools or map with
 [Map](../maps/static-maps.qmd).
 
+```{=html}
+<div class="cp-cards">
+<a class="cp-card" href="#vector-data"><i class="bi bi-bezier2"></i><strong>Vector</strong><span>Points, lines and polygons: boundaries, OpenStreetMap, rivers, geocoded places.</span></a>
+<a class="cp-card" href="#tabular-data"><i class="bi bi-table"></i><strong>Table</strong><span>World Bank indicators and NASA POWER climate series.</span></a>
+<a class="cp-card" href="#raster-data"><i class="bi bi-grid-3x3-gap"></i><strong>Raster</strong><span>SRTM elevation, satellite images (STAC, Earth Engine) and land cover.</span></a>
+<a class="cp-card" href="local-files.html"><i class="bi bi-folder2-open"></i><strong>Local files</strong><span>Shapefile, GeoPackage, GeoJSON, CSV, Parquet, GeoTIFF with load() and save().</span></a>
+</div>
+```
+
 ## Available data types
 
 ### Vector data

@@ -18,6 +18,8 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   `translate("fr")` to restore the original.
 - `add_gridlines(label_color=...)`, and `lang` accepts every language of
   `translations.CARDINALS`.
+- Documentation: rendered outputs (tables and figures from real runs) under the code of
+  the data, processing and map pages, and icon cards on the data overview.
 - Gallery: eleven more examples, now grouped by field in the sidebar, with countries of
   West Africa (Senegal, Burkina Faso), East Africa (Rwanda), South America (Rondônia)
   and the world; an A4 atlas plate, a folium web map, a map translated into four
@@ -26,6 +28,14 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   legend, a north arrow, a scale bar and coordinates on all four sides.
 
 ### Fixed
+- Terrain derivatives on a DEM in degrees (EPSG:4326): `RasterTools.compute_slope`,
+  `compute_aspect`, `compute_hillshade` and `compute_curvature` used the cell size in
+  degrees as metres (slopes near 90°); they now convert it at the grid's latitude and
+  ignore nodata. `DEM.slope`, `DEM.aspect` and `DEM.hillshade` no longer apply that
+  conversion to projected DEMs, and the north–south spacing no longer shrinks with
+  latitude.
+- `LandCover.plot`: larger legend sized on the classes shown; a class under 0.1 % reads
+  "< 0.1 %" instead of "0.0 %".
 - Scale bar: `add_scale_bar(length=...)` now sets the bar's length in map units; it was
   read as inches and ignored.
 - Natural Earth countries whose `ISO_A3` is "-99" (France, Norway) get their code from

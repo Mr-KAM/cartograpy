@@ -24,6 +24,22 @@ wb = WorldBank()
 pop = wb.get_data({"SP.POP.TOTL": "population"}, country=["CIV", "SEN", "MLI"])
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+`pop.head()`, sur 198 lignes × 3 colonnes :
+
+| country       |   date | population   |
+|:--------------|-------:|:-------------|
+| Cote d'Ivoire |   2025 | 32 711 547   |
+| Cote d'Ivoire |   2024 | 31 934 230   |
+| Cote d'Ivoire |   2023 | 31 165 654   |
+| Cote d'Ivoire |   2022 | 30 395 002   |
+| Cote d'Ivoire |   2021 | 29 639 736   |
+<!-- out-worldbank -->
+:::
+
+
 `indicators` associe le code de l'indicateur au nom de colonne voulu.
 `country` accepte des codes ISO2 ou ISO3, ou `"all"`. Les autres arguments
 (`date`, `freq`…) sont transmis à `wbdata`.

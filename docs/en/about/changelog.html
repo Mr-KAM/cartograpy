@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-844b7ac6e795d68ebc7f1e27bc4a9f35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1042,12 +1042,15 @@ ul.task-list li input[type="checkbox"] {
 <li><code>Map.add_frame()</code>: an editorial frame (title, wrapped subtitle, source and credit footer, light, white or dark theme) that keeps the map’s position fixed on save.</li>
 <li><code>Map.translate()</code> and <code>cartograpy.translations</code>: translate every text of a map into English, Spanish, Portuguese or Arabic (right-to-left shaping when arabic-reshaper and python-bidi are installed), with exact or phrase overrides through <code>extra=</code>, optional online translation, cardinal letters of the graticule in the target language, and <code>translate("fr")</code> to restore the original.</li>
 <li><code>add_gridlines(label_color=...)</code>, and <code>lang</code> accepts every language of <code>translations.CARDINALS</code>.</li>
+<li>Documentation: rendered outputs (tables and figures from real runs) under the code of the data, processing and map pages, and icon cards on the data overview.</li>
 <li>Gallery: eleven more examples, now grouped by field in the sidebar, with countries of West Africa (Senegal, Burkina Faso), East Africa (Rwanda), South America (Rondônia) and the world; an A4 atlas plate, a folium web map, a map translated into four languages, and two maps from the author’s doctoral thesis on the Téné classified forest (topography, soils of the experimental design). Scientific maps carry a legend, a north arrow, a scale bar and coordinates on all four sides.</li>
 </ul>
 </section>
 <section id="fixed" class="level3">
 <h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
 <ul>
+<li>Terrain derivatives on a DEM in degrees (EPSG:4326): <code>RasterTools.compute_slope</code>, <code>compute_aspect</code>, <code>compute_hillshade</code> and <code>compute_curvature</code> used the cell size in degrees as metres (slopes near 90°); they now convert it at the grid’s latitude and ignore nodata. <code>DEM.slope</code>, <code>DEM.aspect</code> and <code>DEM.hillshade</code> no longer apply that conversion to projected DEMs, and the north–south spacing no longer shrinks with latitude.</li>
+<li><code>LandCover.plot</code>: larger legend sized on the classes shown; a class under 0.1 % reads “&lt; 0.1 %” instead of “0.0 %”.</li>
 <li>Scale bar: <code>add_scale_bar(length=...)</code> now sets the bar’s length in map units; it was read as inches and ignored.</li>
 <li>Natural Earth countries whose <code>ISO_A3</code> is “-99” (France, Norway) get their code from <code>ISO_A3_EH</code> or <code>ADM0_A3</code>.</li>
 </ul>

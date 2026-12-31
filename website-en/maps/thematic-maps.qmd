@@ -30,6 +30,16 @@ m.add_scale_bar()
 m.save("density.png", dpi=300)
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Population density choropleth](../assets/cote-divoire-densite-example.png){.cp-output-img fig-alt="Population density choropleth"}
+
+[See the full example in the gallery](../gallery/cote-divoire-densite.qmd)
+<!-- out-them-cote-divoire-densite-example.png -->
+:::
+
+
 Map relative values (density, percentage) rather than raw counts: otherwise a
 large region looks more important than it is. For points,
 `add_points_choropleth()` colours each point and can vary its size with a
@@ -55,6 +65,14 @@ m.save("bivariate.png", dpi=300)
 m.last_bivariate[["name", "bi_class"]]   # class of each area, for example "3-1"
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Bivariate map](../assets/bivariate-civ-example.png){.cp-output-img fig-alt="Bivariate map"}
+<!-- out-them-bivariate-civ-example.png -->
+:::
+
+
 Available palettes: `cp.list_bivariate_palettes()` (`blue_pink`,
 `teal_orange`, `green_purple`). Classes use quantiles by default;
 `classify_variable()` gives the same classes outside a map.
@@ -74,6 +92,14 @@ m.add_hexgrid(farms, "n_points", hex_size=3000,     # 3 km hexagons
               colorbar_label="Farms per hexagon")
 m.save("hexagons.png", dpi=300)
 ```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Hexagonal grid](../assets/hexbin-farms-example.png){.cp-output-img fig-alt="Hexagonal grid"}
+<!-- out-them-hexbin-farms-example.png -->
+:::
+
 
 `add_hexgrid()` chains three functions that can also be called one by one:
 `make_hex_grid()` creates the grid, `aggregate_to_hex()` counts the points and

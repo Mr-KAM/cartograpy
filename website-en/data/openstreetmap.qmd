@@ -32,6 +32,22 @@ roads = osm.get_data((-4.1, 5.2, -3.9, 5.4), tags={"highway": True},
 shops = osm.get_data(district_gdf, tags={"shop": True}, data_type="points")
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+For the Plateau commune only (`"Plateau, Abidjan, Côte d'Ivoire"`), the query returns 7 schools; the first five:
+
+| name                                                            | amenity   | geometry   |
+|:----------------------------------------------------------------|:----------|:-----------|
+| Cours Primaire Notre-Dame du Plateau                            | school    | Point      |
+| Cour Secondaire Methodiste du Plateau                           | school    | Point      |
+| Cafop Groupe scolaire RAN                                       | school    | Point      |
+| Collège Moderne du Plateau                                      | school    | Point      |
+| Institutions de formation et d’éducation féminine Camp Gallieni | school    | Point      |
+<!-- out-osm -->
+:::
+
+
 `data_type` filters the result by geometry: `"points"`, `"lines"`,
 `"polygons"` or `"all"` (default).
 

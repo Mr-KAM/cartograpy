@@ -10,6 +10,8 @@ import time
 import requests
 from pathlib import Path
 import rasterio
+
+from .._terrain import metric_cellsize
 from rasterio.warp import calculate_default_transform, reproject, Resampling
 import warnings
 import datetime
@@ -582,13 +584,7 @@ class DEM:
             elev[elev == nodata] = np.nan
 
         # Resolution in meters (approximation for EPSG:4326)
-        cellsize_x = abs(transform.a)
-        cellsize_y = abs(transform.e)
-        # deg → m conversion (average-latitude approximation)
-        lat_center = transform.f - (elev.shape[0] / 2) * cellsize_y
-        m_per_deg = 111_320 * math.cos(math.radians(lat_center))
-        dx = cellsize_x * m_per_deg
-        dy = cellsize_y * m_per_deg
+        dx, dy = metric_cellsize(transform, profile.get('crs'), elev.shape[0])
 
         # Gradients
         dzdx = z_factor * (
@@ -651,12 +647,7 @@ class DEM:
         if nodata is not None:
             elev[elev == nodata] = np.nan
 
-        cellsize_x = abs(transform.a)
-        cellsize_y = abs(transform.e)
-        lat_center = transform.f - (elev.shape[0] / 2) * cellsize_y
-        m_per_deg = 111_320 * math.cos(math.radians(lat_center))
-        dx = cellsize_x * m_per_deg
-        dy = cellsize_y * m_per_deg
+        dx, dy = metric_cellsize(transform, profile.get('crs'), elev.shape[0])
 
         dzdx = (np.roll(elev, -1, axis=1) - np.roll(elev, 1, axis=1)) / (2 * dx)
         dzdy = (np.roll(elev, 1, axis=0) - np.roll(elev, -1, axis=0)) / (2 * dy)
@@ -702,12 +693,7 @@ class DEM:
         if nodata is not None:
             elev[elev == nodata] = np.nan
 
-        cellsize_x = abs(transform.a)
-        cellsize_y = abs(transform.e)
-        lat_center = transform.f - (elev.shape[0] / 2) * cellsize_y
-        m_per_deg = 111_320 * math.cos(math.radians(lat_center))
-        dx = cellsize_x * m_per_deg
-        dy = cellsize_y * m_per_deg
+        dx, dy = metric_cellsize(transform, profile.get('crs'), elev.shape[0])
 
         dzdx = (np.roll(elev, -1, axis=1) - np.roll(elev, 1, axis=1)) / (2 * dx)
         dzdy = (np.roll(elev, 1, axis=0) - np.roll(elev, -1, axis=0)) / (2 * dy)
