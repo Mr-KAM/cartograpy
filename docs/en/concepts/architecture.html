@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fbf0bf7489ff1512cfaf9f84aaad6848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -113,6 +113,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <meta property="og:title" content="Package architecture – cartograpy">
@@ -1026,6 +1029,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <section id="main-modules" class="level2">
 <h2 class="anchored" data-anchor-id="main-modules">Main modules</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "fontFamily": "Inter, sans-serif", "primaryColor": "#eef2fa", "primaryTextColor": "#1B1F4B", "primaryBorderColor": "#4562B2", "lineColor": "#4562B2", "clusterBkg": "#f7f8fb", "clusterBorder": "#DDE1EA", "edgeLabelBackground": "#ffffff"}}}%%
+%% arch-diagram
+flowchart TB
+  J["&lt;b&gt;cartograpy.project&lt;/b&gt;&lt;br/&gt;folders, CRS, manifest"]
+  D["&lt;b&gt;cartograpy.data&lt;/b&gt;&lt;br/&gt;load · save · Bound · OSM · Hydro · Geocoder&lt;br/&gt;DEM · STAC · Gee · LandCover · WorldBank · Climate"]
+  P["&lt;b&gt;cartograpy.processing&lt;/b&gt;&lt;br/&gt;VectorTools · RasterTools"]
+  S["&lt;b&gt;cartograpy.styling&lt;/b&gt;&lt;br/&gt;fonts, palettes"]
+  M["&lt;b&gt;cartograpy.mapper&lt;/b&gt;&lt;br/&gt;Map · Layout · WebMap"]
+  O["PNG · PDF · SVG · HTML · GeoTIFF · GeoPackage"]
+  J -.-&gt; D
+  D -- "GeoDataFrame, DataFrame, raster" --&gt; P
+  D --&gt; M
+  P --&gt; M
+  S -.-&gt; M
+  M --&gt; O
+  P --&gt; O
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
 <ul>
 <li><code>data</code></li>
 <li><code>processing</code></li>

@@ -24,7 +24,7 @@ roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2))    # bandes affichées en rouge, 
 roi.edit()
 ```
 
-![L'éditeur dans JupyterLab](../assets/roi-notebook.png){fig-alt="L'éditeur dans JupyterLab"}
+![L'éditeur dans JupyterLab](../assets/roi-notebook.webp){fig-alt="L'éditeur dans JupyterLab"}
 
 1. Donnez un nom à la classe, choisissez sa couleur, puis **Ajouter**.
 2. Outil **Point** : cliquez sur la carte. Outil **Polygone** : prenez l'outil de
@@ -42,7 +42,7 @@ roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2)).gui()   # rend la main à la ferm
 
 ou, depuis le terminal : `cartograpy roi sentinel2.tif --bands 4,3,2 -o roi.gpkg`
 
-![La fenêtre tkinter](../assets/roi-tkinter.png){fig-alt="La fenêtre tkinter"}
+![La fenêtre tkinter](../assets/roi-tkinter.webp){fig-alt="La fenêtre tkinter"}
 
 La molette zoome, le bouton droit déplace l'image, un double-clic ferme le polygone.
 Sous Linux, tkinter s'installe avec `sudo apt install python3-tk`.

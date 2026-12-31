@@ -47,16 +47,27 @@ pop = wb.get_data({"SP.POP.TOTL": "population"}, country=["CIV", "SEN", "MLI"])
 ## Trouver un indicateur
 
 ```python
-wb.get_sources()                 # catalogues de l'API (WDI, Doing Business…)
-wb.get_indicators(source=2)      # indicateurs d'un catalogue
-wb.get_countries(query="Africa") # pays reconnus
+wb.get_sources()                                        # catalogues de l'API (WDI, Doing Business…)
+wb.get_indicators(source=2)                             # indicateurs d'un catalogue (2 = WDI)
+wb.get_indicators(source=2, query="access to electricity")   # recherche dans le nom (sans casse)
+wb.get_indicators(source=2, topic=19)                   # par thème (19 = changement climatique)
+wb.get_countries(query="Africa")                        # pays reconnus
 ```
 
-::: {.callout-warning}
-L'argument `query` de `get_indicators()` est accepté mais pas encore transmis à
-l'API : filtrez le tableau renvoyé vous-même, par exemple avec
-`str.contains("population", case=False)`.
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+`wb.get_indicators(source=2, query="access to electricity")` renvoie trois indicateurs :
+
+| id | name |
+|:--|:--|
+| EG.ELC.ACCS.RU.ZS | Access to electricity, rural (% of rural population) |
+| EG.ELC.ACCS.UR.ZS | Access to electricity, urban (% of urban population) |
+| EG.ELC.ACCS.ZS | Access to electricity (% of population) |
 :::
+
+`query` accepte un texte, cherché sans tenir compte de la casse, ou une expression
+régulière compilée. `source=None` cherche dans tous les catalogues.
 
 ## Cartographier un indicateur
 

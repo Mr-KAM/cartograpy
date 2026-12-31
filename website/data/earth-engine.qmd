@@ -24,6 +24,20 @@ Un compte de service est aussi possible avec `service_account` et `key_file`.
 
 ## Composite et indice
 
+```{mermaid}
+%%| fig-align: center
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "fontFamily": "Inter, sans-serif", "primaryColor": "#eef2fa", "primaryTextColor": "#1B1F4B", "primaryBorderColor": "#4562B2", "lineColor": "#4562B2", "clusterBkg": "#f7f8fb", "clusterBorder": "#DDE1EA", "edgeLabelBackground": "#ffffff"}}}%%
+%% gee-diagram
+flowchart TB
+  A["ee.Authenticate()<br/>une seule fois"] --> B["Gee(project=...)"]
+  B --> C["get_sentinel2 · get_landsat9<br/>get_sentinel1 · collection"]
+  C --> D["compute_ndvi<br/>zonal_stats"]
+  D -- "petite zone" --> E["download()<br/>GeoTIFF local"]
+  D -- "gros volume" --> F["export_to_drive()"]
+  E --> G["RasterTools · Map"]
+  C -. "calcul côté serveur Google" .-> D
+```
+
 ```python
 from cartograpy.data import Gee
 

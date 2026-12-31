@@ -102,7 +102,7 @@ tri = rt.compute_tri()   # rugosité du terrain
 ::: {.cp-output}
 [<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
 
-![Ombrage, pente et rugosité autour de Man](../assets/out-terrain.png){.cp-output-img fig-alt="Ombrage, pente et rugosité autour de Man"}
+![Ombrage, pente et rugosité autour de Man](../assets/out-terrain.webp){.cp-output-img fig-alt="Ombrage, pente et rugosité autour de Man"}
 
 [Sur le MNT SRTM de la région de Man ; voir [Relief](../data/elevation.qmd).]{.cp-output-note}
 <!-- out-terrain-raster -->

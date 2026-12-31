@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fbf0bf7489ff1512cfaf9f84aaad6848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1097,22 +1097,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="find-an-indicator" class="level2">
 <h2 class="anchored" data-anchor-id="find-an-indicator">Find an indicator</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>wb.get_sources()                 <span class="co"># API catalogues (WDI, Doing Business…)</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>wb.get_indicators(source<span class="op">=</span><span class="dv">2</span>)      <span class="co"># indicators of a catalogue</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>wb.get_countries(query<span class="op">=</span><span class="st">"Africa"</span>) <span class="co"># recognised countries</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>wb.get_sources()                                        <span class="co"># API catalogues (WDI, Doing Business…)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>wb.get_indicators(source<span class="op">=</span><span class="dv">2</span>)                             <span class="co"># indicators of a catalogue (2 = WDI)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>wb.get_indicators(source<span class="op">=</span><span class="dv">2</span>, query<span class="op">=</span><span class="st">"access to electricity"</span>)   <span class="co"># search in the name (case-insensitive)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>wb.get_indicators(source<span class="op">=</span><span class="dv">2</span>, topic<span class="op">=</span><span class="dv">19</span>)                   <span class="co"># by topic (19 = climate change)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>wb.get_countries(query<span class="op">=</span><span class="st">"Africa"</span>)                        <span class="co"># recognised countries</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Output</span></p>
+<p><code>wb.get_indicators(source=2, query="access to electricity")</code> returns three indicators:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">id</th>
+<th style="text-align: left;">name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">EG.ELC.ACCS.RU.ZS</td>
+<td style="text-align: left;">Access to electricity, rural (% of rural population)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EG.ELC.ACCS.UR.ZS</td>
+<td style="text-align: left;">Access to electricity, urban (% of urban population)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EG.ELC.ACCS.ZS</td>
+<td style="text-align: left;">Access to electricity (% of population)</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The <code>query</code> argument of <code>get_indicators()</code> is accepted but not yet passed to the API: filter the returned table yourself, for example with <code>str.contains("population", case=False)</code>.</p>
-</div>
-</div>
+<p><code>query</code> takes a text, matched case-insensitively, or a compiled regular expression. <code>source=None</code> searches every catalogue.</p>
 </section>
 <section id="map-an-indicator" class="level2">
 <h2 class="anchored" data-anchor-id="map-an-indicator">Map an indicator</h2>

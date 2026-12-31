@@ -1,12 +1,12 @@
 ---
 title: "Hypsometric relief: Man region"
 description: "SRTM elevation tinted by altitude + exaggerated hillshade (z_factor) on a navy background, clipped to the Tonkpi department (Tonkoui, Dents de Man)."
-image: /assets/relief-man-example.png
+image: /assets/relief-man-example.webp
 image-alt: "Hypsometric relief: Man region"
 categories: ["Terrain", "Beautiful"]
 ---
 
-![Hypsometric relief: Man region](/assets/relief-man-example.png){fig-alt="Hypsometric relief: Man region"}
+![Hypsometric relief: Man region](/assets/relief-man-example.webp){fig-alt="Hypsometric relief: Man region"}
 
 The relief of the **Tonkpi** department (Tonkoui massif, Dents de Man), the
 highest point of Côte d'Ivoire, from a ~30 m SRTM elevation model downloaded

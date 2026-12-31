@@ -1,12 +1,12 @@
 ---
 title: "Les pentes du pays de Man"
 description: "Classes de pente calculées sur le MNT SRTM, avec la part de surface de chaque classe dans la légende."
-image: /assets/pentes-man-example.png
+image: /assets/pentes-man-example.webp
 image-alt: "Les pentes du pays de Man"
 categories: ["Relief", "Agriculture", "Technique"]
 ---
 
-![Les pentes du pays de Man](/assets/pentes-man-example.png){fig-alt="Les pentes du pays de Man"}
+![Les pentes du pays de Man](/assets/pentes-man-example.webp){fig-alt="Les pentes du pays de Man"}
 
 La pente est la première couche d'une étude d'aptitude des terres, d'érosion ou
 d'aménagement. `DEM.slope()` la calcule en degrés sur le MNT SRTM, on la convertit en

@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/reference/styling.html
 title: "Référence : cartograpy.styling"
-description: "Signatures des fonctions de polices, palettes et styles graphiques."
+description: "Référence de cartograpy.styling : polices, palettes et colormaps, palettes personnalisées et styles matplotlib pour des cartes cohérentes."
 ---
 
 `cartograpy.styling` regroupe trois familles d'outils indépendantes : chargement de

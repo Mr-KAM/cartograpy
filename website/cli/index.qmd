@@ -173,8 +173,18 @@ cartograpy map regions.gpkg --column population -o population.png
 cartograpy map landcover.tif -o landcover.png --title "Occupation du sol"
 ```
 
-Rendu rapide en une commande : `Map()` + `add_layer()` (+ `column` pour une
-choroplèthe) + `save()`. Pour un contrôle fin (projection, légende, mise en page),
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Carte choroplèthe produite par cartograpy map](../assets/out-cli.webp){.cp-output-img fig-alt="Carte choroplèthe produite par cartograpy map"}
+
+[`cartograpy map regions.gpkg --column surface_km2 -o regions.png --title "Surface des régions (km²)"` : la barre de couleur, la flèche du nord et l'échelle sont ajoutées automatiquement.]{.cp-output-note}
+<!-- out-cli -->
+:::
+
+Rendu rapide en une commande : `Map()` + `add_layer()` + `save()`. Avec `--column`, la
+couche vectorielle devient une choroplèthe avec sa barre de couleur ; une flèche du
+nord et une barre d'échelle sont ajoutées. Pour un contrôle fin (projection, légende, mise en page),
 utilisez directement `Map` en Python — voir [Référence de `cartograpy.mapper`](/reference/mapper.qmd).
 
 - `--column` : colonne pour une carte choroplèthe (vecteur uniquement).

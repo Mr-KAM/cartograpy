@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fbf0bf7489ff1512cfaf9f84aaad6848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,11 +117,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Command line – cartograpy">
 <meta property="og:description" content="Use cartograpy from the terminal: create a project, download boundaries, OpenStreetMap or land cover, inspect and convert files, make a quick map.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/en/assets/out-cli-en.webp">
 <meta property="og:site_name" content="cartograpy">
+<meta property="og:image:alt" content="Choropleth map made by cartograpy map">
 <meta name="twitter:title" content="Command line – cartograpy">
 <meta name="twitter:description" content="Use cartograpy from the terminal: create a project, download boundaries, OpenStreetMap or land cover, inspect and convert files, make a quick map.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en/assets/out-cli-en.webp">
+<meta name="twitter:image:alt" content="Choropleth map made by cartograpy map">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/cli/">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/cli/index.html">
@@ -1142,7 +1144,17 @@ Tip
 <h2 class="anchored" data-anchor-id="cartograpy-map"><code>cartograpy map</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map regions.gpkg <span class="at">--column</span> population <span class="at">-o</span> population.png</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cartograpy</span> map landcover.tif <span class="at">-o</span> landcover.png <span class="at">--title</span> <span class="st">"Land cover"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Quick rendering in one command: <code>Map()</code> + <code>add_layer()</code> (+ <code>column</code> for a choropleth) + <code>save()</code>. For fine control (projection, legend, layout), use <code>Map</code> directly in Python: see the <a href="../reference/mapper.html"><code>cartograpy.mapper</code> reference</a>.</p>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Output</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/out-cli-en.webp" class="cp-output-img img-fluid figure-img" alt="Choropleth map made by cartograpy map"></p>
+<figcaption>Choropleth map made by cartograpy map</figcaption>
+</figure>
+</div>
+<p><span class="cp-output-note"><code>cartograpy map regions.gpkg --column surface_km2 -o regions.png --title "Area of the regions (km²)"</code>: the colour bar, north arrow and scale bar are added automatically.</span> <!-- out-cli --></p>
+</div>
+<p>Quick rendering in one command: <code>Map()</code> + <code>add_layer()</code> + <code>save()</code>. With <code>--column</code>, the vector layer becomes a choropleth with its colour bar; a north arrow and a scale bar are added. For fine control (projection, legend, layout), use <code>Map</code> directly in Python: see the <a href="../reference/mapper.html"><code>cartograpy.mapper</code> reference</a>.</p>
 <ul>
 <li><code>--column</code>: column for a choropleth map (vector only).</li>
 <li><code>--title</code>: map title.</li>

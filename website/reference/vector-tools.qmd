@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/reference/vector-tools.html
 title: "Référence : VectorTools"
-description: "Toutes les méthodes de la classe VectorTools, par famille."
+description: "Référence de VectorTools : toutes les méthodes vectorielles de cartograpy (nettoyage, découpe, mesure, jointure, export), avec leurs paramètres."
 ---
 
 `VectorTools` encapsule un `GeoDataFrame` et expose ses opérations sous forme de méthodes chaînables. Elle vit dans `cartograpy/processing/vector.py` et s'instancie ainsi :

@@ -1,12 +1,12 @@
 ---
 title: "Thesis: soil map of the experimental design"
 description: "WRB soil types and 0-30 cm pH on the 100 one-hectare squares of the design, soil pits and a table of medians."
-image: /assets/these-pedologie-tene-example.png
+image: /assets/these-pedologie-tene-example.webp
 image-alt: "Thesis: soil map of the experimental design"
 categories: ["Thesis", "Forest", "Soils", "Technical"]
 ---
 
-![Thesis: soil map of the experimental design](/assets/these-pedologie-tene-example.png){fig-alt="Thesis: soil map of the experimental design"}
+![Thesis: soil map of the experimental design](/assets/these-pedologie-tene-example.webp){fig-alt="Thesis: soil map of the experimental design"}
 
 A second map from the thesis, made with `cartograpy`: the 25 plots of the Téné design,
 each divided into four one-hectare squares, coloured by measured soil type (WRB

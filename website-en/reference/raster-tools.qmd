@@ -1,6 +1,6 @@
 ---
 title: "Reference: RasterTools"
-description: "Every method of the RasterTools class, by family."
+description: "RasterTools reference: every raster method of cartograpy (clipping, indices, terrain, classification, export) with its parameters."
 ---
 
 `RasterTools` wraps a raster (through rasterio) and provides chainable methods

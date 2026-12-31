@@ -1,6 +1,6 @@
 ---
 title: "Reference: Project"
-description: "Signatures and methods of the Project class and of init_project."
+description: "Project reference: create, open and validate a mapping project, manage its data, coordinate system and manifest."
 ---
 
 The `project` module provides a lightweight container to organise a mapping

@@ -54,7 +54,7 @@ result = (
 ::: {.cp-output}
 [<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
 
-![Régions de Côte d'Ivoire, centroïdes et zones tampons](../assets/out-vector.png){.cp-output-img fig-alt="Régions de Côte d'Ivoire, centroïdes et zones tampons"}
+![Régions de Côte d'Ivoire, centroïdes et zones tampons](../assets/out-vector.webp){.cp-output-img fig-alt="Régions de Côte d'Ivoire, centroïdes et zones tampons"}
 
 Surface et périmètre des cinq plus grandes régions, après `reproject_layer("EPSG:32630")` :
 

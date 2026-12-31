@@ -1,5 +1,5 @@
 ---
-title: "OpenStreetMap : bâtiments, routes et points d'intérêt"
+title: "OpenStreetMap : bâtiments, routes et lieux"
 description: "Télécharger routes, bâtiments, écoles ou commerces d'OpenStreetMap en GeoDataFrame avec Python, par lieu, emprise ou zone d'étude : la classe OSM."
 ---
 

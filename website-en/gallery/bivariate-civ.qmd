@@ -1,12 +1,12 @@
 ---
 title: "Bivariate choropleth: Côte d'Ivoire"
 description: "Population density crossed with life expectancy across the 14 districts: 3×3 palette, square legend, labels per feature with add_custom_labels()."
-image: /assets/bivariate-civ-example.png
+image: /assets/bivariate-civ-example.webp
 image-alt: "Bivariate choropleth: Côte d'Ivoire"
 categories: ["Population", "Socio-economics", "Technical"]
 ---
 
-![Bivariate choropleth: Côte d'Ivoire](/assets/bivariate-civ-example.png){fig-alt="Bivariate choropleth: Côte d'Ivoire"}
+![Bivariate choropleth: Côte d'Ivoire](/assets/bivariate-civ-example.webp){fig-alt="Bivariate choropleth: Côte d'Ivoire"}
 
 The 14 districts of Côte d'Ivoire coloured by **two real variables at once**:
 population density in 2021 (horizontal axis of the legend) and life expectancy

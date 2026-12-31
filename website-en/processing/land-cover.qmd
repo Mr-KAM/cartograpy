@@ -42,9 +42,9 @@ m.save("map.png")
 ::: {.cp-output}
 [<i class="bi bi-terminal"></i> Output]{.cp-output-label}
 
-![Land cover 2024 around Yamoussoukro](../assets/out-landcover-en.png){.cp-output-img fig-alt="Land cover 2024 around Yamoussoukro"}
+![Land cover 2024 around Yamoussoukro](../assets/out-landcover-en.webp){.cp-output-img fig-alt="Land cover 2024 around Yamoussoukro"}
 
-![Area by class](../assets/out-landcover-bar-en.png){.cp-output-img fig-alt="Area by class"}
+![Area by class](../assets/out-landcover-bar-en.webp){.cp-output-img fig-alt="Area by class"}
 
 `lc.statistics(yakro, 2024, unit="ha")`:
 

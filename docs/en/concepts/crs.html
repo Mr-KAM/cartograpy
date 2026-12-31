@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fbf0bf7489ff1512cfaf9f84aaad6848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,11 +117,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Coordinate reference systems and projections – cartograpy">
 <meta property="og:description" content="Handle coordinate reference systems and projections in Python: degrees or metres, automatic UTM reprojection, choosing a projection with cartograpy.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/en/assets/out-crs-en.webp">
 <meta property="og:site_name" content="cartograpy">
+<meta property="og:image:alt" content="Côte d'Ivoire in four coordinate systems, with the area computed by .area">
 <meta name="twitter:title" content="Coordinate reference systems and projections – cartograpy">
 <meta name="twitter:description" content="Handle coordinate reference systems and projections in Python: degrees or metres, automatic UTM reprojection, choosing a projection with cartograpy.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en/assets/out-crs-en.webp">
+<meta name="twitter:image:alt" content="Côte d'Ivoire in four coordinate systems, with the area computed by .area">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/concepts/crs.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/concepts/crs.html">
@@ -1034,6 +1036,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="why-it-breaks-silently" class="level2">
 <h2 class="anchored" data-anchor-id="why-it-breaks-silently">Why it breaks silently</h2>
 <p>A <code>GeoDataFrame</code> in <code>EPSG:4326</code> has geometries in degrees. Calling <code>.area</code> or <code>.length</code> on it returns a number without error (geopandas at most issues a warning), but that number is in square degrees or degrees, not in m² or metres. It is the most common trap.</p>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Output</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/out-crs-en.webp" class="cp-output-img img-fluid figure-img" alt="Côte d'Ivoire in four coordinate systems, with the area computed by .area"></p>
+<figcaption>Côte d’Ivoire in four coordinate systems, with the area computed by .area</figcaption>
+</figure>
+</div>
+<p><span class="cp-output-note"><code>civ.to_crs(crs).area</code> for the border of Côte d’Ivoire: in degrees the number is meaningless; Web Mercator inflates the area; UTM 30 N stays close to the true area (Mollweide, equal-area).</span> <!-- out-crs --></p>
+</div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

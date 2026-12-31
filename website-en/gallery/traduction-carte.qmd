@@ -1,12 +1,12 @@
 ---
 title: "One map, four languages: Map.translate()"
 description: "The rainfall map translated into English, Spanish, Portuguese and Arabic, legend and cardinal letters included."
-image: /assets/traduction-carte-example.png
+image: /assets/traduction-carte-example.webp
 image-alt: "One map, four languages: Map.translate()"
 categories: ["Translation", "Technical"]
 ---
 
-![One map, four languages: Map.translate()](/assets/traduction-carte-example.png){fig-alt="One map, four languages: Map.translate()"}
+![One map, four languages: Map.translate()](/assets/traduction-carte-example.webp){fig-alt="One map, four languages: Map.translate()"}
 
 `Map.translate(lang)` translates every text of a map: legend, source, credit, labels and
 the cardinal letters of the grid (8°O becomes 8°W in English; 3°E becomes 3°L in

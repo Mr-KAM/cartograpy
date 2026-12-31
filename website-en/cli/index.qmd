@@ -177,8 +177,18 @@ cartograpy map regions.gpkg --column population -o population.png
 cartograpy map landcover.tif -o landcover.png --title "Land cover"
 ```
 
-Quick rendering in one command: `Map()` + `add_layer()` (+ `column` for a
-choropleth) + `save()`. For fine control (projection, legend, layout), use
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Choropleth map made by cartograpy map](../assets/out-cli-en.webp){.cp-output-img fig-alt="Choropleth map made by cartograpy map"}
+
+[`cartograpy map regions.gpkg --column surface_km2 -o regions.png --title "Area of the regions (km²)"`: the colour bar, north arrow and scale bar are added automatically.]{.cp-output-note}
+<!-- out-cli -->
+:::
+
+Quick rendering in one command: `Map()` + `add_layer()` + `save()`. With `--column`, the
+vector layer becomes a choropleth with its colour bar; a north arrow and a scale bar are
+added. For fine control (projection, legend, layout), use
 `Map` directly in Python: see the
 [`cartograpy.mapper` reference](/reference/mapper.qmd).
 

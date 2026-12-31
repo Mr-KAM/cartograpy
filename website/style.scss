@@ -415,3 +415,12 @@ body.quarto-dark .cp-output-note { color: #b5b9d6; }
 }
 body.quarto-dark .cp-card { background: #1A1E3F; border-color: rgba(#fff, .08);
   strong { color: #fff; } span { color: #b5b9d6; } }
+
+// ---------- Schémas Mermaid aux couleurs du site ----------
+.cell-output-display svg[id^="mermaid"], svg[id^="mermaid"] {
+  max-width: 100%;
+  .cluster rect { fill: #f7f8fb !important; stroke: $brand-line !important; }
+  .cluster-label, .cluster-label span { color: $brand-navy !important; fill: $brand-navy !important; }
+  .node rect, .node polygon { fill: #eef2fa !important; stroke: $brand-blue !important; }
+  .nodeLabel, .nodeLabel p { color: $brand-navy !important; }
+}

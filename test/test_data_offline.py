@@ -194,3 +194,25 @@ def test_world_countries_have_iso3_for_france_and_norway():
     world = Bound().get_world("country")
     codes = dict(zip(world["name"], world["iso3"]))
     assert codes.get("France") == "FRA" and codes.get("Norway") == "NOR"
+
+
+def test_worldbank_get_indicators_forwards_query(monkeypatch):
+    """query and topic reach wbdata; a plain string becomes a case-insensitive regex."""
+    import re
+    from cartograpy.data import worldbank as wbmod
+
+    seen = {}
+
+    class FakeWB:
+        def get_indicators(self, **kw):
+            seen.update(kw)
+            return ["ok"]
+
+    monkeypatch.setattr(wbmod, "_require_wbdata", lambda: FakeWB())
+    wb = wbmod.WorldBank()
+    assert wb.get_indicators(source=2, query="Population", topic=19) == ["ok"]
+    assert seen["source"] == 2 and seen["topic"] == 19
+    assert isinstance(seen["query"], re.Pattern) and seen["query"].search("total POPULATION")
+    seen.clear()
+    wb.get_indicators()
+    assert seen == {"source": 1}

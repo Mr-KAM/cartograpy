@@ -1,12 +1,12 @@
 ---
 title: "Abidjan and the sea"
 description: "SRTM elevation bands along the Abidjan coast and the share of the district's land below 10 m, lagoons removed."
-image: /assets/littoral-abidjan-example.png
+image: /assets/littoral-abidjan-example.webp
 image-alt: "Abidjan and the sea"
 categories: ["Hazards", "Climate", "Technical"]
 ---
 
-![Abidjan and the sea](/assets/littoral-abidjan-example.png){fig-alt="Abidjan and the sea"}
+![Abidjan and the sea](/assets/littoral-abidjan-example.webp){fig-alt="Abidjan and the sea"}
 
 An example of coastal hazard mapping: the SRTM DEM cut into elevation bands, the sea and
 the lagoons (OpenStreetMap) removed from the computation, then the share of the

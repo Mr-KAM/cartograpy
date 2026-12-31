@@ -27,21 +27,15 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   forest (topography, soils of the experimental design). Scientific maps carry a
   legend, a north arrow, a scale bar and coordinates on all four sides.
 
-### Fixed
-- Terrain derivatives on a DEM in degrees (EPSG:4326): `RasterTools.compute_slope`,
-  `compute_aspect`, `compute_hillshade` and `compute_curvature` used the cell size in
-  degrees as metres (slopes near 90°); they now convert it at the grid's latitude and
-  ignore nodata. `DEM.slope`, `DEM.aspect` and `DEM.hillshade` no longer apply that
-  conversion to projected DEMs, and the north–south spacing no longer shrinks with
-  latitude.
-- `LandCover.plot`: larger legend sized on the classes shown; a class under 0.1 % reads
-  "< 0.1 %" instead of "0.0 %".
-- Scale bar: `add_scale_bar(length=...)` now sets the bar's length in map units; it was
-  read as inches and ignored.
-- Natural Earth countries whose `ISO_A3` is "-99" (France, Norway) get their code from
-  `ISO_A3_EH` or `ADM0_A3`.
-
 ### Changed
+- `cartograpy map --column` draws a choropleth with its colour bar (it had no legend),
+  and every quick map gets a north arrow and a scale bar; an unknown column is reported
+  with the list of columns.
+- `WorldBank.get_indicators(query=...)` now filters by name (case-insensitive text or
+  regular expression), and accepts `topic=`; `get_countries()` works without `query`.
+- Documentation images are served as WebP (40 MB of PNG down to 9 MB).
+- `tools/check_doc_examples.py` checks in CI that the documentation examples only call
+  functions and methods that cartograpy defines.
 - Documentation website reorganized along the cartograpy workflow: project, data
   (overview of data types and formats, local files, then one page per source, vector
   sources first, then tabular and raster), processing (vector, raster, land cover),
@@ -67,10 +61,20 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   switch in the navigation bar); `website/build.py` builds both languages and a
   single sitemap.
 
-### Removed
-- The "known gaps" documentation page and the Google Translate widget.
-
 ### Fixed
+- Terrain derivatives on a DEM in degrees (EPSG:4326): `RasterTools.compute_slope`,
+  `compute_aspect`, `compute_hillshade` and `compute_curvature` used the cell size in
+  degrees as metres (slopes near 90°); they now convert it at the grid's latitude and
+  ignore nodata. `DEM.slope`, `DEM.aspect` and `DEM.hillshade` no longer apply that
+  conversion to projected DEMs, and the north–south spacing no longer shrinks with
+  latitude.
+- `LandCover.plot`: larger legend sized on the classes shown; a class under 0.1 % reads
+  "< 0.1 %" instead of "0.0 %".
+- Scale bar: `add_scale_bar(length=...)` now sets the bar's length in map units; it was
+  read as inches and ignored.
+- Natural Earth countries whose `ISO_A3` is "-99" (France, Norway) get their code from
+  `ISO_A3_EH` or `ADM0_A3`.
+
 - `Hydro.rivers()` now returns the HydroRIVERS river network, as its name says
   (same result as `download()`). Up to 3.2.0 it returned the HydroSHEDS v1 beta basin
   archive; that layer is now `Hydro.basins_archive()`. `rivers(resolution=30)` raises
@@ -85,6 +89,9 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
   `out_tif`; `Gee.get_sentinel2()` takes `start` and `end`; `Gee.zonal_stats()` takes a
   bounding box; World Bank data are joined to boundaries through country names converted
   to ISO3.
+
+### Removed
+- The "known gaps" documentation page and the Google Translate widget.
 
 ## [3.2.0] - 2026-12-22
 

@@ -344,7 +344,23 @@ def map_(src, output, column, title):
     from cartograpy.mapper import Map
 
     m = Map(title=title)
-    m.add_layer(src, style={"column": column} if column else {})
+    is_raster = str(src).lower().endswith((".tif", ".tiff"))
+    if column and not is_raster:
+        # a choropleth needs its colour scale to be read: colour bar named after the column
+        from cartograpy.data import load
+
+        gdf = load(src)
+        if column not in gdf.columns:
+            raise click.BadParameter(f"colonne '{column}' absente ; colonnes : {', '.join(map(str, gdf.columns))}",
+                                     param_hint="--column")
+        m.add_polygons_choropleth(gdf, column, show_labels=False, show_colorbar=True, title=column)
+    else:
+        m.add_layer(src, style={"column": column} if column else {})
+    try:
+        m.add_north_arrow()
+        m.add_scale_bar()
+    except Exception:  # decorations are a bonus on a quick map
+        pass
     m.save(output)
     click.echo(f"OK: map -> {output}")
 

@@ -22,7 +22,7 @@ roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2))    # bands shown as red, green, b
 roi.edit(lang="en")                               # the interface is in French by default
 ```
 
-![The editor in JupyterLab](../assets/roi-notebook.png){fig-alt="The editor in JupyterLab"}
+![The editor in JupyterLab](../assets/roi-notebook.webp){fig-alt="The editor in JupyterLab"}
 
 1. Name the class, choose its colour, then **Add**.
 2. **Point** tool: click on the map. **Polygon** tool: take the drawing tool on
@@ -40,7 +40,7 @@ roi = cp.ROI("sentinel2.tif", bands=(4, 3, 2)).gui(lang="en")   # returns when t
 
 or, from the terminal: `cartograpy roi sentinel2.tif --bands 4,3,2 -o roi.gpkg`
 
-![The tkinter window](../assets/roi-tkinter-en.png){fig-alt="The tkinter window"}
+![The tkinter window](../assets/roi-tkinter-en.webp){fig-alt="The tkinter window"}
 
 The mouse wheel zooms, the right button pans the image, a double-click closes
 the polygon. On Linux, install tkinter with `sudo apt install python3-tk`.

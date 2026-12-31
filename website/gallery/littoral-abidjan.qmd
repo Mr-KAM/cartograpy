@@ -1,12 +1,12 @@
 ---
 title: "Abidjan face à la mer"
 description: "Tranches d'altitude SRTM du littoral abidjanais et part des terres du district sous 10 m, lagunes retirées."
-image: /assets/littoral-abidjan-example.png
+image: /assets/littoral-abidjan-example.webp
 image-alt: "Abidjan face à la mer"
 categories: ["Risques", "Climat", "Technique"]
 ---
 
-![Abidjan face à la mer](/assets/littoral-abidjan-example.png){fig-alt="Abidjan face à la mer"}
+![Abidjan face à la mer](/assets/littoral-abidjan-example.webp){fig-alt="Abidjan face à la mer"}
 
 Un exemple de cartographie des risques côtiers : le MNT SRTM découpé en tranches
 d'altitude, la mer et les lagunes (OpenStreetMap) retirées du calcul, puis la part des
