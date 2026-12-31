@@ -189,11 +189,23 @@ class TestGeocoderOffline:
         assert (gdf.geometry.iloc[0].x, gdf.geometry.iloc[0].y) == (-4.02, 5.32)
 
 
-def test_world_countries_have_iso3_for_france_and_norway():
+def test_world_countries_have_iso3_for_france_and_norway(monkeypatch):
+    """Natural Earth's ISO_A3 is "-99" for France and Norway: the fallback columns fill it."""
+    import geopandas as gpd
+    from shapely.geometry import box
     from cartograpy.data import Bound
+
+    fake = gpd.GeoDataFrame(
+        {"NAME": ["France", "Norway", "Kosovo", "Senegal"],
+         "ISO_A3": ["-99", "-99", "-99", "SEN"],
+         "ISO_A3_EH": ["FRA", "NOR", "-99", "SEN"],
+         "ADM0_A3": ["FRA", "NOR", "KOS", "SEN"],
+         "CONTINENT": ["Europe", "Europe", "Europe", "Africa"]},
+        geometry=[box(0, 0, 1, 1), box(1, 0, 2, 1), box(2, 0, 3, 1), box(3, 0, 4, 1)], crs="EPSG:4326")
+    monkeypatch.setattr(Bound, "_read_natural_earth", lambda self: fake)
     world = Bound().get_world("country")
     codes = dict(zip(world["name"], world["iso3"]))
-    assert codes.get("France") == "FRA" and codes.get("Norway") == "NOR"
+    assert codes == {"France": "FRA", "Norway": "NOR", "Kosovo": "KOS", "Senegal": "SEN"}
 
 
 def test_worldbank_get_indicators_forwards_query(monkeypatch):
