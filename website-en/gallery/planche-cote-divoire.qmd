@@ -1,12 +1,12 @@
 ---
 title: "Atlas plate: Côte d'Ivoire in four maps"
 description: "Four maps assembled on an A4 plate with Layout: title band, lettered panels, sources and credit."
-image: /assets/planche-cote-divoire-example.png
+image: /assets/planche-cote-divoire-example.webp
 image-alt: "Atlas plate: Côte d'Ivoire in four maps"
 categories: ["Research", "Climate", "Technical"]
 ---
 
-![Atlas plate: Côte d'Ivoire in four maps](/assets/planche-cote-divoire-example.png){fig-alt="Atlas plate: Côte d'Ivoire in four maps"}
+![Atlas plate: Côte d'Ivoire in four maps](/assets/planche-cote-divoire-example.webp){fig-alt="Atlas plate: Côte d'Ivoire in four maps"}
 
 Figures in papers and reports often group several maps. `Layout` arranges `Map` objects
 on a page (A4, A3 or a custom size), with a template (`"atlas"`, `"journal"`,

@@ -1,12 +1,12 @@
 ---
 title: "Planche d'atlas : la Côte d'Ivoire en quatre cartes"
 description: "Quatre cartes assemblées sur une planche A4 avec Layout : bandeau de titre, panneaux lettrés, sources et crédit."
-image: /assets/planche-cote-divoire-example.png
+image: /assets/planche-cote-divoire-example.webp
 image-alt: "Planche d'atlas : la Côte d'Ivoire en quatre cartes"
 categories: ["Recherche", "Climat", "Technique"]
 ---
 
-![Planche d'atlas : la Côte d'Ivoire en quatre cartes](/assets/planche-cote-divoire-example.png){fig-alt="Planche d'atlas : la Côte d'Ivoire en quatre cartes"}
+![Planche d'atlas : la Côte d'Ivoire en quatre cartes](/assets/planche-cote-divoire-example.webp){fig-alt="Planche d'atlas : la Côte d'Ivoire en quatre cartes"}
 
 Les figures d'articles et de rapports regroupent souvent plusieurs cartes. `Layout`
 compose des objets `Map` sur une page (A4, A3 ou format libre), avec un modèle

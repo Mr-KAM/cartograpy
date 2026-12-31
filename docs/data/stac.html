@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fbf0bf7489ff1512cfaf9f84aaad6848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,11 +117,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Images satellite par catalogue STAC – cartograpy">
 <meta property="og:description" content="Chercher et lire des images Sentinel-2, Landsat et autres dans les catalogues STAC (Planetary Computer, Earth Search) avec Python, sans tout télécharger.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/out-stac.webp">
 <meta property="og:site_name" content="cartograpy">
+<meta property="og:image:alt" content="Image Sentinel-2 en couleurs naturelles et NDVI de Yamoussoukro">
 <meta name="twitter:title" content="Images satellite par catalogue STAC – cartograpy">
 <meta name="twitter:description" content="Chercher et lire des images Sentinel-2, Landsat et autres dans les catalogues STAC (Planetary Computer, Earth Search) avec Python, sans tout télécharger.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/out-stac.webp">
+<meta name="twitter:image:alt" content="Image Sentinel-2 en couleurs naturelles et NDVI de Yamoussoukro">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/data/stac.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/data/stac.html">
@@ -1067,6 +1069,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rt <span class="op">=</span> best.load([<span class="st">"red"</span>, <span class="st">"nir"</span>])        <span class="co"># RasterTools, bandes empilées</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>ndvi <span class="op">=</span> rt.ndvi()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Sortie</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/out-stac.webp" class="cp-output-img img-fluid figure-img" alt="Image Sentinel-2 en couleurs naturelles et NDVI de Yamoussoukro"></p>
+<figcaption>Image Sentinel-2 en couleurs naturelles et NDVI de Yamoussoukro</figcaption>
+</figure>
+</div>
+<p><span class="cp-output-note">Lu avec <code>best.load(["red", "green", "blue", "nir"], bbox=..., resolution=30)</code> : seule la zone est lue, à 30 m.</span> <!-- out-stac --></p>
+</div>
 <p><code>load()</code> accepte les noms exacts des bandes (<code>"B04"</code>) ou leurs noms communs (<code>"red"</code>, <code>"nir"</code>). Avec <code>mosaic=True</code>, plusieurs images sont assemblées pour couvrir une zone plus grande qu’une scène. <code>crs</code> et <code>resolution</code> reprojettent au passage.</p>
 <table class="caption-top table">
 <colgroup>

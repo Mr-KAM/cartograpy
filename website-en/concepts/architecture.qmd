@@ -12,6 +12,27 @@ The package follows a logical flow:
 
 ## Main modules
 
+```{mermaid}
+%%| fig-align: center
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "fontFamily": "Inter, sans-serif", "primaryColor": "#eef2fa", "primaryTextColor": "#1B1F4B", "primaryBorderColor": "#4562B2", "lineColor": "#4562B2", "clusterBkg": "#f7f8fb", "clusterBorder": "#DDE1EA", "edgeLabelBackground": "#ffffff"}}}%%
+%% arch-diagram
+flowchart TB
+  J["<b>cartograpy.project</b><br/>folders, CRS, manifest"]
+  D["<b>cartograpy.data</b><br/>load · save · Bound · OSM · Hydro · Geocoder<br/>DEM · STAC · Gee · LandCover · WorldBank · Climate"]
+  P["<b>cartograpy.processing</b><br/>VectorTools · RasterTools"]
+  S["<b>cartograpy.styling</b><br/>fonts, palettes"]
+  M["<b>cartograpy.mapper</b><br/>Map · Layout · WebMap"]
+  O["PNG · PDF · SVG · HTML · GeoTIFF · GeoPackage"]
+  J -.-> D
+  D -- "GeoDataFrame, DataFrame, raster" --> P
+  D --> M
+  P --> M
+  S -.-> M
+  M --> O
+  P --> O
+```
+
+
 - `data`
 - `processing`
 - `mapper`

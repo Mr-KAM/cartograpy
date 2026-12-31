@@ -1,12 +1,12 @@
 ---
 title: "Thèse : carte pédologique du dispositif expérimental"
 description: "Types de sol WRB et pH de 0-30 cm sur les 100 carrés de 1 ha du dispositif, fosses pédologiques et tableau de médianes."
-image: /assets/these-pedologie-tene-example.png
+image: /assets/these-pedologie-tene-example.webp
 image-alt: "Thèse : carte pédologique du dispositif expérimental"
 categories: ["Thèse", "Forêt", "Sols", "Technique"]
 ---
 
-![Thèse : carte pédologique du dispositif expérimental](/assets/these-pedologie-tene-example.png){fig-alt="Thèse : carte pédologique du dispositif expérimental"}
+![Thèse : carte pédologique du dispositif expérimental](/assets/these-pedologie-tene-example.webp){fig-alt="Thèse : carte pédologique du dispositif expérimental"}
 
 Une seconde carte de la thèse, faite avec `cartograpy` : les 25 parcelles du dispositif
 de la Téné, chacune divisée en quatre carrés de 1 ha, colorées par type de sol mesuré

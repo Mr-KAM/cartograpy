@@ -168,6 +168,18 @@ print(cp.__version__)                  # e.g. "3.2.0"
 print(cp.COUNTRY_ISO3["france"])       # "fra"
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+```
+3.2.0
+fra
+```
+
+[Output with cartograpy 3.2.0.]{.cp-output-note}
+<!-- out-install -->
+:::
+
 ::: {.callout-note}
 If this import fails with an error about GDAL, GEOS or PROJ, the problem comes
 from the system dependencies (see the platform section above), not from

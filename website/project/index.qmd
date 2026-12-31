@@ -32,6 +32,27 @@ Après `organize_project()`, le contenu de `data/` peut être réparti dans :
 - `data/raster/`
 - `data/tabular/`
 
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+Un projet réel après `organize_project()` :
+
+```
+mon_projet
+├── data
+│   ├── raster
+│   │   └── man_srtm.tif
+│   ├── tabular
+│   │   └── pop.csv
+│   └── vector
+│       └── regions.gpkg
+├── output
+└── project.json
+```
+<!-- out-tree-index -->
+:::
+
 ## Exemple de départ
 
 ```python

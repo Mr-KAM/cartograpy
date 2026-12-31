@@ -3,12 +3,12 @@ aliases:
   - /site/docs/gallery/hexbin-farm-density.html
 title: "Densité d'exploitations : grille hexagonale"
 description: "Carte hexbin : 2000 exploitations agrégées dans une grille hexagonale régulière, comptage par cellule."
-image: /assets/hexbin-farms-example.png
+image: /assets/hexbin-farms-example.webp
 image-alt: "Densité d'exploitations : grille hexagonale"
 categories: ["Agriculture", "Technique"]
 ---
 
-![Densité d'exploitations : grille hexagonale](/assets/hexbin-farms-example.png){fig-alt="Densité d'exploitations : grille hexagonale"}
+![Densité d'exploitations : grille hexagonale](/assets/hexbin-farms-example.webp){fig-alt="Densité d'exploitations : grille hexagonale"}
 
 Plus de 2000 parcelles agricoles de la région du Western Cape (jeu de données
 d'entraînement QGIS, `farms_33S.shp`, en UTM 33S : donc en mètres) ramenées à

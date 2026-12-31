@@ -1,6 +1,6 @@
 ---
 title: "Reference: cartograpy.styling"
-description: "Signatures of the font, palette and plot style functions."
+description: "cartograpy.styling reference: fonts, palettes and colormaps, custom palettes and matplotlib styles for consistent maps."
 ---
 
 `cartograpy.styling` gathers three independent families of tools: font

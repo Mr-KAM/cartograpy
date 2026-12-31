@@ -1,6 +1,6 @@
 ---
 title: "Reference: VectorTools"
-description: "Every method of the VectorTools class, by family."
+description: "VectorTools reference: every vector method of cartograpy (cleaning, clipping, measuring, joining, export) with its parameters."
 ---
 
 `VectorTools` wraps a `GeoDataFrame` and exposes its operations as chainable

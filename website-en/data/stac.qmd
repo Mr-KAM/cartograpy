@@ -34,6 +34,7 @@ images = stac.search(
 images.to_dataframe()        # one row per image: date, clouds, identifier
 ```
 
+
 ## Choose and read an image
 
 ```python
@@ -43,6 +44,15 @@ best.assets()                # available bands
 rt = best.load(["red", "nir"])        # RasterTools, stacked bands
 ndvi = rt.ndvi()
 ```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Sentinel-2 true colour image and NDVI of Yamoussoukro](../assets/out-stac-en.webp){.cp-output-img fig-alt="Sentinel-2 true colour image and NDVI of Yamoussoukro"}
+
+[Read with `best.load(["red", "green", "blue", "nir"], bbox=..., resolution=30)`: only the area is read, at 30 m.]{.cp-output-note}
+<!-- out-stac -->
+:::
 
 `load()` accepts the exact band names (`"B04"`) or their common names
 (`"red"`, `"nir"`). With `mosaic=True`, several images are combined to cover

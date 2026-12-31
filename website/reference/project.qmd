@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/reference/project.html
 title: "Référence : Project"
-description: "Signatures et méthodes de la classe Project et de init_project."
+description: "Référence de Project : créer, ouvrir et valider un projet cartographique, gérer ses données, son système de coordonnées et son manifeste."
 ---
 
 Le module `project` fournit un conteneur léger pour organiser un projet cartographique autour d'un répertoire racine, d'un dossier de données et d'un dossier de sortie.

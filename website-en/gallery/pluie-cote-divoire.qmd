@@ -1,12 +1,12 @@
 ---
 title: "Rainfall, from savanna to forest"
 description: "2001-2020 mean annual rainfall from NASA POWER, drawn cell by cell and clipped to the border."
-image: /assets/pluie-cote-divoire-example.png
+image: /assets/pluie-cote-divoire-example.webp
 image-alt: "Rainfall, from savanna to forest"
 categories: ["Climate", "Agriculture", "Short"]
 ---
 
-![Rainfall, from savanna to forest](/assets/pluie-cote-divoire-example.png){fig-alt="Rainfall, from savanna to forest"}
+![Rainfall, from savanna to forest](/assets/pluie-cote-divoire-example.webp){fig-alt="Rainfall, from savanna to forest"}
 
 `Climate.get_region()` returns the NASA POWER climatology over an extent: one value per
 month and an annual value (`ANN`) for each 0.5° x 0.625° cell. Instead of smoothing

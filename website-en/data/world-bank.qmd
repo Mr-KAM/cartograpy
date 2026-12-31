@@ -47,16 +47,27 @@ passed to `wbdata`.
 ## Find an indicator
 
 ```python
-wb.get_sources()                 # API catalogues (WDI, Doing Business…)
-wb.get_indicators(source=2)      # indicators of a catalogue
-wb.get_countries(query="Africa") # recognised countries
+wb.get_sources()                                        # API catalogues (WDI, Doing Business…)
+wb.get_indicators(source=2)                             # indicators of a catalogue (2 = WDI)
+wb.get_indicators(source=2, query="access to electricity")   # search in the name (case-insensitive)
+wb.get_indicators(source=2, topic=19)                   # by topic (19 = climate change)
+wb.get_countries(query="Africa")                        # recognised countries
 ```
 
-::: {.callout-warning}
-The `query` argument of `get_indicators()` is accepted but not yet passed to
-the API: filter the returned table yourself, for example with
-`str.contains("population", case=False)`.
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+`wb.get_indicators(source=2, query="access to electricity")` returns three indicators:
+
+| id | name |
+|:--|:--|
+| EG.ELC.ACCS.RU.ZS | Access to electricity, rural (% of rural population) |
+| EG.ELC.ACCS.UR.ZS | Access to electricity, urban (% of urban population) |
+| EG.ELC.ACCS.ZS | Access to electricity (% of population) |
 :::
+
+`query` takes a text, matched case-insensitively, or a compiled regular
+expression. `source=None` searches every catalogue.
 
 ## Map an indicator
 

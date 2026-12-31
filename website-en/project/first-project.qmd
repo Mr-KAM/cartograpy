@@ -20,11 +20,15 @@ project = Project(
 project.init()
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
 ```
 ✅ Projet initialisé dans : /absolute/path/my_project
    📁 /absolute/path/my_project/data
    📁 /absolute/path/my_project/output
 ```
+:::
 
 ::: {.callout-tip}
 Equivalent shortcut for a project with the default configuration:
@@ -78,6 +82,26 @@ project.organize_project()   # sorts data/ into vector/, raster/, tabular/
 project.validate(deep=True)  # missing or orphan sidecars, actual readability
 project.save_manifest()      # writes project.json (CRS, inventory, dates)
 ```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+With a GeoPackage, a DEM and a CSV added, after `organize_project()` and `save_manifest()` (`validate()` returns `{'valid': True, ...}`):
+
+```
+my_project
+├── data
+│   ├── raster
+│   │   └── man_srtm.tif
+│   ├── tabular
+│   │   └── pop.csv
+│   └── vector
+│       └── regions.gpkg
+├── output
+└── project.json
+```
+<!-- out-tree -->
+:::
 
 ## Main capabilities
 

@@ -1,12 +1,12 @@
 ---
 title: "Access to health facilities: Abidjan"
 description: "OpenStreetMap hospitals and clinics, a 500 m hexagon grid and the distance to the nearest facility."
-image: /assets/acces-sante-abidjan-example.png
+image: /assets/acces-sante-abidjan-example.webp
 image-alt: "Access to health facilities: Abidjan"
 categories: ["Public health", "Urban planning", "Technical"]
 ---
 
-![Access to health facilities: Abidjan](/assets/acces-sante-abidjan-example.png){fig-alt="Access to health facilities: Abidjan"}
+![Access to health facilities: Abidjan](/assets/acces-sante-abidjan-example.webp){fig-alt="Access to health facilities: Abidjan"}
 
 A classic public-health accessibility analysis: hospitals and clinics mapped in
 OpenStreetMap, a regular grid of 500 m hexagons (`make_hex_grid`) and, for each

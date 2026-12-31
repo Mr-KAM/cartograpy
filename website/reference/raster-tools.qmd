@@ -2,7 +2,7 @@
 aliases:
   - /site/docs/reference/raster-tools.html
 title: "Référence : RasterTools"
-description: "Toutes les méthodes de la classe RasterTools, par famille."
+description: "Référence de RasterTools : toutes les méthodes raster de cartograpy (découpe, indices, terrain, classification, export), avec leurs paramètres."
 ---
 
 `RasterTools` encapsule un raster (via rasterio) et fournit des méthodes chaînables de prétraitement, d'analyse et d'export. Chaque méthode qui transforme les données renvoie une **nouvelle** instance de `RasterTools` (le raster d'origine n'est pas modifié), ce qui permet de chaîner les appels.

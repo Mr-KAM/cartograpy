@@ -1,12 +1,12 @@
 ---
 title: "The rivers of Côte d'Ivoire"
 description: "HydroRIVERS network clipped to the national border, line width by Strahler order, on a night background."
-image: /assets/fleuves-cote-divoire-example.png
+image: /assets/fleuves-cote-divoire-example.webp
 image-alt: "The rivers of Côte d'Ivoire"
 categories: ["Hydrology", "Environment", "Beautiful"]
 ---
 
-![The rivers of Côte d'Ivoire](/assets/fleuves-cote-divoire-example.png){fig-alt="The rivers of Côte d'Ivoire"}
+![The rivers of Côte d'Ivoire](/assets/fleuves-cote-divoire-example.webp){fig-alt="The rivers of Côte d'Ivoire"}
 
 A country's river network in a few lines: `Hydro.rivers()` fetches HydroRIVERS for
 the whole of Africa, `clip_gdf_by_mask()` clips it to the border, and the Strahler

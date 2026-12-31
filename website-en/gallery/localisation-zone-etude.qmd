@@ -1,12 +1,12 @@
 ---
 title: "Study area location map"
 description: "Chained map Africa, Côte d'Ivoire, Gôh region, with arrows, scale bar and legend, for a thesis or a paper."
-image: /assets/localisation-zone-etude-example.png
+image: /assets/localisation-zone-etude-example.webp
 image-alt: "Study area location map"
 categories: ["Research", "Reference", "Short"]
 ---
 
-![Study area location map](/assets/localisation-zone-etude-example.png){fig-alt="Study area location map"}
+![Study area location map](/assets/localisation-zone-etude-example.webp){fig-alt="Study area location map"}
 
 Nearly every thesis or field paper opens with a location map. `ChainSituationMap` builds
 it from a few layers: context boxes linked by arrows, the study unit highlighted, then

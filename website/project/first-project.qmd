@@ -23,11 +23,15 @@ project = Project(
 project.init()
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
 ```
 ✅ Projet initialisé dans : /chemin/absolu/mon_projet
    📁 /chemin/absolu/mon_projet/data
    📁 /chemin/absolu/mon_projet/output
 ```
+:::
 
 ::: {.callout-tip}
 Raccourci équivalent pour un projet avec la configuration par défaut :
@@ -81,6 +85,26 @@ project.organize_project()   # range data/ en vector/, raster/, tabular/
 project.validate(deep=True)  # sidecars manquants/orphelins, lisibilité réelle
 project.save_manifest()      # écrit project.json (CRS, inventaire, dates)
 ```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+Avec un GeoPackage, un MNT et un CSV ajoutés, après `organize_project()` et `save_manifest()` (`validate()` renvoie `{'valid': True, ...}`) :
+
+```
+mon_projet
+├── data
+│   ├── raster
+│   │   └── man_srtm.tif
+│   ├── tabular
+│   │   └── pop.csv
+│   └── vector
+│       └── regions.gpkg
+├── output
+└── project.json
+```
+<!-- out-tree -->
+:::
 
 ## Capacités principales
 

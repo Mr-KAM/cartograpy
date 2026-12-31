@@ -32,6 +32,16 @@ Un `GeoDataFrame` en `EPSG:4326` a des géométries en degrés. Appeler `.area` 
 est en degrés carrés ou en degrés, pas en m² ou en mètres. C'est le piège le plus
 courant.
 
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![La Côte d'Ivoire dans quatre systèmes de coordonnées, avec la surface calculée par .area](../assets/out-crs.webp){.cp-output-img fig-alt="La Côte d'Ivoire dans quatre systèmes de coordonnées, avec la surface calculée par .area"}
+
+[`civ.to_crs(crs).area` pour la frontière de la Côte d'Ivoire : en degrés, le nombre n'a pas de sens ; Web Mercator gonfle la surface ; UTM 30 N reste proche de la surface vraie (Mollweide, équivalent).]{.cp-output-note}
+<!-- out-crs -->
+:::
+
 ::: {.callout-warning}
 `cartograpy.processing.centroids()` émet un avertissement geopandas
 (`UserWarning: Geometry is in a geographic CRS...`) si vous calculez un centroïde

@@ -1,12 +1,12 @@
 ---
 title: "How many rainy months in Burkina Faso?"
 description: "Number of months with at least 100 mm of rain, computed cell by cell from the NASA POWER climatology."
-image: /assets/mois-humides-burkina-example.png
+image: /assets/mois-humides-burkina-example.webp
 image-alt: "How many rainy months in Burkina Faso?"
 categories: ["Climate", "Agriculture", "West Africa", "Technical"]
 ---
 
-![How many rainy months in Burkina Faso?](/assets/mois-humides-burkina-example.png){fig-alt="How many rainy months in Burkina Faso?"}
+![How many rainy months in Burkina Faso?](/assets/mois-humides-burkina-example.webp){fig-alt="How many rainy months in Burkina Faso?"}
 
 A simple agroclimatic indicator: for each NASA POWER cell, the mean monthly rainfall
 (2001-2020) is converted to millimetres, then the months receiving at least 100 mm are

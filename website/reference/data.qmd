@@ -460,13 +460,9 @@ pop = wb.get_data({"SP.POP.TOTL": "population"}, country=["CIV", "SEN", "MLI"])
 | Méthode | Description |
 |---|---|
 | `get_sources()` | Liste des sources de données disponibles sur l'API Banque mondiale. |
-| `get_indicators(source=1, query=None)` | Indicateurs disponibles pour une source (`1` = World Development Indicators par défaut). |
-| `get_countries(query)` | Recherche de pays reconnus par l'API Banque mondiale. |
+| `get_indicators(source=1, query=None, topic=None)` | Indicateurs d'un catalogue (`1` = Doing Business, `2` = World Development Indicators, `None` = tous). `query` filtre par nom, sans casse (texte ou expression régulière) ; `topic` par thème. |
+| `get_countries(query=None)` | Pays et agrégats reconnus par l'API ; `query` filtre par nom. |
 | `sources()` | `DataFrame` (`name`, `url`, `description`) : source de données (World Bank Open Data). À ne pas confondre avec `get_sources()`, qui liste les catalogues internes de l'API (WDI, Doing Business…). |
-:::
-
-::: {.callout-warning}
-Le paramètre `query` de `get_indicators()` est accepté mais **n'est pas transmis** à `wbdata` : seul `source` est utilisé en interne (`self._wbdata.get_indicators(source=source)`). Filtrez le résultat côté Python si vous cherchez un indicateur précis.
 :::
 
 ## `Climate`

@@ -1,6 +1,6 @@
 ---
 title: "Changelog"
-description: "What is new, fixed or changed in each version of cartograpy."
+description: "Changelog of cartograpy: new features, fixes and changes in each release, from the first version to the current one."
 ---
 
 This changelog reproduces the

@@ -565,7 +565,7 @@ m.save("web-map-with-custom-legend.png", dpi=600)
 
 ### Résultat
 
-![Émissions de CO₂ en Europe](/assets/co2-europe-example.png){fig-alt="Carte des émissions de CO₂ en Europe"}
+![Émissions de CO₂ en Europe](/assets/co2-europe-example.webp){fig-alt="Carte des émissions de CO₂ en Europe"}
 
 ## Variantes
 

@@ -1,6 +1,6 @@
 ---
 title: "API reference: overview"
-description: "Every public object and function of cartograpy, grouped by module."
+description: "Overview of the cartograpy API: modules, main classes and functions, and where each one is documented in detail."
 ---
 
 The public exports are gathered in `cartograpy.__init__`.

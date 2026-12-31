@@ -3,9 +3,9 @@ name: Documentation
 on:
   push:
     branches: [master]
-    paths: ["website/**", "website-en/**", "CHANGELOG.md", ".github/workflows/docs.yml"]
+    paths: ["website/**", "website-en/**", "cartograpy/**", "tools/check_doc_examples.py", "CHANGELOG.md", ".github/workflows/docs.yml"]
   pull_request:
-    paths: ["website/**", "website-en/**", "CHANGELOG.md", ".github/workflows/docs.yml"]
+    paths: ["website/**", "website-en/**", "cartograpy/**", "tools/check_doc_examples.py", "CHANGELOG.md", ".github/workflows/docs.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check that the examples only call what cartograpy defines
+        run: python tools/check_doc_examples.py
       - name: Render the website (French and English)
         run: python website/build.py
       - name: Keep the icon library served under /svg

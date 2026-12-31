@@ -1,5 +1,5 @@
 ---
-title: "OpenStreetMap: buildings, roads and points of interest"
+title: "OpenStreetMap: buildings, roads and places"
 description: "Download OpenStreetMap roads, buildings, schools or shops as a GeoDataFrame in Python, by place name, bounding box or study area: the OSM class."
 ---
 

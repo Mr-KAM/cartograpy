@@ -1,12 +1,12 @@
 ---
 title: "Le pays des mille collines : relief du Rwanda"
 description: "Carte hypsométrique du Rwanda (SRTM ~30 m) avec ombrage, provinces, barre de couleur et pente médiane."
-image: /assets/relief-rwanda-example.png
+image: /assets/relief-rwanda-example.webp
 image-alt: "Le pays des mille collines : relief du Rwanda"
 categories: ["Relief", "Afrique de l'Est", "Beau"]
 ---
 
-![Le pays des mille collines : relief du Rwanda](/assets/relief-rwanda-example.png){fig-alt="Le pays des mille collines : relief du Rwanda"}
+![Le pays des mille collines : relief du Rwanda](/assets/relief-rwanda-example.webp){fig-alt="Le pays des mille collines : relief du Rwanda"}
 
 Le Rwanda tient en quelques tuiles SRTM : `DEM.download()` les assemble, `mask_raster()`
 détoure le pays, `DEM.hillshade()` donne l'ombrage et `DEM.slope()` la pente. La palette

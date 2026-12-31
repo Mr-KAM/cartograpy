@@ -59,6 +59,9 @@ from cartograpy.data import describe
 info = describe("data/gadm41_CIV.gpkg")
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
 ```
 ============================================================
   Fichier : data/gadm41_CIV.gpkg
@@ -74,6 +77,7 @@ info = describe("data/gadm41_CIV.gpkg")
     Emprise   : [-8.6001, 4.3436, -2.4934, 10.7404]
 ============================================================
 ```
+:::
 
 ## Enregistrer des données
 
@@ -129,6 +133,17 @@ from cartograpy.data import list_geofiles
 list_geofiles("data/")
 # ['data/vector/regions.geojson', 'data/raster/dem.tif', ...]
 ```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+Sur le dossier `data/` du projet de la page [Premier projet](../project/first-project.qmd) :
+
+```
+['data/tabular/pop.csv', 'data/raster/man_srtm.tif', 'data/vector/regions.gpkg']
+```
+<!-- out-geofiles -->
+:::
 
 Parcourt récursivement le dossier et retient tout fichier avec une extension
 géospatiale reconnue (`.shp`, `.geojson`, `.gpkg`, `.kml`, `.csv`, `.parquet`,

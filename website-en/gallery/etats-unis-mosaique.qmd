@@ -1,12 +1,12 @@
 ---
 title: "Mosaic map: United States"
 description: "50 states in alternating flat colours, Alaska and Hawaii moved into an inset in the Albers USA style, from Bound boundaries only."
-image: /assets/etats-unis-mosaique-example.png
+image: /assets/etats-unis-mosaique-example.webp
 image-alt: "Mosaic map: United States"
 categories: ["Reference", "Beautiful"]
 ---
 
-![Mosaic map: United States](/assets/etats-unis-mosaique-example.png){fig-alt="Mosaic map: United States"}
+![Mosaic map: United States](/assets/etats-unis-mosaique-example.webp){fig-alt="Mosaic map: United States"}
 
 A reproduction of the "coloured mosaic" style: the 50 states in alternating
 flat colours, **without any statistical data**, just a decorative categorical

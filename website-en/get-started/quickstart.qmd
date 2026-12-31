@@ -32,7 +32,7 @@ m.show()
 ::: {.cp-output}
 [<i class="bi bi-terminal"></i> Output]{.cp-output-label}
 
-![Map of Côte d'Ivoire made by the minimal example](../assets/out-quickstart-en.png){.cp-output-img fig-alt="Map of Côte d'Ivoire made by the minimal example"}
+![Map of Côte d'Ivoire made by the minimal example](../assets/out-quickstart-en.webp){.cp-output-img fig-alt="Map of Côte d'Ivoire made by the minimal example"}
 
 [With `m.save("map.png")` instead of `m.show()`.]{.cp-output-note}
 <!-- out-quickstart -->

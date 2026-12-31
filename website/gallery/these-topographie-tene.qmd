@@ -1,12 +1,12 @@
 ---
-title: "Thèse : carte topographique de la forêt classée de la Téné"
+title: "Thèse : relief de la forêt classée de la Téné"
 description: "Relief FABDEM ombré, courbes de niveau, hydrographie, routes et dispositif expérimental de la thèse, au format A4."
-image: /assets/these-topographie-tene-example.png
-image-alt: "Thèse : carte topographique de la forêt classée de la Téné"
+image: /assets/these-topographie-tene-example.webp
+image-alt: "Thèse : relief de la forêt classée de la Téné"
 categories: ["Thèse", "Forêt", "Relief", "Technique"]
 ---
 
-![Thèse : carte topographique de la forêt classée de la Téné](/assets/these-topographie-tene-example.png){fig-alt="Thèse : carte topographique de la forêt classée de la Téné"}
+![Thèse : relief de la forêt classée de la Téné](/assets/these-topographie-tene-example.webp){fig-alt="Thèse : relief de la forêt classée de la Téné"}
 
 Une carte de la thèse de doctorat de l'auteur sur la forêt classée de la Téné (Oumé,
 centre-ouest de la Côte d'Ivoire), faite avec `cartograpy.mapper.Map` en projection

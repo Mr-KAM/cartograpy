@@ -1,12 +1,12 @@
 ---
-title: "Thesis: topographic map of the Téné classified forest"
+title: "Thesis: terrain of the Téné classified forest"
 description: "Shaded FABDEM relief, contour lines, rivers, roads and the thesis experimental plots, in A4 format."
-image: /assets/these-topographie-tene-example.png
-image-alt: "Thesis: topographic map of the Téné classified forest"
+image: /assets/these-topographie-tene-example.webp
+image-alt: "Thesis: terrain of the Téné classified forest"
 categories: ["Thesis", "Forest", "Terrain", "Technical"]
 ---
 
-![Thesis: topographic map of the Téné classified forest](/assets/these-topographie-tene-example.png){fig-alt="Thesis: topographic map of the Téné classified forest"}
+![Thesis: terrain of the Téné classified forest](/assets/these-topographie-tene-example.webp){fig-alt="Thesis: terrain of the Téné classified forest"}
 
 A map from the author's doctoral thesis on the Téné classified forest (Oumé, central-west
 Côte d'Ivoire), made with `cartograpy.mapper.Map` in the UTM 30 N projection. Relief comes

@@ -1,12 +1,12 @@
 ---
 title: "Occupation du sol dans la boucle du cacao"
 description: "Carte et statistiques ESA WorldCover 2021 de la sous-préfecture de Soubré, en trois appels."
-image: /assets/occupation-sol-soubre-example.png
+image: /assets/occupation-sol-soubre-example.webp
 image-alt: "Occupation du sol dans la boucle du cacao"
 categories: ["Agriculture", "Forêt", "Court"]
 ---
 
-![Occupation du sol dans la boucle du cacao](/assets/occupation-sol-soubre-example.png){fig-alt="Occupation du sol dans la boucle du cacao"}
+![Occupation du sol dans la boucle du cacao](/assets/occupation-sol-soubre-example.webp){fig-alt="Occupation du sol dans la boucle du cacao"}
 
 Trois appels suffisent : la zone, `LandCover.statistics()` pour les surfaces par classe
 et `LandCover.plot()` pour une carte prête à publier (légende avec pourcentages, échelle,

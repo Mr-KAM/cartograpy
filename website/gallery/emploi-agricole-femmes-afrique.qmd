@@ -3,12 +3,12 @@ aliases:
   - /site/docs/gallery/emploi-agricole-femmes-afrique.html
 title: "Emploi agricole des femmes : Afrique"
 description: "Choroplèthe continentale sur données World Bank : jointure par ISO3, légende en déciles, étiquette chiffrée par pays."
-image: /assets/emploi-agricole-femmes-afrique-example.png
+image: /assets/emploi-agricole-femmes-afrique-example.webp
 image-alt: "Emploi agricole des femmes : Afrique"
 categories: ["Agriculture", "Socio-économie", "Beau"]
 ---
 
-![Emploi agricole des femmes : Afrique](/assets/emploi-agricole-femmes-afrique-example.png){fig-alt="Emploi agricole des femmes : Afrique"}
+![Emploi agricole des femmes : Afrique](/assets/emploi-agricole-femmes-afrique-example.webp){fig-alt="Emploi agricole des femmes : Afrique"}
 
 Part des femmes actives employées dans l'agriculture (indicateur World Bank
 `SL.AGR.EMPL.FE.ZS`, 2025), pour tous les pays d'Afrique. Les valeurs sont

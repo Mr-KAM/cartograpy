@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-fbf0bf7489ff1512cfaf9f84aaad6848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8ee2249f2cb2d1a7cd5f7644d490160e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1806,12 +1806,12 @@ Avertissement
 <td>Liste des sources de données disponibles sur l’API Banque mondiale.</td>
 </tr>
 <tr class="even">
-<td><code>get_indicators(source=1, query=None)</code></td>
-<td>Indicateurs disponibles pour une source (<code>1</code> = World Development Indicators par défaut).</td>
+<td><code>get_indicators(source=1, query=None, topic=None)</code></td>
+<td>Indicateurs d’un catalogue (<code>1</code> = Doing Business, <code>2</code> = World Development Indicators, <code>None</code> = tous). <code>query</code> filtre par nom, sans casse (texte ou expression régulière) ; <code>topic</code> par thème.</td>
 </tr>
 <tr class="odd">
-<td><code>get_countries(query)</code></td>
-<td>Recherche de pays reconnus par l’API Banque mondiale.</td>
+<td><code>get_countries(query=None)</code></td>
+<td>Pays et agrégats reconnus par l’API ; <code>query</code> filtre par nom.</td>
 </tr>
 <tr class="even">
 <td><code>sources()</code></td>
@@ -1820,19 +1820,6 @@ Avertissement
 </tbody>
 </table>
 </div>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Avertissement
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Le paramètre <code>query</code> de <code>get_indicators()</code> est accepté mais <strong>n’est pas transmis</strong> à <code>wbdata</code> : seul <code>source</code> est utilisé en interne (<code>self._wbdata.get_indicators(source=source)</code>). Filtrez le résultat côté Python si vous cherchez un indicateur précis.</p>
 </div>
 </div>
 </section>
@@ -1989,7 +1976,7 @@ Note
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1998,7 +1985,7 @@ Note
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>

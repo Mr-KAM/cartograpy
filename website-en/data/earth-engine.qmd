@@ -23,6 +23,20 @@ also possible with `service_account` and `key_file`.
 
 ## Composite and index
 
+```{mermaid}
+%%| fig-align: center
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "fontFamily": "Inter, sans-serif", "primaryColor": "#eef2fa", "primaryTextColor": "#1B1F4B", "primaryBorderColor": "#4562B2", "lineColor": "#4562B2", "clusterBkg": "#f7f8fb", "clusterBorder": "#DDE1EA", "edgeLabelBackground": "#ffffff"}}}%%
+%% gee-diagram
+flowchart TB
+  A["ee.Authenticate()<br/>once"] --> B["Gee(project=...)"]
+  B --> C["get_sentinel2 · get_landsat9<br/>get_sentinel1 · collection"]
+  C --> D["compute_ndvi<br/>zonal_stats"]
+  D -- "small area" --> E["download()<br/>local GeoTIFF"]
+  D -- "large volume" --> F["export_to_drive()"]
+  E --> G["RasterTools · Map"]
+  C -. "computed on Google's servers" .-> D
+```
+
 ```python
 from cartograpy.data import Gee
 
