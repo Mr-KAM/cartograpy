@@ -4,6 +4,7 @@ aliases:
 title: "Choroplèthe bivariée : Côte d'Ivoire"
 description: "Densité de population croisée avec l'espérance de vie sur les 14 districts : palette 3×3, légende carrée, étiquettes par entité via add_custom_labels()."
 image: /assets/bivariate-civ-example.png
+categories: ["Population", "Socio-économie", "Technique"]
 ---
 
 ![](/assets/bivariate-civ-example.png)

@@ -2,6 +2,7 @@
 title: "Bivariate choropleth: Côte d'Ivoire"
 description: "Population density crossed with life expectancy across the 14 districts: 3×3 palette, square legend, labels per feature with add_custom_labels()."
 image: /assets/bivariate-civ-example.png
+categories: ["Population", "Socio-economics", "Technical"]
 ---
 
 ![](/assets/bivariate-civ-example.png)

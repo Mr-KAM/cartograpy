@@ -1,0 +1,56 @@
+---
+title: "Occupation du sol dans la boucle du cacao"
+description: "Carte et statistiques ESA WorldCover 2021 de la sous-préfecture de Soubré, en trois appels."
+image: /assets/occupation-sol-soubre-example.png
+categories: ["Agriculture", "Forêt", "Court"]
+---
+
+![](/assets/occupation-sol-soubre-example.png)
+
+Trois appels suffisent : la zone, `LandCover.statistics()` pour les surfaces par classe
+et `LandCover.plot()` pour une carte prête à publier (légende avec pourcentages, échelle,
+nord). Soubré est au cœur de la principale région cacaoyère du pays.
+
+Le résultat illustre une limite connue : WorldCover classe presque toute la zone en
+« couvert arboré » (61 %) et en « arbustes » (21 %), et moins de 0,1 % en terres
+cultivées. Les cacaoyères, souvent ombragées par des arbres, ressemblent à de la forêt
+vues du ciel.
+
+## Ce que montrent les travaux de recherche
+
+- [Kalischek et al. 2023](https://doi.org/10.1038/s43016-023-00751-8) ont entraîné un réseau de
+  neurones sur plus de 100 000 exploitations géolocalisées pour cartographier le cacao à
+  10 m en Côte d'Ivoire et au Ghana. Ils estiment que le cacao est en cause dans plus de
+  37 % de la perte de forêt dans les aires protégées ivoiriennes, et que les statistiques
+  officielles sous-estiment les surfaces plantées (jusqu'à 40 % au Ghana).
+- Leur travail part du même constat que cet exemple : une carte générique d'occupation
+  du sol ne distingue pas le cacao de la forêt. `LandCover` permet de poser ce constat en
+  quelques lignes, puis de passer à une [classification d'images](/processing/image-classification.qmd)
+  entraînée sur vos propres parcelles.
+
+## Le code
+
+```python
+import cartograpy as cp
+from cartograpy.data import Bound
+
+# --- 1. Zone : sous-préfecture de Soubré, cœur de la « boucle du cacao » ------
+zone = Bound().get_admin("CIV", adm=3)
+zone = zone[zone["shapeName"].str.contains("Soubr")]
+
+# --- 2. Occupation du sol ESA WorldCover 2021 (10 m) --------------------------
+lc = cp.LandCover("worldcover", lang="fr")
+stats = lc.statistics(zone, year=2021, unit="km2", resolution=30)   # 30 m suffit pour les surfaces
+print(stats)
+
+# --- 3. Carte prête à publier : légende, échelle, nord, pourcentages ----------
+m = lc.plot(zone, year=2021, resolution=30, percent=True, width=8,
+            title="Occupation du sol, sous-préfecture de Soubré (ESA WorldCover 2021)")
+m.save("cacao-soubre.png", dpi=300)
+```
+
+## Données et sources
+
+- [ESA WorldCover 10 m 2021 v200](https://esa-worldcover.org/), Zanaga et al. 2022, [doi:10.5281/zenodo.7254221](https://doi.org/10.5281/zenodo.7254221), CC BY 4.0
+- [geoBoundaries](https://www.geoboundaries.org/) : sous-préfectures (ADM3)
+- Autres sources de `LandCover` : GHLC (OpenGeoHub), Esri 10 m, ESA CCI (voir [Occupation du sol](/processing/land-cover.qmd))

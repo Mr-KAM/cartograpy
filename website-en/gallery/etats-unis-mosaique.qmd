@@ -2,6 +2,7 @@
 title: "Mosaic map: United States"
 description: "50 states in alternating flat colours, Alaska and Hawaii moved into an inset in the Albers USA style, from Bound boundaries only."
 image: /assets/etats-unis-mosaique-example.png
+categories: ["Reference", "Beautiful"]
 ---
 
 ![](/assets/etats-unis-mosaique-example.png)

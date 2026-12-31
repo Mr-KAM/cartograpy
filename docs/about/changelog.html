@@ -643,6 +643,54 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Mosaïque des États-Unis</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/acces-sante-abidjan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accès aux soins</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/fleuves-cote-divoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fleuves</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/pluie-cote-divoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pluie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/occupation-sol-soubre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Occupation du sol</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/forme-urbaine-abidjan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forme urbaine</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/electricite-afrique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Électricité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/pentes-man.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pentes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/localisation-zone-etude.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Carte de localisation</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -854,6 +902,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Documentation website reorganized along the cartograpy workflow: project, data (overview of data types and formats, local files, then one page per source, vector sources first, then tabular and raster), processing (vector, raster, land cover), maps (static maps with styling, thematic maps, web maps), command line and sources. Quarto sources moved to <code>website/</code>; short URLs at the site root, with redirects from the old <code>/site/docs/...</code> addresses.</li>
 <li>Search engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards, SEO titles and descriptions, PyPI keywords and a more specific package description.</li>
 <li>The documentation is built and deployed by a GitHub Actions workflow (<code>docs.yml</code>).</li>
+<li>Responsive documentation: no page overflows horizontally at 360, 768 or 1024 px. Wide tables scroll inside their own frame (with an edge shadow), long links and DOIs wrap, the breadcrumb stays on one line, the sidebar uses short labels, API signature headings are smaller on phones, code blocks show a scroll shadow and the workflow diagram of the static-maps page is vertical. Applied to the French and English sites.</li>
 <li>English version of the whole documentation website under <code>/en/</code> (sources in <code>website-en/</code>), linked page by page to the French version (<code>hreflang</code>, language switch in the navigation bar); <code>website/build.py</code> builds both languages and a single sitemap.</li>
 </ul>
 </section>

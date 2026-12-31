@@ -2,6 +2,7 @@
 title: "Farm density: hexagonal grid"
 description: "Hexbin map: 2,000 farms aggregated into a regular hexagonal grid, count per cell."
 image: /assets/hexbin-farms-example.png
+categories: ["Agriculture", "Technical"]
 ---
 
 ![](/assets/hexbin-farms-example.png)

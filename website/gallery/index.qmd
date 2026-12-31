@@ -2,17 +2,24 @@
 aliases:
   - /site/docs/gallery/index.html
 title: "Galerie de cartes"
-description: "Exemples de cartes faites en Python avec cartograpy : choroplèthes, carte bivariée, relief, grille hexagonale, carte de référence, chacune avec son script complet."
+description: "Exemples de cartes faites en Python avec cartograpy, par domaine : santé publique, hydrologie, climat, agriculture, urbanisme, énergie, relief. Chacune avec son script complet, ses sources de données et les travaux de recherche qui l'appuient."
 listing:
   contents: .
   type: grid
   grid-columns: 2
   image-height: "240px"
-  fields: [image, title, description]
+  fields: [image, title, description, categories]
+  categories: true
   sort: "title"
 page-layout: full
 ---
 
-Une sélection de cartes réalisées avec `cartograpy`. Chaque carte ci-dessous
-mène vers une page dédiée avec le code complet et les explications pour la
-reproduire.
+Une sélection de cartes réalisées avec `cartograpy`, rangées par domaine : santé
+publique, hydrologie, climat, agriculture, urbanisme, énergie, relief, population.
+Certaines tiennent en dix lignes, d'autres montrent une analyse complète ; toutes
+utilisent des données ouvertes, sans compte ni clé d'API.
+
+Chaque page donne le script complet, les liens vers les données et, pour les
+nouveaux exemples, les travaux de recherche qui utilisent les mêmes données ou la même
+méthode. Filtrez par domaine ou par type d'exemple (**Court**, **Technique**,
+**Beau**) avec les catégories à droite.

@@ -4,6 +4,7 @@ aliases:
 title: "Emploi agricole des femmes : Afrique"
 description: "Choroplèthe continentale sur données World Bank : jointure par ISO3, légende en déciles, étiquette chiffrée par pays."
 image: /assets/emploi-agricole-femmes-afrique-example.png
+categories: ["Agriculture", "Socio-économie", "Beau"]
 ---
 
 ![](/assets/emploi-agricole-femmes-afrique-example.png)

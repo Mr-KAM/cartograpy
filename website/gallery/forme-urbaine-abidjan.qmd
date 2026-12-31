@@ -1,0 +1,61 @@
+---
+title: "Forme urbaine : Plateau et Treichville"
+description: "Carte « figure-fond » du bâti et de la voirie d'OpenStreetMap de part et d'autre de la lagune Ébrié."
+image: /assets/forme-urbaine-abidjan-example.png
+categories: ["Urbanisme", "Beau"]
+---
+
+![](/assets/forme-urbaine-abidjan-example.png)
+
+La carte « figure-fond » est un outil classique des urbanistes : le bâti en noir, les
+vides en clair. Trois requêtes `OSM.get_data()` sur une emprise (bâtiments, voirie,
+plans d'eau) suffisent. On lit tout de suite le contraste entre la trame en damier de
+Treichville, les grands îlots du Plateau et les emprises portuaires.
+
+## Ce que montrent les travaux de recherche
+
+- [Boeing 2017](https://doi.org/10.1016/j.compenvurbsys.2017.05.004) a présenté OSMnx, la bibliothèque
+  qui télécharge, modélise et analyse les réseaux de rues d'OpenStreetMap ; la classe
+  `OSM` de `cartograpy` s'appuie sur elle.
+- [Boeing 2019](https://doi.org/10.1007/s41109-019-0189-1) a comparé l'orientation, la configuration et
+  l'entropie des réseaux de rues de 100 villes du monde avec OpenStreetMap et OSMnx.
+  Ces mesures servent à caractériser la forme urbaine et à comparer les quartiers,
+  comme le fait cette carte de façon visuelle.
+
+## Le code
+
+```python
+import cartograpy as cp
+from cartograpy.data import OSM
+
+# --- 1. Emprise : le Plateau et Treichville, de part et d'autre de la lagune Ébrié
+bbox = (-4.040, 5.290, -3.995, 5.340)                 # (ouest, sud, est, nord)
+osm = OSM()
+batis = osm.get_data(bbox, {"building": True}, data_type="polygons")
+routes = osm.get_data(bbox, {"highway": ["motorway", "trunk", "primary", "secondary",
+                                         "tertiary", "residential", "unclassified"]},
+                      data_type="lines")
+eau = osm.get_data(bbox, {"natural": "water"}, data_type="polygons")
+
+# --- 2. Carte « figure-fond » : le bâti en noir, les vides en clair -------------
+font_title = cp.google_font("Bebas Neue")
+font_text = cp.google_font("Fira Sans", weight="light")
+m = cp.Map(figsize=(8, 10.4), dpi=300, basemap=False, title="", verbose=False)
+m.set_background_color("#efe9dd")
+m.add_polygons(eau, facecolor="#b9d3dc", edgecolor="none", alpha=1)
+m.add_lines(routes, color="#d2c6b0", linewidth=0.6)
+m.add_polygons(batis, facecolor="#1c1c1c", edgecolor="none", alpha=1)
+m.set_extent([bbox[0], bbox[2], bbox[1], bbox[3]])
+m.hide_gridline()
+m.add_custom_text("ABIDJAN : PLATEAU ET TREICHVILLE", (0.5, 0.955), to="fig", fontsize=30,
+                  font=font_title, ha="center", va="top", color="#1c1c1c")
+m.add_custom_text(f"{len(batis):,} bâtiments et {len(routes):,} tronçons de voirie d'OpenStreetMap".replace(",", " "),
+                  (0.5, 0.075), to="fig", fontsize=9.5, font=font_text, ha="center", va="center", color="#555")
+m.add_custom_text("Données : © contributeurs OpenStreetMap (ODbL)", (0.5, 0.04), to="fig",
+                  fontsize=7.5, font=font_text, ha="center", color="#777")
+m.save("forme-urbaine-plateau.png", dpi=300, smart_centering=False, auto_extent=False)
+```
+
+## Données et sources
+
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), via l'API Overpass : `building`, `highway`, `natural=water`

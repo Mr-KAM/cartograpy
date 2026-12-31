@@ -135,6 +135,22 @@ website:
             text: "CO₂ in Europe"
           - href: gallery/etats-unis-mosaique.qmd
             text: "United States mosaic"
+          - href: gallery/acces-sante-abidjan.qmd
+            text: "Health access"
+          - href: gallery/fleuves-cote-divoire.qmd
+            text: "Rivers"
+          - href: gallery/pluie-cote-divoire.qmd
+            text: "Rainfall"
+          - href: gallery/occupation-sol-soubre.qmd
+            text: "Land cover"
+          - href: gallery/forme-urbaine-abidjan.qmd
+            text: "Urban form"
+          - href: gallery/electricite-afrique.qmd
+            text: "Electricity"
+          - href: gallery/pentes-man.qmd
+            text: "Slopes"
+          - href: gallery/localisation-zone-etude.qmd
+            text: "Location map"
       - section: "API reference"
         contents:
           - href: reference/api-overview.qmd

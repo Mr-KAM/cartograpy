@@ -2,6 +2,7 @@
 title: "Population density: Côte d'Ivoire"
 description: "Choropleth of real density (WorldPop) with north arrow, watermark logo and an off-map class legend."
 image: /assets/cote-divoire-densite-example.png
+categories: ["Population", "Short"]
 ---
 
 ![](/assets/cote-divoire-densite-example.png)

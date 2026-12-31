@@ -4,6 +4,7 @@ aliases:
 title: "Densité de population : Côte d'Ivoire"
 description: "Choroplèthe de densité réelle (WorldPop) avec flèche du Nord, logo en filigrane et légende par classes hors-carte."
 image: /assets/cote-divoire-densite-example.png
+categories: ["Population", "Court"]
 ---
 
 ![](/assets/cote-divoire-densite-example.png)

@@ -18,6 +18,12 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 - Search engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards,
   SEO titles and descriptions, PyPI keywords and a more specific package description.
 - The documentation is built and deployed by a GitHub Actions workflow (`docs.yml`).
+- Gallery: eight new examples by field (public health, hydrology, climate,
+  agriculture, urban planning, energy, terrain, study-area location map), each with
+  its full script, links to the open data and the research papers that use the same
+  data or method. Gallery pages now carry categories (field and kind: short,
+  technical, beautiful) and the index can be filtered by them. Scripts are in
+  `examples/gallery/`.
 - Responsive documentation: no page overflows horizontally at 360, 768 or 1024 px.
   Wide tables scroll inside their own frame (with an edge shadow), long links and DOIs
   wrap, the breadcrumb stays on one line, the sidebar uses short labels, API signature

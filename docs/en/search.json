@@ -16,7 +16,7 @@
     "href": "about/changelog.html#unreleased",
     "title": "Changelog",
     "section": "Unreleased",
-    "text": "Unreleased\n\nChanged\n\nDocumentation website reorganized along the cartograpy workflow: project, data (overview of data types and formats, local files, then one page per source, vector sources first, then tabular and raster), processing (vector, raster, land cover), maps (static maps with styling, thematic maps, web maps), command line and sources. Quarto sources moved to website/; short URLs at the site root, with redirects from the old /site/docs/... addresses.\nSearch engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards, SEO titles and descriptions, PyPI keywords and a more specific package description.\nThe documentation is built and deployed by a GitHub Actions workflow (docs.yml).\nEnglish version of the whole documentation website under /en/ (sources in website-en/), linked page by page to the French version (hreflang, language switch in the navigation bar); website/build.py builds both languages and a single sitemap.\n\n\n\nRemoved\n\nThe “known gaps” documentation page and the Google Translate widget.\n\n\n\nFixed\n\nDocumentation that no longer matched the package: core dependencies and extras (styling, hexgrid, export), load() returns a DataFrame for CSV and Parquet, Hydro.rivers() returns basins, the DOI of version 3.2.0.\nDocumentation examples that did not match the API: DEM.download() requires out_tif; Gee.get_sentinel2() takes start and end; Gee.zonal_stats() takes a bounding box; World Bank data are joined to boundaries through country names converted to ISO3.",
+    "text": "Unreleased\n\nChanged\n\nDocumentation website reorganized along the cartograpy workflow: project, data (overview of data types and formats, local files, then one page per source, vector sources first, then tabular and raster), processing (vector, raster, land cover), maps (static maps with styling, thematic maps, web maps), command line and sources. Quarto sources moved to website/; short URLs at the site root, with redirects from the old /site/docs/... addresses.\nSearch engine visibility: sitemap, canonical URLs, Open Graph and Twitter cards, SEO titles and descriptions, PyPI keywords and a more specific package description.\nThe documentation is built and deployed by a GitHub Actions workflow (docs.yml).\nResponsive documentation: no page overflows horizontally at 360, 768 or 1024 px. Wide tables scroll inside their own frame (with an edge shadow), long links and DOIs wrap, the breadcrumb stays on one line, the sidebar uses short labels, API signature headings are smaller on phones, code blocks show a scroll shadow and the workflow diagram of the static-maps page is vertical. Applied to the French and English sites.\nEnglish version of the whole documentation website under /en/ (sources in website-en/), linked page by page to the French version (hreflang, language switch in the navigation bar); website/build.py builds both languages and a single sitemap.\n\n\n\nRemoved\n\nThe “known gaps” documentation page and the Google Translate widget.\n\n\n\nFixed\n\nDocumentation that no longer matched the package: core dependencies and extras (styling, hexgrid, export), load() returns a DataFrame for CSV and Parquet, Hydro.rivers() returns basins, the DOI of version 3.2.0.\nDocumentation examples that did not match the API: DEM.download() requires out_tif; Gee.get_sentinel2() takes start and end; Gee.zonal_stats() takes a bounding box; World Bank data are joined to boundaries through country names converted to ISO3.",
     "crumbs": [
       "Get started",
       "About",
@@ -1105,27 +1105,207 @@
     ]
   },
   {
-    "objectID": "gallery/bivariate-civ.html",
-    "href": "gallery/bivariate-civ.html",
-    "title": "Bivariate choropleth: Côte d’Ivoire",
+    "objectID": "gallery/electricite-afrique.html",
+    "href": "gallery/electricite-afrique.html",
+    "title": "Who has electricity in Africa?",
     "section": "",
-    "text": "The 14 districts of Côte d’Ivoire coloured by two real variables at once: population density in 2021 (horizontal axis of the legend) and life expectancy at birth in 2022 (vertical axis), crossed through a 3×3 palette (Joshua Stevens’ method).\nThe square legend reads diagonally: the dark top-right corner marks the districts where density and life expectancy are high (Abidjan, Comoé, Yamoussoukro), the light bottom-left corner those where both are low (Denguélé, Savanes, Woroba). Off-diagonal cells reveal contrasts: Zanzan, sparsely populated but with one of the highest life expectancies; Sassandra-Marahoué, fairly dense but with a low life expectancy.\nTechniques used:\n\ncp.load() to read the GeoJSON: no import geopandas needed\nMap.add_bivariate(): a wrapper of plot_bivariate_choropleth() that draws on the map axis, with a square legend you can position\npalette=\"teal_orange\" among the built-in bivariate palettes (see also generate_bivariate_palette() to cross two ramps of your choice)\nlegend_position=(x, y, w, h) (figure coordinates) to place and size the square legend; legend_fontsize for its labels\nadd_custom_labels(regions, \"&lt;{NAME_1}&gt;\\n{densite:.0f} hab/km²…\") to label each district in one pass: bold name (&lt;...&gt; segment) + the two crossed values, one label per feature at its representative_point()\ngoogle_font() + add_custom_text(..., to=\"fig\", font=...) for a typeset title, subtitle and source block, independent of the map framing\nenriched GeoDataFrame available as m.last_bivariate (columns var1_class, var2_class, bi_class, bi_color)\n\nimport cartograpy as cp\n\n# --- Data: CIV districts + real indicators (with cp.load, no geopandas) ---\nregions = cp.load(\"gadm_CIV_ADM1_reel.geojson\")\nregions = regions[[\"NAME_1\", \"densite\", \"esperance_vie_2022\", \"geometry\"]]\n\n# --- Fonts ---\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nfont_bold = cp.google_font(\"Fira Sans\", weight=\"medium\")\n\n# --- Bivariate map ---\nm = cp.Map(figsize=(9, 9), dpi=150, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"white\")\nm.add_bivariate(\n    regions, \"densite\", \"esperance_vie_2022\",\n    var1_label=\"Densité (hab/km²)\", var2_label=\"Espérance de vie (ans)\",\n    palette=\"teal_orange\", n_classes=3,\n    legend_position=(0.07, 0.13, 0.14, 0.14), legend_fontsize=7,\n    edgecolor=\"#555555\", linewidth=0.5,\n)\n\n# --- Labels per district (bold name + the two crossed values) ---\nm.add_custom_labels(\n    regions,\n    \"&lt;{NAME_1}&gt;\\n{densite:.0f} hab/km²  ·  {esperance_vie_2022:.1f} ans\",\n    fontsize=6.5, color=\"#1a1a1a\", linespacing=1.35,\n    highlight_textprops=[{\"font\": font_bold, \"fontsize\": 8, \"color\": \"#000000\"}],\n)\n\n# --- Typography ---\nm.add_custom_text(\n    \"Densité de population × espérance de vie\", (0.5, 0.97), to=\"fig\",\n    color=\"#1a1a1a\", fontsize=26, font=font_title, ha=\"center\", va=\"top\",\n)\nm.add_custom_text(\n    \"Districts de Côte d'Ivoire : 2021-2022\", (0.5, 0.925), to=\"fig\",\n    color=\"#555555\", fontsize=13, font=font_text, ha=\"center\", va=\"top\",\n)\nm.add_custom_text(\n    \"&lt;Source :&gt; Global Data Lab (Subnational HDI)   &lt;Géométries :&gt; GADM v4.1\",\n    (0.5, 0.045), to=\"fig\", color=\"#555555\", fontsize=9, font=font_text,\n    ha=\"center\", va=\"center\",\n    highlight_textprops=[{\"font\": font_bold}, {\"font\": font_bold}],\n)\nm.add_custom_text(\n    \"&lt;By&gt; : Anicet Cyrille KAMBOU\", (0.5, 0.02), to=\"fig\",\n    color=\"#555555\", fontsize=8, font=font_text, ha=\"center\", va=\"center\",\n    highlight_textprops=[{\"font\": font_bold}],\n)\n\nm.save(\"bivariate-civ.png\", dpi=150)\n\n# Bivariate class of each district (e.g. \"3-3\" = high density, high life expectancy):\nprint(m.last_bivariate[[\"NAME_1\", \"densite\", \"esperance_vie_2022\", \"bi_class\"]])",
+    "text": "A World Bank indicator, a join on the ISO3 code and a classed map: the basic pattern of every country-level socio-economic map. Here, access to electricity (SDG indicator 7.1.1) in 2023.",
     "crumbs": [
       "Get started",
       "Gallery",
-      "Bivariate map"
+      "Electricity"
     ]
   },
   {
-    "objectID": "gallery/index.html",
-    "href": "gallery/index.html",
-    "title": "Map gallery",
-    "section": "",
-    "text": "A selection of maps made with cartograpy. Each map below leads to a dedicated page with the full code and the explanations to reproduce it. The text in the maps themselves is in French, as in the original figures.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBivariate choropleth: Côte d’Ivoire\n\n\nPopulation density crossed with life expectancy across the 14 districts: 3×3 palette, square legend, labels per feature with add_custom_labels().\n\n\n\n\n\n\n\n\n\n\n\n\nCO₂ emissions in Europe\n\n\nEditorial choropleth: country annotations, offset arrow for a micro-state, class legend.\n\n\n\n\n\n\n\n\n\n\n\n\nDistricts of Côte d’Ivoire: reference map\n\n\nA clean administrative map: graticule, SVG north arrow, graduated scale bar, labels and a circular locator inset.\n\n\n\n\n\n\n\n\n\n\n\n\nFarm density: hexagonal grid\n\n\nHexbin map: 2,000 farms aggregated into a regular hexagonal grid, count per cell.\n\n\n\n\n\n\n\n\n\n\n\n\nHypsometric relief: Man region\n\n\nSRTM elevation tinted by altitude + exaggerated hillshade (z_factor) on a navy background, clipped to the Tonkpi department (Tonkoui, Dents de Man).\n\n\n\n\n\n\n\n\n\n\n\n\nMosaic map: United States\n\n\n50 states in alternating flat colours, Alaska and Hawaii moved into an inset in the Albers USA style, from Bound boundaries only.\n\n\n\n\n\n\n\n\n\n\n\n\nPopulation density: Côte d’Ivoire\n\n\nChoropleth of real density (WorldPop) with north arrow, watermark logo and an off-map class legend.\n\n\n\n\n\n\n\n\n\n\n\n\nWomen’s agricultural employment: Africa\n\n\nContinental choropleth from World Bank data: ISO3 join, decile legend, value label per country.\n\n\n\n\n\nNo matching items",
+    "objectID": "gallery/electricite-afrique.html#what-research-shows",
+    "href": "gallery/electricite-afrique.html#what-research-shows",
+    "title": "Who has electricity in Africa?",
+    "section": "What research shows",
+    "text": "What research shows\n\nNational averages hide large differences within countries. Falchetta et al. 2019 used VIIRS night lights, population and land cover to produce a 1 km grid of electricity access for sub-Saharan Africa, consistent with national and provincial statistics.\nA country map like this one is the first step; the Falchetta et al. grid can then be aggregated by region with RasterTools.zonal_statistics().",
     "crumbs": [
       "Get started",
       "Gallery",
-      "All maps"
+      "Electricity"
+    ]
+  },
+  {
+    "objectID": "gallery/electricite-afrique.html#the-code",
+    "href": "gallery/electricite-afrique.html#the-code",
+    "title": "Who has electricity in Africa?",
+    "section": "The code",
+    "text": "The code\nimport numpy as np\nimport wbdata\nimport cartograpy as cp\nfrom cartograpy.data import WorldBank, Bound\n\n# --- 1. Indicateur Banque mondiale : accès à l'électricité (% population), 2023 --\ndf = WorldBank().get_data({\"EG.ELC.ACCS.ZS\": \"acces\"}, country=\"all\", date=\"2023\").reset_index()\niso = {c[\"name\"]: c[\"id\"] for c in wbdata.get_countries() if c[\"region\"][\"value\"] != \"Aggregates\"}\ndf[\"iso3\"] = df[\"country\"].map(iso)\ndf = df.dropna(subset=[\"iso3\", \"acces\"])\n\n# --- 2. Jointure avec les frontières des pays d'Afrique ------------------------\nworld = Bound().get_world(\"country\")\nafrica = world[world[\"continent\"] == \"Africa\"]\ngdf = africa.merge(df[[\"iso3\", \"acces\"]], on=\"iso3\", how=\"left\")\n\n# --- 3. Classes de 20 points et carte -----------------------------------------\nbins = [20, 40, 60, 80, 99]\nlabels = [\"moins de 20 %\", \"20 - 40 %\", \"40 - 60 %\", \"60 - 80 %\", \"80 - 99 %\", \"99 % et plus\"]\ncmap = cp.to_cmap([\"#2a1a3d\", \"#5b2a6e\", \"#b2456e\", \"#ef8a4c\", \"#f9d057\", \"#fff6c2\"],\n                  cmap_type=\"continuous\")\ncolors = [cmap(i / 5) for i in range(6)]\ngdf[\"classe\"] = np.digitize(gdf[\"acces\"], bins)\n\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nm = cp.Map(figsize=(8, 8.6), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"#0e0b16\")\nm.add_polygons(gdf[gdf[\"acces\"].isna()], facecolor=\"#3a3a3a\", edgecolor=\"#0e0b16\",\n               linewidth=0.4, alpha=1)\nfor k, sub in gdf.dropna(subset=[\"acces\"]).groupby(\"classe\"):\n    m.add_polygons(sub, facecolor=colors[k], edgecolor=\"#0e0b16\", linewidth=0.4, alpha=1)\nm.hide_gridline()\nitems = [(lab, c) for lab, c in zip(labels, colors)][::-1] + [(\"pas de donnée\", \"#3a3a3a\")]\nm.add_swatch_legend(items, xy=(0.13, 0.42), to=\"fig\", rect_width=0.025, rect_height=0.022,\n                    y_step=0.03, label_dx=0.032, label_dy=0.005, fontsize=8.5,\n                    color=\"#e9e4f0\", edgecolor=\"#0e0b16\", font=font_text)\nciv = gdf[gdf[\"iso3\"] == \"CIV\"].iloc[0]\nm.add_custom_text(\"QUI A L'ÉLECTRICITÉ EN AFRIQUE ?\", (0.5, 0.955), to=\"fig\", fontsize=28,\n                  font=font_title, ha=\"center\", va=\"top\", color=\"#fff6c2\")\nm.add_custom_text(f\"Part de la population ayant accès à l'électricité en 2023 · Côte d'Ivoire : {civ['acces']:.0f} %\",\n                  (0.5, 0.905), to=\"fig\", fontsize=9.5, font=font_text, ha=\"center\", va=\"top\", color=\"#c9c1d6\")\nm.add_custom_text(\"Données : Banque mondiale, WDI (EG.ELC.ACCS.ZS) · Natural Earth\", (0.5, 0.04),\n                  to=\"fig\", fontsize=7.5, font=font_text, ha=\"center\", color=\"#8d84a0\")\nm.save(\"electricite-afrique.png\", dpi=300)\nprint(gdf[[\"name\", \"acces\"]].sort_values(\"acces\").head(5), gdf[\"acces\"].isna().sum())",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Electricity"
+    ]
+  },
+  {
+    "objectID": "gallery/electricite-afrique.html#data-and-sources",
+    "href": "gallery/electricite-afrique.html#data-and-sources",
+    "title": "Who has electricity in Africa?",
+    "section": "Data and sources",
+    "text": "Data and sources\n\nWorld Bank, WDI: EG.ELC.ACCS.ZS (CC BY 4.0)\nNatural Earth: country borders\n1 km grid: Falchetta et al., Mendeley Data",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Electricity"
+    ]
+  },
+  {
+    "objectID": "gallery/hexbin-farm-density.html",
+    "href": "gallery/hexbin-farm-density.html",
+    "title": "Farm density: hexagonal grid",
+    "section": "",
+    "text": "More than 2,000 farm plots of the Western Cape region (QGIS training dataset, farms_33S.shp, in UTM 33S, hence in metres) reduced to their representative point, then aggregated into a grid of regular hexagons with a 3 km radius. Each hexagon is coloured by the number of farms it contains (n_points), with empty cells hidden.\nIt is the classic use case of the hexbin: revealing a spatial density from a raw scatter of points, without the shape and size bias of administrative units.\nTechniques used:\n\nmake_hex_grid() to generate the grid (radius in metres, projected CRS)\naggregate_to_hex() to count the points per cell and average a variable (surface_ha) on the way\nplot_hexgrid_choropleth(..., min_count=1) to draw only the non-empty cells, with a colour bar\nthe Map.add_hexgrid() variant to chain the three steps on an already styled Map (north arrow, scale bar…)\n\nimport geopandas as gpd\nimport cartograpy as cp\nfrom cartograpy.mapper import make_hex_grid, aggregate_to_hex, plot_hexgrid_choropleth\n\n# --- Data: farm polygons -&gt; points ---\nfarms = gpd.read_file(\n    \"data/QGIS-Training-Data/exercise_data/projected_data/farms_33S.shp\"\n)[[\"geometry\"]].copy()\nfarms[\"surface_ha\"] = farms.geometry.area / 10_000\nfarms[\"geometry\"] = farms.geometry.representative_point()\n\n# --- Hexagonal grid + aggregation ---\ngrid = make_hex_grid(farms, hex_size=3000)                     # 3 km hexagons\nhexd = aggregate_to_hex(\n    farms, grid,\n    value_cols=[\"surface_ha\"], agg_funcs={\"surface_ha\": \"mean\"},\n)\n\n# --- Plot: count per hexagon ---\nfig, ax = plot_hexgrid_choropleth(\n    hexd, \"n_points\",\n    cmap=\"magma\", min_count=1,\n    edgecolor=\"white\", linewidth=0.4,\n    colorbar_label=\"Exploitations par hexagone (3 km)\",\n    title=\"Densité d'exploitations agricoles : Western Cape\",\n    figsize=(9, 7),\n)\nfig.savefig(\"hexbin-farms.png\", dpi=150, bbox_inches=\"tight\")\n\nMap version (a single method)\nMap.add_hexgrid() does the generation, the aggregation and the plot in one call, on a map you can decorate like any other:\nm = cp.Map(figsize=(9, 7), basemap=False, title=\"\", verbose=False)\nm.add_hexgrid(\n    farms, \"n_points\", hex_size=3000,\n    value_cols=[\"surface_ha\"], min_count=1,\n    cmap=\"magma\", colorbar_label=\"Exploitations / hexagone\",\n)\nm.add_north_arrow()\nm.add_scale_bar()\nm.save(\"hexbin-farms-map.png\", dpi=150)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Hexagonal grid"
+    ]
+  },
+  {
+    "objectID": "gallery/fleuves-cote-divoire.html",
+    "href": "gallery/fleuves-cote-divoire.html",
+    "title": "The rivers of Côte d’Ivoire",
+    "section": "",
+    "text": "A country’s river network in a few lines: Hydro.download() fetches HydroRIVERS for the whole of Africa, clip_gdf_by_mask() clips it to the border, and the Strahler order (ORD_STRA) sets line width and colour. The four large north-south basins appear: Cavally, Sassandra, Bandama and Comoé.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rivers"
+    ]
+  },
+  {
+    "objectID": "gallery/fleuves-cote-divoire.html#what-research-shows",
+    "href": "gallery/fleuves-cote-divoire.html#what-research-shows",
+    "title": "The rivers of Côte d’Ivoire",
+    "section": "What research shows",
+    "text": "What research shows\n\nHydroSHEDS derives a consistent global river network and basins from a single elevation model, designed for regional to global hydrology (Lehner & Grill 2013). It is the basis of the HydroRIVERS layer used here.\nHydroATLAS attaches 56 variables (discharge, climate, land cover, human pressure) to these reaches and sub-basins at about 500 m resolution (Linke et al. 2019). The same per-country clip is therefore a starting point for water resources, freshwater ecology or flood studies.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rivers"
+    ]
+  },
+  {
+    "objectID": "gallery/fleuves-cote-divoire.html#the-code",
+    "href": "gallery/fleuves-cote-divoire.html#the-code",
+    "title": "The rivers of Côte d’Ivoire",
+    "section": "The code",
+    "text": "The code\nimport cartograpy as cp\nfrom cartograpy.data import Bound, Hydro\nfrom cartograpy.processing import clip_gdf_by_mask\n\n# --- 1. Données : frontière nationale + réseau HydroRIVERS d'Afrique -------\nciv = Bound().get_admin(\"CIV\", adm=0)\nrivers = Hydro().download(\"af\", output_dir=\"_hydro\")          # tout le continent africain\n\n# --- 2. Garder les cours d'eau de Côte d'Ivoire, débit moyen &gt; 0,5 m³/s ----\nriv = clip_gdf_by_mask(rivers, civ)\nriv = riv[riv[\"DIS_AV_CMS\"] &gt; 0.5].copy()\n# épaisseur du trait selon l'ordre de Strahler (1 = ruisseau de tête)\nriv[\"lw\"] = 0.15 * riv[\"ORD_STRA\"] ** 1.4\n\n# --- 3. Carte : fond nuit, fleuves en dégradé de bleus ---------------------\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\n\nm = cp.Map(figsize=(8, 8), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"#0b1d33\")\nm.add_polygons(civ, facecolor=\"#10294a\", edgecolor=\"#3d6b99\", linewidth=0.6, alpha=1)\nwater = cp.to_cmap([\"#2b5d8a\", \"#4f9bd1\", \"#9fd6ff\", \"#eaf8ff\"], cmap_type=\"continuous\")\ntop = riv[\"ORD_STRA\"].max()\nfor order, sub in riv.groupby(\"ORD_STRA\"):                    # plus le fleuve est grand, plus il est clair\n    m.add_lines(sub, color=water((order - 1) / (top - 1)),\n                linewidth=sub[\"lw\"].iloc[0], alpha=0.95)\nm.hide_gridline()\nm.add_custom_text(\"LES FLEUVES DE CÔTE D'IVOIRE\", (0.5, 0.95), to=\"fig\",\n                  fontsize=30, color=\"#e8f1fa\", font=font_title, ha=\"center\", va=\"top\")\nm.add_custom_text(\"Cours d'eau HydroRIVERS (débit moyen supérieur à 0,5 m³/s), épaisseur selon l'ordre de Strahler\",\n                  (0.5, 0.89), to=\"fig\", fontsize=9.5, color=\"#a9c4de\", font=font_text,\n                  ha=\"center\", va=\"top\")\nm.add_custom_text(\"Données : HydroSHEDS / HydroRIVERS v1.0 (Lehner & Grill 2013) · geoBoundaries\",\n                  (0.5, 0.04), to=\"fig\", fontsize=8, color=\"#7f9bb8\", font=font_text, ha=\"center\")\nm.save(\"hydro-civ.png\", dpi=300)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rivers"
+    ]
+  },
+  {
+    "objectID": "gallery/fleuves-cote-divoire.html#data-and-sources",
+    "href": "gallery/fleuves-cote-divoire.html#data-and-sources",
+    "title": "The rivers of Côte d’Ivoire",
+    "section": "Data and sources",
+    "text": "Data and sources\n\nHydroRIVERS v1.0 (HydroSHEDS), free licence with attribution\nHydroATLAS: environmental attributes of the same reaches\ngeoBoundaries: national border",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rivers"
+    ]
+  },
+  {
+    "objectID": "gallery/localisation-zone-etude.html",
+    "href": "gallery/localisation-zone-etude.html",
+    "title": "Study area location map",
+    "section": "",
+    "text": "Nearly every thesis or field paper opens with a location map. ChainSituationMap builds it from a few layers: context boxes linked by arrows, the study unit highlighted, then the main map with labels, north arrow, scale bar and legend.\nThe example also repairs sub-prefecture names that are mis-encoded in the geoBoundaries ADM3 layer (“OumÃ©” instead of “Oumé”).",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Location map"
+    ]
+  },
+  {
+    "objectID": "gallery/localisation-zone-etude.html#what-research-shows",
+    "href": "gallery/localisation-zone-etude.html#what-research-shows",
+    "title": "Study area location map",
+    "section": "What research shows",
+    "text": "What research shows\n\ngeoBoundaries publishes administrative boundaries for every country under an open licence, with their source and date (Runfola et al. 2020). Citing it in the caption or methods makes the location map verifiable.\nThe same script works for another area by changing two names: the region to highlight and the sub-prefecture of interest.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Location map"
+    ]
+  },
+  {
+    "objectID": "gallery/localisation-zone-etude.html#the-code",
+    "href": "gallery/localisation-zone-etude.html#the-code",
+    "title": "Study area location map",
+    "section": "The code",
+    "text": "The code\nimport cartograpy as cp\nfrom cartograpy.data import Bound\n\nbound = Bound()\nworld = bound.get_world(\"country\")\nafrica = world[world[\"continent\"] == \"Africa\"]\nregions = bound.get_admin(\"CIV\", adm=2)\ngoh = regions[regions[\"shapeName\"] == \"Goh\"]\n\n# sous-préfectures du Gôh ; certains noms ADM3 arrivent mal encodés (« OumÃ© ») : on les répare\nsp = bound.get_admin(\"CIV\", adm=3)\nsp = sp[sp.representative_point().within(goh.geometry.iloc[0])].copy()\nsp[\"nom\"] = sp[\"shapeName\"].map(lambda s: s.encode(\"latin-1\").decode(\"utf-8\") if \"Ã\" in s else s)\n\n# --- Carte de localisation en chaîne : Afrique -&gt; Côte d'Ivoire -&gt; zone d'étude --\nsm = cp.ChainSituationMap(figsize=(11, 6.5), title=\"Zone d'étude : région du Gôh\",\n                          side=\"left\", highlight_color=\"#d4a017\", dpi=300)\nsm.add_context(africa, highlight=africa[africa[\"iso3\"] == \"CIV\"], title=\"Afrique\")\nsm.add_context(regions, highlight=goh, title=\"Côte d'Ivoire\")\nsm.add_main_layer(sp, facecolor=\"#f3ead2\", edgecolor=\"#6b5a2e\", linewidth=0.7,\n                  label_column=\"nom\", fontsize=8)\nsm.add_main_layer(sp[sp[\"nom\"] == \"Oumé\"], facecolor=\"#d4a017\", edgecolor=\"#6b5a2e\",\n                  linewidth=0.9, label=\"Sous-préfecture d'Oumé\")\nsm.add_north_arrow()\nsm.add_scale_bar()\nsm.add_legend(loc=\"lower right\")\nsm.add_source(\"Limites : geoBoundaries (Runfola et al. 2020) · Natural Earth\")\nsm.save(\"localisation-goh.png\", dpi=300)\nprint(sp[\"nom\"].tolist())",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Location map"
+    ]
+  },
+  {
+    "objectID": "gallery/localisation-zone-etude.html#data-and-sources",
+    "href": "gallery/localisation-zone-etude.html#data-and-sources",
+    "title": "Study area location map",
+    "section": "Data and sources",
+    "text": "Data and sources\n\ngeoBoundaries: regions (ADM2) and sub-prefectures (ADM3)\nNatural Earth: African countries",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Location map"
+    ]
+  },
+  {
+    "objectID": "gallery/occupation-sol-soubre.html",
+    "href": "gallery/occupation-sol-soubre.html",
+    "title": "Land cover in the cocoa belt",
+    "section": "",
+    "text": "Three calls are enough: the area, LandCover.statistics() for the area of each class and LandCover.plot() for a publication-ready map (legend with percentages, scale bar, north arrow). Soubré lies at the heart of the country’s main cocoa region.\nThe result illustrates a known limit: WorldCover puts almost the whole area in “tree cover” (61%) and “shrubland” (21%), and less than 0.1% in cropland. Cocoa farms, often shaded by trees, look like forest from space.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Land cover"
+    ]
+  },
+  {
+    "objectID": "gallery/occupation-sol-soubre.html#what-research-shows",
+    "href": "gallery/occupation-sol-soubre.html#what-research-shows",
+    "title": "Land cover in the cocoa belt",
+    "section": "What research shows",
+    "text": "What research shows\n\nKalischek et al. 2023 trained a neural network on more than 100,000 geolocated farms to map cocoa at 10 m in Côte d’Ivoire and Ghana. They estimate that cocoa drives over 37% of forest loss in Ivorian protected areas, and that official statistics underestimate the planted area (up to 40% in Ghana).\nTheir work starts from the same observation as this example: a generic land-cover map does not tell cocoa from forest. LandCover lets you make that observation in a few lines, then move on to an image classification trained on your own plots.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Land cover"
+    ]
+  },
+  {
+    "objectID": "gallery/occupation-sol-soubre.html#the-code",
+    "href": "gallery/occupation-sol-soubre.html#the-code",
+    "title": "Land cover in the cocoa belt",
+    "section": "The code",
+    "text": "The code\nimport cartograpy as cp\nfrom cartograpy.data import Bound\n\n# --- 1. Zone : sous-préfecture de Soubré, cœur de la « boucle du cacao » ------\nzone = Bound().get_admin(\"CIV\", adm=3)\nzone = zone[zone[\"shapeName\"].str.contains(\"Soubr\")]\n\n# --- 2. Occupation du sol ESA WorldCover 2021 (10 m) --------------------------\nlc = cp.LandCover(\"worldcover\", lang=\"fr\")\nstats = lc.statistics(zone, year=2021, unit=\"km2\", resolution=30)   # 30 m suffit pour les surfaces\nprint(stats)\n\n# --- 3. Carte prête à publier : légende, échelle, nord, pourcentages ----------\nm = lc.plot(zone, year=2021, resolution=30, percent=True, width=8,\n            title=\"Occupation du sol, sous-préfecture de Soubré (ESA WorldCover 2021)\")\nm.save(\"cacao-soubre.png\", dpi=300)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Land cover"
+    ]
+  },
+  {
+    "objectID": "gallery/occupation-sol-soubre.html#data-and-sources",
+    "href": "gallery/occupation-sol-soubre.html#data-and-sources",
+    "title": "Land cover in the cocoa belt",
+    "section": "Data and sources",
+    "text": "Data and sources\n\nESA WorldCover 10 m 2021 v200, Zanaga et al. 2022, doi:10.5281/zenodo.7254221, CC BY 4.0\ngeoBoundaries: sub-prefectures (ADM3)\nOther LandCover sources: GHLC, Esri 10 m, ESA CCI (see Land cover)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Land cover"
     ]
   },
   {
@@ -1141,15 +1321,27 @@
     ]
   },
   {
-    "objectID": "gallery/cote-divoire-densite.html",
-    "href": "gallery/cote-divoire-densite.html",
-    "title": "Population density: Côte d’Ivoire",
+    "objectID": "gallery/relief-man-tonkpi.html",
+    "href": "gallery/relief-man-tonkpi.html",
+    "title": "Hypsometric relief: Man region",
     "section": "",
-    "text": "A minimalist map of the 14 administrative regions of Côte d’Ivoire, with boundaries from Bound().get_admin() (no local file needed), coloured by real population density: the 2020 population estimated by WorldPop (~100 m grid, adjusted to UN estimates, CC BY 4.0), summed by region with RasterTools.zonal_statistics() and divided by the real area of each region. Designed as a starting point for a report or presentation map: choropleth, north arrow, logo and legend, without rich text or per-feature annotation.\nDensity in Côte d’Ivoire is dominated by the Abidjan district (~2,550 inhabitants per km², far ahead of the rest of the country): a linear colouring would squash every other region into the same pale shade. The map is coloured on a logarithmic scale (np.log10), while showing the real values in inhabitants per km² in the legend, the standard practice for such a skewed variable.\nTechniques used:\n\nBound().get_admin(\"CIV\", adm=1) for the administrative boundaries, without a local .gpkg file\ngeodf.to_crs(geodf.estimate_utm_crs()).area for a correct area in km² (UTM projection suited to the extent, no distortion from degrees)\ndirect download (cached locally) of a WorldPop population raster, without Google Earth Engine\nRasterTools(pop_tif).zonal_statistics(regions, stats=[\"sum\"]) to sum the population of the pixels within each region\ncolouring on log10(density) for a very skewed variable (Abidjan’s urban primacy), legend in real values\nadd_polygons_choropleth() for continuous colouring\nadd_north_arrow() with scale for a compact arrow\nadd_image() to add a watermark logo (figure coordinates)\nquantile classes (np.quantile) + add_swatch_legend(..., to=\"fig\") for an off-map class legend, matching the colormap actually used by the map\nadd_custom_text(..., to=\"fig\") for the map caption\n\nimport os\nimport requests\nimport numpy as np\nimport cartograpy as cp\nfrom cartograpy.processing import RasterTools\n\n# --- Real boundaries: 14 administrative regions ---------------------\nregions = cp.Bound().get_admin(\"CIV\", adm=1).set_crs(\"EPSG:4326\")\nregions[\"superficie_km2\"] = regions.to_crs(regions.estimate_utm_crs()).area / 1e6\n\n# --- Real population: WorldPop 2020 grid (~100 m, UN-adjusted) -----\nos.makedirs(\"_pop_cache\", exist_ok=True)\npop_tif = \"_pop_cache/civ_ppp_2020_UNadj.tif\"\nif not os.path.exists(pop_tif):\n    url = \"https://data.worldpop.org/GIS/Population/Global_2000_2020/2020/CIV/civ_ppp_2020_UNadj.tif\"\n    with requests.get(url, stream=True, timeout=120) as r:\n        r.raise_for_status()\n        with open(pop_tif, \"wb\") as f:\n            for chunk in r.iter_content(chunk_size=1 &lt;&lt; 20):\n                f.write(chunk)\n\n# --- Population per region = sum of the pixels in each polygon -----\nregions = (\n    RasterTools(pop_tif)\n    .zonal_statistics(regions, stats=[\"sum\"])\n    .rename(columns={\"sum\": \"population\"})\n)\nregions[\"densite_hab_km2\"] = regions[\"population\"] / regions[\"superficie_km2\"]\nregions[\"log_densite\"] = np.log10(regions[\"densite_hab_km2\"])\n\nm = cp.Map(figsize=(8, 8), dpi=150, basemap=False, title=\"\")\nm.set_background_color(\"white\")\nm.add_polygons_choropleth(\n    regions, column_to_plot=\"log_densite\", cmap=\"YlOrRd\",\n    edge_color=\"black\", linewidth=0.5,\n    show_labels=False, show_colorbar=False,\n)\nm.hide_gridline()\nm.add_north_arrow(location=\"upper right\", scale=0.35)\nm.add_image(\"assets/img/logo.png\", (0.10, 0.10), zoom=0.05)\nm.add_custom_text(\n    \"Densité de population (hab/km²) : Côte d'Ivoire\",\n    (0.5, 0.92), to=\"fig\", fontsize=13, ha=\"center\", va=\"center\",\n)\n\n# --- Class legend (quantiles), in real values -----------------------\ncmap_obj = cp.load_cmap(\"YlOrRd\")\nlmin, lmax = regions[\"log_densite\"].min(), regions[\"log_densite\"].max()\nedges = np.quantile(regions[\"densite_hab_km2\"], [0, 1 / 3, 2 / 3, 1])\nitems = [\n    (f\"{edges[i]:,.0f} - {edges[i + 1]:,.0f} hab/km²\",\n     cmap_obj((np.log10((edges[i] + edges[i + 1]) / 2) - lmin) / (lmax - lmin)))\n    for i in range(3)\n]\nm.add_swatch_legend(items, xy=(0.85, 0.4), to=\"fig\",\n                     rect_width=0.02, rect_height=0.03, y_step=0.03,\n                     label_dx=0.045, label_dy=0.012, fontsize=9)\n\nm.save(\"densite-civ.png\", dpi=150)",
+    "text": "The relief of the Tonkpi department (Tonkoui massif, Dents de Man), the highest point of Côte d’Ivoire, from a ~30 m SRTM elevation model downloaded and processed entirely with cartograpy: no direct call to rasterio or numpy.nan for clipping.\nThe relief is enhanced by a vertical exaggeration of the hillshade (z_factor=3) combined with a low sun (altitude=30°): slopes stand out much more than with a “realistic” shading. The hypsometric palette (turquoise → green → gold → orange) is tightened on the 25th percentile of elevations to concentrate the warm colours on the heights rather than on valley floors.\nTechniques used:\n\nBound().get_admin(\"CIV\", adm=2) filtered on shapeName == \"Tonkpi\" for the extent (variant: adm=1 + \"Montagnes\")\nDEM(work_dir=...).download(bbox, out_tif=...): download and SRTM mosaic over the extent, cached locally\nRasterTools(tif).mask_raster(zone, invert=False): clipping to the exact shape of the department, the rest set to NoData (no manual geometry_mask)\nDEM.hillshade(tif, azimuth=315, altitude=30, z_factor=3): hillshade with vertical exaggeration\ncp.to_cmap([...], cmap_type=\"continuous\") for the custom hypsometric palette, rather than matplotlib.colors.LinearSegmentedColormap\nMap.add_raster() called twice (tinted elevation + hillshade with alpha=0.6, \"gray\" mode) to overlay colour and relief\ngoogle_font() + add_custom_text(..., to=\"fig\") for the typography, independent of the map framing\n\nimport numpy as np\nfrom pathlib import Path\nimport cartograpy as cp\nfrom cartograpy.data import Bound, DEM\nfrom cartograpy.processing import RasterTools\n\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Swanky and Moo Moo\")\nfont_bold = cp.google_font(\"Fira Sans\", weight=\"medium\")\n\n# --- 1. Extent: \"Man region\" = Tonkpi department ---------------------\nbound = Bound()\nzone = bound.get_admin(\"CIV\", adm=2).set_crs(\"EPSG:4326\")\nzone = zone[zone[\"shapeName\"] == \"Tonkpi\"]            # variant: adm=1 + \"Montagnes\"\nw, s, e, n = zone.total_bounds\nbbox = (w - 0.03, s - 0.03, e + 0.03, n + 0.03)\n\n# --- 2. SRTM elevation model ~30 m -------------------------------------\ntif = str(DEM(work_dir=\"_dem_cache\").download(bbox, out_tif=\"_dem_cache/tonkpi_srtm.tif\"))\n\n# --- 3. Clip to the shape of the area: the rest -&gt; NoData (RasterTools) --\nrt = RasterTools(tif).mask_raster(zone, invert=False)\nelev = rt.data[0].astype(\"float32\")\nnodata = rt.profile.get(\"nodata\")\nif nodata is not None:\n    elev[elev == nodata] = np.nan\nleft, bottom, right, top = rt.get_raster_info()[\"bounds\"]\nextent = [left, right, bottom, top]\n\n# --- 4. Hillshade (low north-west light) ---------------------------\n#     z_factor = vertical exaggeration; low altitude = long shadows\nhs = DEM.hillshade(tif, azimuth=315, altitude=30, z_factor=3)\nhs[np.isnan(elev)] = np.nan\n\n# --- 5. Hypsometric palette (low turquoise -&gt; green -&gt; gold -&gt; orange) --\nrelief = cp.to_cmap([\n    \"#1f6f6b\", \"#2f9e79\", \"#7cbf6a\", \"#c6cf5c\", \"#e7c452\", \"#df9a44\", \"#bd6c2f\",\n], cmap_type=\"continuous\")\n#     lower bound raised to the 25th percentile: colours concentrated on the heights\nlo, hi = np.nanpercentile(elev, [25, 99])\n\n# --- 6. cartograpy map: navy background, no axes ------------------------\nm = cp.Map(figsize=(8, 9), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"#010F5F\")\nm.add_raster(raster_array=elev, extent=extent, cmap=relief,\n             vmin=lo, vmax=hi, alpha=1.0, show_colorbar=False)\nm.add_raster(raster_array=hs, extent=extent, cmap=\"gray\",\n             vmin=0, vmax=255, alpha=0.6, show_colorbar=False)\nm.set_extent(extent)\nm.hide_gridline()\n\n# --- 7. Typography -------------------------------------------------\nm.add_custom_text(\"RELIEF DE LA RÉGION DE MAN\", (0.5, 0.95), to=\"fig\",\n                  color=\"#ececec\", fontsize=30, font=font_title, ha=\"center\", va=\"top\")\nm.add_custom_text(\"Département de Tonkpi (Tonkoui, Dents de Man) · MNT SRTM ~30 m\",\n                  (0.5, 0.90), to=\"fig\", color=\"#ffffff\", fontsize=11, font=font_text,\n                  ha=\"center\", va=\"top\")\nm.add_custom_text(f\"altitude : {np.nanmin(elev):.0f} - {np.nanmax(elev):.0f} m\",\n                  (0.5, 0.08), to=\"fig\", color=\"#8a8a8a\", fontsize=10, font=font_text,\n                  ha=\"center\", va=\"center\")\nm.add_custom_text(\"&lt;By&gt; : Anicet Cyrille KAMBOU\", (0.5, 0.05), to=\"fig\",\n                  color=\"#ffffff\", fontsize=9, font=font_text, ha=\"center\", va=\"center\",\n                  highlight_textprops=[{\"font\": font_bold}])\n\nPath(\"output_galerie\").mkdir(exist_ok=True)\nm.save(\"output_galerie/relief_region_man_tonkpi.png\", dpi=300, facecolor=\"#000000\")\nm.show()",
     "crumbs": [
       "Get started",
       "Gallery",
-      "Population density"
+      "Relief of Man"
+    ]
+  },
+  {
+    "objectID": "gallery/civ-districts-reference.html",
+    "href": "gallery/civ-districts-reference.html",
+    "title": "Districts of Côte d’Ivoire: reference map",
+    "section": "",
+    "text": "Reference map of the 14 districts of Côte d’Ivoire (GeoBoundaries boundaries, ADM-1 level): no choropleth, just a clean administrative map with every expected map element: labelled graticule, north arrow, scale bar, district names and a circular locator inset placing the country within Africa.\nIt is the typical skeleton of a location map or a report appendix.\nTechniques used:\n\nBound.get_admin(\"CIV\", adm=1) for the district boundaries\nadd_layer(): generic vector layer (detects the geometry type)\nadd_gridlines() for the graticule with coordinate labels\nadd_north_arrow(style=\"svg\", arrow=12): north arrow from one of the shipped SVG icons\nadd_scale_bar(style=\"ticks\"): graduated scale bar\nadd_labels(..., label_column=\"shapeName\") for the name of each district\nadd_inset(..., on=bound.get_continent(\"Africa\"), zoom_to_on=True, circular=True): round locator inset, framed on Africa\nadd_custom_text(..., to=\"fig\") for the off-map title and signature\n\nimport cartograpy as cp\nfrom cartograpy.data import Bound\nfrom cartograpy.mapper import Map\n\n# --- Fonts ---\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nfont_bold = cp.google_font(\"Fira Sans\", weight=\"medium\")\nfont = cp.google_font(\"Fira Sans\", weight=\"medium\")\n\n# --- Data: districts (ADM-1) of Côte d'Ivoire ---\nbound = Bound()\nciv = bound.get_admin(\"CIV\", adm=1)\n\n# --- Map ---\nm = Map(basemap=False, dpi=600)\nm.set_background_color(\"white\")\n\nm.add_layer(civ, facecolor=\"lightyellow\", edgecolor=\"black\")\nm.add_north_arrow(style=\"svg\", arrow=12, zoom=0.4, color=\"black\")\nm.add_gridlines()\nm.add_scale_bar(style=\"ticks\")\nm.add_labels(civ, label_column=\"shapeName\", font=font, color=\"black\")\nm.add_inset(\n    data=civ, on=bound.get_continent(\"Africa\"),\n    zoom_to_on=True, box_color=\"black\", box_linewidth=1,\n    to=\"fig\", circular=True, position=(0.7, 0.2),\n)\n\nm.add_custom_text(\n    \"Districts of Côte d'Ivoire (2025)\", (0.5, 1.05), to=\"fig\",\n    color=\"black\", fontsize=26, font=font_title, ha=\"center\", va=\"top\",\n)\nm.add_custom_text(\n    \"&lt;By&gt;: Anicet Cyrille KAMBOU\", (0.50, 0.08), to=\"fig\",\n    color=\"black\", fontsize=9, font=font_text, ha=\"center\", va=\"center\",\n    highlight_textprops=[{\"font\": font_bold}],\n)\n\nm.save(\"civ-districts.png\", dpi=600)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Districts of Côte d'Ivoire"
     ]
   },
   {
@@ -1842,27 +2034,111 @@
     ]
   },
   {
-    "objectID": "gallery/civ-districts-reference.html",
-    "href": "gallery/civ-districts-reference.html",
-    "title": "Districts of Côte d’Ivoire: reference map",
+    "objectID": "gallery/acces-sante-abidjan.html",
+    "href": "gallery/acces-sante-abidjan.html",
+    "title": "Access to health facilities: Abidjan",
     "section": "",
-    "text": "Reference map of the 14 districts of Côte d’Ivoire (GeoBoundaries boundaries, ADM-1 level): no choropleth, just a clean administrative map with every expected map element: labelled graticule, north arrow, scale bar, district names and a circular locator inset placing the country within Africa.\nIt is the typical skeleton of a location map or a report appendix.\nTechniques used:\n\nBound.get_admin(\"CIV\", adm=1) for the district boundaries\nadd_layer(): generic vector layer (detects the geometry type)\nadd_gridlines() for the graticule with coordinate labels\nadd_north_arrow(style=\"svg\", arrow=12): north arrow from one of the shipped SVG icons\nadd_scale_bar(style=\"ticks\"): graduated scale bar\nadd_labels(..., label_column=\"shapeName\") for the name of each district\nadd_inset(..., on=bound.get_continent(\"Africa\"), zoom_to_on=True, circular=True): round locator inset, framed on Africa\nadd_custom_text(..., to=\"fig\") for the off-map title and signature\n\nimport cartograpy as cp\nfrom cartograpy.data import Bound\nfrom cartograpy.mapper import Map\n\n# --- Fonts ---\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nfont_bold = cp.google_font(\"Fira Sans\", weight=\"medium\")\nfont = cp.google_font(\"Fira Sans\", weight=\"medium\")\n\n# --- Data: districts (ADM-1) of Côte d'Ivoire ---\nbound = Bound()\nciv = bound.get_admin(\"CIV\", adm=1)\n\n# --- Map ---\nm = Map(basemap=False, dpi=600)\nm.set_background_color(\"white\")\n\nm.add_layer(civ, facecolor=\"lightyellow\", edgecolor=\"black\")\nm.add_north_arrow(style=\"svg\", arrow=12, zoom=0.4, color=\"black\")\nm.add_gridlines()\nm.add_scale_bar(style=\"ticks\")\nm.add_labels(civ, label_column=\"shapeName\", font=font, color=\"black\")\nm.add_inset(\n    data=civ, on=bound.get_continent(\"Africa\"),\n    zoom_to_on=True, box_color=\"black\", box_linewidth=1,\n    to=\"fig\", circular=True, position=(0.7, 0.2),\n)\n\nm.add_custom_text(\n    \"Districts of Côte d'Ivoire (2025)\", (0.5, 1.05), to=\"fig\",\n    color=\"black\", fontsize=26, font=font_title, ha=\"center\", va=\"top\",\n)\nm.add_custom_text(\n    \"&lt;By&gt;: Anicet Cyrille KAMBOU\", (0.50, 0.08), to=\"fig\",\n    color=\"black\", fontsize=9, font=font_text, ha=\"center\", va=\"center\",\n    highlight_textprops=[{\"font\": font_bold}],\n)\n\nm.save(\"civ-districts.png\", dpi=600)",
+    "text": "A classic public-health accessibility analysis: hospitals and clinics mapped in OpenStreetMap, a regular grid of 500 m hexagons (make_hex_grid) and, for each hexagon, the distance to the nearest facility (VectorTools.distance_to_nearest). The contrast between the central communes and the outskirts (Anyama, Bingerville, Songon) shows at once.\nDistance is measured as the crow flies. A travel time needs a friction surface (roads, terrain, transport mode), as in the studies cited below. The map also depends on how complete OpenStreetMap is, which varies between neighbourhoods.",
     "crumbs": [
       "Get started",
       "Gallery",
-      "Districts of Côte d'Ivoire"
+      "Health access"
     ]
   },
   {
-    "objectID": "gallery/relief-man-tonkpi.html",
-    "href": "gallery/relief-man-tonkpi.html",
-    "title": "Hypsometric relief: Man region",
-    "section": "",
-    "text": "The relief of the Tonkpi department (Tonkoui massif, Dents de Man), the highest point of Côte d’Ivoire, from a ~30 m SRTM elevation model downloaded and processed entirely with cartograpy: no direct call to rasterio or numpy.nan for clipping.\nThe relief is enhanced by a vertical exaggeration of the hillshade (z_factor=3) combined with a low sun (altitude=30°): slopes stand out much more than with a “realistic” shading. The hypsometric palette (turquoise → green → gold → orange) is tightened on the 25th percentile of elevations to concentrate the warm colours on the heights rather than on valley floors.\nTechniques used:\n\nBound().get_admin(\"CIV\", adm=2) filtered on shapeName == \"Tonkpi\" for the extent (variant: adm=1 + \"Montagnes\")\nDEM(work_dir=...).download(bbox, out_tif=...): download and SRTM mosaic over the extent, cached locally\nRasterTools(tif).mask_raster(zone, invert=False): clipping to the exact shape of the department, the rest set to NoData (no manual geometry_mask)\nDEM.hillshade(tif, azimuth=315, altitude=30, z_factor=3): hillshade with vertical exaggeration\ncp.to_cmap([...], cmap_type=\"continuous\") for the custom hypsometric palette, rather than matplotlib.colors.LinearSegmentedColormap\nMap.add_raster() called twice (tinted elevation + hillshade with alpha=0.6, \"gray\" mode) to overlay colour and relief\ngoogle_font() + add_custom_text(..., to=\"fig\") for the typography, independent of the map framing\n\nimport numpy as np\nfrom pathlib import Path\nimport cartograpy as cp\nfrom cartograpy.data import Bound, DEM\nfrom cartograpy.processing import RasterTools\n\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Swanky and Moo Moo\")\nfont_bold = cp.google_font(\"Fira Sans\", weight=\"medium\")\n\n# --- 1. Extent: \"Man region\" = Tonkpi department ---------------------\nbound = Bound()\nzone = bound.get_admin(\"CIV\", adm=2).set_crs(\"EPSG:4326\")\nzone = zone[zone[\"shapeName\"] == \"Tonkpi\"]            # variant: adm=1 + \"Montagnes\"\nw, s, e, n = zone.total_bounds\nbbox = (w - 0.03, s - 0.03, e + 0.03, n + 0.03)\n\n# --- 2. SRTM elevation model ~30 m -------------------------------------\ntif = str(DEM(work_dir=\"_dem_cache\").download(bbox, out_tif=\"_dem_cache/tonkpi_srtm.tif\"))\n\n# --- 3. Clip to the shape of the area: the rest -&gt; NoData (RasterTools) --\nrt = RasterTools(tif).mask_raster(zone, invert=False)\nelev = rt.data[0].astype(\"float32\")\nnodata = rt.profile.get(\"nodata\")\nif nodata is not None:\n    elev[elev == nodata] = np.nan\nleft, bottom, right, top = rt.get_raster_info()[\"bounds\"]\nextent = [left, right, bottom, top]\n\n# --- 4. Hillshade (low north-west light) ---------------------------\n#     z_factor = vertical exaggeration; low altitude = long shadows\nhs = DEM.hillshade(tif, azimuth=315, altitude=30, z_factor=3)\nhs[np.isnan(elev)] = np.nan\n\n# --- 5. Hypsometric palette (low turquoise -&gt; green -&gt; gold -&gt; orange) --\nrelief = cp.to_cmap([\n    \"#1f6f6b\", \"#2f9e79\", \"#7cbf6a\", \"#c6cf5c\", \"#e7c452\", \"#df9a44\", \"#bd6c2f\",\n], cmap_type=\"continuous\")\n#     lower bound raised to the 25th percentile: colours concentrated on the heights\nlo, hi = np.nanpercentile(elev, [25, 99])\n\n# --- 6. cartograpy map: navy background, no axes ------------------------\nm = cp.Map(figsize=(8, 9), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"#010F5F\")\nm.add_raster(raster_array=elev, extent=extent, cmap=relief,\n             vmin=lo, vmax=hi, alpha=1.0, show_colorbar=False)\nm.add_raster(raster_array=hs, extent=extent, cmap=\"gray\",\n             vmin=0, vmax=255, alpha=0.6, show_colorbar=False)\nm.set_extent(extent)\nm.hide_gridline()\n\n# --- 7. Typography -------------------------------------------------\nm.add_custom_text(\"RELIEF DE LA RÉGION DE MAN\", (0.5, 0.95), to=\"fig\",\n                  color=\"#ececec\", fontsize=30, font=font_title, ha=\"center\", va=\"top\")\nm.add_custom_text(\"Département de Tonkpi (Tonkoui, Dents de Man) · MNT SRTM ~30 m\",\n                  (0.5, 0.90), to=\"fig\", color=\"#ffffff\", fontsize=11, font=font_text,\n                  ha=\"center\", va=\"top\")\nm.add_custom_text(f\"altitude : {np.nanmin(elev):.0f} - {np.nanmax(elev):.0f} m\",\n                  (0.5, 0.08), to=\"fig\", color=\"#8a8a8a\", fontsize=10, font=font_text,\n                  ha=\"center\", va=\"center\")\nm.add_custom_text(\"&lt;By&gt; : Anicet Cyrille KAMBOU\", (0.5, 0.05), to=\"fig\",\n                  color=\"#ffffff\", fontsize=9, font=font_text, ha=\"center\", va=\"center\",\n                  highlight_textprops=[{\"font\": font_bold}])\n\nPath(\"output_galerie\").mkdir(exist_ok=True)\nm.save(\"output_galerie/relief_region_man_tonkpi.png\", dpi=300, facecolor=\"#000000\")\nm.show()",
+    "objectID": "gallery/acces-sante-abidjan.html#what-research-shows",
+    "href": "gallery/acces-sante-abidjan.html#what-research-shows",
+    "title": "Access to health facilities: Abidjan",
+    "section": "What research shows",
+    "text": "What research shows\n\nWeiss et al. 2020 mapped travel time to hospitals and clinics worldwide by combining OpenStreetMap, Google Maps and published inventories. By their estimate, 8.9% of the world population cannot reach a facility within one hour by motorised transport, and 43.3% cannot on foot.\nOuma et al. 2018 geocoded 4,908 public hospitals in 48 sub-Saharan African countries and computed the share of the population within two hours, the threshold recommended for emergency care.\nThese studies start from the same ingredients as this example: a geolocated list of facilities and a population or surface grid. Here cartograpy gives a first, reproducible look at the scale of a city.",
     "crumbs": [
       "Get started",
       "Gallery",
-      "Relief of Man"
+      "Health access"
+    ]
+  },
+  {
+    "objectID": "gallery/acces-sante-abidjan.html#the-code",
+    "href": "gallery/acces-sante-abidjan.html#the-code",
+    "title": "Access to health facilities: Abidjan",
+    "section": "The code",
+    "text": "The code\nimport numpy as np\nimport cartograpy as cp\nfrom cartograpy.data import Bound, OSM\nfrom cartograpy.mapper import make_hex_grid\nfrom cartograpy.processing import VectorTools\n\n# --- 1. Zone : le district autonome d'Abidjan et ses sous-préfectures --------\nbound = Bound()\nzone = bound.get_admin(\"CIV\", adm=2)\nzone = zone[zone[\"shapeName\"] == \"District Autonome D'Abidjan\"]\ncommunes = bound.get_admin(\"CIV\", adm=3)\ncommunes = communes[communes.representative_point().within(zone.geometry.iloc[0])]\n\n# --- 2. Hôpitaux et cliniques cartographiés dans OpenStreetMap ---------------\nsante = OSM().get_data(zone, {\"amenity\": [\"hospital\", \"clinic\"]})\nsante = sante.to_crs(4326)\nsante[\"geometry\"] = sante.geometry.representative_point()       # polygones -&gt; points\nsante = sante[sante.within(zone.geometry.iloc[0])]\n\n# --- 3. Grille d'hexagones de 500 m et distance au centre de santé le plus proche\nutm = zone.estimate_utm_crs()\nhexes = make_hex_grid(zone.to_crs(utm), hex_size=500)\nhexes = hexes[hexes.intersects(zone.to_crs(utm).geometry.iloc[0])]\ncentres = hexes.copy()\ncentres[\"geometry\"] = hexes.centroid\ndist = VectorTools(centres).distance_to_nearest(sante.to_crs(utm), column_name=\"d_km\", unit=\"km\")\nhexes[\"d_km\"] = dist.gdf[\"d_km\"].values\nhexes = hexes.to_crs(4326)\n\n# --- 4. Carte ---------------------------------------------------------------\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nm = cp.Map(figsize=(11, 5.6), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"#f6f3ee\")\ncmap = cp.load_cmap(\"rocket_r\")\nlabels = [\"moins de 0,5 km\", \"0,5 - 1 km\", \"1 - 2 km\", \"2 - 3 km\", \"3 - 5 km\", \"plus de 5 km\"]\nhexes[\"classe\"] = np.digitize(hexes[\"d_km\"], [0.5, 1, 2, 3, 5])     # 0 à 5\nfor k, sub in hexes.groupby(\"classe\"):\n    m.add_polygons(sub, facecolor=cmap(k / 5), edgecolor=\"#f6f3ee\", linewidth=0.15, alpha=1)\nm.add_polygons(communes, facecolor=\"none\", edgecolor=\"#3a3a3a\", linewidth=0.5, alpha=1)\nm.add_points(sante, color=\"#0fa3b1\", size=7, edgecolor=\"white\", linewidth=0.3)\nw, so, e, n = zone.total_bounds\nm.set_extent([w - 0.12, e + 0.02, so - 0.02, n + 0.02])        # marge à gauche pour la légende\nm.hide_gridline()\nitems = [(lab, cmap(i / (len(labels) - 1))) for i, lab in enumerate(labels)]\nitems.append((\"hôpital ou clinique (OSM)\", \"#0fa3b1\"))\nm.add_swatch_legend(items, xy=(0.05, 0.66), to=\"fig\", rect_width=0.018, rect_height=0.03,\n                    y_step=0.045, label_dx=0.025, label_dy=0.006, fontsize=8.5, font=font_text)\nm.add_custom_text(\"DISTANCE AU CENTRE DE SANTÉ LE PLUS PROCHE\", (0.05, 0.95), to=\"fig\",\n                  fontsize=24, font=font_title, ha=\"left\", va=\"top\", color=\"#1d1d1d\")\nm.add_custom_text(f\"District d'Abidjan · {len(sante)} hôpitaux et cliniques d'OpenStreetMap · hexagones de 500 m, distance à vol d'oiseau\",\n                  (0.05, 0.885), to=\"fig\", fontsize=9, font=font_text, ha=\"left\", va=\"top\", color=\"#444\")\nm.add_custom_text(\"Données : © contributeurs OpenStreetMap (ODbL) · geoBoundaries\", (0.05, 0.05),\n                  to=\"fig\", fontsize=7.5, font=font_text, color=\"#777\")\n\nm.save(\"sante-abidjan.png\", dpi=300, smart_centering=False, auto_extent=False)\nprint(len(sante), hexes[\"d_km\"].describe())",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Health access"
+    ]
+  },
+  {
+    "objectID": "gallery/acces-sante-abidjan.html#data-and-sources",
+    "href": "gallery/acces-sante-abidjan.html#data-and-sources",
+    "title": "Access to health facilities: Abidjan",
+    "section": "Data and sources",
+    "text": "Data and sources\n\nOpenStreetMap (ODbL), through the Overpass API: amenity=hospital and amenity=clinic\ngeoBoundaries: district and sub-prefectures\nFor travel times: Malaria Atlas Project accessibility maps (Weiss et al. 2020, 1 km resolution)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Health access"
+    ]
+  },
+  {
+    "objectID": "gallery/cote-divoire-densite.html",
+    "href": "gallery/cote-divoire-densite.html",
+    "title": "Population density: Côte d’Ivoire",
+    "section": "",
+    "text": "A minimalist map of the 14 administrative regions of Côte d’Ivoire, with boundaries from Bound().get_admin() (no local file needed), coloured by real population density: the 2020 population estimated by WorldPop (~100 m grid, adjusted to UN estimates, CC BY 4.0), summed by region with RasterTools.zonal_statistics() and divided by the real area of each region. Designed as a starting point for a report or presentation map: choropleth, north arrow, logo and legend, without rich text or per-feature annotation.\nDensity in Côte d’Ivoire is dominated by the Abidjan district (~2,550 inhabitants per km², far ahead of the rest of the country): a linear colouring would squash every other region into the same pale shade. The map is coloured on a logarithmic scale (np.log10), while showing the real values in inhabitants per km² in the legend, the standard practice for such a skewed variable.\nTechniques used:\n\nBound().get_admin(\"CIV\", adm=1) for the administrative boundaries, without a local .gpkg file\ngeodf.to_crs(geodf.estimate_utm_crs()).area for a correct area in km² (UTM projection suited to the extent, no distortion from degrees)\ndirect download (cached locally) of a WorldPop population raster, without Google Earth Engine\nRasterTools(pop_tif).zonal_statistics(regions, stats=[\"sum\"]) to sum the population of the pixels within each region\ncolouring on log10(density) for a very skewed variable (Abidjan’s urban primacy), legend in real values\nadd_polygons_choropleth() for continuous colouring\nadd_north_arrow() with scale for a compact arrow\nadd_image() to add a watermark logo (figure coordinates)\nquantile classes (np.quantile) + add_swatch_legend(..., to=\"fig\") for an off-map class legend, matching the colormap actually used by the map\nadd_custom_text(..., to=\"fig\") for the map caption\n\nimport os\nimport requests\nimport numpy as np\nimport cartograpy as cp\nfrom cartograpy.processing import RasterTools\n\n# --- Real boundaries: 14 administrative regions ---------------------\nregions = cp.Bound().get_admin(\"CIV\", adm=1).set_crs(\"EPSG:4326\")\nregions[\"superficie_km2\"] = regions.to_crs(regions.estimate_utm_crs()).area / 1e6\n\n# --- Real population: WorldPop 2020 grid (~100 m, UN-adjusted) -----\nos.makedirs(\"_pop_cache\", exist_ok=True)\npop_tif = \"_pop_cache/civ_ppp_2020_UNadj.tif\"\nif not os.path.exists(pop_tif):\n    url = \"https://data.worldpop.org/GIS/Population/Global_2000_2020/2020/CIV/civ_ppp_2020_UNadj.tif\"\n    with requests.get(url, stream=True, timeout=120) as r:\n        r.raise_for_status()\n        with open(pop_tif, \"wb\") as f:\n            for chunk in r.iter_content(chunk_size=1 &lt;&lt; 20):\n                f.write(chunk)\n\n# --- Population per region = sum of the pixels in each polygon -----\nregions = (\n    RasterTools(pop_tif)\n    .zonal_statistics(regions, stats=[\"sum\"])\n    .rename(columns={\"sum\": \"population\"})\n)\nregions[\"densite_hab_km2\"] = regions[\"population\"] / regions[\"superficie_km2\"]\nregions[\"log_densite\"] = np.log10(regions[\"densite_hab_km2\"])\n\nm = cp.Map(figsize=(8, 8), dpi=150, basemap=False, title=\"\")\nm.set_background_color(\"white\")\nm.add_polygons_choropleth(\n    regions, column_to_plot=\"log_densite\", cmap=\"YlOrRd\",\n    edge_color=\"black\", linewidth=0.5,\n    show_labels=False, show_colorbar=False,\n)\nm.hide_gridline()\nm.add_north_arrow(location=\"upper right\", scale=0.35)\nm.add_image(\"assets/img/logo.png\", (0.10, 0.10), zoom=0.05)\nm.add_custom_text(\n    \"Densité de population (hab/km²) : Côte d'Ivoire\",\n    (0.5, 0.92), to=\"fig\", fontsize=13, ha=\"center\", va=\"center\",\n)\n\n# --- Class legend (quantiles), in real values -----------------------\ncmap_obj = cp.load_cmap(\"YlOrRd\")\nlmin, lmax = regions[\"log_densite\"].min(), regions[\"log_densite\"].max()\nedges = np.quantile(regions[\"densite_hab_km2\"], [0, 1 / 3, 2 / 3, 1])\nitems = [\n    (f\"{edges[i]:,.0f} - {edges[i + 1]:,.0f} hab/km²\",\n     cmap_obj((np.log10((edges[i] + edges[i + 1]) / 2) - lmin) / (lmax - lmin)))\n    for i in range(3)\n]\nm.add_swatch_legend(items, xy=(0.85, 0.4), to=\"fig\",\n                     rect_width=0.02, rect_height=0.03, y_step=0.03,\n                     label_dx=0.045, label_dy=0.012, fontsize=9)\n\nm.save(\"densite-civ.png\", dpi=150)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Population density"
+    ]
+  },
+  {
+    "objectID": "gallery/pluie-cote-divoire.html",
+    "href": "gallery/pluie-cote-divoire.html",
+    "title": "Rainfall, from savanna to forest",
+    "section": "",
+    "text": "Climate.get_region() returns the NASA POWER climatology over an extent: one value per month and an annual value (ANN) for each 0.5° x 0.625° cell. Instead of smoothing these values, each cell is drawn as it is: the map shows both the rainfall gradient (over 1,900 mm in the south-west, under 1,000 mm in the north-east) and the true resolution of the data.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rainfall"
+    ]
+  },
+  {
+    "objectID": "gallery/pluie-cote-divoire.html#what-research-shows",
+    "href": "gallery/pluie-cote-divoire.html#what-research-shows",
+    "title": "Rainfall, from savanna to forest",
+    "section": "What research shows",
+    "text": "What research shows\n\nNASA POWER provides global gridded weather and climate series without a key or account, designed for agriculture, solar energy and buildings. The R package nasapower (Sparks 2018) was written to bring them to crop models; cartograpy gives the same access in Python, directly as a GeoDataFrame.\nThese data are gridded and partly modelled: they do not replace ground stations for a local study, but they suit comparing areas or planning a sampling design.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rainfall"
+    ]
+  },
+  {
+    "objectID": "gallery/pluie-cote-divoire.html#the-code",
+    "href": "gallery/pluie-cote-divoire.html#the-code",
+    "title": "Rainfall, from savanna to forest",
+    "section": "The code",
+    "text": "The code\nimport numpy as np\nimport shapely\nimport cartograpy as cp\nfrom cartograpy.data import Bound, Climate\nfrom cartograpy.processing import clip_gdf_by_mask\n\n# --- 1. Pluie moyenne annuelle 2001-2020, grille NASA POWER ---------------------\nciv = Bound().get_admin(\"CIV\", adm=0)\nw, s, e, n = civ.total_bounds\nclim = Climate().get_region((w - 0.5, s - 0.5, e + 0.5, n + 0.5), start=2001, end=2020,\n                            parameters=[\"PRECTOTCORR\"], temporal=\"climatology\")\nann = clim[clim[\"date\"] == \"ANN\"].copy()\nann[\"mm_an\"] = ann[\"value\"] * 365.25                 # mm/jour -&gt; mm/an\n\n# --- 2. Chaque valeur couvre une maille de 0,5° x 0,625° : on dessine la maille --\ndx, dy = 0.625 / 2, 0.5 / 2\nann[\"geometry\"] = shapely.box(ann.geometry.x - dx, ann.geometry.y - dy,\n                              ann.geometry.x + dx, ann.geometry.y + dy)\ncells = clip_gdf_by_mask(ann, civ)                   # mailles découpées à la frontière\n\n# --- 3. Classes de 150 mm et carte ------------------------------------------------\nbins = np.arange(1050, 2000, 150)                     # 1050, 1200, ..., 1950\nlabels = [\"moins de 1050\"] + [f\"{a} - {b}\" for a, b in zip(bins[:-1], bins[1:])] + [\"plus de 1950\"]\ncells[\"classe\"] = np.digitize(cells[\"mm_an\"], bins)\nrain = cp.to_cmap([\"#f3e3b5\", \"#c9d98f\", \"#7fbf7b\", \"#2f9e8f\", \"#1f6f9e\", \"#2b3f8c\"],\n                  cmap_type=\"continuous\")\ncolors = [rain(i / (len(labels) - 1)) for i in range(len(labels))]\n\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nm = cp.Map(figsize=(8, 7.4), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"white\")\nfor k, sub in cells.groupby(\"classe\"):\n    m.add_polygons(sub, facecolor=colors[k], edgecolor=\"white\", linewidth=0.6, alpha=1)\nm.add_polygons(civ, facecolor=\"none\", edgecolor=\"#1b1b1b\", linewidth=0.8, alpha=1)\nm.set_extent([w - 1.6, e + 0.2, s - 0.2, n + 0.2])  # marge à gauche pour la légende\nm.hide_gridline()\nitems = [(f\"{lab} mm\", c) for lab, c in zip(labels, colors)][::-1]\nm.add_swatch_legend(items, xy=(0.08, 0.55), to=\"fig\", rect_width=0.025, rect_height=0.03,\n                    y_step=0.038, label_dx=0.032, label_dy=0.008, fontsize=8.5, font=font_text,\n                    edgecolor=\"white\")\nm.add_custom_text(\"LA PLUIE, DE LA SAVANE À LA FORÊT\", (0.5, 0.955), to=\"fig\", fontsize=28,\n                  font=font_title, ha=\"center\", va=\"top\")\nm.add_custom_text(\"Pluie moyenne annuelle en Côte d'Ivoire, 2001-2020 · une case = une maille NASA POWER (0,5° x 0,625°)\",\n                  (0.5, 0.9), to=\"fig\", fontsize=9, font=font_text, ha=\"center\", va=\"top\", color=\"#444\")\nm.add_custom_text(\"Données : NASA Langley POWER Project (PRECTOTCORR) · geoBoundaries\", (0.5, 0.04),\n                  to=\"fig\", fontsize=7.5, font=font_text, ha=\"center\", color=\"#777\")\nm.save(\"pluie-civ.png\", dpi=300, smart_centering=False, auto_extent=False)\nprint(cells[\"mm_an\"].min(), cells[\"mm_an\"].max(), len(cells))",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rainfall"
+    ]
+  },
+  {
+    "objectID": "gallery/pluie-cote-divoire.html#data-and-sources",
+    "href": "gallery/pluie-cote-divoire.html#data-and-sources",
+    "title": "Rainfall, from savanna to forest",
+    "section": "Data and sources",
+    "text": "Data and sources\n\nNASA POWER, parameter PRECTOTCORR (corrected rainfall), 2001-2020 climatology\ngeoBoundaries: national border",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Rainfall"
     ]
   },
   {
@@ -1878,15 +2154,123 @@
     ]
   },
   {
-    "objectID": "gallery/hexbin-farm-density.html",
-    "href": "gallery/hexbin-farm-density.html",
-    "title": "Farm density: hexagonal grid",
+    "objectID": "gallery/index.html",
+    "href": "gallery/index.html",
+    "title": "Map gallery",
     "section": "",
-    "text": "More than 2,000 farm plots of the Western Cape region (QGIS training dataset, farms_33S.shp, in UTM 33S, hence in metres) reduced to their representative point, then aggregated into a grid of regular hexagons with a 3 km radius. Each hexagon is coloured by the number of farms it contains (n_points), with empty cells hidden.\nIt is the classic use case of the hexbin: revealing a spatial density from a raw scatter of points, without the shape and size bias of administrative units.\nTechniques used:\n\nmake_hex_grid() to generate the grid (radius in metres, projected CRS)\naggregate_to_hex() to count the points per cell and average a variable (surface_ha) on the way\nplot_hexgrid_choropleth(..., min_count=1) to draw only the non-empty cells, with a colour bar\nthe Map.add_hexgrid() variant to chain the three steps on an already styled Map (north arrow, scale bar…)\n\nimport geopandas as gpd\nimport cartograpy as cp\nfrom cartograpy.mapper import make_hex_grid, aggregate_to_hex, plot_hexgrid_choropleth\n\n# --- Data: farm polygons -&gt; points ---\nfarms = gpd.read_file(\n    \"data/QGIS-Training-Data/exercise_data/projected_data/farms_33S.shp\"\n)[[\"geometry\"]].copy()\nfarms[\"surface_ha\"] = farms.geometry.area / 10_000\nfarms[\"geometry\"] = farms.geometry.representative_point()\n\n# --- Hexagonal grid + aggregation ---\ngrid = make_hex_grid(farms, hex_size=3000)                     # 3 km hexagons\nhexd = aggregate_to_hex(\n    farms, grid,\n    value_cols=[\"surface_ha\"], agg_funcs={\"surface_ha\": \"mean\"},\n)\n\n# --- Plot: count per hexagon ---\nfig, ax = plot_hexgrid_choropleth(\n    hexd, \"n_points\",\n    cmap=\"magma\", min_count=1,\n    edgecolor=\"white\", linewidth=0.4,\n    colorbar_label=\"Exploitations par hexagone (3 km)\",\n    title=\"Densité d'exploitations agricoles : Western Cape\",\n    figsize=(9, 7),\n)\nfig.savefig(\"hexbin-farms.png\", dpi=150, bbox_inches=\"tight\")\n\nMap version (a single method)\nMap.add_hexgrid() does the generation, the aggregation and the plot in one call, on a map you can decorate like any other:\nm = cp.Map(figsize=(9, 7), basemap=False, title=\"\", verbose=False)\nm.add_hexgrid(\n    farms, \"n_points\", hex_size=3000,\n    value_cols=[\"surface_ha\"], min_count=1,\n    cmap=\"magma\", colorbar_label=\"Exploitations / hexagone\",\n)\nm.add_north_arrow()\nm.add_scale_bar()\nm.save(\"hexbin-farms-map.png\", dpi=150)",
+    "text": "A selection of maps made with cartograpy, grouped by field: public health, hydrology, climate, agriculture, urban planning, energy, terrain, population. Some fit in ten lines, others show a complete analysis; all use open data, with no account or API key.\nEach page gives the full script, links to the data and, for the new examples, the research that uses the same data or method. Filter by field or by kind of example (Short, Technical, Beautiful) with the categories on the right. The text in the maps themselves is in French, as in the original figures.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAccess to health facilities: Abidjan\n\n\n\nPublic health\n\nUrban planning\n\nTechnical\n\n\n\nOpenStreetMap hospitals and clinics, a 500 m hexagon grid and the distance to the nearest facility.\n\n\n\n\n\n\n\n\n\n\n\n\nBivariate choropleth: Côte d’Ivoire\n\n\n\nPopulation\n\nSocio-economics\n\nTechnical\n\n\n\nPopulation density crossed with life expectancy across the 14 districts: 3×3 palette, square legend, labels per feature with add_custom_labels().\n\n\n\n\n\n\n\n\n\n\n\n\nCO₂ emissions in Europe\n\n\n\nEnvironment\n\nSocio-economics\n\n\n\nEditorial choropleth: country annotations, offset arrow for a micro-state, class legend.\n\n\n\n\n\n\n\n\n\n\n\n\nDistricts of Côte d’Ivoire: reference map\n\n\n\nReference\n\nShort\n\n\n\nA clean administrative map: graticule, SVG north arrow, graduated scale bar, labels and a circular locator inset.\n\n\n\n\n\n\n\n\n\n\n\n\nFarm density: hexagonal grid\n\n\n\nAgriculture\n\nTechnical\n\n\n\nHexbin map: 2,000 farms aggregated into a regular hexagonal grid, count per cell.\n\n\n\n\n\n\n\n\n\n\n\n\nHypsometric relief: Man region\n\n\n\nTerrain\n\nBeautiful\n\n\n\nSRTM elevation tinted by altitude + exaggerated hillshade (z_factor) on a navy background, clipped to the Tonkpi department (Tonkoui, Dents de Man).\n\n\n\n\n\n\n\n\n\n\n\n\nLand cover in the cocoa belt\n\n\n\nAgriculture\n\nForest\n\nShort\n\n\n\nESA WorldCover 2021 map and statistics for the Soubré sub-prefecture, in three calls.\n\n\n\n\n\n\n\n\n\n\n\n\nMosaic map: United States\n\n\n\nReference\n\nBeautiful\n\n\n\n50 states in alternating flat colours, Alaska and Hawaii moved into an inset in the Albers USA style, from Bound boundaries only.\n\n\n\n\n\n\n\n\n\n\n\n\nPopulation density: Côte d’Ivoire\n\n\n\nPopulation\n\nShort\n\n\n\nChoropleth of real density (WorldPop) with north arrow, watermark logo and an off-map class legend.\n\n\n\n\n\n\n\n\n\n\n\n\nRainfall, from savanna to forest\n\n\n\nClimate\n\nAgriculture\n\nShort\n\n\n\n2001-2020 mean annual rainfall from NASA POWER, drawn cell by cell and clipped to the border.\n\n\n\n\n\n\n\n\n\n\n\n\nSlopes of the Man highlands\n\n\n\nTerrain\n\nAgriculture\n\nTechnical\n\n\n\nSlope classes computed from the SRTM DEM, with each class’s share of the area in the legend.\n\n\n\n\n\n\n\n\n\n\n\n\nStudy area location map\n\n\n\nResearch\n\nReference\n\nShort\n\n\n\nChained map Africa, Côte d’Ivoire, Gôh region, with arrows, scale bar and legend, for a thesis or a paper.\n\n\n\n\n\n\n\n\n\n\n\n\nThe rivers of Côte d’Ivoire\n\n\n\nHydrology\n\nEnvironment\n\nBeautiful\n\n\n\nHydroRIVERS network clipped to the national border, line width by Strahler order, on a night background.\n\n\n\n\n\n\n\n\n\n\n\n\nUrban form: Plateau and Treichville\n\n\n\nUrban planning\n\nBeautiful\n\n\n\nFigure-ground map of OpenStreetMap buildings and streets on both sides of the Ébrié lagoon.\n\n\n\n\n\n\n\n\n\n\n\n\nWho has electricity in Africa?\n\n\n\nEnergy\n\nDevelopment\n\nBeautiful\n\n\n\nShare of the population with access to electricity in 2023 (World Bank), in 20-point classes.\n\n\n\n\n\n\n\n\n\n\n\n\nWomen’s agricultural employment: Africa\n\n\n\nAgriculture\n\nSocio-economics\n\nBeautiful\n\n\n\nContinental choropleth from World Bank data: ISO3 join, decile legend, value label per country.\n\n\n\n\n\nNo matching items",
     "crumbs": [
       "Get started",
       "Gallery",
-      "Hexagonal grid"
+      "All maps"
+    ]
+  },
+  {
+    "objectID": "gallery/pentes-man.html",
+    "href": "gallery/pentes-man.html",
+    "title": "Slopes of the Man highlands",
+    "section": "",
+    "text": "Slope is the first layer of any land suitability, erosion or planning study. DEM.slope() computes it in degrees on the SRTM DEM; it is converted to percent, then cut into five classes. Each class’s share of the area is computed on the raster and shown in the legend: a third of the department has a slope above 15%.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Slopes"
+    ]
+  },
+  {
+    "objectID": "gallery/pentes-man.html#what-research-shows",
+    "href": "gallery/pentes-man.html#what-research-shows",
+    "title": "Slopes of the Man highlands",
+    "section": "What research shows",
+    "text": "What research shows\n\nThe SRTM mission produced the first near-global, consistent elevation model, at about 30 m resolution (Farr et al. 2007). It is still the basis of many slope, watershed and erosion computations, especially where national topographic data are scarce.\nThe slope thresholds used here (2, 8, 15 and 30%) are common planning thresholds; adapt them to the scheme of your study.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Slopes"
+    ]
+  },
+  {
+    "objectID": "gallery/pentes-man.html#the-code",
+    "href": "gallery/pentes-man.html#the-code",
+    "title": "Slopes of the Man highlands",
+    "section": "The code",
+    "text": "The code\nimport numpy as np\nimport cartograpy as cp\nfrom cartograpy.data import Bound, DEM\nfrom cartograpy.processing import RasterTools\n\n# --- 1. Zone et MNT SRTM ~30 m -------------------------------------------------\nzone = Bound().get_admin(\"CIV\", adm=2)\nzone = zone[zone[\"shapeName\"] == \"Tonkpi\"]\nw, s, e, n = zone.total_bounds\ntif = str(DEM(work_dir=\"_dem\").download((w - 0.02, s - 0.02, e + 0.02, n + 0.02),\n                                       out_tif=\"_dem/tonkpi.tif\"))\n\n# --- 2. Pente en %, détourée à la zone -----------------------------------------\npente = np.tan(np.radians(DEM.slope(tif, degrees=True))) * 100\nrt = RasterTools(tif).mask_raster(zone, invert=False)\nalt = rt.data[0].astype(\"float32\")\ndehors = alt == rt.profile.get(\"nodata\")\npente[dehors] = np.nan\nleft, bottom, right, top = rt.get_raster_info()[\"bounds\"]\nextent = [left, right, bottom, top]\n\n# --- 3. Classes de pente utilisées en aménagement et en conservation des sols --\nbins = [2, 8, 15, 30]\nlabels = [\"0 - 2 % : plat\", \"2 - 8 % : faible\", \"8 - 15 % : modérée\",\n          \"15 - 30 % : forte\", \"plus de 30 % : très forte\"]\nclasses = np.where(np.isnan(pente), np.nan, np.digitize(pente, bins)).astype(\"float32\")\npart = [np.sum(classes == k) / np.sum(~np.isnan(classes)) * 100 for k in range(5)]\ncolors = [\"#eef5dc\", \"#a6d96a\", \"#fdae61\", \"#f46d43\", \"#a50026\"]\ncmap = cp.to_cmap(colors, cmap_type=\"discrete\")\n\nhs = DEM.hillshade(tif, azimuth=315, altitude=40, z_factor=2)\nhs[dehors] = np.nan\n\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nm = cp.Map(figsize=(8, 9), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"white\")\nm.add_raster(raster_array=classes, extent=extent, cmap=cmap, vmin=-0.5, vmax=4.5,\n             alpha=1, show_colorbar=False)\nm.add_raster(raster_array=hs, extent=extent, cmap=\"gray\", vmin=0, vmax=255,\n             alpha=0.2, show_colorbar=False)\nm.add_polygons(zone, facecolor=\"none\", edgecolor=\"#333\", linewidth=0.7, alpha=1)\nm.set_extent(extent)\nm.hide_gridline()\nitems = [(f\"{lab}  ({p:.0f} %)\", c) for lab, c, p in zip(labels, colors, part)]\nm.add_swatch_legend(items, xy=(0.66, 0.30), to=\"fig\", rect_width=0.025, rect_height=0.022,\n                    y_step=0.03, label_dx=0.032, label_dy=0.005, fontsize=8.5, font=font_text)\nm.add_custom_text(\"LES PENTES DU PAYS DE MAN\", (0.5, 0.955), to=\"fig\", fontsize=28,\n                  font=font_title, ha=\"center\", va=\"top\")\nm.add_custom_text(\"Classes de pente, MNT SRTM (~30 m), département de Tonkpi · (part de la surface)\",\n                  (0.5, 0.905), to=\"fig\", fontsize=8.5, font=font_text, ha=\"center\", va=\"top\", color=\"#444\")\nm.add_custom_text(\"Données : NASA SRTM (Farr et al. 2007) · geoBoundaries\", (0.5, 0.04), to=\"fig\",\n                  fontsize=7.5, font=font_text, ha=\"center\", color=\"#777\")\nm.save(\"pentes-man.png\", dpi=300, smart_centering=False, auto_extent=False)\nprint([round(p, 1) for p in part])",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Slopes"
+    ]
+  },
+  {
+    "objectID": "gallery/pentes-man.html#data-and-sources",
+    "href": "gallery/pentes-man.html#data-and-sources",
+    "title": "Slopes of the Man highlands",
+    "section": "Data and sources",
+    "text": "Data and sources\n\nSRTM ~30 m (AWS Terrain tiles, no key)\ngeoBoundaries: Tonkpi department (ADM2)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Slopes"
+    ]
+  },
+  {
+    "objectID": "gallery/forme-urbaine-abidjan.html",
+    "href": "gallery/forme-urbaine-abidjan.html",
+    "title": "Urban form: Plateau and Treichville",
+    "section": "",
+    "text": "The figure-ground map is a classic urban-design tool: buildings in black, open space in light. Three OSM.get_data() queries over an extent (buildings, streets, water) are enough. The contrast between Treichville’s grid, the Plateau’s large blocks and the port areas reads at once.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Urban form"
+    ]
+  },
+  {
+    "objectID": "gallery/forme-urbaine-abidjan.html#what-research-shows",
+    "href": "gallery/forme-urbaine-abidjan.html#what-research-shows",
+    "title": "Urban form: Plateau and Treichville",
+    "section": "What research shows",
+    "text": "What research shows\n\nBoeing 2017 introduced OSMnx, the library that downloads, models and analyses OpenStreetMap street networks; cartograpy’s OSM class builds on it.\nBoeing 2019 compared the orientation, configuration and entropy of street networks in 100 cities worldwide with OpenStreetMap and OSMnx. Such measures characterise urban form and compare neighbourhoods, as this map does visually.",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Urban form"
+    ]
+  },
+  {
+    "objectID": "gallery/forme-urbaine-abidjan.html#the-code",
+    "href": "gallery/forme-urbaine-abidjan.html#the-code",
+    "title": "Urban form: Plateau and Treichville",
+    "section": "The code",
+    "text": "The code\nimport cartograpy as cp\nfrom cartograpy.data import OSM\n\n# --- 1. Emprise : le Plateau et Treichville, de part et d'autre de la lagune Ébrié\nbbox = (-4.040, 5.290, -3.995, 5.340)                 # (ouest, sud, est, nord)\nosm = OSM()\nbatis = osm.get_data(bbox, {\"building\": True}, data_type=\"polygons\")\nroutes = osm.get_data(bbox, {\"highway\": [\"motorway\", \"trunk\", \"primary\", \"secondary\",\n                                         \"tertiary\", \"residential\", \"unclassified\"]},\n                      data_type=\"lines\")\neau = osm.get_data(bbox, {\"natural\": \"water\"}, data_type=\"polygons\")\n\n# --- 2. Carte « figure-fond » : le bâti en noir, les vides en clair -------------\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nm = cp.Map(figsize=(8, 10.4), dpi=300, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"#efe9dd\")\nm.add_polygons(eau, facecolor=\"#b9d3dc\", edgecolor=\"none\", alpha=1)\nm.add_lines(routes, color=\"#d2c6b0\", linewidth=0.6)\nm.add_polygons(batis, facecolor=\"#1c1c1c\", edgecolor=\"none\", alpha=1)\nm.set_extent([bbox[0], bbox[2], bbox[1], bbox[3]])\nm.hide_gridline()\nm.add_custom_text(\"ABIDJAN : PLATEAU ET TREICHVILLE\", (0.5, 0.955), to=\"fig\", fontsize=30,\n                  font=font_title, ha=\"center\", va=\"top\", color=\"#1c1c1c\")\nm.add_custom_text(f\"{len(batis):,} bâtiments et {len(routes):,} tronçons de voirie d'OpenStreetMap\".replace(\",\", \" \"),\n                  (0.5, 0.075), to=\"fig\", fontsize=9.5, font=font_text, ha=\"center\", va=\"center\", color=\"#555\")\nm.add_custom_text(\"Données : © contributeurs OpenStreetMap (ODbL)\", (0.5, 0.04), to=\"fig\",\n                  fontsize=7.5, font=font_text, ha=\"center\", color=\"#777\")\nm.save(\"forme-urbaine-plateau.png\", dpi=300, smart_centering=False, auto_extent=False)",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Urban form"
+    ]
+  },
+  {
+    "objectID": "gallery/forme-urbaine-abidjan.html#data-and-sources",
+    "href": "gallery/forme-urbaine-abidjan.html#data-and-sources",
+    "title": "Urban form: Plateau and Treichville",
+    "section": "Data and sources",
+    "text": "Data and sources\n\nOpenStreetMap (ODbL), through the Overpass API: building, highway, natural=water",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Urban form"
+    ]
+  },
+  {
+    "objectID": "gallery/bivariate-civ.html",
+    "href": "gallery/bivariate-civ.html",
+    "title": "Bivariate choropleth: Côte d’Ivoire",
+    "section": "",
+    "text": "The 14 districts of Côte d’Ivoire coloured by two real variables at once: population density in 2021 (horizontal axis of the legend) and life expectancy at birth in 2022 (vertical axis), crossed through a 3×3 palette (Joshua Stevens’ method).\nThe square legend reads diagonally: the dark top-right corner marks the districts where density and life expectancy are high (Abidjan, Comoé, Yamoussoukro), the light bottom-left corner those where both are low (Denguélé, Savanes, Woroba). Off-diagonal cells reveal contrasts: Zanzan, sparsely populated but with one of the highest life expectancies; Sassandra-Marahoué, fairly dense but with a low life expectancy.\nTechniques used:\n\ncp.load() to read the GeoJSON: no import geopandas needed\nMap.add_bivariate(): a wrapper of plot_bivariate_choropleth() that draws on the map axis, with a square legend you can position\npalette=\"teal_orange\" among the built-in bivariate palettes (see also generate_bivariate_palette() to cross two ramps of your choice)\nlegend_position=(x, y, w, h) (figure coordinates) to place and size the square legend; legend_fontsize for its labels\nadd_custom_labels(regions, \"&lt;{NAME_1}&gt;\\n{densite:.0f} hab/km²…\") to label each district in one pass: bold name (&lt;...&gt; segment) + the two crossed values, one label per feature at its representative_point()\ngoogle_font() + add_custom_text(..., to=\"fig\", font=...) for a typeset title, subtitle and source block, independent of the map framing\nenriched GeoDataFrame available as m.last_bivariate (columns var1_class, var2_class, bi_class, bi_color)\n\nimport cartograpy as cp\n\n# --- Data: CIV districts + real indicators (with cp.load, no geopandas) ---\nregions = cp.load(\"gadm_CIV_ADM1_reel.geojson\")\nregions = regions[[\"NAME_1\", \"densite\", \"esperance_vie_2022\", \"geometry\"]]\n\n# --- Fonts ---\nfont_title = cp.google_font(\"Bebas Neue\")\nfont_text = cp.google_font(\"Fira Sans\", weight=\"light\")\nfont_bold = cp.google_font(\"Fira Sans\", weight=\"medium\")\n\n# --- Bivariate map ---\nm = cp.Map(figsize=(9, 9), dpi=150, basemap=False, title=\"\", verbose=False)\nm.set_background_color(\"white\")\nm.add_bivariate(\n    regions, \"densite\", \"esperance_vie_2022\",\n    var1_label=\"Densité (hab/km²)\", var2_label=\"Espérance de vie (ans)\",\n    palette=\"teal_orange\", n_classes=3,\n    legend_position=(0.07, 0.13, 0.14, 0.14), legend_fontsize=7,\n    edgecolor=\"#555555\", linewidth=0.5,\n)\n\n# --- Labels per district (bold name + the two crossed values) ---\nm.add_custom_labels(\n    regions,\n    \"&lt;{NAME_1}&gt;\\n{densite:.0f} hab/km²  ·  {esperance_vie_2022:.1f} ans\",\n    fontsize=6.5, color=\"#1a1a1a\", linespacing=1.35,\n    highlight_textprops=[{\"font\": font_bold, \"fontsize\": 8, \"color\": \"#000000\"}],\n)\n\n# --- Typography ---\nm.add_custom_text(\n    \"Densité de population × espérance de vie\", (0.5, 0.97), to=\"fig\",\n    color=\"#1a1a1a\", fontsize=26, font=font_title, ha=\"center\", va=\"top\",\n)\nm.add_custom_text(\n    \"Districts de Côte d'Ivoire : 2021-2022\", (0.5, 0.925), to=\"fig\",\n    color=\"#555555\", fontsize=13, font=font_text, ha=\"center\", va=\"top\",\n)\nm.add_custom_text(\n    \"&lt;Source :&gt; Global Data Lab (Subnational HDI)   &lt;Géométries :&gt; GADM v4.1\",\n    (0.5, 0.045), to=\"fig\", color=\"#555555\", fontsize=9, font=font_text,\n    ha=\"center\", va=\"center\",\n    highlight_textprops=[{\"font\": font_bold}, {\"font\": font_bold}],\n)\nm.add_custom_text(\n    \"&lt;By&gt; : Anicet Cyrille KAMBOU\", (0.5, 0.02), to=\"fig\",\n    color=\"#555555\", fontsize=8, font=font_text, ha=\"center\", va=\"center\",\n    highlight_textprops=[{\"font\": font_bold}],\n)\n\nm.save(\"bivariate-civ.png\", dpi=150)\n\n# Bivariate class of each district (e.g. \"3-3\" = high density, high life expectancy):\nprint(m.last_bivariate[[\"NAME_1\", \"densite\", \"esperance_vie_2022\", \"bi_class\"]])",
+    "crumbs": [
+      "Get started",
+      "Gallery",
+      "Bivariate map"
     ]
   },
   {
