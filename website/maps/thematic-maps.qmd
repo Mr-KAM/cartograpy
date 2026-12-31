@@ -30,6 +30,16 @@ m.add_scale_bar()
 m.save("densite.png", dpi=300)
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Choroplèthe de la densité de population](../assets/cote-divoire-densite-example.png){.cp-output-img fig-alt="Choroplèthe de la densité de population"}
+
+[Voir l’exemple complet dans la galerie](../gallery/cote-divoire-densite.qmd)
+<!-- out-them-cote-divoire-densite-example.png -->
+:::
+
+
 Représentez des valeurs relatives (densité, pourcentage) plutôt que des
 effectifs bruts : une grande région paraît sinon plus importante qu'elle ne
 l'est. Pour des points, `add_points_choropleth()` colore chaque point et peut
@@ -55,6 +65,14 @@ m.save("bivariee.png", dpi=300)
 m.last_bivariate[["nom", "bi_class"]]   # classe de chaque zone, par exemple "3-1"
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Carte bivariée](../assets/bivariate-civ-example.png){.cp-output-img fig-alt="Carte bivariée"}
+<!-- out-them-bivariate-civ-example.png -->
+:::
+
+
 Palettes disponibles : `cp.list_bivariate_palettes()` (`blue_pink`,
 `teal_orange`, `green_purple`). Les classes se calculent par quantiles par
 défaut ; `classify_variable()` donne les mêmes classes hors carte.
@@ -75,6 +93,14 @@ m.add_hexgrid(exploitations, "n_points", hex_size=3000,     # hexagones de 3 km
               colorbar_label="Exploitations par hexagone")
 m.save("hexagones.png", dpi=300)
 ```
+
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Grille hexagonale](../assets/hexbin-farms-example.png){.cp-output-img fig-alt="Grille hexagonale"}
+<!-- out-them-hexbin-farms-example.png -->
+:::
+
 
 `add_hexgrid()` enchaîne trois fonctions que l'on peut aussi appeler une à une :
 `make_hex_grid()` crée la grille, `aggregate_to_hex()` compte les points et

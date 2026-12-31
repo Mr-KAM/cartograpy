@@ -29,6 +29,24 @@ series = clim.get_point(
 )
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Daily temperature and rain in Yamoussoukro in 2023](../assets/out-climate-en.png){.cp-output-img fig-alt="Daily temperature and rain in Yamoussoukro in 2023"}
+
+`serie.head()` (°C and mm/day):
+
+| date       |   T2M |   T2M_MIN |   T2M_MAX |   PRECTOTCORR |
+|:-----------|------:|----------:|----------:|--------------:|
+| 2023-01-01 | 22.44 |     13.19 |     31.04 |             0 |
+| 2023-01-02 | 22.69 |     14.43 |     31.31 |             0 |
+| 2023-01-03 | 22.5  |     14.1  |     31.66 |             0 |
+| 2023-01-04 | 23.72 |     14.78 |     32.1  |             0 |
+| 2023-01-05 | 24.4  |     16.93 |     31.85 |             0 |
+<!-- out-climate -->
+:::
+
+
 The result is indexed by date, with one column per parameter.
 
 ## Grid of points over an area

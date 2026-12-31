@@ -11,6 +11,15 @@ Tout ce qui concerne l'acquisition de données se trouve dans le module
 ensuite traiter avec les outils de [Traitement](../processing/vector.qmd) ou
 cartographier avec [Map](../maps/static-maps.qmd).
 
+```{=html}
+<div class="cp-cards">
+<a class="cp-card" href="#données-vectorielles"><i class="bi bi-bezier2"></i><strong>Vecteur</strong><span>Points, lignes et polygones : limites, OpenStreetMap, cours d'eau, lieux géocodés.</span></a>
+<a class="cp-card" href="#données-tabulaires"><i class="bi bi-table"></i><strong>Tableau</strong><span>Indicateurs de la Banque mondiale et séries climatiques NASA POWER.</span></a>
+<a class="cp-card" href="#données-raster"><i class="bi bi-grid-3x3-gap"></i><strong>Raster</strong><span>Relief SRTM, images satellite (STAC, Earth Engine) et occupation du sol.</span></a>
+<a class="cp-card" href="local-files.html"><i class="bi bi-folder2-open"></i><strong>Fichiers locaux</strong><span>Shapefile, GeoPackage, GeoJSON, CSV, Parquet, GeoTIFF avec load() et save().</span></a>
+</div>
+```
+
 ## Les types de données disponibles
 
 ### Données vectorielles

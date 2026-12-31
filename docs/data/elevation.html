@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-844b7ac6e795d68ebc7f1e27bc4a9f35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,11 +117,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Relief : modèle numérique de terrain SRTM – cartograpy">
 <meta property="og:description" content="Télécharger un modèle numérique de terrain SRTM à 30 m pour n’importe quelle zone avec Python, sans clé, puis calculer ombrage, pentes et orientation avec la classe DEM de cartograpy.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/out-terrain.png">
 <meta property="og:site_name" content="cartograpy">
+<meta property="og:image:alt" content="Altitude, ombrage, pente et rugosité autour de Man">
+<meta property="og:image:height" content="307">
+<meta property="og:image:width" content="1470">
 <meta name="twitter:title" content="Relief : modèle numérique de terrain SRTM – cartograpy">
 <meta name="twitter:description" content="Télécharger un modèle numérique de terrain SRTM à 30 m pour n’importe quelle zone avec Python, sans clé, puis calculer ombrage, pentes et orientation avec la classe DEM de cartograpy.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/out-terrain.png">
+<meta name="twitter:image:alt" content="Altitude, ombrage, pente et rugosité autour de Man">
+<meta name="twitter:image-height" content="307">
+<meta name="twitter:image-width" content="1470">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/data/elevation.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/data/elevation.html">
@@ -1058,6 +1064,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>orientation <span class="op">=</span> DEM.aspect(<span class="st">"civ_srtm.tif"</span>)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>DEM.plot(<span class="st">"civ_srtm.tif"</span>)                       <span class="co"># aperçu rapide avec ombrage</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>DEM.reproject(<span class="st">"civ_srtm.tif"</span>, <span class="st">"civ_utm.tif"</span>, dst_crs<span class="op">=</span><span class="st">"EPSG:32630"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Sortie</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/out-terrain.png" class="cp-output-img img-fluid figure-img" alt="Altitude, ombrage, pente et rugosité autour de Man"></p>
+<figcaption>Altitude, ombrage, pente et rugosité autour de Man</figcaption>
+</figure>
+</div>
+<p><span class="cp-output-note">Région de Man (<code>bbox=(-7.75, 7.30, -7.45, 7.55)</code>), MNT SRTM à 30 m de 290 à 1 259 m. La pente est calculée en mètres même sur un MNT en degrés.</span> <!-- out-terrain --></p>
+</div>
 <p>Pour des analyses plus poussées (découpe à une limite, statistiques par zone, reclassification), chargez le fichier dans <a href="../processing/raster.html"><code>RasterTools</code></a>.</p>
 <p>La galerie montre une carte complète : <a href="../gallery/relief-man-tonkpi.html">Relief de la région de Man</a>.</p>
 </section>

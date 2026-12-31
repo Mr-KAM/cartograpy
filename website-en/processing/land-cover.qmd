@@ -39,6 +39,29 @@ m.add_text("Yamoussoukro", (-5.28, 6.82))
 m.save("map.png")
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Output]{.cp-output-label}
+
+![Land cover 2024 around Yamoussoukro](../assets/out-landcover-en.png){.cp-output-img fig-alt="Land cover 2024 around Yamoussoukro"}
+
+![Area by class](../assets/out-landcover-bar-en.png){.cp-output-img fig-alt="Area by class"}
+
+`lc.statistics(yakro, 2024, unit="ha")`:
+
+| class                   |    area |   percent |
+|:------------------------|--------:|----------:|
+| Cropland                | 53223.9 |      35.5 |
+| Shrubland and heathland | 49923.8 |      33.3 |
+| Forest and woodland     | 27936.4 |      18.7 |
+| Built-up                | 16557.6 |      11.1 |
+| Water bodies            |   919.1 |       0.6 |
+| Sparsely vegetated      |   720   |       0.5 |
+| Inland wetlands         |   225   |       0.2 |
+| Grassland               |   198.1 |       0.1 |
+<!-- out-landcover -->
+:::
+
+
 Areas are computed from the product's pixels, using their real area on the
 ground. For a country, `resolution=300` gives an approximate value in a few
 seconds.

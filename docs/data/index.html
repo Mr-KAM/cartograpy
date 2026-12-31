@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-844b7ac6e795d68ebc7f1e27bc4a9f35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -988,6 +988,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Tout ce qui concerne l’acquisition de données se trouve dans le module <code>cartograpy.data</code>. Chaque source renvoie un objet Python standard (<code>GeoDataFrame</code>, <code>DataFrame</code>, <code>RasterTools</code> ou fichier GeoTIFF) que l’on peut ensuite traiter avec les outils de <a href="../processing/vector.html">Traitement</a> ou cartographier avec <a href="../maps/static-maps.html">Map</a>.</p>
+<div class="cp-cards">
+<a class="cp-card" href="#données-vectorielles"><i class="bi bi-bezier2"></i><strong>Vecteur</strong><span>Points, lignes et polygones : limites, OpenStreetMap, cours d'eau, lieux géocodés.</span></a>
+<a class="cp-card" href="#données-tabulaires"><i class="bi bi-table"></i><strong>Tableau</strong><span>Indicateurs de la Banque mondiale et séries climatiques NASA POWER.</span></a>
+<a class="cp-card" href="#données-raster"><i class="bi bi-grid-3x3-gap"></i><strong>Raster</strong><span>Relief SRTM, images satellite (STAC, Earth Engine) et occupation du sol.</span></a>
+<a class="cp-card" href="local-files.html"><i class="bi bi-folder2-open"></i><strong>Fichiers locaux</strong><span>Shapefile, GeoPackage, GeoJSON, CSV, Parquet, GeoTIFF avec load() et save().</span></a>
+</div>
 <section id="les-types-de-données-disponibles" class="level2">
 <h2 class="anchored" data-anchor-id="les-types-de-données-disponibles">Les types de données disponibles</h2>
 <section id="données-vectorielles" class="level3">

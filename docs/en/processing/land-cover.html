@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-844b7ac6e795d68ebc7f1e27bc4a9f35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,11 +117,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Land cover: maps and change – cartograpy">
 <meta property="og:description" content="Download global land cover maps (GHLC, Esri, ESA WorldCover, ESA CCI) in Python, compute class areas and analyse change between two or three dates.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/en/assets/out-landcover-en.png">
 <meta property="og:site_name" content="cartograpy">
+<meta property="og:image:alt" content="Land cover 2024 around Yamoussoukro">
+<meta property="og:image:height" content="1290">
+<meta property="og:image:width" content="1600">
 <meta name="twitter:title" content="Land cover: maps and change – cartograpy">
 <meta name="twitter:description" content="Download global land cover maps (GHLC, Esri, ESA WorldCover, ESA CCI) in Python, compute class areas and analyse change between two or three dates.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/en/assets/out-landcover-en.png">
+<meta name="twitter:image:alt" content="Land cover 2024 around Yamoussoukro">
+<meta name="twitter:image-height" content="1290">
+<meta name="twitter:image-width" content="1600">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/en/processing/land-cover.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/processing/land-cover.html">
@@ -1069,6 +1075,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> lc.plot(yakro, <span class="dv">2024</span>, percent<span class="op">=</span><span class="va">True</span>)            <span class="co"># a Map, still editable</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>m.add_text(<span class="st">"Yamoussoukro"</span>, (<span class="op">-</span><span class="fl">5.28</span>, <span class="fl">6.82</span>))</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>m.save(<span class="st">"map.png"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Output</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/out-landcover-en.png" class="cp-output-img img-fluid figure-img" alt="Land cover 2024 around Yamoussoukro"></p>
+<figcaption>Land cover 2024 around Yamoussoukro</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/out-landcover-bar-en.png" class="cp-output-img img-fluid figure-img" alt="Area by class"></p>
+<figcaption>Area by class</figcaption>
+</figure>
+</div>
+<p><code>lc.statistics(yakro, 2024, unit="ha")</code>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">class</th>
+<th style="text-align: right;">area</th>
+<th style="text-align: right;">percent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cropland</td>
+<td style="text-align: right;">53223.9</td>
+<td style="text-align: right;">35.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shrubland and heathland</td>
+<td style="text-align: right;">49923.8</td>
+<td style="text-align: right;">33.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Forest and woodland</td>
+<td style="text-align: right;">27936.4</td>
+<td style="text-align: right;">18.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Built-up</td>
+<td style="text-align: right;">16557.6</td>
+<td style="text-align: right;">11.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Water bodies</td>
+<td style="text-align: right;">919.1</td>
+<td style="text-align: right;">0.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sparsely vegetated</td>
+<td style="text-align: right;">720</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Inland wetlands</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Grassland</td>
+<td style="text-align: right;">198.1</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+</tbody>
+</table>
+<!-- out-landcover -->
+</div>
 <p>Areas are computed from the product’s pixels, using their real area on the ground. For a country, <code>resolution=300</code> gives an approximate value in a few seconds.</p>
 </section>
 <section id="group-or-rename-classes" class="level2">

@@ -362,3 +362,56 @@ body.quarto-dark div.sourceCode pre.sourceCode { background: transparent; border
   // …et un tableau trop large pour la colonne défile au lieu de déborder sur la table des matières
   main table { display: block; width: max-content; max-width: 100%; overflow-x: auto !important; }
 }
+
+// ---------- Sorties rendues (tableaux et cartes sous le code) ----------
+.cp-output {
+  margin: -.4rem 0 1.6rem;
+  padding: .7rem 1rem .4rem;
+  border: 1px solid $brand-line;
+  border-left: 3px solid $brand-green;
+  border-radius: 0 0 .5rem .5rem;
+  background: #fff;
+  font-size: .92rem;
+  overflow-x: auto;
+  p:first-child { margin-bottom: .4rem; }
+  img.cp-output-img, .cp-output-img img { display: block; max-width: 100%; height: auto; margin: .3rem auto .6rem; }
+  figure { margin: 0; }
+  table { font-size: .82rem; margin-bottom: .6rem; }
+  table td, table th { white-space: nowrap; }
+}
+.cp-output-label {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: $brand-green;
+  .bi { margin-right: .25rem; }
+}
+.cp-output-note { display: block; font-size: .85rem; color: #5a5f7d; }
+body.quarto-dark .cp-output { background: #1A1E3F; border-color: rgba(#fff, .08); border-left-color: $brand-green; }
+body.quarto-dark .cp-output-note { color: #b5b9d6; }
+
+// ---------- Cartes à icône (vue d'ensemble) ----------
+.cp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: .9rem;
+  margin: 1.2rem 0 1.8rem;
+}
+.cp-card {
+  display: block;
+  padding: 1rem 1.1rem;
+  border: 1px solid $brand-line;
+  border-radius: .6rem;
+  background: #fff;
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: border-color .15s, box-shadow .15s;
+  &:hover { border-color: $brand-blue; box-shadow: 0 4px 14px rgba($brand-navy, .08); }
+  .bi { font-size: 1.6rem; color: $brand-blue; display: block; margin-bottom: .35rem; }
+  strong { display: block; color: $brand-navy; margin-bottom: .2rem; }
+  span { font-size: .88rem; color: #5a5f7d; }
+}
+body.quarto-dark .cp-card { background: #1A1E3F; border-color: rgba(#fff, .08);
+  strong { color: #fff; } span { color: #b5b9d6; } }

@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bdcedbb1a77460120243252e8ffce84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-844b7ac6e795d68ebc7f1e27bc4a9f35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-54a00ba912ffa3319f5b097d90745c2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b6753b780125ad470ff5a156c373679a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e5ae03567b985fb07e40e6ec9b67bb6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,11 +117,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Cartes web interactives – cartograpy">
 <meta property="og:description" content="Créer des cartes web interactives en Python avec WebMap : Folium, lonboard et kepler.gl, couches, marqueurs, chaleur, comparaison et export HTML.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/carte-web-sante-abidjan-example.png">
 <meta property="og:site_name" content="cartograpy">
+<meta property="og:image:height" content="560">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Cartes web interactives – cartograpy">
 <meta name="twitter:description" content="Créer des cartes web interactives en Python avec WebMap : Folium, lonboard et kepler.gl, couches, marqueurs, chaleur, comparaison et export HTML.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/civ-districts-example.png">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/carte-web-sante-abidjan-example.png">
+<meta name="twitter:image-height" content="560">
+<meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/maps/web-maps.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/maps/web-maps.html">
@@ -1030,6 +1034,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.mapper <span class="im">import</span> WebMap</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(location<span class="op">=</span>(<span class="fl">5.35</span>, <span class="op">-</span><span class="fl">4.0</span>), zoom_start<span class="op">=</span><span class="dv">7</span>, tiles<span class="op">=</span><span class="st">"OpenStreetMap"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Sortie</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/carte-web-sante-abidjan-example.png" class="cp-output-img img-fluid figure-img"></p>
+<figcaption>Carte web interactive</figcaption>
+</figure>
+</div>
+<p><a href="../gallery/carte-web-sante-abidjan.html">Ouvrir la carte interactive</a> <!-- out-webmap --></p>
+</div>
 <ul>
 <li><strong><code>tiles</code></strong> (<code>str</code>, défaut <code>OpenStreetMap</code>) : Fond de carte : <code>"OpenStreetMap"</code>, <code>"CartoDB positron"</code>, <code>"Stamen Terrain"</code>, etc. (tout fond supporté par Folium).</li>
 </ul>

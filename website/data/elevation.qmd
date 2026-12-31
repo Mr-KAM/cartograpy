@@ -42,6 +42,16 @@ DEM.plot("civ_srtm.tif")                       # aperçu rapide avec ombrage
 DEM.reproject("civ_srtm.tif", "civ_utm.tif", dst_crs="EPSG:32630")
 ```
 
+::: {.cp-output}
+[<i class="bi bi-terminal"></i> Sortie]{.cp-output-label}
+
+![Altitude, ombrage, pente et rugosité autour de Man](../assets/out-terrain.png){.cp-output-img fig-alt="Altitude, ombrage, pente et rugosité autour de Man"}
+
+[Région de Man (`bbox=(-7.75, 7.30, -7.45, 7.55)`), MNT SRTM à 30 m de 290 à 1 259 m. La pente est calculée en mètres même sur un MNT en degrés.]{.cp-output-note}
+<!-- out-terrain -->
+:::
+
+
 Pour des analyses plus poussées (découpe à une limite, statistiques par zone,
 reclassification), chargez le fichier dans
 [`RasterTools`](../processing/raster.qmd).
