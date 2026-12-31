@@ -1,0 +1,7 @@
+/* Input of the stylesheet embedded by WebApp(css="inline"). Rebuild with tools/build_webapp_css.sh */
+@import "tailwindcss" source(none);
+@source "../cartograpy/mapper/templates/webapp.js";
+@source "../cartograpy/mapper/templates/webapp.html";
+@source "../cartograpy/mapper/webapp.py";
+@source "../cartograpy/mapper/_markdown.py";
+@custom-variant dark (&:where(.dark, .dark *));

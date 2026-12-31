@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Créer des cartes web interactives en Python avec WebMap : Folium, lonboard et kepler.gl, couches, marqueurs, chaleur, comparaison et export HTML.">
+<meta name="description" content="Cartes web interactives en Python avec WebMap : classes, catégories, cercles proportionnels, occupation du sol, raster, contrôles et traduction.">
 
 <title>Cartes web interactives – cartograpy</title>
 <style>
@@ -69,7 +69,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../cli/index.html" rel="next">
+<link href="../maps/web-apps.html" rel="next">
 <link href="../maps/thematic-maps.html" rel="prev">
 <link href="../assets/logo-small.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -116,14 +116,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Cartes web interactives – cartograpy">
-<meta property="og:description" content="Créer des cartes web interactives en Python avec WebMap : Folium, lonboard et kepler.gl, couches, marqueurs, chaleur, comparaison et export HTML.">
-<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/carte-web-sante-abidjan-example.webp">
+<meta property="og:description" content="Cartes web interactives en Python avec WebMap : classes, catégories, cercles proportionnels, occupation du sol, raster, contrôles et traduction.">
+<meta property="og:image" content="https://mr-kam.github.io/cartograpy/assets/carte-web-classes-traduite-example.webp">
 <meta property="og:site_name" content="cartograpy">
-<meta property="og:image:alt" content="Carte web interactive">
+<meta property="og:image:alt" content="Choroplèthe en classes de Jenks">
 <meta name="twitter:title" content="Cartes web interactives – cartograpy">
-<meta name="twitter:description" content="Créer des cartes web interactives en Python avec WebMap : Folium, lonboard et kepler.gl, couches, marqueurs, chaleur, comparaison et export HTML.">
-<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/carte-web-sante-abidjan-example.webp">
-<meta name="twitter:image:alt" content="Carte web interactive">
+<meta name="twitter:description" content="Cartes web interactives en Python avec WebMap : classes, catégories, cercles proportionnels, occupation du sol, raster, contrôles et traduction.">
+<meta name="twitter:image" content="https://mr-kam.github.io/cartograpy/assets/carte-web-classes-traduite-example.webp">
+<meta name="twitter:image:alt" content="Choroplèthe en classes de Jenks">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mr-kam.github.io/cartograpy/maps/web-maps.html">
 <link rel="alternate" hreflang="fr" href="https://mr-kam.github.io/cartograpy/maps/web-maps.html">
@@ -604,6 +604,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Cartes web</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../maps/web-apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Applications web</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -789,12 +795,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false">
- <span class="menu-text">Villes</span></a>
+ <span class="menu-text">Applications et cartes web</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/application-web-cote-divoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Application web</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/carte-web-occupation-sol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Occupation du sol (web)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/carte-web-classes-traduite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Carte web traduite</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false">
+ <span class="menu-text">Villes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../gallery/forme-urbaine-abidjan.html" class="sidebar-item-text sidebar-link">
@@ -805,13 +840,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false">
  <span class="menu-text">Thèse de doctorat</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../gallery/these-topographie-tene.html" class="sidebar-item-text sidebar-link">
@@ -828,13 +863,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false">
  <span class="menu-text">Mise en page et traduction</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../gallery/localisation-zone-etude.html" class="sidebar-item-text sidebar-link">
@@ -871,13 +906,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false">
  <span class="menu-text">Référence API</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/api-overview.html" class="sidebar-item-text sidebar-link">
@@ -930,13 +965,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false">
  <span class="menu-text">Concepts</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../concepts/architecture.html" class="sidebar-item-text sidebar-link">
@@ -953,13 +988,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false">
  <span class="menu-text">À propos</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-20" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/citing.html" class="sidebar-item-text sidebar-link">
@@ -985,15 +1020,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#créer-une-carte" id="toc-créer-une-carte" class="nav-link active" data-scroll-target="#créer-une-carte">Créer une carte</a></li>
+  <li><a href="#fonds-de-carte" id="toc-fonds-de-carte" class="nav-link" data-scroll-target="#fonds-de-carte">Fonds de carte</a></li>
+  <li><a href="#choroplèthe-en-classes" id="toc-choroplèthe-en-classes" class="nav-link" data-scroll-target="#choroplèthe-en-classes">Choroplèthe en classes</a></li>
+  <li><a href="#catégories-couleur-unie-et-cercles-proportionnels" id="toc-catégories-couleur-unie-et-cercles-proportionnels" class="nav-link" data-scroll-target="#catégories-couleur-unie-et-cercles-proportionnels">Catégories, couleur unie et cercles proportionnels</a></li>
+  <li><a href="#occupation-du-sol-et-raster" id="toc-occupation-du-sol-et-raster" class="nav-link" data-scroll-target="#occupation-du-sol-et-raster">Occupation du sol et raster</a></li>
+  <li><a href="#contrôles" id="toc-contrôles" class="nav-link" data-scroll-target="#contrôles">Contrôles</a></li>
+  <li><a href="#traduire-la-carte" id="toc-traduire-la-carte" class="nav-link" data-scroll-target="#traduire-la-carte">Traduire la carte</a></li>
+  <li><a href="#marqueurs-regroupement-et-chaleur" id="toc-marqueurs-regroupement-et-chaleur" class="nav-link" data-scroll-target="#marqueurs-regroupement-et-chaleur">Marqueurs, regroupement et chaleur</a></li>
+  <li><a href="#comparaison-côte-à-côte-et-animation" id="toc-comparaison-côte-à-côte-et-animation" class="nav-link" data-scroll-target="#comparaison-côte-à-côte-et-animation">Comparaison côte à côte et animation</a></li>
   <li><a href="#millions-dentités-lonboard-et-kepler.gl" id="toc-millions-dentités-lonboard-et-kepler.gl" class="nav-link" data-scroll-target="#millions-dentités-lonboard-et-kepler.gl">Millions d’entités : lonboard et kepler.gl</a></li>
-  <li><a href="#ajouter-une-couche-vectorielle" id="toc-ajouter-une-couche-vectorielle" class="nav-link" data-scroll-target="#ajouter-une-couche-vectorielle">Ajouter une couche vectorielle</a></li>
-  <li><a href="#marqueurs-clusters-et-chaleur-folium" id="toc-marqueurs-clusters-et-chaleur-folium" class="nav-link" data-scroll-target="#marqueurs-clusters-et-chaleur-folium">Marqueurs, clusters et chaleur (folium)</a></li>
-  <li><a href="#fonds-de-carte-wms-et-raster-add_cog" id="toc-fonds-de-carte-wms-et-raster-add_cog" class="nav-link" data-scroll-target="#fonds-de-carte-wms-et-raster-add_cog">Fonds de carte, WMS et raster (add_cog)</a></li>
-  <li><a href="#légende-colorbar-et-contrôles-folium" id="toc-légende-colorbar-et-contrôles-folium" class="nav-link" data-scroll-target="#légende-colorbar-et-contrôles-folium">Légende, colorbar et contrôles (folium)</a></li>
-  <li><a href="#comparaison-côte-à-côte-et-animation-temporelle-folium" id="toc-comparaison-côte-à-côte-et-animation-temporelle-folium" class="nav-link" data-scroll-target="#comparaison-côte-à-côte-et-animation-temporelle-folium">Comparaison côte à côte et animation temporelle (folium)</a></li>
-  <li><a href="#toutes-les-méthodes-se-chaînent" id="toc-toutes-les-méthodes-se-chaînent" class="nav-link" data-scroll-target="#toutes-les-méthodes-se-chaînent">Toutes les méthodes se chaînent</a></li>
   <li><a href="#afficher-et-exporter" id="toc-afficher-et-exporter" class="nav-link" data-scroll-target="#afficher-et-exporter">Afficher et exporter</a></li>
-  <li><a href="#limites-face-à-map" id="toc-limites-face-à-map" class="nav-link" data-scroll-target="#limites-face-à-map">Limites face à <code>Map</code></a></li>
+  <li><a href="#map-ou-webmap" id="toc-map-ou-webmap" class="nav-link" data-scroll-target="#map-ou-webmap"><code>Map</code> ou <code>WebMap</code> ?</a></li>
   <li><a href="#aller-plus-loin" id="toc-aller-plus-loin" class="nav-link" data-scroll-target="#aller-plus-loin">Aller plus loin</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Mr-KAM/cartograpy/edit/main/maps/web-maps.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/Mr-KAM/cartograpy/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li></ul></div></nav>
@@ -1009,7 +1046,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Créer des cartes web interactives en Python avec WebMap : Folium, lonboard et kepler.gl, couches, marqueurs, chaleur, comparaison et export HTML.
+    Cartes web interactives en Python avec WebMap : classes, catégories, cercles proportionnels, occupation du sol, raster, contrôles et traduction.
   </div>
 </div>
 
@@ -1026,25 +1063,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><code>WebMap</code> (dans <code>cartograpy.mapper</code>) couvre les usages interactifs à partir d’un <code>GeoDataFrame</code>. Trois moteurs au choix : Folium/Leaflet par défaut (jeu de fonctionnalités complet), ou deux moteurs GPU (deck.gl) pour les gros volumes : lonboard et kepler.gl.</p>
-<section id="créer-une-carte" class="level2">
-<h2 class="anchored" data-anchor-id="créer-une-carte">Créer une carte</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.mapper <span class="im">import</span> WebMap</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(location<span class="op">=</span>(<span class="fl">5.35</span>, <span class="op">-</span><span class="fl">4.0</span>), zoom_start<span class="op">=</span><span class="dv">7</span>, tiles<span class="op">=</span><span class="st">"OpenStreetMap"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cp-output">
-<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Sortie</span></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../assets/carte-web-sante-abidjan-example.webp" class="cp-output-img img-fluid figure-img" alt="Carte web interactive"></p>
-<figcaption>Carte web interactive</figcaption>
-</figure>
-</div>
-<p><a href="../gallery/carte-web-sante-abidjan.html">Ouvrir la carte interactive</a> <!-- out-webmap --></p>
-</div>
-<ul>
-<li><strong><code>tiles</code></strong> (<code>str</code>, défaut <code>OpenStreetMap</code>) : Fond de carte : <code>"OpenStreetMap"</code>, <code>"CartoDB positron"</code>, <code>"Stamen Terrain"</code>, etc. (tout fond supporté par Folium).</li>
-</ul>
+<p><code>WebMap</code> (dans <code>cartograpy.mapper</code>) transforme un <code>GeoDataFrame</code> en carte web interactive, enregistrée dans un fichier HTML autonome. Trois moteurs au choix : Folium/Leaflet par défaut (toutes les fonctions de cette page), ou deux moteurs GPU (deck.gl) pour les gros volumes : lonboard et kepler.gl.</p>
+<p>Pour une application complète (plusieurs pages, tableau de bord, fenêtres, thèmes), voir <a href="../maps/web-apps.html">Applications web</a>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1055,117 +1075,210 @@ Avertissement
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>WebMap</code> nécessite <code>folium</code>, <code>lonboard</code> et <code>keplergl</code>, qui ne sont pas dans les dépendances cœur de cartograpy : <code>pip install cartograpy[webmap]</code> installe les trois d’un coup (avec <code>rio-tiler</code>, requis par <code>add_cog</code>/<code>add_raster</code>, et <code>pyarrow</code>, requis par <code>lonboard</code>). Sous Python 3.13+, <code>keplergl</code> n’est pas installé (aucun wheel publié) : le moteur <code>kepler.gl</code> y est indisponible. Un moteur non installé lève une <code>ImportError</code> explicite à la construction de <code>WebMap(engine=...)</code>.</p>
+<p><code>WebMap</code> nécessite <code>folium</code>, <code>lonboard</code> et <code>keplergl</code>, qui ne sont pas dans les dépendances cœur de cartograpy : <code>pip install cartograpy[webmap]</code> installe les trois d’un coup (avec <code>rio-tiler</code> et <code>pyarrow</code>). Sous Python 3.13+, <code>keplergl</code> n’est pas installé (aucun wheel publié). Un moteur absent lève une <code>ImportError</code> explicite.</p>
 </div>
 </div>
+<section id="créer-une-carte" class="level2">
+<h2 class="anchored" data-anchor-id="créer-une-carte">Créer une carte</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartograpy.mapper <span class="im">import</span> WebMap</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap()                       <span class="co"># centrée sur la première couche ajoutée</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(location<span class="op">=</span>(<span class="fl">5.35</span>, <span class="op">-</span><span class="fl">4.0</span>), zoom_start<span class="op">=</span><span class="dv">7</span>, tiles<span class="op">=</span><span class="st">"esri-gray"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sans <code>location</code>, la carte se cadre sur la première couche ajoutée. L’échelle est affichée par défaut.</p>
+</section>
+<section id="fonds-de-carte" class="level2">
+<h2 class="anchored" data-anchor-id="fonds-de-carte">Fonds de carte</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>WebMap.basemaps()        <span class="co"># tableau des fonds disponibles</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nom</th>
+<th>Fond</th>
+<th>Clé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>osm</code></td>
+<td>OpenStreetMap</td>
+<td>non</td>
+</tr>
+<tr class="even">
+<td><code>opentopomap</code></td>
+<td>relief OpenTopoMap</td>
+<td>non</td>
+</tr>
+<tr class="odd">
+<td><code>esri-imagery</code></td>
+<td>imagerie satellite Esri</td>
+<td>non</td>
+</tr>
+<tr class="even">
+<td><code>esri-topo</code>, <code>esri-street</code></td>
+<td>cartes topographique et routière Esri</td>
+<td>non</td>
+</tr>
+<tr class="odd">
+<td><code>esri-gray</code>, <code>esri-dark</code></td>
+<td>fonds neutres clair et sombre Esri</td>
+<td>non</td>
+</tr>
+<tr class="even">
+<td><code>carto-positron</code>, <code>carto-dark</code>, <code>carto-voyager</code></td>
+<td>fonds CARTO</td>
+<td><strong>oui</strong>, gratuite</td>
+</tr>
+</tbody>
+</table>
+<p>Les fonds CARTO demandent désormais une clé : passez <code>carto_key="..."</code> ou définissez la variable d’environnement <code>CARTO_API_KEY</code>. Sans clé, un avertissement explique que les tuiles porteront un filigrane. Les anciens noms (<code>"CartoDB positron"</code>, <code>"Stamen Terrain"</code>…) restent acceptés : Stamen bascule sur OpenTopoMap avec un avertissement. Le moteur lonboard utilise les styles vectoriels OpenFreeMap, sans clé.</p>
+</section>
+<section id="choroplèthe-en-classes" class="level2">
+<h2 class="anchored" data-anchor-id="choroplèthe-en-classes">Choroplèthe en classes</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(tiles<span class="op">=</span><span class="st">"esri-gray"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>wm.add_layer(regions, column<span class="op">=</span><span class="st">"Sous-préfectures"</span>, scheme<span class="op">=</span><span class="st">"jenks"</span>, k<span class="op">=</span><span class="dv">5</span>, cmap<span class="op">=</span><span class="st">"PuRd"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>             tooltip_columns<span class="op">=</span>[<span class="st">"Région"</span>, <span class="st">"Sous-préfectures"</span>, <span class="st">"Surface (km²)"</span>],</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>             name<span class="op">=</span><span class="st">"Sous-préfectures par région"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>wm.save(<span class="st">"regions.html"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Sortie</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/carte-web-classes-traduite-example.webp" class="cp-output-img img-fluid figure-img" alt="Choroplèthe en classes de Jenks"></p>
+<figcaption>Choroplèthe en classes de Jenks</figcaption>
+</figure>
+</div>
+<p><a href="../gallery/carte-web-classes-traduite.html">Ouvrir la carte interactive</a> <!-- out-webmap-classes --></p>
+</div>
+<ul>
+<li><strong><code>scheme</code></strong> : <code>"quantiles"</code>, <code>"equal"</code> (intervalles égaux) ou <code>"jenks"</code> (seuils naturels), ou une liste de seuils ; sans <code>scheme</code>, dégradé continu avec barre de couleurs.</li>
+<li><strong><code>k</code></strong> (<code>int</code>, défaut <code>5</code>) : nombre de classes.</li>
+<li><strong><code>cmap</code></strong> : palette matplotlib ou ColorBrewer (<code>"YlOrRd"</code>, <code>"viridis"</code>…), ou une liste de couleurs.</li>
+<li><strong><code>aliases</code></strong> : noms affichés à la place des noms de colonnes dans les infobulles.</li>
+</ul>
+<p>La légende de classes est ajoutée automatiquement (<code>legend=False</code> pour l’enlever, <code>legend_title=</code>, <code>legend_position=</code>). Les entités sans valeur sont en gris et apparaissent dans la légende.</p>
+</section>
+<section id="catégories-couleur-unie-et-cercles-proportionnels" class="level2">
+<h2 class="anchored" data-anchor-id="catégories-couleur-unie-et-cercles-proportionnels">Catégories, couleur unie et cercles proportionnels</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>wm.add_layer(sols, column<span class="op">=</span><span class="st">"type_sol"</span>, cmap<span class="op">=</span><span class="st">"Set2"</span>)            <span class="co"># catégories, légende automatique</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>wm.add_layer(sols, column<span class="op">=</span><span class="st">"type_sol"</span>, cmap<span class="op">=</span>{<span class="st">"Ferralsol"</span>: <span class="st">"#c0392b"</span>, <span class="st">"Gleysol"</span>: <span class="st">"#2471a3"</span>})</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>wm.add_layer(routes, color<span class="op">=</span><span class="st">"#444"</span>, weight<span class="op">=</span><span class="dv">2</span>, opacity<span class="op">=</span><span class="fl">0.8</span>)     <span class="co"># style uni, sans style_function</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>wm.add_layer(villes, size<span class="op">=</span><span class="st">"population"</span>, size_range<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">30</span>), color<span class="op">=</span><span class="st">"#d946ef"</span>)  <span class="co"># cercles proportionnels</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Une colonne texte est traitée comme une catégorie (forcez avec <code>categorical=True</code>). Les points sont dessinés en cercles ; <code>size=</code> leur donne un rayon proportionnel à une colonne, avec une légende des tailles.</p>
+</section>
+<section id="occupation-du-sol-et-raster" class="level2">
+<h2 class="anchored" data-anchor-id="occupation-du-sol-et-raster">Occupation du sol et raster</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cartograpy <span class="im">as</span> cp</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(tiles<span class="op">=</span><span class="st">"esri-imagery"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>wm.add_landcover(cp.LandCover(<span class="st">"esri"</span>, lang<span class="op">=</span><span class="st">"fr"</span>), [<span class="op">-</span><span class="fl">5.45</span>, <span class="fl">6.60</span>, <span class="op">-</span><span class="fl">5.10</span>, <span class="fl">6.95</span>], <span class="dv">2023</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>wm.add_controls(<span class="st">"fullscreen"</span>, <span class="st">"search"</span>, <span class="st">"measure"</span>, <span class="st">"minimap"</span>, <span class="st">"mouse"</span>, <span class="st">"layers"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cp-output">
+<p><span class="cp-output-label"><i class="bi bi-terminal"></i> Sortie</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/carte-web-occupation-sol-example.webp" class="cp-output-img img-fluid figure-img" alt="Occupation du sol autour de Yamoussoukro sur l'imagerie Esri"></p>
+<figcaption>Occupation du sol autour de Yamoussoukro sur l’imagerie Esri</figcaption>
+</figure>
+</div>
+<p><a href="../gallery/carte-web-occupation-sol.html">Ouvrir la carte interactive</a> <!-- out-webmap-landcover --></p>
+</div>
+<p><code>add_landcover</code> accepte toutes les sources de <a href="../processing/land-cover.html"><code>LandCover</code></a> (ESA WorldCover, Esri, Dynamic World…) : seules les classes présentes dans la zone apparaissent dans la légende, avec leurs couleurs officielles.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>wm.add_raster(<span class="st">"data/elevation.tif"</span>, cmap<span class="op">=</span><span class="st">"terrain"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">1500</span>, colorbar<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>wm.add_raster(<span class="st">"classes.tif"</span>, colormap<span class="op">=</span>{<span class="dv">1</span>: <span class="st">"#2e7d32"</span>, <span class="dv">2</span>: <span class="st">"#f9a825"</span>}, legend<span class="op">=</span>{<span class="st">"Forêt"</span>: <span class="st">"#2e7d32"</span>, <span class="st">"Cultures"</span>: <span class="st">"#f9a825"</span>})</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>wm.add_cog(<span class="st">"https://.../scene.tif"</span>, bands<span class="op">=</span>[<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>])   <span class="co"># COG distant, lu sans téléchargement complet</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>add_raster</code> reprojette le fichier en Web Mercator avant de le superposer, rend transparents les pixels sans donnée et respecte la table de couleurs d’un raster classé. <code>add_cog</code> lit un aperçu décimé d’un COG distant via <code>rio-tiler</code>.</p>
+</section>
+<section id="contrôles" class="level2">
+<h2 class="anchored" data-anchor-id="contrôles">Contrôles</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>wm.add_controls()                                 <span class="co"># tous</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>wm.add_controls(<span class="st">"fullscreen"</span>, <span class="st">"minimap"</span>, <span class="st">"mouse"</span>) <span class="co"># au choix</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Nom</th>
+<th>Méthode</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>fullscreen</code></td>
+<td><code>add_fullscreen()</code></td>
+<td>plein écran</td>
+</tr>
+<tr class="even">
+<td><code>search</code></td>
+<td><code>add_search()</code></td>
+<td>recherche de lieu (Nominatim)</td>
+</tr>
+<tr class="odd">
+<td><code>locate</code></td>
+<td><code>add_locate()</code></td>
+<td>position de l’utilisateur</td>
+</tr>
+<tr class="even">
+<td><code>measure</code></td>
+<td><code>add_measure_control()</code></td>
+<td>distances et surfaces</td>
+</tr>
+<tr class="odd">
+<td><code>minimap</code></td>
+<td><code>add_minimap()</code></td>
+<td>mini-carte de situation</td>
+</tr>
+<tr class="even">
+<td><code>mouse</code></td>
+<td><code>add_mouse_position()</code></td>
+<td>coordonnées du curseur</td>
+</tr>
+<tr class="odd">
+<td><code>layers</code></td>
+<td><code>add_layer_control()</code></td>
+<td>afficher ou masquer les couches</td>
+</tr>
+</tbody>
+</table>
+<p>Aussi : <code>add_draw_control()</code>, <code>add_legend()</code>, <code>add_colorbar()</code>, <code>fit_bounds()</code>.</p>
+</section>
+<section id="traduire-la-carte" class="level2">
+<h2 class="anchored" data-anchor-id="traduire-la-carte">Traduire la carte</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>wm.translate(<span class="st">"en"</span>, extra<span class="op">=</span>{<span class="st">"Région"</span>: <span class="st">"Region"</span>, <span class="st">"Sous-préfectures"</span>: <span class="st">"Sub-prefectures"</span>})</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>wm.save(<span class="st">"regions-en.html"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>translate</code> traduit les titres et libellés de légende, les noms de couches et les libellés des infobulles au moment de l’enregistrement, avec le même dictionnaire que <a href="../maps/static-maps.html"><code>Map.translate</code></a> (français, anglais, espagnol, portugais, arabe) ; <code>extra</code> ajoute vos propres termes.</p>
+</section>
+<section id="marqueurs-regroupement-et-chaleur" class="level2">
+<h2 class="anchored" data-anchor-id="marqueurs-regroupement-et-chaleur">Marqueurs, regroupement et chaleur</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>wm.add_marker((<span class="fl">5.35</span>, <span class="op">-</span><span class="fl">4.0</span>), popup<span class="op">=</span><span class="st">"Abidjan"</span>, tooltip<span class="op">=</span><span class="st">"Cliquez pour plus d'infos"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>wm.add_cluster(ecoles, popup_columns<span class="op">=</span>[<span class="st">"nom"</span>])        <span class="co"># marqueurs regroupés</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>wm.add_heatmap(incidents, weight_column<span class="op">=</span><span class="st">"gravite"</span>)   <span class="co"># carte de chaleur</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="comparaison-côte-à-côte-et-animation" class="level2">
+<h2 class="anchored" data-anchor-id="comparaison-côte-à-côte-et-animation">Comparaison côte à côte et animation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>wm.split(left<span class="op">=</span>occupation_2015, right<span class="op">=</span>occupation_2025, left_name<span class="op">=</span><span class="st">"2015"</span>, right_name<span class="op">=</span><span class="st">"2025"</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>         column<span class="op">=</span><span class="st">"classe"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>wm.time_slider(detections, time_column<span class="op">=</span><span class="st">"date"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>split</code> garde les couches déjà ajoutées des deux côtés et applique les mêmes seuils de classes à gauche et à droite.</p>
 </section>
 <section id="millions-dentités-lonboard-et-kepler.gl" class="level2">
 <h2 class="anchored" data-anchor-id="millions-dentités-lonboard-et-kepler.gl">Millions d’entités : lonboard et kepler.gl</h2>
-<p>Folium/Leaflet ralentit nettement au-delà de quelques dizaines de milliers d’entités (rendu DOM/SVG côté navigateur). Pour de gros volumes vectoriels, <code>engine="lonboard"</code> délègue le rendu au GPU via deck.gl/GeoArrow :</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(engine<span class="op">=</span><span class="st">"lonboard"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>wm.add_layer(gros_gdf)          <span class="co"># des millions de points/polygones, rendu GPU</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>wm.add_basemap(<span class="st">"positron"</span>)      <span class="co"># style lonboard.basemap.CartoStyle</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>wm.save(<span class="st">"carte_gpu.html"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>engine="kepler.gl"</code> (aussi deck.gl) apporte en plus une interface intégrée type « studio » (filtres, styles, détection automatique des colonnes temporelles) :</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(engine<span class="op">=</span><span class="st">"kepler.gl"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>wm.add_layer(gros_gdf, name<span class="op">=</span><span class="st">"Points"</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>wm.save(<span class="st">"carte_kepler.html"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Les deux moteurs GPU ne couvrent que <code>add_layer</code>/<code>add_geojson</code>/<code>fit_bounds</code> (<code>add_basemap</code> en plus pour lonboard) : les contrôles Leaflet (mesure, dessin, légende statique, plein écran…), <code>add_heatmap</code>, <code>add_cluster</code>, <code>split()</code> et <code>time_slider()</code> restent spécifiques à <code>engine="folium"</code> et lèvent un <code>NotImplementedError</code> explicite sur les deux autres moteurs.</p>
-</div>
-</div>
-</section>
-<section id="ajouter-une-couche-vectorielle" class="level2">
-<h2 class="anchored" data-anchor-id="ajouter-une-couche-vectorielle">Ajouter une couche vectorielle</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>wm.add_layer(regions_gdf, column<span class="op">=</span><span class="st">"densite"</span>, cmap<span class="op">=</span><span class="st">"YlOrRd"</span>,</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>             tooltip_columns<span class="op">=</span>[<span class="st">"nom"</span>, <span class="st">"densite"</span>], name<span class="op">=</span><span class="st">"Densité"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Sans <code>column</code>, la couche est affichée avec un style uni plutôt qu’une choroplèthe :</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>wm.add_layer(routes_gdf, name<span class="op">=</span><span class="st">"Routes"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>add_layer</code> reprojette automatiquement en <code>EPSG:4326</code> si la couche est dans un autre CRS : Folium/Leaflet n’acceptent que WGS 84.</p>
-</div>
-</div>
-</section>
-<section id="marqueurs-clusters-et-chaleur-folium" class="level2">
-<h2 class="anchored" data-anchor-id="marqueurs-clusters-et-chaleur-folium">Marqueurs, clusters et chaleur (folium)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>wm.add_marker((<span class="fl">5.35</span>, <span class="op">-</span><span class="fl">4.0</span>), popup<span class="op">=</span><span class="st">"Abidjan"</span>, tooltip<span class="op">=</span><span class="st">"Cliquez pour plus d'infos"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>wm.add_cluster(ecoles_gdf, popup_columns<span class="op">=</span>[<span class="st">"nom"</span>])       <span class="co"># marqueurs groupés</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>wm.add_heatmap(incidents_gdf, weight_column<span class="op">=</span><span class="st">"gravite"</span>)  <span class="co"># carte de chaleur</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="fonds-de-carte-wms-et-raster-add_cog" class="level2">
-<h2 class="anchored" data-anchor-id="fonds-de-carte-wms-et-raster-add_cog">Fonds de carte, WMS et raster (add_cog)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>wm.add_basemap(<span class="st">"CartoDB positron"</span>, name<span class="op">=</span><span class="st">"Carto"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>wm.add_xyz(<span class="st">"https://</span><span class="sc">{s}</span><span class="st">.tile.opentopomap.org/</span><span class="sc">{z}</span><span class="st">/</span><span class="sc">{x}</span><span class="st">/</span><span class="sc">{y}</span><span class="st">.png"</span>, attr<span class="op">=</span><span class="st">"OpenTopoMap"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>wm.add_wms(<span class="st">"https://ahocevar.com/geoserver/wms"</span>, layers<span class="op">=</span><span class="st">"topp:states"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Raster local ou COG distant, lu via rio-tiler (jamais de téléchargement complet)</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>wm.add_cog(<span class="st">"https://.../landcover.tif"</span>, cmap<span class="op">=</span><span class="st">"terrain"</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>wm.add_raster(<span class="st">"data/elevation.tif"</span>, cmap<span class="op">=</span><span class="st">"viridis"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">1500</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Astuce
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>add_cog</code>/<code>add_raster</code> lisent un aperçu décimé (<code>max_size</code>, défaut <code>1024</code> px) directement depuis le fichier via <code>rio-tiler</code> : même sur une scène Sentinel de plusieurs centaines de Mo hébergée à distance, seul cet aperçu est transféré. <code>cmap</code> accepte les noms de <code>rio_tiler.colormap.cmap.list()</code> (palettes matplotlib + ColorBrewer).</p>
-</div>
-</div>
-</section>
-<section id="légende-colorbar-et-contrôles-folium" class="level2">
-<h2 class="anchored" data-anchor-id="légende-colorbar-et-contrôles-folium">Légende, colorbar et contrôles (folium)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>wm.add_legend({<span class="st">"Faible"</span>: <span class="st">"green"</span>, <span class="st">"Élevé"</span>: <span class="st">"red"</span>}, title<span class="op">=</span><span class="st">"Densité"</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>wm.add_colorbar(<span class="dv">0</span>, <span class="dv">100</span>, cmap<span class="op">=</span><span class="st">"YlOrRd"</span>, caption<span class="op">=</span><span class="st">"Densité (hab/km²)"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>wm.add_layer_control()       <span class="co"># bouton d'activation/désactivation des couches</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>wm.add_measure_control()     <span class="co"># outil de mesure distance/surface</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>wm.add_draw_control()        <span class="co"># dessin/édition</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>wm.add_fullscreen()          <span class="co"># bouton plein écran</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>wm.fit_bounds(regions_gdf)   <span class="co"># zoome automatiquement sur l'emprise d'une couche</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="comparaison-côte-à-côte-et-animation-temporelle-folium" class="level2">
-<h2 class="anchored" data-anchor-id="comparaison-côte-à-côte-et-animation-temporelle-folium">Comparaison côte à côte et animation temporelle (folium)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>wm.split(left<span class="op">=</span>occupation_2015, right<span class="op">=</span>occupation_2025,</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>         left_name<span class="op">=</span><span class="st">"2015"</span>, right_name<span class="op">=</span><span class="st">"2025"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>wm.time_slider(detections_gdf, time_column<span class="op">=</span><span class="st">"date"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>time_slider</code> attend une ligne par (entité, date) : voir la <a href="../reference/mapper.html">référence de <code>cartograpy.mapper</code></a> pour le détail des paramètres.</p>
-</section>
-<section id="toutes-les-méthodes-se-chaînent" class="level2">
-<h2 class="anchored" data-anchor-id="toutes-les-méthodes-se-chaînent">Toutes les méthodes se chaînent</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> (</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    WebMap(location<span class="op">=</span>(<span class="fl">5.35</span>, <span class="op">-</span><span class="fl">4.0</span>), zoom_start<span class="op">=</span><span class="dv">7</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .add_layer(regions_gdf, column<span class="op">=</span><span class="st">"densite"</span>, name<span class="op">=</span><span class="st">"Densité"</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    .add_marker((<span class="fl">5.35</span>, <span class="op">-</span><span class="fl">4.0</span>), popup<span class="op">=</span><span class="st">"Abidjan"</span>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    .add_layer_control()</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>wm <span class="op">=</span> WebMap(engine<span class="op">=</span><span class="st">"lonboard"</span>, tiles<span class="op">=</span><span class="st">"positron"</span>)    <span class="co"># style vectoriel OpenFreeMap</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>wm.add_layer(gros_gdf, column<span class="op">=</span><span class="st">"densite"</span>, cmap<span class="op">=</span><span class="st">"viridis"</span>)   <span class="co"># rendu GPU, couleurs par colonne</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>wm.save(<span class="st">"carte_gpu.html"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>lonboard colorie les entités selon <code>column</code> et <code>cmap</code>. kepler.gl apporte sa propre interface (filtres, styles) et ignore <code>column</code> avec un avertissement. Les contrôles Leaflet, <code>add_heatmap</code>, <code>add_cluster</code>, <code>split()</code> et <code>time_slider()</code> restent propres à Folium et lèvent un <code>NotImplementedError</code> explicite ailleurs.</p>
 </section>
 <section id="afficher-et-exporter" class="level2">
 <h2 class="anchored" data-anchor-id="afficher-et-exporter">Afficher et exporter</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>wm.show()              <span class="co"># affichage automatique dans un notebook Jupyter/Marimo</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>wm.save(<span class="st">"carte.html"</span>)  <span class="co"># export HTML autonome</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>wm.show()              <span class="co"># dans un notebook Jupyter ou Marimo</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>wm.save(<span class="st">"carte.html"</span>)  <span class="co"># fichier HTML autonome</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>html <span class="op">=</span> wm.to_html()    <span class="co"># le HTML sous forme de texte</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="limites-face-à-map" class="level2">
-<h2 class="anchored" data-anchor-id="limites-face-à-map">Limites face à <code>Map</code></h2>
+<section id="map-ou-webmap" class="level2">
+<h2 class="anchored" data-anchor-id="map-ou-webmap"><code>Map</code> ou <code>WebMap</code> ?</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1184,48 +1297,36 @@ Astuce
 <tbody>
 <tr class="odd">
 <td>Rendu</td>
-<td>statique (PNG, PDF, export papier)</td>
-<td>interactif (HTML, zoom/pan navigateur)</td>
+<td>statique (PNG, PDF)</td>
+<td>interactif (HTML)</td>
 <td>interactif, rendu GPU</td>
 </tr>
 <tr class="even">
-<td>Légende, échelle, flèche du Nord</td>
-<td>oui, gérées en détail</td>
-<td>légende/colorbar statiques ; pas d’échelle/flèche du Nord</td>
-<td>non (kepler.gl a sa propre UI)</td>
+<td>Légende, échelle</td>
+<td>complètes, flèche du Nord</td>
+<td>légende de classes, échelle</td>
+<td>lonboard : non ; kepler.gl : son interface</td>
 </tr>
 <tr class="odd">
-<td>Volumes de données</td>
-<td>adapté aux gros jeux de données</td>
-<td>à limiter : de gros GeoJSON ralentissent le navigateur</td>
-<td>adapté aux gros volumes (millions d’entités)</td>
+<td>Volumes</td>
+<td>gros jeux de données</td>
+<td>quelques dizaines de milliers d’entités</td>
+<td>millions d’entités</td>
 </tr>
 <tr class="even">
-<td>Distribution</td>
-<td>image/PDF à insérer dans un document</td>
-<td>fichier HTML autonome, partageable tel quel</td>
-<td>fichier HTML autonome (plus volumineux)</td>
+<td>Diffusion</td>
+<td>image à insérer dans un document</td>
+<td>fichier HTML autonome</td>
+<td>fichier HTML autonome, plus lourd</td>
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Astuce
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Pour de gros volumes sur <code>engine="folium"</code> (plusieurs dizaines de milliers d’entités), simplifiez la géométrie avant <code>add_layer</code> (<code>VectorTools(gdf).simplify_geometry(tolerance=...)</code>), ou passez à <code>engine="lonboard"</code>/<code>"kepler.gl"</code> plutôt que de forcer Leaflet.</p>
-</div>
-</div>
 </section>
 <section id="aller-plus-loin" class="level2">
 <h2 class="anchored" data-anchor-id="aller-plus-loin">Aller plus loin</h2>
 <ul>
-<li><a href="../maps/static-maps.html">Cartes statiques</a> : l’équivalent pour l’export image/PDF</li>
+<li><a href="../maps/web-apps.html">Applications web</a> : pages, tableau de bord, thèmes et CSS modifiable</li>
+<li><a href="../maps/static-maps.html">Cartes statiques</a> : l’équivalent pour l’export image ou PDF</li>
 <li><a href="../reference/mapper.html">Référence de <code>cartograpy.mapper</code></a> : signatures complètes</li>
 </ul>
 
@@ -1653,8 +1754,8 @@ Astuce
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../cli/index.html" class="pagination-link" aria-label="5. Ligne de commande">
-        <span class="nav-page-text">5. Ligne de commande</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../maps/web-apps.html" class="pagination-link" aria-label="Applications web">
+        <span class="nav-page-text">Applications web</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

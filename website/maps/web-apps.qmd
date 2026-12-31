@@ -1,0 +1,183 @@
+---
+title: "Applications web"
+description: "Une application cartographique multipage en un seul fichier HTML avec WebApp : carte, explorateur, tableau de bord, thèmes et CSS modifiable."
+---
+
+`WebApp` (dans `cartograpy.mapper`) construit une application cartographique complète
+dans **un seul fichier HTML**, à partir de quelques lignes de Python : plusieurs pages,
+barre latérale (barre du bas sur téléphone), barre du haut, cartes, explorateur de
+points, tableau de bord, tableau de données, fenêtres, traduction et thèmes. Les blocs
+d'une même source de données sont liés : cliquer sur une région dans le graphique la met
+en évidence sur la carte et dans le tableau.
+
+![Tableau de bord d'une application WebApp](../assets/webapp-tableau-de-bord.webp){fig-alt="Tableau de bord d'une application WebApp en thème sombre"}
+
+L'interface utilise [Tailwind CSS](https://tailwindcss.com/), [Leaflet](https://leafletjs.com/),
+[Chart.js](https://www.chartjs.org/) et les icônes [Lucide](https://lucide.dev/), chargés
+depuis un CDN. Les données sont embarquées dans la page : le fichier s'ouvre dans un
+navigateur et s'héberge comme une page statique, sans serveur.
+
+[Voir l'exemple complet dans la galerie](../gallery/application-web-cote-divoire.qmd){.btn .btn-outline-primary}
+
+## Une première application
+
+```python
+from cartograpy.data import Bound
+from cartograpy.mapper import WebApp
+
+regions = Bound().get_admin("CIV", adm=1)
+regions["surface_km2"] = (regions.to_crs(32630).area / 1e6).round(0)
+
+app = WebApp("Côte d'Ivoire", subtitle="Découpage administratif", langs=["fr", "en"])
+
+carte = app.page("Carte", icon="map")
+carte.map(regions, column="surface_km2", scheme="quantiles", k=5, label="shapeName")
+
+tdb = app.page("Tableau de bord", icon="layout-dashboard")
+tdb.kpis({"Régions": len(regions), "Surface (km²)": int(regions.surface_km2.sum())})
+tdb.chart(regions, x="shapeName", y="surface_km2", width="two-thirds")
+tdb.ranking(regions, width="third")
+
+app.page("Données", icon="table").table(regions, download=["csv", "geojson"])
+app.allow_upload()                 # bouton « Ajouter des données » (GeoJSON, CSV lat/lon)
+app.save("application.html")       # ou app.show() dans un notebook
+```
+
+## L'interface par défaut
+
+Sans réglage, l'application a :
+
+- une **barre latérale** d'icônes avec infobulles (une barre de navigation en bas de
+  l'écran sur téléphone) ; `layout="topbar"` la remplace par une barre de menus en haut ;
+- une **barre du haut** avec le titre de la page, son sous-titre et les boutons d'action ;
+- un bouton de **langue** (si `langs` en compte plusieurs) et un bouton **Apparence** ;
+- des **animations** : apparition des blocs en cascade, compteurs animés, survols,
+  transitions de page (désactivées si le système demande moins d'animations).
+
+![Version mobile : barre du haut et barre de navigation en bas](../assets/webapp-mobile.webp){fig-alt="Application WebApp sur téléphone" width="320"}
+
+## Les blocs
+
+Chaque page reçoit des blocs, empilés en grille. `width=` règle leur largeur :
+`"full"` (défaut), `"half"`, `"third"`, `"two-thirds"`.
+
+| Méthode | Bloc |
+|---|---|
+| `map(gdf, column=, variables=, scheme=, k=, cmap=, tooltip=, label=)` | carte thématique avec choix de la variable, des classes et recherche |
+| `explorer(gdf, title=, subtitle=, badge=, metrics=, icon=)` | liste de fiches filtrables liée à une carte de marqueurs |
+| `kpis(dict ou liste)` | chiffres clés avec icônes et compteur animé |
+| `chart(data, x=, y=, kind=)` | graphique `bar`, `line`, `pie`, `doughnut` ou `scatter` |
+| `ranking(data, column=, n=)` | classement avec barres |
+| `table(data, search=, download=)` | tableau triable, filtrable, paginé, téléchargeable |
+| `callout(text, title=, tone=)` | encadré `info`, `success`, `warning`, `danger` ou `tip` |
+| `progress(items)`, `strip(items)` | barres de progression ; bandeau de chiffres |
+| `markdown(text)`, `html(code)`, `image(src)` | texte, HTML libre, image |
+| `webmap(wm)` | une carte `WebMap` existante |
+
+Les icônes sont les noms de [Lucide](https://lucide.dev/icons/) (plus de 2 000) ; un nom
+inconnu lève une erreur qui propose les noms proches.
+
+## Fenêtres et actions
+
+```python
+app.modal("Méthode", "## Données\n- geoBoundaries\n- OpenStreetMap", icon="book-open")
+app.action("Méthode", icon="book-open", modal="Méthode")       # ouvre la fenêtre
+app.action("Données", icon="table", page="donnees")            # change de page
+app.action("Télécharger", icon="download", download=regions)   # télécharge un jeu de données
+```
+
+Un clic sur une entité de la carte ouvre aussi une fenêtre avec ses valeurs.
+
+## Thèmes
+
+Le bouton **Apparence** ouvre un menu où le lecteur choisit le mode (clair, sombre ou
+celui du système) et une palette de couleurs. Son choix est gardé d'une visite à l'autre.
+
+![Menu Apparence : mode et palettes](../assets/webapp-apparence.webp){fig-alt="Menu Apparence d'une application WebApp, palette Océan en mode clair"}
+
+```python
+WebApp.palettes()     # cartograpy, fuchsia, ocean, foret, savane, nuit, corail, graphite
+
+app = WebApp("Côte d'Ivoire", theme="light", palette="foret")             # à l'ouverture
+app = WebApp("Côte d'Ivoire", palettes=["ocean", "foret", "savane"])      # palettes proposées
+app = WebApp("Côte d'Ivoire", palettes=False)                             # bouton clair/sombre seul
+app = WebApp("Côte d'Ivoire", primary="#7b2d26", accent="#e0a458")         # vos couleurs
+```
+
+- **`theme`** : `"dark"` (défaut), `"light"` ou `"auto"` (réglage du système).
+- **`palette`** : palette à l'ouverture. Une palette fixe les couleurs d'accent et peut
+  teinter les gris de l'interface (ardoise pour Océan et Nuit, pierre pour Forêt et Savane).
+- **`primary`**, **`accent`** : vos couleurs forment une palette « Personnalisé ».
+- Le fond de carte suit le mode (OpenStreetMap en clair, Esri sombre en sombre), sauf si
+  vous fixez `tiles=`.
+
+## Feuille CSS modifiable
+
+Trois façons de fournir le style, avec `css=` :
+
+| `css=` | Résultat |
+|---|---|
+| `"cdn"` (défaut) | Tailwind chargé depuis son CDN ; pratique pendant la mise au point |
+| `"inline"` | feuille compilée embarquée : un seul fichier, aucun téléchargement de Tailwind |
+| `"file"` | `save("app.html")` écrit aussi `app.css`, que la page charge : modifiez-le directement |
+
+```python
+app = WebApp("Côte d'Ivoire", css="file")
+app.save("app.html")        # écrit app.html et app.css
+```
+
+La feuille commence par les parties à modifier, commentées :
+
+```css
+/* 1. Variables ------------------------------------------------------------ */
+:root {
+  --cp-primary: #d946ef;   /* boutons, sélection, liens */
+  --cp-accent: #4ade80;     /* dégradés, sélection dans les graphiques */
+  --cp-font: ui-sans-serif, system-ui, …;
+}
+
+/* 2. Palettes ------------------------------------------------------------- */
+[data-cp-palette="ocean"] {
+  --cp-primary: #0284c7;
+  --cp-accent: #f59e0b;
+  --color-zinc-900: oklch(20.8% 0.042 265.755);   /* gris de l'interface */
+  …
+}
+
+/* 3. Composants ----------------------------------------------------------- */
+.cp-btn-primary { … }
+```
+
+Pour garder vos modifications d'une génération à l'autre, exportez la feuille, modifiez-la
+et repassez-la à `custom_css` : elle s'ajoute après les styles intégrés, quel que soit
+le mode `css`.
+
+```python
+app.export_css("mon-theme.css")                        # une fois, puis modifiez le fichier
+app = WebApp("Côte d'Ivoire", custom_css="mon-theme.css", css="inline")
+app = WebApp("Côte d'Ivoire", custom_css=".cp-btn-primary { border-radius: 6px; }")
+```
+
+## Langues
+
+```python
+app = WebApp("Côte d'Ivoire", langs=["fr", "en", "ar"])
+app.translate({"en": {"Découpage administratif": "Administrative divisions"}})
+```
+
+L'interface (boutons, menus, légendes) existe en français, anglais, espagnol, portugais
+et arabe (de droite à gauche). Vos titres sont traduits avec le dictionnaire de
+cartograpy quand il les connaît ; `translate()` ajoute les vôtres.
+
+## Données volumineuses
+
+Les données sont embarquées dans la page. Au-delà de `max_mb` (5 Mo par défaut), les
+géométries sont simplifiées avec un avertissement ; les coordonnées sont arrondies à six
+décimales. Pour des centaines de milliers d'entités, préférez
+[`WebMap(engine="lonboard")`](web-maps.qmd).
+
+## Aller plus loin
+
+- [Cartes web](web-maps.qmd) : une carte interactive seule, avec Folium ou lonboard
+- [Galerie : application web](../gallery/application-web-cote-divoire.qmd)
+- [Référence de `cartograpy.mapper`](../reference/mapper.qmd)

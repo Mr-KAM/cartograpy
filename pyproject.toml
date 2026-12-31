@@ -141,6 +141,9 @@ exclude = [
 "cartograpy.arrows" = [
     "*",
 ]
+"cartograpy.mapper" = [
+    "templates/*",
+]
 
 [tool.ruff]
 line-length = 120

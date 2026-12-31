@@ -113,6 +113,8 @@ website:
             text: "Thematic maps"
           - href: maps/web-maps.qmd
             text: "Web maps"
+          - href: maps/web-apps.qmd
+            text: "Web apps"
       - text: "5. Command line"
         href: cli/index.qmd
       - text: "6. Sources"
@@ -167,6 +169,14 @@ website:
                 text: "Rwanda relief"
               - href: gallery/hexbin-farm-density.qmd
                 text: "Hexagonal grid"
+          - section: "Web apps and maps"
+            contents:
+              - href: gallery/application-web-cote-divoire.qmd
+                text: "Web app"
+              - href: gallery/carte-web-occupation-sol.qmd
+                text: "Land cover (web)"
+              - href: gallery/carte-web-classes-traduite.qmd
+                text: "Translated web map"
           - section: "Cities"
             contents:
               - href: gallery/forme-urbaine-abidjan.qmd

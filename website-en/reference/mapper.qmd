@@ -1,6 +1,6 @@
 ---
 title: "Reference: cartograpy.mapper"
-description: "Signatures and parameters of Map, Layout, SituationMap, WebMap and of the thematic map functions."
+description: "Signatures and parameters of Map, Layout, SituationMap, WebMap, WebApp and of the thematic map functions."
 ---
 
 ## Functions
@@ -18,6 +18,7 @@ description: "Signatures and parameters of Map, Layout, SituationMap, WebMap and
 - `Map`
 - `Map2D`
 - `WebMap`
+- `WebApp`
 - `SituationMap`
 - `ChainSituationMap`
 - `Layout`
@@ -32,6 +33,7 @@ description: "Signatures and parameters of Map, Layout, SituationMap, WebMap and
 | `map.py` | `Map`: the main class, static matplotlib/cartopy maps |
 | `map2d.py` | `Map2D` (inherits from `Map`): maps without a map projection |
 | `webmap.py` | `WebMap`: interactive maps (Folium/Leaflet, lonboard, kepler.gl) |
+| `webapp.py` | `WebApp`: multi-page web apps (Tailwind, Leaflet, Chart.js) |
 | `situation.py` | `SituationMap`: map + locator inset |
 | `situation_chain.py` | `ChainSituationMap`: chained location map (1 to 4 boxes linked by arrows) |
 | `bivariate.py` | bivariate choropleths (crossing two variables) |
@@ -509,146 +511,181 @@ Hides the matplotlib axes.
 
 ## WebMap methods
 
-21 public methods: interactive map, independent of `Map`. Three engines are
-available (`engine="folium"` by default, `"lonboard"`, `"kepler.gl"`); a method
-with no equivalent on the active engine raises an explicit
-`NotImplementedError` rather than failing silently.
+Interactive map, independent of `Map`. Three engines (`engine="folium"` by default,
+`"lonboard"`, `"kepler.gl"`); a method with no equivalent on the active engine raises an
+explicit `NotImplementedError`. Guide: [Web maps](../maps/web-maps.qmd).
 
 ```python
-WebMap(engine='folium', location=(0, 0), zoom_start=6, tiles='OpenStreetMap', width='100%', height='600px')
+WebMap(engine='folium', location=None, zoom_start=None, tiles='osm', width='100%', height='600px', carto_key=None, lang=None)
 ```
-- **`engine`**: `"folium"` (Leaflet, full feature set), `"lonboard"` (deck.gl/GeoArrow, GPU rendering for large volumes of points or polygons), `"kepler.gl"` (deck.gl, built-in "studio" interface).
+- **`location`**: centre `(lat, lon)`; without it, the map fits the first layer.
+- **`tiles`**: a name from `WebMap.basemaps()` (`"osm"`, `"esri-imagery"`, `"esri-gray"`…), an old Folium name or a tile URL.
+- **`carto_key`**: CARTO key for the `carto-*` basemaps (or the `CARTO_API_KEY` variable).
+- **`lang`**: translation language applied on save (see `translate`).
 
 ::: {.callout-warning}
-`folium`, `lonboard` and `keplergl` are not core dependencies:
-`pip install cartograpy[webmap]` installs all three (optional extra), except
-`keplergl` on Python 3.13+ (no wheel published). `add_cog` and `add_raster`
-also require `rio-tiler`, and `lonboard` requires `pyarrow` (both included in
-the same extra).
+`folium`, `lonboard` and `keplergl` are not core dependencies: `pip install
+cartograpy[webmap]` installs them (with `rio-tiler` and `pyarrow`), except `keplergl` on
+Python 3.13+.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Vector layers
 
 ```python
-add_layer(gdf, column=None, cmap='YlOrRd', style_function=None, tooltip_columns=None, popup_columns=None, name=None, **kwargs)
+add_layer(gdf, column=None, cmap=None, scheme=None, k=5, categorical=None, color=None, weight=None, opacity=None, fill_opacity=None, radius=None, size=None, size_range=(4, 22), style_function=None, tooltip_columns=None, popup_columns=None, aliases=None, name=None, legend=True, legend_title=None, legend_position='bottomright', **kwargs)
 ```
-Adds a GeoDataFrame as a layer. All 3 engines support it: folium (GeoJson or
-Choropleth), lonboard (`lonboard.viz()`, layer type inferred from the
-geometry), kepler.gl (`add_data`).
+Adds a GeoDataFrame (reprojected to WGS 84). Numeric `column`: `scheme` classes
+(`"quantiles"`, `"equal"`, `"jenks"` or a list of thresholds) in `k` classes, or a
+continuous ramp without `scheme`; text column or `categorical=True`: categories, `cmap`
+may be a dict `{category: colour}`. Automatic legend. Points as circles; `size`: circles
+proportional to a column. `color`, `weight`, `opacity`, `fill_opacity`: plain style. A
+missing column raises a `ValueError`. lonboard colours by `column`; kepler.gl ignores it
+with a warning.
 
 ```python
 add_geojson(data, name=None, style=None, tooltip_columns=None, popup_columns=None, **kwargs)
-```
-Adds raw GeoJSON (`dict`, file path, or `GeoDataFrame`).
-
-```python
 add_marker(location, popup=None, tooltip=None, icon=None)
-```
-Adds a marker (folium only).
-
-```python
 add_cluster(gdf, popup_columns=None, tooltip_columns=None, name=None)
-```
-Adds points as clustered markers (`folium.plugins.MarkerCluster`, folium only: a GPU engine shows every point directly, so clustering is not needed).
-
-```python
 add_heatmap(data, weight_column=None, radius=15, blur=15, name=None, **kwargs)
 ```
-Adds a heatmap layer (`folium.plugins.HeatMap`, folium only). `data`: `GeoDataFrame` of points, or a list of `[lat, lon]` or `[lat, lon, weight]`.
+Raw GeoJSON; marker; clustered markers; heat map (the last three: folium only).
 :::
 
 ::: {.callout-note collapse="true"}
-## Basemaps and rasters
+## Basemaps, rasters and land cover
 
 ```python
+WebMap.basemaps()
 add_basemap(tiles, name=None, attr=None, **kwargs)
-```
-Adds an extra basemap. folium: any name or URL accepted by `folium.TileLayer` (e.g. `"CartoDB positron"`). lonboard: a `lonboard.basemap.CartoStyle` name (e.g. `"positron"`, `"dark matter"`, `"voyager"`).
-
-```python
 add_xyz(url_template, name=None, attr='')
-```
-Adds a raw XYZ tile layer (`'.../{z}/{x}/{y}.png'`, folium only).
-
-```python
 add_wms(url, layers, name=None, fmt='image/png', transparent=True, version='1.1.1', attr='', **kwargs)
 ```
-Adds a WMS layer (folium only).
+Basemap catalogue (table); extra basemap; XYZ tiles; WMS layer.
 
 ```python
-add_raster(source, bands=None, cmap=None, vmin=None, vmax=None, opacity=1.0, name=None, max_size=1024)
+add_raster(source, bands=None, cmap=None, vmin=None, vmax=None, opacity=1.0, name=None, max_size=1024, colormap=None, legend=None, legend_title=None, colorbar=None)
 ```
-Adds a local raster (path or `RasterTools`) as an image overlay (folium only), read through `rio-tiler`. `cmap`: named colormap applied to a single band (e.g. `"terrain"`, `"viridis"`: see `rio_tiler.colormap.cmap.list()`). `max_size`: decimation before display.
+Overlays a local raster reprojected to Web Mercator (folium). One band: `cmap`; three
+bands: stretched colour composite; `colormap`: dict `{value: colour}` or the file's
+colour table; nodata pixels are transparent. `legend`: dict `{label: colour}`;
+`colorbar=True`: colour bar.
 
 ```python
-add_cog(url, bands=None, cmap=None, vmin=None, vmax=None, opacity=1.0, name=None, max_size=1024)
+add_cog(url, bands=None, cmap=None, vmin=None, vmax=None, opacity=1.0, name=None, max_size=1024, **kwargs)
 ```
-Adds a local or remote Cloud-Optimized GeoTIFF, read directly through
-`rio-tiler` (decimated preview, never a full download: see
-`Reader.preview()` of rio-tiler). Alias of `add_raster` with the same
-parameters.
+Remote Cloud-Optimized GeoTIFF, read as a decimated overview through `rio-tiler`.
 
 ```python
-wm.add_cog("https://.../landcover.tif", cmap="terrain")
+add_landcover(lc, area, year, opacity=0.85, name=None, legend=True, resolution=None, max_size=1400, legend_position='bottomright')
 ```
+Downloads a land cover map with a `LandCover` object and draws it with its official
+colours and legend (classes present only).
 :::
 
 ::: {.callout-note collapse="true"}
-## Legend, controls and views
+## Legend, controls, translation and views
 
 ```python
-add_legend(items, title=None, position='bottomright')
-```
-Adds a static legend with colour swatches (folium only). `items`: `dict {label: colour}` or list of `(label, colour)`.
-
-```python
+add_legend(items, title=None, position='bottomright', target=None)
 add_colorbar(vmin, vmax, cmap='YlOrRd', caption=None)
 ```
-Adds a continuous colour bar (folium only).
+Swatch legend (`dict {label: colour}`); continuous colour bar.
 
 ```python
-add_layer_control()
-```
-Adds a layer control (`folium.LayerControl`, folium only).
-
-```python
+add_controls(*names)
+add_layer_control(collapsed=True)
 add_measure_control(**kwargs)
 add_draw_control(**kwargs)
 add_fullscreen(**kwargs)
-```
-Add a measuring tool, drawing and editing tools, and a fullscreen button respectively (folium only).
-
-```python
+add_minimap(tiles='osm', position='bottomleft', **kwargs)
+add_mouse_position(position='bottomleft', digits=4)
+add_search(position='topleft', placeholder=None, **kwargs)
+add_locate(position='topleft', **kwargs)
 fit_bounds(gdf)
 ```
-Fits the zoom to the bounds of a GeoDataFrame (folium only).
+`add_controls` adds several controls at once (`"fullscreen"`, `"search"`, `"locate"`,
+`"measure"`, `"minimap"`, `"mouse"`, `"layers"`), all of them without arguments.
 
 ```python
-split(left, right, left_name=None, right_name=None, column=None, cmap='YlOrRd', layout='horizontal')
+translate(lang='en', extra=None, from_='builtin')
 ```
-Replaces the map with a side-by-side comparison of two layers (`folium.plugins.DualMap`, folium only).
+Translates legends, layer names and tooltip labels on save, with the dictionary of
+`Map.translate`; `extra`: your own terms.
 
 ```python
-wm.split(left=land_cover_2015, right=land_cover_2025)
-```
-
-```python
+split(left, right, left_name=None, right_name=None, column=None, cmap='YlOrRd', layout='horizontal', **layer_kwargs)
 time_slider(gdf, time_column='date', style_columns=None, period='P1D', duration=None, transition_time=200, auto_play=True, loop=True)
 ```
-Adds a layer animated over time (`folium.plugins.TimestampedGeoJson`, folium
-only): one row of `gdf` per (feature, date).
+Side-by-side comparison (earlier layers kept on both sides, same thresholds); layer
+animated in time, one row per (feature, date).
 :::
 
 ```python
 show()
+save(filename='map.html')
+to_html()
 ```
-Returns the underlying map or widget object (displayed automatically in a notebook).
+Display in a notebook; self-contained HTML file; HTML as text.
+
+## WebApp methods
+
+Multi-page mapping application in a single HTML file. Guide: [Web apps](../maps/web-apps.qmd).
 
 ```python
-save(filename='map.html')
+WebApp(title, subtitle=None, langs=('fr',), theme='dark', primary=None, accent=None, tiles=None, carto_key=None, logo=None, logo_icon='map', layout='sidebar', user=None, css='cdn', footer=None, description=None, max_mb=5.0, palette=None, palettes=True, custom_css=None)
 ```
-Saves the map as standalone HTML (folium, lonboard) or through `save_to_html` (kepler.gl).
+- **`langs`**: interface languages among `"fr"`, `"en"`, `"es"`, `"pt"`, `"ar"`.
+- **`theme`**: `"dark"`, `"light"` or `"auto"`; **`palette`**: palette at opening; **`palettes`**: palettes offered (`True`: all; `False`: light/dark button only).
+- **`primary`**, **`accent`**: your own colours ("Custom" palette).
+- **`layout`**: `"sidebar"` (sidebar, bottom bar on phones) or `"topbar"`.
+- **`css`**: `"cdn"`, `"inline"` (compiled sheet embedded) or `"file"` (editable `.css` sheet written next to the page); **`custom_css`**: added CSS, as text or a file path.
+- **`logo`**, **`logo_icon`**, **`user`**, **`footer`**, **`description`**: identity, footer (Markdown), page description.
+- **`max_mb`**: size above which geometries are simplified.
+
+```python
+page(title, icon=None, intro=None, id=None)
+modal(title, text, icon='info', nav=True, wide=False, markdown=True, id=None)
+action(label, icon=None, kind='secondary', modal=None, page=None, href=None, download=None, format=None, upload=False)
+allow_upload(label=None, icon='upload')
+translate(mapping)
+```
+Adds a page (returns a `Page`); a dialog; a top-bar button (opens a dialog, a page, a
+link, a download or the add-data window); the button that adds GeoJSON or CSV files;
+translations `{language: {text: translation}}`.
+
+```python
+WebApp.palettes()
+stylesheet(tailwind=False)
+export_css(path='theme.css')
+to_html(css_href=None)
+save(path='application.html')
+show(height=720)
+```
+Available palettes; the application's stylesheet; writing the editable sheet; HTML;
+file (and its `.css` sheet with `css="file"`); display in a notebook.
+
+::: {.callout-note collapse="true"}
+## Page blocks (`Page`)
+
+```python
+map(data, column=None, variables=None, scheme='quantiles', schemes=('quantiles', 'equal', 'jenks'), k=5, cmap='Blues', tooltip=None, popup=None, on_click='modal', key=None, label=None, aliases=None, name=None, height='70vh', sidebar=True, search=True, legend=True, title=None, fill_opacity=0.8, radius=7, width='full')
+explorer(data, title=None, subtitle=None, badge=None, badge_colors=None, metrics=None, details=None, icon='pin', lines=None, key=None, label=None, aliases=None, name=None, height='calc(100vh - 130px)', search=True, sort=None, color=None, popup=None, badge_icons=None, units=None, width='full')
+kpis(items, width='full')
+chart(data, y=None, x=None, kind='bar', title=None, linked=True, sort=None, top=None, horizontal=None, color=None, cmap=None, height='360px', key=None, label=None, aliases=None, name=None, width='full')
+ranking(data, column=None, n=8, title=None, ascending=False, key=None, label=None, aliases=None, name=None, width='full')
+table(data, columns=None, search=True, download=('csv', 'geojson'), page_size=None, title=None, key=None, label=None, aliases=None, name=None, width='full')
+callout(text, title=None, tone='info', icon=None, width='full')
+progress(items, title=None, width='full')
+strip(items, width='full')
+markdown(text, card=True, width='full')
+html(content, card=True, width='full')
+image(src, caption=None, alt=None, width='full')
+webmap(wm, height='70vh', title=None, width='full')
+```
+`width`: `"full"`, `"half"`, `"third"` or `"two-thirds"`. Blocks of the same dataset
+are linked by `key` (identifier column, chosen automatically otherwise).
+:::
 
 ## SituationMap methods
 

@@ -7,6 +7,7 @@ from .helpers import read_image, plot_choropleth
 from .map import Map
 from .map2d import Map2D
 from .webmap import WebMap
+from .webapp import WebApp
 from .situation import SituationMap
 from .situation_chain import ChainSituationMap
 from .layout import Layout
@@ -28,7 +29,7 @@ from .hexgrid import (
 )
 
 __all__ = [
-    "Map", "Map2D", "WebMap", "SituationMap", "ChainSituationMap", "Layout",
+    "Map", "Map2D", "WebMap", "WebApp", "SituationMap", "ChainSituationMap", "Layout",
     "plot_choropleth", "read_image",
     "plot_bivariate_choropleth", "plot_bivariate_legend",
     "assign_bivariate_classes", "classify_variable",

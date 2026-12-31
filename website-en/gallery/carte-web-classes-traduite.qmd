@@ -1,0 +1,47 @@
+---
+title: "Classed web map, translated to English"
+description: "Natural breaks (Jenks) choropleth, class legend and text translation with translate()."
+image: /assets/carte-web-classes-traduite-example.webp
+image-alt: "Classed web map, translated to English"
+categories: ["Web map", "Translation", "Short"]
+---
+
+<iframe src="../assets/regions-classes-en.html" title="Classed web map, translated to English" style="width:100%;height:560px;border:1px solid #ddd;border-radius:6px" loading="lazy"></iframe>
+
+`add_layer(column=..., scheme="jenks", k=5)` computes classes as `Map` does and adds the
+legend. `translate("en")` then translates the legend, tooltips and layer names; `extra`
+adds your own labels to the built-in dictionary.
+
+## What this example is for
+
+- Publish the same map for French- and English-speaking readers without redoing the code.
+- Natural breaks group similar regions and split where the distribution jumps.
+
+## The code
+
+```python
+import geopandas as gpd
+from cartograpy.data import Bound
+from cartograpy.mapper import WebMap
+
+b = Bound()
+regions = b.get_admin("CIV", adm=1)[["shapeName", "geometry"]].rename(columns={"shapeName": "Région"})
+pts = b.get_admin("CIV", adm=3).to_crs(32630).representative_point().to_crs(4326)
+compte = gpd.sjoin(gpd.GeoDataFrame(geometry=pts), regions, predicate="within").groupby("index_right").size()
+regions["Sous-préfectures"] = compte.reindex(regions.index).fillna(0).astype(int)
+regions["Surface (km²)"] = (regions.to_crs(32630).area / 1e6).round(0)
+
+wm = WebMap(tiles="esri-gray")
+wm.add_layer(regions, column="Sous-préfectures", scheme="jenks", k=5, cmap="PuRd",
+             tooltip_columns=["Région", "Sous-préfectures", "Surface (km²)"],
+             name="Sous-préfectures par région", legend_title="Sous-préfectures")
+wm.add_controls("fullscreen", "mouse")
+wm.translate("en", extra={"Région": "Region", "Sous-préfectures": "Sub-prefectures", "Surface (km²)": "Area (km²)",
+                          "Sous-préfectures par région": "Sub-prefectures by region"})
+wm.save("regions-classes-en.html")
+```
+
+## Data and sources
+
+- [geoBoundaries](https://www.geoboundaries.org/): regions (ADM1) and sub-prefectures (ADM3)
+- Basemap: Esri World Light Gray Canvas

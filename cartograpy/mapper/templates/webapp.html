@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="__LANG__" dir="__DIR__" class="h-full __DARK__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta name="generator" content="cartograpy __VERSION__">
+__CSS__
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.90.0/dist/umd/lucide.min.js"></script>
+__STYLE__
+</head>
+<body class="h-full bg-zinc-50 text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200">
+<div id="cp-loading" class="fixed inset-0 grid place-items-center text-zinc-400 text-sm">…</div>
+<aside id="cp-side" class="fixed inset-y-0 start-0 z-[1100] hidden w-[84px] flex-col items-center border-e border-zinc-200 bg-white py-5 dark:border-zinc-800/80 dark:bg-zinc-950 lg:flex"></aside>
+<div id="cp-shell" class="min-h-full lg:ps-[84px]">
+  <header id="cp-header" class="sticky top-0 z-[1000] border-b border-zinc-200/80 bg-zinc-50/85 backdrop-blur-md dark:border-zinc-800/60 dark:bg-zinc-950/80"></header>
+  <main id="cp-main" class="mx-auto max-w-[1600px] px-4 pb-28 pt-5 sm:px-6 lg:pb-10"></main>
+  <footer id="cp-footer" class="mx-auto max-w-[1600px] px-4 pb-28 pt-2 text-xs text-zinc-500 sm:px-6 lg:pb-8"></footer>
+</div>
+<nav id="cp-bottom" class="fixed inset-x-0 bottom-0 z-[1100] border-t border-zinc-200 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/95 lg:hidden" style="padding-bottom:env(safe-area-inset-bottom)"></nav>
+<div id="cp-modals"></div>
+<div id="cp-toast" class="cp-toast-hide fixed bottom-24 end-5 z-[3000] flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm shadow-lg dark:border-zinc-700 dark:bg-zinc-900"><span class="h-2 w-2 rounded-full bg-emerald-500"></span><span id="cp-toast-msg"></span></div>
+<script id="cp-app" type="application/json">__APP_JSON__</script>
+<script>
+__RUNTIME_JS__
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* ==========================================================================
+   cartograpy · WebApp : feuille de style modifiable
+   --------------------------------------------------------------------------
+   1. Variables     couleurs et police : modifiez-les ici.
+   2. Palettes      un bloc par palette proposée au lecteur (bouton « Apparence »).
+   3. Composants    barre latérale, boutons, marqueurs, animations…
+   Les classes utilitaires (bg-zinc-900, rounded-2xl…) viennent de Tailwind.
+   Les gris de l'interface sont les variables --color-zinc-50 … --color-zinc-950 :
+   une palette peut les redéfinir pour teinter les fonds.
+   ========================================================================== */
+
+/* 1. Variables ------------------------------------------------------------ */
+:root {
+  --cp-primary: __PRIMARY__;   /* boutons, sélection, liens */
+  --cp-accent: __ACCENT__;     /* dégradés, sélection dans les graphiques */
+  --cp-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body { font-family: var(--cp-font); }
+
+/* 2. Palettes ------------------------------------------------------------- */
+__PALETTES__
+
+/* 3. Composants ----------------------------------------------------------- */
+.leaflet-container { font: inherit; background: #e8edf4; }
+.dark .leaflet-container { background: var(--color-zinc-900, #18181b); }
+.leaflet-tooltip.cp-tip { border-radius: 10px; border: 0; padding: 8px 10px; box-shadow: 0 6px 20px rgba(15,23,42,.18); }
+.dark .leaflet-tooltip.cp-tip, .dark .leaflet-popup-content-wrapper, .dark .leaflet-popup-tip { background: var(--color-zinc-900, #18181b); color: #f4f4f5; }
+dialog::backdrop { background: rgba(15,23,42,.45); backdrop-filter: blur(2px); }
+dialog[open] { animation: cp-pop .18s ease-out; }
+@keyframes cp-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.cp-page { display: none; } .cp-page.cp-active { display: block; animation: cp-page .35s ease-out both; }
+@keyframes cp-page { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cp-up { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+.cp-page.cp-active .cp-block { animation: cp-up .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.cp-lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.cp-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+.dark .cp-lift:hover { box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+.cp-side-link { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; transition: background .2s, color .2s, transform .15s; }
+.cp-side-link:hover { transform: scale(1.06); }
+.cp-side-link .cp-tip-label { position: absolute; inset-inline-start: 60px; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+.cp-side-link:hover .cp-tip-label, .cp-side-link:focus-visible .cp-tip-label { opacity: 1; transform: none; }
+.cp-side-link.cp-on { background: color-mix(in srgb, var(--cp-primary) 16%, transparent); color: var(--cp-primary); }
+.cp-side-link.cp-on::before { content: ""; position: absolute; inset-inline-start: -18px; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; background: var(--cp-primary); }
+.cp-bot-link { transition: color .2s; } .cp-bot-link.cp-on { color: var(--cp-primary); }
+.cp-bot-link .cp-dot { transition: transform .25s cubic-bezier(.2,.7,.2,1), opacity .2s; transform: scale(0); opacity: 0; }
+.cp-bot-link.cp-on .cp-dot { transform: scale(1); opacity: 1; }
+#cp-toast { transition: opacity .25s, transform .25s; }
+.cp-toast-hide { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.cp-btn-primary { background: var(--cp-primary); color: #fff; transition: filter .2s, transform .15s, box-shadow .2s; box-shadow: 0 6px 18px color-mix(in srgb, var(--cp-primary) 35%, transparent); }
+.cp-btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); } .cp-btn-primary:active { transform: none; }
+.cp-bg-primary { background: var(--cp-primary); } .cp-text-primary { color: var(--cp-primary); }
+.cp-ring-primary { --tw-ring-color: var(--cp-primary); box-shadow: 0 0 0 2px var(--cp-primary); }
+.cp-grad { background: linear-gradient(135deg, var(--cp-primary), var(--cp-accent)); }
+.cp-bar { background: linear-gradient(90deg, var(--cp-primary), var(--cp-accent)); }
+.cp-prose h1 { font-size: 1.6rem; font-weight: 700; margin: .2em 0 .5em; }
+.cp-prose h2 { font-size: 1.25rem; font-weight: 700; margin: 1.2em 0 .4em; }
+.cp-prose h3 { font-size: 1.05rem; font-weight: 600; margin: 1em 0 .3em; }
+.cp-prose p { margin: .6em 0; line-height: 1.65; } .cp-prose ul, .cp-prose ol { margin: .6em 0 .6em 1.3em; }
+.cp-prose ul { list-style: disc; } .cp-prose ol { list-style: decimal; } .cp-prose li { margin: .25em 0; }
+.cp-prose a { color: var(--cp-primary); text-decoration: underline; } .cp-prose code { font-size: .9em; padding: .1em .35em; border-radius: .35em; background: rgba(100,116,139,.15); }
+.cp-prose blockquote { border-left: 3px solid var(--cp-accent); padding-left: .9em; color: #64748b; }
+[dir=rtl] .cp-prose ul, [dir=rtl] .cp-prose ol { margin: .6em 1.3em .6em 0; }
+th[data-sort] { cursor: pointer; user-select: none; }
+.cp-glow { filter: drop-shadow(0 0 4px var(--cp-glow, color-mix(in srgb, var(--cp-primary) 85%, transparent))) drop-shadow(0 0 10px var(--cp-glow, color-mix(in srgb, var(--cp-primary) 45%, transparent))); }
+.cp-marker { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9999px; background: #fafafa; color: var(--c, #18181b);
+  box-shadow: 0 4px 14px rgba(0,0,0,.35), 0 0 0 3px rgba(255,255,255,.12); transition: transform .15s; }
+.cp-marker svg { width: 18px; height: 18px; }
+.cp-zoom-low .cp-marker { width: 22px; height: 22px; box-shadow: 0 2px 6px rgba(0,0,0,.35); } .cp-zoom-low .cp-marker svg { width: 12px; height: 12px; }
+.cp-zoom-mid .cp-marker { width: 30px; height: 30px; } .cp-zoom-mid .cp-marker svg { width: 15px; height: 15px; }
+.cp-marker.cp-on { background: var(--cp-primary); color: #fff; transform: scale(1.18); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cp-primary) 30%, transparent), 0 6px 18px rgba(0,0,0,.4); }
+.leaflet-popup.cp-float .leaflet-popup-content-wrapper { border-radius: 9999px; padding: 4px 10px 4px 4px; background: #fff; color: #18181b; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.leaflet-popup.cp-float .leaflet-popup-content { margin: 6px 10px 6px 6px; }
+.leaflet-popup.cp-float .leaflet-popup-tip { background: #fff; }
+.cp-mapbtn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; background: #fafafa; color: #18181b; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.cp-mapbtn:hover { background: #fff; } .cp-mapbtn svg { width: 20px; height: 20px; }
+.cp-card-on { box-shadow: 0 0 0 2px var(--cp-primary), 0 0 24px color-mix(in srgb, var(--cp-primary) 35%, transparent); }
+.cp-scroll { scrollbar-width: thin; scrollbar-color: rgba(113,113,122,.5) transparent; }
+#cp-appear { transition: opacity .18s ease, transform .18s ease; }
+#cp-appear.cp-appear-hide { opacity: 0; transform: translateY(-6px) scale(.98); pointer-events: none; }
+.cp-swatch-on { box-shadow: inset 0 0 0 2px var(--cp-primary); }

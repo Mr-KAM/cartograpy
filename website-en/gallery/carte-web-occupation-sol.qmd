@@ -1,0 +1,38 @@
+---
+title: "Web map: land cover around Yamoussoukro"
+description: "Esri Land Cover 2023 on Esri imagery, with its official legend, in six lines."
+image: /assets/carte-web-occupation-sol-example.webp
+image-alt: "Web map: land cover around Yamoussoukro"
+categories: ["Land cover", "Web map", "Short"]
+---
+
+<iframe src="../assets/occupation-sol-yamoussoukro.html" title="Web map: land cover around Yamoussoukro" style="width:100%;height:560px;border:1px solid #ddd;border-radius:6px" loading="lazy"></iframe>
+
+`add_landcover` downloads the land cover map of the area, reprojects it for the web map
+and draws it with the source's official colours and legend. The Esri imagery basemap needs
+no key. Minimap, place search, measuring and cursor coordinates come with `add_controls`.
+
+## What this example is for
+
+- Compare the classification with the satellite image at a glance: zooming in shows where
+  built-up areas and crops are well delineated.
+- The same sources as [`LandCover`](../processing/land-cover.qmd): ESA WorldCover, Esri, Dynamic World…
+
+## The code
+
+```python
+import cartograpy as cp
+from cartograpy.mapper import WebMap
+
+yakro = [-5.45, 6.60, -5.10, 6.95]
+
+wm = WebMap(tiles="esri-imagery")                      # imagerie Esri, sans clé
+wm.add_landcover(cp.LandCover("esri", lang="fr"), yakro, 2023, opacity=0.8)
+wm.add_controls("fullscreen", "search", "measure", "minimap", "mouse", "layers")
+wm.save("occupation-sol-yamoussoukro.html")
+```
+
+## Data and sources
+
+- [Esri / Impact Observatory 10 m Annual Land Cover](https://livingatlas.arcgis.com/landcoverexplorer) (CC BY 4.0)
+- Basemap: Esri World Imagery
