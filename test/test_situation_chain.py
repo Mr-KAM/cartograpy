@@ -138,6 +138,19 @@ def test_lines_points_and_legend(nested):
     plt.close(csm.fig)
 
 
+@pytest.mark.parametrize("name, expected", [("Département d'Oumé", "Département d'Oumé"), (None, None)])
+def test_legend_highlight_label(nested, name, expected):
+    _, _, region, districts = nested
+    csm = ChainSituationMap(dpi=60)
+    csm.add_context(region, highlight=districts.iloc[[0]])
+    csm.add_main_layer(districts, label="Districts")
+    csm.add_legend(highlight_label=name)
+    csm.render()
+    labels = [t.get_text() for t in csm.ax.get_legend().get_texts()]
+    assert labels == ([expected] if expected else []) + ["Districts"]
+    plt.close(csm.fig)
+
+
 def test_adding_after_render_rebuilds(nested):
     csm = _build(nested, 1)
     first = csm.render()

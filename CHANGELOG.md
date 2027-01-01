@@ -9,6 +9,10 @@ Entries before 3.1.0 were reconstructed from the git tags and commit history.
 ## [Unreleased]
 
 ### Added
+- `ChainSituationMap.add_legend(highlight_label=...)`: names the entity highlighted in the
+  context boxes ("Entité localisée" by default; `None` leaves it out).
+- Gallery: two more maps from the thesis, the location of the Téné classified forest and the
+  plan of its experimental design.
 - `WebApp` (`cartograpy.mapper`): a multi-page mapping application in a single HTML
   file, built from a few lines of Python with Tailwind CSS, Leaflet, Chart.js and Lucide
   icons: sidebar (bottom navigation on phones), top bar with actions, thematic map with

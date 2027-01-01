@@ -1,0 +1,67 @@
+---
+title: "Thesis: location of the Téné classified forest"
+description: "Chained location map: Côte d'Ivoire, Oumé department and its sub-prefectures, the classified forest and the experimental design."
+image: /assets/these-localisation-tene-example.webp
+image-alt: "Thesis: location of the Téné classified forest"
+categories: ["Thesis", "Forest", "Reference", "Short"]
+---
+
+![Thesis: location of the Téné classified forest](/assets/these-localisation-tene-example.webp){fig-alt="Thesis: location of the Téné classified forest"}
+
+The thesis location map, rebuilt with `ChainSituationMap`: an inset of Côte d'Ivoire shows
+the Oumé department, linked by an arrow to the main map, which shows the department's four
+sub-prefectures, the Téné classified forest (about 300 km²), the Téné river and the
+experimental design. Graticule on all four sides, north arrow, scale bar and legend take
+one line each.
+
+## What this example is for
+
+- It is the first figure of most field theses and papers: it locates the study area at several
+  scales, from Côte d'Ivoire down to the experimental design.
+- `add_legend(highlight_label=...)` names the entity highlighted in the inset.
+
+## The code
+
+```python
+# Situation de la forêt classée de la Téné et du dispositif expérimental (thèse, A. C. Kambou).
+# Les limites du département, de la forêt et du dispositif viennent des données du projet :
+# adaptez le dossier D à vos propres couches.
+import geopandas as gpd
+import cartograpy as cp
+from cartograpy.data import Bound
+
+D = globals().get("D", "donnees")
+lire = lambda f: gpd.read_file(f"{D}/{f}").to_crs(4326)
+foret = lire("Limite de la forêt classée de la Téné.geojson")
+dispositif = lire("Limite du dispositif expériemental.gpkg")
+sous_prefectures = lire("Limite des sous préfecteure du département d'Oumé.geojson")[["Name", "geometry"]]
+departement = lire("Limite du département d'Oumé.geojson")
+chef_lieu = lire("Cnetre du départeement d'Oumé.geojson")
+tene = gpd.clip(lire("Affluant de la Téné.geojson"), departement.buffer(0.02))
+civ = Bound().get_admin("CIV", adm=2)                     # encart : Côte d'Ivoire (geoBoundaries)
+
+sm = cp.ChainSituationMap(figsize=(11.69, 7.2), side="left", highlight_color="#E9A23B", dpi=300,
+                          title="Situation de la forêt classée de la Téné et du dispositif expérimental")
+sm.add_context(civ, highlight=departement, title="Côte d'Ivoire")
+sm.add_main_layer(sous_prefectures, facecolor="#F4EFE3", edgecolor="#9C8A63", linewidth=0.6,
+                  label_column="Name", fontsize=9, label="Sous-préfecture")
+sm.add_main_layer(departement, facecolor="none", edgecolor="#4A3B1E", linewidth=1.6)
+sm.add_main_layer(foret, facecolor="#3FA34D", edgecolor="#1E5E20", linewidth=0.9, alpha=0.9,
+                  label="Forêt classée de la Téné")
+sm.add_main_layer(tene, facecolor="none", edgecolor="#1F5F8B", linewidth=0.9, label="Rivière Téné et affluents")
+sm.add_main_layer(dispositif, facecolor="#C1121F", edgecolor="#5A0A0F", linewidth=0.8,
+                  label="Dispositif expérimental (25 parcelles)")
+sm.add_main_layer(chef_lieu, facecolor="black", edgecolor="white", markersize=40, marker="s",
+                  label="Oumé, chef-lieu du département")
+sm.add_north_arrow()
+sm.add_gridlines(lang="fr")                              # graticule sur les quatre côtés
+sm.add_scale_bar()
+sm.add_legend(loc="lower right", highlight_label="Département d'Oumé")
+sm.add_source("Limites : département et sous-préfectures d'Oumé, forêt classée et dispositif (données de la thèse) ; "
+              "Côte d'Ivoire : geoBoundaries (Runfola et al. 2020). Réalisation : A. C. Kambou, avec cartograpy.")
+```
+
+## Data and sources
+
+- Oumé department and sub-prefectures, classified forest, Téné river and experimental design: thesis project data (unpublished)
+- Côte d'Ivoire: [geoBoundaries](https://www.geoboundaries.org/) (Runfola et al. 2020)

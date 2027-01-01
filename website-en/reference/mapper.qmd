@@ -766,7 +766,7 @@ Adds a layer (polygons, lines or points) to the main map. `label`: name in the l
 ```python
 add_north_arrow(location='upper right', size=0.08, label='N')
 add_scale_bar(length=None, location='lower left', units='km', fontsize=7)
-add_legend(loc='lower right', title=None, fontsize=7, extra=None)
+add_legend(loc='lower right', title=None, fontsize=None, extra=None, highlight_label='Entité localisée', **kwargs)
 add_source(text, fontsize=7)
 add_gridlines(step=None, color='#8c8c8c', linewidth=0.4, linestyle='--', labels=True, fontsize=None, lang='fr', label_sides=('bottom', 'top', 'left', 'right'))
 ```
