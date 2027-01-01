@@ -1,0 +1,195 @@
+---
+title: "Thèse : plan du dispositif expérimental"
+description: "Les 25 parcelles de 16 ha du dispositif de la Téné, leurs aires de collecte et placettes, cotes, zoom sur une parcelle et situation dans la forêt."
+image: /assets/these-dispositif-tene-example.webp
+image-alt: "Thèse : plan du dispositif expérimental"
+categories: ["Thèse", "Forêt", "Technique"]
+---
+
+![Thèse : plan du dispositif expérimental](/assets/these-dispositif-tene-example.webp){fig-alt="Thèse : plan du dispositif expérimental"}
+
+Le plan du dispositif de la thèse, refait avec `cartograpy` : une grille de 2 km divisée en
+25 parcelles de 16 ha (400 m de côté), entourée d'une zone tampon de 500 m. Au centre de
+chaque parcelle, une aire de collecte de 4 ha est divisée en quatre placettes de 1 ha,
+dans une aire de traitements sylvicoles de 300 m. Un zoom détaille la parcelle 5 et ses
+cotes ; un encart situe le dispositif dans la forêt classée.
+
+Toutes les cotes (3 000 m, 2 000 m, 400 m, 500 m) sont calculées à partir des géométries :
+si le dispositif change, la planche se refait sans retoucher les chiffres.
+
+## À quoi sert cet exemple
+
+- Un plan d'échantillonnage clair (parcelles, placettes, zones tampons, accès) est exigé dans la
+  partie « Matériel et méthodes » d'une thèse ou d'un article d'écologie forestière.
+- L'exemple montre comment combiner une carte `Map` en projection UTM, des cotes, un zoom
+  relié par des traits et un encart de situation.
+
+## Le code
+
+```python
+# Plan du dispositif expérimental de la forêt classée de la Téné (thèse, A. C. Kambou).
+# Les couches du projet (limites du dispositif, des parcelles et des placettes) ne sont pas
+# publiées : adaptez le dossier D à vos propres couches.
+import numpy as np
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import matplotlib.patheffects as pe
+import cartopy.crs as ccrs
+from cartopy.mpl.ticker import LongitudeFormatter, LatitudeFormatter
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch, Rectangle, FancyBboxPatch, ConnectionPatch
+from shapely.geometry import box
+from cartograpy.mapper import Map
+
+D = globals().get("D", "donnees")
+L, UTM = 32630, ccrs.UTM(30)                          # WGS 84 / UTM 30 N
+lire = lambda f: gpd.read_file(f"{D}/{f}").to_crs(L)
+disp = lire("Limite du dispositif expériemental.gpkg")       # grille de 2 000 m
+parc = lire("Limite des parcelles.gpkg")                      # 25 aires de collecte de 200 m
+tamp = lire("Zone tampon du sipositif expériementale.gpkg")   # anneaux des parcelles de 400 m
+quad = lire("Lmite des quadra.gpkg")                          # 100 placettes de 100 m
+fc = lire("Limite de la forêt classée de la Téné.geojson")
+aff = lire("Affluant de la Téné.geojson")
+
+cells = [box(*g.bounds) for g in tamp.geometry]               # parcelles de 16 ha
+b1 = disp.buffer(500, join_style=2)                           # première zone tampon, 500 m
+db, B1 = disp.total_bounds, b1.total_bounds
+TR = 150                                                      # aire des traitements : 300 m de côté
+VERT, ROUGE, ORANGE = "#2FB14F", "#D62828", "#F28C28"
+halo = [pe.withStroke(linewidth=2.2, foreground="white")]
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"]})
+
+
+def dessine(ax, lw=1.0, num=True, entree_lw=4.0):
+    ax.add_geometries(b1.geometry, crs=UTM, facecolor="#EEF6EA", edgecolor=ROUGE, linewidth=0.9 * lw, zorder=1)
+    ax.add_geometries(cells, crs=UTM, facecolor="#FBFCFA", edgecolor="black", linewidth=1.3 * lw, zorder=2)
+    ax.add_geometries(parc.geometry, crs=UTM, facecolor=VERT, edgecolor="none", zorder=3)
+    ax.add_geometries(quad.geometry, crs=UTM, facecolor="none", edgecolor="#17692C", linewidth=0.35 * lw,
+                      hatch="xxx", zorder=4)
+    ax.add_geometries(parc.geometry, crs=UTM, facecolor="none", edgecolor="black", linewidth=1.3 * lw, zorder=5)
+    for c in cells:                                           # entrée au milieu du bord nord
+        x0, y0, x1, y1 = c.bounds
+        ax.plot([(x0 + x1) / 2 - 30, (x0 + x1) / 2 + 30], [y1, y1], color=ROUGE, lw=entree_lw,
+                solid_capstyle="round", transform=UTM, zorder=6)
+    if num:
+        for _, p in parc.iterrows():
+            c = p.geometry.centroid
+            ax.text(c.x, c.y, p["name"], fontsize=10, fontweight="bold", ha="center", va="center",
+                    transform=UTM, zorder=7, path_effects=halo)
+
+
+def cote(ax, p0, p1, texte, off=(0, 0), rot=0, color="black", fs=8.5):
+    ax.annotate("", xy=p1, xytext=p0, xycoords=UTM._as_mpl_transform(ax), zorder=9,
+                arrowprops=dict(arrowstyle="<|-|>", color=color, lw=0.9, ls=(0, (4, 2)),
+                                shrinkA=0, shrinkB=0, mutation_scale=9))
+    ax.text((p0[0] + p1[0]) / 2 + off[0], (p0[1] + p1[1]) / 2 + off[1], texte, rotation=rot, ha="center",
+            va="center", fontsize=fs, fontweight="bold", transform=UTM, zorder=10, path_effects=halo)
+
+
+def metres(v):
+    return f"{v:,.0f}".replace(",", " ") + " m"
+
+
+# --- Carte principale cartograpy, A4 paysage ------------------------------------------
+m = Map(figsize=(11.69, 8.27), projection=UTM, data_crs=f"EPSG:{L}", basemap=False, dpi=220)
+ax, fig = m.ax, m.fig
+fig.set_size_inches(11.69, 8.27)
+mg = 230
+ax.set_position([0.05, 0.075, 0.585, 0.85])
+ax.set_extent([B1[0] - mg, B1[2] + mg, B1[1] - mg, B1[3] + mg], crs=UTM)
+dessine(ax)
+
+# cotes calculées sur les géométries
+cote(ax, (B1[0] + 120, B1[1]), (B1[0] + 120, B1[3]), metres(B1[3] - B1[1]), off=(-55, 0), rot=90)
+cote(ax, (db[0] - 160, db[1]), (db[0] - 160, db[3]), metres(db[3] - db[1]), off=(-55, 0), rot=90)
+row = sorted({round(c.bounds[1]) for c in cells})[2]
+cote(ax, (db[2] + 150, row), (db[2] + 150, row + 400), metres(400), off=(60, 0), rot=90)
+for y in (row, row + 400):
+    ax.plot([db[2], db[2] + 190], [y, y], color=ROUGE, lw=0.6, ls=":", transform=UTM, zorder=8)
+cote(ax, (db[0] + 600, B1[1]), (db[0] + 600, db[1]), metres(db[1] - B1[1]), off=(-55, 0), rot=90)
+
+# parcelle 5, encadrée pour le zoom
+p5 = parc[parc["name"] == "5"].geometry.iloc[0]
+c5 = [c for c in cells if c.contains(p5.centroid)][0]
+z = c5.buffer(40, join_style=2).bounds
+ax.add_patch(Rectangle((z[0], z[1]), z[2] - z[0], z[3] - z[1], transform=UTM, fill=False, ec=ROUGE,
+                       lw=1.3, ls=(0, (4, 2)), zorder=11))
+
+# graticule en degrés-minutes sur les quatre côtés, échelle et flèche du nord cartograpy
+g = ax.gridlines(draw_labels=True, crs=ccrs.PlateCarree(), xlocs=np.arange(-5.52, -5.44, 0.005),
+                 ylocs=np.arange(6.49, 6.56, 0.005), color="#666666", linestyle="--", linewidth=0.3, alpha=0.55)
+g.xformatter = LongitudeFormatter(dms=True, cardinal_labels={"west": "O", "east": "E"})
+g.yformatter = LatitudeFormatter(dms=True)
+g.xlabel_style = g.ylabel_style = {"size": 7.5, "family": "serif"}
+g.rotate_labels = False
+sx, sy = B1[2] - 880, B1[1] + 120
+ax.add_patch(Rectangle((sx - 40, sy - 45), 760, 175, transform=UTM, fc="white", ec="#AAAAAA", lw=0.4,
+                       alpha=0.92, zorder=19))
+for k in range(5):
+    ax.add_patch(Rectangle((sx + k * 100, sy), 100, 22, transform=UTM, fc="#222222" if k % 2 == 0 else "white",
+                           ec="#222222", lw=0.5, zorder=20))
+for k in range(0, 600, 100):
+    ax.text(sx + k, sy + 45, str(k), fontsize=7.5, ha="center", transform=UTM, zorder=20)
+ax.text(sx + 545, sy + 5, "m", fontsize=7.5, transform=UTM, zorder=20)
+ax.add_patch(FancyBboxPatch((0.925, 0.86), 0.06, 0.125, boxstyle="round,pad=0,rounding_size=0.008",
+                            transform=ax.transAxes, fc="white", ec="#AAAAAA", lw=0.4, alpha=0.92, zorder=19))
+m.add_north_arrow(arrow=1, style="simple", location="upper right", scale=0.07, aob=dict(borderpad=0.7),
+                  label={"text": "N", "fontsize": 8, "fontfamily": "serif", "position": "top"})
+
+fig.text(0.685, 0.955, "PLAN DU DISPOSITIF EXPÉRIMENTAL\nDE LA FORÊT CLASSÉE DE LA TÉNÉ",
+         fontsize=10.5, fontweight="bold", va="top")
+fig.text(0.685, 0.895, "25 parcelles de 16 ha ; au centre de chacune, une aire de\n"
+         "collecte de 4 ha divisée en 4 placettes de 1 ha", fontsize=8, va="top", style="italic", color="#333333")
+
+# --- Zoom sur la parcelle 5 ---------------------------------------------------------------
+az = fig.add_axes([0.70, 0.50, 0.27, 0.34], projection=UTM)
+az.set_extent([z[0], z[2], z[1], z[3]], crs=UTM)
+dessine(az, lw=1.4, num=False, entree_lw=7)
+cx, cy = p5.centroid.coords[0]
+az.add_patch(Rectangle((cx - TR, cy - TR), 2 * TR, 2 * TR, transform=UTM, fill=False, ec=ORANGE, lw=1.8, zorder=8))
+for _, r in quad[quad.intersects(p5.buffer(-1))].iterrows():
+    c = r.geometry.centroid
+    az.text(c.x, c.y, str(int(r["carre"])), fontsize=11, fontweight="bold", ha="center", va="center",
+            transform=UTM, zorder=9, path_effects=halo)
+x0, y0, x1, y1 = p5.bounds
+cote(az, (x0, y1 + 25), (x0 + 100, y1 + 25), "100 m", off=(0, 14), fs=8, color=ROUGE)
+cote(az, (cx - TR, cy - TR - 25), (cx + TR, cy - TR - 25), f"{2 * TR} m", fs=8)
+cote(az, (x1, cy - 30), (cx + TR, cy - 30), "50 m", off=(0, -14), fs=7.5)
+cote(az, (c5.bounds[0] + 14, c5.bounds[1]), (c5.bounds[0] + 14, c5.bounds[3]), "400 m", off=(14, 0), rot=90, fs=8)
+az.set_title("Parcelle 5 : aire de collecte et placettes", fontsize=8.5, loc="left", pad=3)
+for s in az.spines.values():
+    s.set_edgecolor(ROUGE)
+for (xa, ya), (xb, yb) in [((z[2], z[3]), (0, 1)), ((z[2], z[1]), (0, 0))]:
+    fig.add_artist(ConnectionPatch(xyA=(xa, ya), coordsA=UTM._as_mpl_transform(ax), xyB=(xb, yb),
+                                   coordsB=az.transAxes, color=ROUGE, lw=0.7, zorder=30))
+
+# --- Situation dans la forêt, légende, sources -------------------------------------------
+ai = fig.add_axes([0.70, 0.335, 0.12, 0.13], projection=UTM)
+eb = fc.total_bounds
+ai.set_extent([eb[0] - 800, eb[2] + 800, eb[1] - 800, eb[3] + 800], crs=UTM)
+ai.add_geometries(fc.geometry, crs=UTM, facecolor="#CFE3C8", edgecolor="#1E5E20", linewidth=0.7)
+ai.add_geometries(aff.geometry, crs=UTM, facecolor="none", edgecolor="#1F5F8B", linewidth=0.5)
+ai.add_geometries([box(*B1)], crs=UTM, facecolor="none", edgecolor=ROUGE, linewidth=1.3, zorder=5)
+ai.spines["geo"].set_linewidth(0.5)
+fig.text(0.827, 0.46, "Le carré rouge situe le\ndispositif et sa zone\ntampon dans la forêt\nclassée de la Téné.",
+         fontsize=7.5, va="top")
+lg = fig.add_axes([0.685, 0.085, 0.30, 0.23])
+lg.axis("off")
+H = [Line2D([], [], c=ROUGE, lw=4, solid_capstyle="round", label="Entrée de parcelle"),
+     Patch(fc="white", ec="#17692C", hatch="xxx", lw=0.4, label="Placette (1 ha, numérotée 1 à 4)"),
+     Patch(fc=VERT, ec="black", lw=1.0, label="Aire de collecte de données (4 ha)"),
+     Patch(fc="none", ec=ORANGE, lw=1.6, label="Aire des traitements sylvicoles (9 ha)"),
+     Patch(fc="#FBFCFA", ec="black", lw=1.2, label="Parcelle de 16 ha (deuxième zone tampon)"),
+     Patch(fc="#EEF6EA", ec=ROUGE, lw=0.9, label="Première zone tampon (500 m)")]
+lg.legend(handles=H, loc="upper left", frameon=False, fontsize=8, title="Dispositif expérimental",
+          title_fontsize=8.5, alignment="left", handlelength=2.2)
+fig.text(0.685, 0.03, "Coordonnées : WGS 84 / UTM zone 30 N (EPSG:32630). Sources : limites du dispositif,\n"
+         "des parcelles et des placettes (données de la thèse) ; aire des traitements d'après le plan\n"
+         "du dispositif. Réalisation : A. C. Kambou, 2027, avec cartograpy 3.2.0.",
+         fontsize=7, va="bottom", color="#333333", linespacing=1.35)
+```
+
+## Données et sources
+
+- Dispositif, parcelles, aires de collecte et placettes : données du projet de thèse (non publiées)
+- Aire des traitements sylvicoles : d'après le plan du dispositif de la thèse

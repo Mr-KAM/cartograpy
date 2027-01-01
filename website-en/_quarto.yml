@@ -187,6 +187,10 @@ website:
                 text: "Thesis: topographic map"
               - href: gallery/these-pedologie-tene.qmd
                 text: "Thesis: soil map"
+              - href: gallery/these-localisation-tene.qmd
+                text: "Thesis: forest location"
+              - href: gallery/these-dispositif-tene.qmd
+                text: "Thesis: design plan"
           - section: "Layout and translation"
             contents:
               - href: gallery/localisation-zone-etude.qmd

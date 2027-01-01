@@ -287,17 +287,20 @@ class ChainSituationMap:
         return self
 
     def add_legend(self, loc="lower right", title=None, fontsize=None, extra=None,
-                   **kwargs):
+                   highlight_label="Entité localisée", **kwargs):
         """
         Adds a legend to the main map with the layers that have a ``label``,
         plus an entry for the highlighted entity when boxes have one.
 
         ``extra`` : list of matplotlib handles to append.
+        ``highlight_label`` : legend text of the highlighted entity (e.g.
+        "Département d'Oumé"); ``None`` leaves that entry out.
         ``**kwargs`` : passed to ``Axes.legend`` (e.g. ``bbox_to_anchor`` and
         ``ncol`` to put the legend under the map).
         """
         self._legend = dict(loc=loc, title=title, fontsize=fontsize,
-                            extra=list(extra or []), kwargs=kwargs)
+                            extra=list(extra or []), highlight_label=highlight_label,
+                            kwargs=kwargs)
         self._invalidate()
         return self
 
@@ -706,9 +709,10 @@ class ChainSituationMap:
     def _draw_legend(self):
         lg = self._legend
         handles = []
-        if any(c.get("_hl") is not None for c in self._contexts):
+        hl_label = lg.get("highlight_label", "Entité localisée")
+        if hl_label and any(c.get("_hl") is not None for c in self._contexts):
             handles.append(Patch(facecolor=self.highlight_color, edgecolor="black",
-                                 label="Entité localisée"))
+                                 label=hl_label))
         for lay in self._main_layers:
             if not lay["label"]:
                 continue
